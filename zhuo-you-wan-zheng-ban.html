@@ -698,6 +698,13 @@ textarea.netcode{width:100%;box-sizing:border-box;min-height:56px;resize:vertica
   font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;line-height:1.45;
   word-break:break-all;padding:8px;border-radius:8px;border:1.5px solid var(--gold);
   background:#0a1120;color:#fff3cf}
+.netshortcode{margin:6px 0 2px;text-align:center;font-family:ui-monospace,Menlo,Consolas,monospace;
+  font-size:clamp(40px,11vw,54px);font-weight:900;letter-spacing:.16em;text-indent:.16em;
+  color:#fff3cf;text-shadow:0 0 18px rgba(240,212,122,.45)}
+.netcodeinput{width:100%;box-sizing:border-box;text-align:center;
+  font-family:ui-monospace,Menlo,Consolas,monospace;font-size:36px;font-weight:900;
+  letter-spacing:.22em;text-indent:.22em;padding:10px 8px;border-radius:8px;
+  border:1.5px solid var(--gold);background:#0a1120;color:#fff3cf}
 .netstep{margin:8px 0;padding:8px 10px;border:1px solid rgba(240,212,122,.4);border-radius:10px;
   background:rgba(255,255,255,.04)}
 .netstep h3{margin:0 0 6px;color:var(--gold2);font-size:15px}
@@ -2142,13 +2149,13 @@ button.primary:not(:disabled){
         <button id="modeTraining" type="button">訓練場</button>
         <button id="modeBoss" type="button">首領戰・四關</button>
         <button id="modeBossCoop" type="button">雙人首領・合作</button>
-        <button id="modeOnline" type="button" class="wide">連線對戰（QR 掃描／連線碼）</button>
-        <button id="modeOnlineCoop" type="button" class="wide">連線合作首領（QR 掃描／連線碼）</button>
+        <button id="modeOnline" type="button" class="wide">連線對戰（6 碼）</button>
+        <button id="modeOnlineCoop" type="button" class="wide">連線合作首領（6 碼）</button>
       </div>
       <div id="netStatus" aria-live="polite"></div>
       <div class="setupUtilRow">
         <button id="btnHelp" type="button">新手教學</button>
-        <button id="btnChangelog" type="button" aria-label="更新日誌，看最近改了哪些角色"><span class="chgDot" aria-hidden="true"></span>更新日誌<small>12/29</small></button>
+        <button id="btnChangelog" type="button" aria-label="更新日誌，看最近改了哪些角色"><span class="chgDot" aria-hidden="true"></span>更新日誌<small>12/30</small></button>
       </div>
       <button id="btnConfirm" class="primary" disabled>確認選擇</button>
       <button id="btnRandom">隨機配一組</button>
@@ -17900,14 +17907,14 @@ var TUT_PAGES=[
   "想試陰暗魔蟹：把他<b>直接擺進河裡</b>，就能射勾爪；赫曼接近河也會拿祖靈印。",
   "右欄可以重新擺位、甲人重置、狀態重置、開關特殊進化；結束回合會推進冷卻。"],
  remember:"記住：訓練場隨便試，擺位不受河流擋。"},
-{chip:"連線",title:"13. QR 掃描連線對戰",lines:[
+{chip:"連線",title:"13. 6 碼連線對戰",lines:[
   "兩支手機都打開遊戲（<b>同一個 WiFi 最穩</b>，不同網路也可以試），選角右側點「連線對戰」。",
-  "一方<b>開房間</b>（藍方），畫面會出現 QR 碼；對方選<b>加入</b>（紅方），用相機掃那個 QR 碼。",
-  "加入的人畫面會出現回應 QR 碼，換開房的人掃它，就連上了，不用複製貼上。",
-  "相機不能用時，面板裡有「改用複製／貼上連線碼」：開房的人複製連線碼給加入的人貼上，加入的人再複製回應碼貼回來。連不上時兩邊都返回重新開房／加入，用新碼重來（舊碼作廢）。",
+  "一方<b>開房間</b>（藍方），畫面會出現一組 <b>6 碼</b>；把這 6 碼告訴對方就好。",
+  "對方選<b>加入</b>（紅方），輸入 6 碼按「連線」，兩邊就會自動連上，<b>不用再回傳任何碼</b>。",
+  "6 碼方式需要兩支手機都有網路。連不上時，連線面板下方還有備援 QR 方式（舊方式，要雙方互掃）。",
   "連上後各自選自己的特殊＋英雄，兩邊都準備好就投硬幣開戰；各自的畫面以自己那方在下方。",
   "滑動、技能、召喚、進化、結束回合，都會即時同步到對方手機。"],
- remember:"記住：互相掃 QR 碼（或貼連線碼）就連上了，同 WiFi 最穩。"},
+ remember:"記住：開房的人給 6 碼，對方輸入就自動連上，不用回傳。"},
 {chip:"首領四關",title:"14. 首領戰・四個關卡",lines:[
   "選角右側選「首領戰・四關」或「雙人首領・合作」：介面只剩關卡選單與固定陣容，<b>只能使用狙擊手（沒有普通兵）</b>，不能選其他角色，也不能隨機配組。首領戰是<b>四個分開的關卡</b>：用首領戰裡面的關卡選單選要打哪一關（連線合作由開房者選），一次只打一隻首領。雙人合作、連線合作每人各一組，輪流行動一起打。",
   "四關分開打、都很難：<b>第一關裂空翼龍</b>（單人 9 血／合作 15 血）、<b>第二關夜咒魔女</b>（10／16 血，分身另外各 2 血）、<b>第三關哥吉拉</b>（8／15 血）、<b>第四關維克爾</b>（14／22 血，最強首領、極難）。打倒該關首領就過關，結算畫面可直接進下一關；我方全滅落敗。每關有專屬震撼地圖：哥吉拉「輻射廢土」（藍色輻射河與輻射池、冷卻塔廢墟）、裂空翼龍「裂空雲海」（雲海高原、巨羽插地、浮岩漂移）、夜咒魔女「夜咒魔域」（巨型魔法陣、紫月、燭火符文）、維克爾「最高峰・神之山」（雲海之上的山頂王座、熔岩裂縫、雷電交加）；裝飾照樣可以走，沒有核心，障礙（輻射岩／風蝕石柱／黑曜石碑／斷柱）擋滑行。",
@@ -20877,6 +20884,9 @@ function renderCodex(){
    外觀・連線・介面・地圖・連線組一律雜項，其餘看標題關鍵字）。
    按鈕在選角畫面右欄（#btnChangelog，紅色），對戰畫面沒有這個按鈕。 */
 var CHANGELOG=[
+ {date:"2026-12-30",groups:[
+  {title:"連線改6碼・不用雙方互給",items:[
+   ["連線碼改短、方式簡單一點、不用雙方互給","作者裁示連線碼改短、方式簡單一點、不用雙方互給。連線對戰與連線合作首領改成 6 碼房間：開房的人（藍方）畫面出現一組 6 位數字，把這 6 碼告訴對方就好；加入的人（紅方）輸入 6 碼按「連線」，兩邊自動連上，不用再掃回應 QR 碼、不用貼回應碼。6 碼方式需要兩支手機都有網路，不同 WiFi 也可以連；房間碼撞號會自動換一組，輸錯碼或開房者不在等待畫面會直接提示。舊的 QR 互掃／長連線碼保留在連線面板下方的備援方式，沒網路或 6 碼連不上時還能用。選角模式按鈕與教學同步改寫，選角準備、投硬幣、局面同步與首領合作規則全不變，立繪不動。"]]}]},
  {date:"2026-12-29",groups:[
   {title:"小蝠削弱・姆拉基布石塊修復・全角色文本精簡",items:[
    ["小蝠削弱：死亡或附身結束後重生變2回合、移動距離固定-0.3格","作者削弱小蝠：①自身死亡或附身結束後，重生由下回合改為2回合後——跳過下一個我方回合，再下一個我方回合才能開技能放出，不管死在誰的回合都照我方回合數算；收回不算死亡，照舊下回合重生。②小蝠移動距離固定減少0.3格，最遠5.3→5.0格，兩次移動都一樣。重生中猩紅身上不再畫小蝠，重生到了才回來；選角／圖鑑文本、技能說明、面板與戰況紀錄同步，玩家、電腦、訓練場與連線同一套，立繪不動。"],
@@ -21560,7 +21570,7 @@ var gameMode="pvp", cpuLevel="normal", autoFlip=true, viewTeam=0;
 var spectatePaused=false,spectateSpeed=1,spectateFlipFollow=false,
     spectateCamFollow=true,spectateLastCpuAt=0;
 var cpuBusy=false, cpuToken=0;
-/* 連線對戰（QR 掃描／連線碼）：WebRTC 點對點直連（STUN 只幫忙查外網位址）。
+/* 連線對戰（6 碼房間，備援 QR 掃描／連線碼）：WebRTC 點對點直連。
    開房者＝藍方（team 0）、加入者＝紅方（team 1），各自視角以自己那方在下方。
    同步方式：行動方在本機執行完整規則，再把完整局面送給對方套用並核對雜湊；
    發現不一致以開房者局面重新同步。模仿者打斷由防守方手機決定。 */
@@ -21569,7 +21579,8 @@ var NET={pc:null,dc:null,role:null,myTeam:0,connected:false,connecting:false,bos
   vec:{h:0,g:0},lastSentHash:{},lastAnim:null,lastAnnounce:null,syncTimer:null,
   queue:[],animating:false,chunks:{},chunkSeq:0,pingTimer:null,lastActivity:0,
   lastResyncToast:0,intentionalClose:false,panelStep:null,lastBanner:null,lastTriggers:[],
-  panelCodeOut:"",panelCodeIn:"",guestOfferCode:"",hostAnswerCode:"",connTimer:null};
+  panelCodeOut:"",panelCodeIn:"",guestOfferCode:"",hostAnswerCode:"",connTimer:null,
+  peer:null,shortCode:"",shortReady:false,shortInput:"",shortBusy:false,shortTimer:null};
 function isCpuMode(){return gameMode==="cpu"}
 function isSpectateMode(){return gameMode==="spectate"}
 /* 這個隊伍是不是電腦在操控（模擬雙方／觀戰雙方／對電腦的紅方）：
@@ -49770,11 +49781,13 @@ document.addEventListener("dragstart",function(e){
 $("btnLogToggle").onclick=function(){$("logDrawer").classList.toggle("hidden");
   var l=$("log");l.scrollTop=l.scrollHeight};
 $("btnLogClose").onclick=function(){$("logDrawer").classList.add("hidden")};
-/* ================= 連線對戰（QR 掃描／連線碼） =================
-   WebRTC DataChannel 點對點直連，不用訊號伺服器、不用帳號：
-   開房者產生連線碼（offer），加入者貼上後產生回應碼（answer），
-   開房者貼上回應碼完成連線。連線碼同時帶區網與外網位址（STUN 查詢），
-   同一個 WiFi 最穩，不同網路也可以連。
+/* ================= 連線對戰（6 碼房間／備援 QR） =================
+   主流程是 6 碼房間：開房者只給一組 6 位數字，加入者輸入後自動連上，
+   不用回傳任何碼。媒合用 PeerJS 免費雲端訊號服務（不用帳號），
+   對戰資料仍走 WebRTC DataChannel 點對點直連。
+   備援保留舊 QR／長連線碼：開房者產生連線碼（offer），加入者貼上後
+   產生回應碼（answer），開房者貼上回應碼完成連線；連線碼同時帶
+   區網與外網位址（STUN 查詢），同一個 WiFi 最穩，不同網路也可以連。
    同步：行動方在本機執行完整規則（滑動含晃動後最終角度、技能、召喚、
    進化、結束回合…），再把完整局面送給對方套用；對方重播滑動軌跡後
    核對局面雜湊，不一致就提示並以開房者局面重新同步。
@@ -50132,9 +50145,9 @@ function netUpdateQr(){
   var code=(out&&out.value)||NET.panelCodeOut||"";
   if(code&&netDrawQr(canvas,code)){
     canvas.classList.remove("hidden");
-    if(NET.panelStep==="guest"&&canvas.scrollIntoView)
+    if(NET.panelStep==="manualGuest"&&canvas.scrollIntoView)
       setTimeout(function(){canvas.scrollIntoView({behavior:"smooth",block:"center"})},60);
-    if(hint)hint.textContent=NET.panelStep==="host"
+    if(hint)hint.textContent=NET.panelStep==="manualHost"
       ?"請加入的人用他的手機掃這個 QR 碼（他要先選「我要加入」）。"
       :"請開房的人用他的手機掃這個回應 QR 碼，掃完就連上了。";
   }else{
@@ -50255,7 +50268,7 @@ function netHandleScanned(text){
   var code=m[0];
   if(code===NET_SCAN.lastCode)return;
   NET_SCAN.lastCode=code;
-  var target=NET_SCAN.target||(NET.panelStep==="host"?"answer":"offer");
+  var target=NET_SCAN.target||(NET.panelStep==="manualHost"?"answer":"offer");
   netDecodeCode(code).then(function(dec){
     if(dec.t!==target){
       netScanSetState(dec.t==="offer"
@@ -50268,7 +50281,7 @@ function netHandleScanned(text){
     sfx("confirm");buzz(40);
     var input=$("netCodeIn");if(input)input.value=code;
     NET.panelCodeIn=code;
-    if(target==="offer")netGuestJoin();else netHostAccept();
+    if(target==="offer")netManualGuestJoin();else netManualHostAccept();
   }).catch(function(){
     netScanSetState("這個 QR 碼讀不出連線資訊，請對準一點、光線亮一點再掃。",true);
     NET_SCAN.lastCode="";
@@ -50278,7 +50291,7 @@ function netScanPhoto(input){
   var file=input&&input.files&&input.files[0];
   if(input)input.value="";
   if(!file)return;
-  NET_SCAN.target=NET.panelStep==="host"?"answer":"offer";
+  NET_SCAN.target=NET.panelStep==="manualHost"?"answer":"offer";
   NET_SCAN.lastCode="";
   var box=$("netScanBox");if(box)box.classList.remove("hidden");
   netScanSetState("讀取照片中…",false);
@@ -50328,25 +50341,56 @@ function netOpenPanel(){
   }
   if(NET.connected)NET.panelStep="connected";
   else if(!NET.panelStep||NET.panelStep==="connected")NET.panelStep="choose";
+  if(!NET.connected&&NET.panelStep==="host"&&(!NET.peer||NET.peer.destroyed)){
+    netHostStart();return;
+  }
+  if(!NET.connected)netLoadPeerJs().catch(function(){});
   netRenderPanel();
 }
 function netRenderPanel(){
   netStopScan();
-  var prevOut=$("netCodeOut"),prevIn=$("netCodeIn");
+  var prevOut=$("netCodeOut"),prevIn=$("netCodeIn"),prevShort=$("netShortInput");
   if(prevOut&&prevOut.value)NET.panelCodeOut=prevOut.value;
   if(prevIn&&prevIn.value)NET.panelCodeIn=prevIn.value;
+  if(prevShort)NET.shortInput=prevShort.value;
   var step=NET.panelStep||"choose";
   if(step==="choose"){
     showModal("<h2>連線對戰</h2>"+
-      "<p>兩支手機都打開這個遊戲，互相掃 QR 碼（或複製連線碼貼上）就連上了，不用帳號。<b>同一個 WiFi 最穩</b>，不同網路也可以試。</p>"+
-      "<p>開房的人出 QR 碼／連線碼，加入的人掃／貼上；再換加入的人出回應 QR 碼／回應碼，開房的人掃／貼回來。一直連不上就兩邊返回用新碼重來（舊碼作廢）。</p>"+
+      "<p>只要一組 <b>6 碼</b>：開房的人把 6 碼告訴對方，對方輸入後兩邊自動連上，<b>不用回傳任何碼</b>。兩支手機都要有網路，不同 WiFi 也可以。</p>"+
       "<div class='netstep'><h3>誰開房間？</h3>"+
       "<p>開房的人是 <b>○ 藍方</b>，加入的人是 <b>△ 紅方</b>。各自的畫面以自己那方在下方。</p>"+
       "<div class='row'><button class='primary' onclick='netHostStart()'>我要開房間（藍方）</button>"+
       "<button onclick='netGuestStart()'>我要加入（紅方）</button></div></div>"+
+      "<details class='netbackup'><summary>6 碼連不上？備援 QR 方式</summary>"+
+      "<p>舊方式不用網路媒合，但要雙方互掃 QR 碼（或互貼長連線碼）。</p>"+
+      "<div class='row'><button onclick='netManualHostStart()'>備援開房</button>"+
+      "<button onclick='netManualGuestStart()'>備援加入</button></div></details>"+
       "<div class='row'><button onclick='netPanelClose()'>取消</button></div>");
   }else if(step==="host"){
     showModal("<h2>開房間（○ 藍方）</h2>"+
+      "<div class='netstep'><h3>把這組 6 碼告訴對方</h3>"+
+      "<div class='netshortcode' id='netShortCode'>"+(NET.shortReady?esc(NET.shortCode):"產生中…")+"</div>"+
+      "<p>對方選「我要加入」輸入這 6 碼，就會自動連上。你不用再掃或貼任何東西，停在這裡等就好。</p>"+
+      "<div class='row'><button onclick='netCopyShortCode()'>複製 6 碼</button></div></div>"+
+      "<p class='netstate' id='netPanelState'>"+(NET.shortReady?"等對方輸入 6 碼…":"房間產生中…")+"</p>"+
+      "<div class='row'><button onclick='netPanelBack()'>返回</button>"+
+      "<button onclick='netPanelClose()'>先關閉</button></div>");
+  }else if(step==="guest"){
+    showModal("<h2>加入對戰（△ 紅方）</h2>"+
+      "<div class='netstep'><h3>輸入開房者的 6 碼</h3>"+
+      "<input class='netcodeinput' id='netShortInput' inputmode='numeric' autocomplete='one-time-code' "+
+      "maxlength='6' placeholder='000000' value='"+esc(NET.shortInput||"")+"' "+
+      "oninput=\"this.value=this.value.replace(/[^0-9]/g,'').slice(0,6)\" "+
+      "onkeydown=\"if(event.key==='Enter')netShortGuestJoin()\">"+
+      "<p>輸入後按「連線」就好，不用再把任何碼傳回去。</p>"+
+      "<div class='row'><button class='primary' id='netShortJoinBtn' onclick='netShortGuestJoin()'>連線</button></div></div>"+
+      "<p class='netstate' id='netPanelState'>等開房者把 6 碼告訴你。</p>"+
+      "<div class='row'><button onclick='netPanelBack()'>返回</button>"+
+      "<button onclick='netPanelClose()'>先關閉</button></div>");
+    var input=$("netShortInput");
+    if(input&&input.focus)setTimeout(function(){try{input.focus()}catch(e){}},60);
+  }else if(step==="manualHost"){
+    showModal("<h2>備援開房間（○ 藍方）</h2>"+
       "<div class='netstep'><h3>第 1 步：請對方掃這個 QR 碼</h3>"+
       "<div class='netqr'><canvas id='netQr' class='hidden' role='img' aria-label='連線 QR 碼'></canvas>"+
       "<p class='netqrhint' id='netQrHint'>QR 碼產生中…</p></div>"+
@@ -50360,21 +50404,21 @@ function netRenderPanel(){
       netScannerHtml()+
       "<details class='netbackup'><summary>掃不了？改用貼上回應碼</summary>"+
       "<textarea class='netcode' id='netCodeIn' placeholder='把對方傳回來的回應碼貼在這裡'>"+esc(NET.panelCodeIn||"")+"</textarea>"+
-      "<div class='row'><button class='primary' onclick='netHostAccept()'>完成連線</button></div></details></div>"+
+      "<div class='row'><button class='primary' onclick='netManualHostAccept()'>完成連線</button></div></details></div>"+
       "<p class='netstate' id='netPanelState'>產生 QR 碼中…</p>"+
       "<div class='row'><button onclick='netPanelBack()'>返回</button>"+
       "<button onclick='netPanelClose()'>先關閉</button></div>");
     netUpdateQr();
-  }else if(step==="guest"){
-    showModal("<h2>加入對戰（△ 紅方）</h2>"+
+  }else if(step==="manualGuest"){
+    showModal("<h2>備援加入（△ 紅方）</h2>"+
       "<div class='netstep'><h3>第 1 步：掃開房者的 QR 碼</h3>"+
-      "<p>開房的人選「我要開房間」後，畫面會出現 QR 碼，用你的相機掃它。</p>"+
+      "<p>開房的人選「備援開房」後，畫面會出現 QR 碼，用你的相機掃它。</p>"+
       "<div class='row'><button class='primary' onclick=\"netStartScan('offer')\">開相機掃描</button>"+
       netScanPhotoHtml()+"</div>"+
       netScannerHtml()+
       "<details class='netbackup'><summary>掃不了？改用貼上連線碼</summary>"+
       "<textarea class='netcode' id='netCodeIn' placeholder='把開房者給你的連線碼貼在這裡'>"+esc(NET.panelCodeIn||"")+"</textarea>"+
-      "<div class='row'><button class='primary' onclick='netGuestJoin()'>產生回應碼</button></div></details></div>"+
+      "<div class='row'><button class='primary' onclick='netManualGuestJoin()'>產生回應碼</button></div></details></div>"+
       "<div class='netstep'><h3>第 2 步：請開房者掃這個回應 QR 碼</h3>"+
       "<div class='netqr'><canvas id='netQr' class='hidden' role='img' aria-label='回應 QR 碼'></canvas>"+
       "<p class='netqrhint' id='netQrHint'>掃完第 1 步，回應 QR 碼會出現在這裡。</p></div>"+
@@ -50408,7 +50452,8 @@ function netDisconnectBtn(){
 function netClosePeer(){
   try{if(NET.dc)NET.dc.close()}catch(e){}
   try{if(NET.pc)NET.pc.close()}catch(e){}
-  NET.dc=null;NET.pc=null;
+  try{if(NET.peer)NET.peer.destroy()}catch(e){}
+  NET.dc=null;NET.pc=null;NET.peer=null;
 }
 function netNewPeer(){
   netClosePeer();
@@ -50464,14 +50509,247 @@ function netConnWatch(){
   clearTimeout(NET.connTimer);
   NET.connTimer=setTimeout(function(){
     if(NET.connected||!NET.connecting)return;
-    netSetPanelState(NET.role==="host"
+    netSetPanelState(NET.panelStep==="host"
+      ?"還沒連上。確認對方輸入的是畫面上這組 6 碼，而且兩支手機都有網路。一直沒連上就按「返回」重新開房換一組碼。"
+      :NET.panelStep==="guest"
+      ?"還沒連上。確認 6 碼沒打錯、開房者還停在等待畫面，而且兩支手機都有網路。"
+      :NET.role==="host"
       ?"還沒連上。確認對方已經掃／貼了你的連線碼、你也貼了他的回應碼。一直沒連上就兩邊都按「返回」重新來（舊碼作廢），改連同一個 WiFi 最穩。"
       :"還沒連上。確認開房者已經掃／貼了你的回應碼。一直沒連上就兩邊都按「返回」重新來（舊碼作廢），改連同一個 WiFi 最穩。","bad");
   },25000);
 }
 function netConnWatchClear(){clearTimeout(NET.connTimer);NET.connTimer=null}
+/* ---------- 6 碼房間（主流程）：只給一組碼，不用回傳 ---------- */
+var NET_PEERJS_LOAD=null;
+function netLoadPeerJs(){
+  if(window.Peer)return Promise.resolve(window.Peer);
+  if(NET_PEERJS_LOAD)return NET_PEERJS_LOAD;
+  NET_PEERJS_LOAD=new Promise(function(resolve,reject){
+    var done=false;
+    var finish=function(ok){
+      if(done)return;done=true;
+      if(ok&&window.Peer)resolve(window.Peer);
+      else{NET_PEERJS_LOAD=null;reject(new Error("peerjs load failed"))}
+    };
+    var script=document.createElement("script");
+    script.src="https://cdnjs.cloudflare.com/ajax/libs/peerjs/1.5.5/peerjs.min.js";
+    script.async=true;
+    script.onload=function(){finish(true)};
+    script.onerror=function(){finish(false)};
+    document.head.appendChild(script);
+    setTimeout(function(){finish(false)},12000);
+  });
+  return NET_PEERJS_LOAD;
+}
+function netShortOptions(){
+  return {debug:0,config:{iceServers:[
+    {urls:"stun:stun.l.google.com:19302"},
+    {urls:"stun:stun.cloudflare.com:3478"}
+  ]}};
+}
+function netMakeShortCode(){
+  var n;
+  try{
+    var buf=new Uint32Array(1);
+    (window.crypto||{}).getRandomValues(buf);
+    n=100000+(buf[0]%900000);
+  }catch(e){n=100000+Math.floor(Math.random()*900000)}
+  return String(n);
+}
+function netShortPeerId(code){return "qqyh-"+code}
+function netShortClearTimer(){
+  clearTimeout(NET.shortTimer);NET.shortTimer=null;
+}
+function netShortFail(text){
+  netShortClearTimer();NET.shortBusy=false;
+  var btn=$("netShortJoinBtn");if(btn)btn.disabled=false;
+  netSetPanelState(text,"bad");netUpdateStatusUI();
+}
+function netCopyShortCode(){
+  if(!NET.shortReady||!NET.shortCode){toast("6 碼還沒產生好");return}
+  var done=function(){toast("已複製 6 碼，傳給對方吧")};
+  var fallback=function(){
+    var ta=document.createElement("textarea");
+    ta.value=NET.shortCode;ta.style.position="fixed";ta.style.opacity="0";
+    document.body.appendChild(ta);ta.focus();ta.select();
+    try{if(document.execCommand("copy")){done();ta.remove();return}}catch(e){}
+    ta.remove();toast("複製失敗，直接把畫面上的 6 碼告訴對方吧");
+  };
+  if(navigator.clipboard&&navigator.clipboard.writeText)
+    navigator.clipboard.writeText(NET.shortCode).then(done,fallback);
+  else fallback();
+}
+function netWirePeerConn(conn){
+  if(NET.dc&&NET.dc.readyState==="open"){
+    try{conn.close()}catch(e){}
+    return;
+  }
+  var adapter={
+    readyState:conn.open?"open":"connecting",
+    send:function(str){conn.send(str)},
+    close:function(){try{conn.close()}catch(e){}}
+  };
+  NET.dc=adapter;NET.connecting=true;NET.intentionalClose=false;
+  conn.on("open",function(){
+    adapter.readyState="open";
+    if(NET.dc===adapter)netOnOpen();
+  });
+  conn.on("data",function(data){
+    if(NET.dc===adapter)netOnRawMessage(typeof data==="string"?data:String(data));
+  });
+  conn.on("close",function(){
+    adapter.readyState="closed";
+    if(NET.dc===adapter)netOnDrop();
+  });
+  conn.on("error",function(){
+    if(NET.dc!==adapter||NET.connected)return;
+    adapter.readyState="closed";NET.dc=null;
+    if(NET.role==="host"&&NET.panelStep==="host"){
+      NET.connecting=true;
+      netSetPanelState("對方這次沒連上，請他確認 6 碼後再按一次「連線」。你不用做任何事。","bad");
+    }else{
+      NET.connecting=false;
+      netShortFail("連線失敗。確認 6 碼沒打錯、開房者還停在等待畫面，再按一次「連線」。");
+    }
+    netUpdateStatusUI();
+  });
+  if(conn.open){
+    adapter.readyState="open";
+    setTimeout(function(){if(NET.dc===adapter)netOnOpen()},0);
+  }
+  netUpdateStatusUI();
+}
 function netHostStart(){
+  netConnWatchClear();netDisconnect(true);
   NET.role="host";NET.myTeam=0;NET.panelStep="host";
+  NET.shortCode="";NET.shortReady=false;NET.shortBusy=false;
+  NET.panelCodeOut="";NET.panelCodeIn="";NET.hostAnswerCode="";NET.guestOfferCode="";
+  NET.connecting=true;NET.intentionalClose=false;
+  netRenderPanel();renderSetup();
+  netLoadPeerJs().then(function(){
+    if(NET.panelStep==="host"&&NET.role==="host")netShortHostAttempt(0);
+  }).catch(function(){
+    if(NET.panelStep==="host")
+      netShortFail("6 碼房間開不起來（媒合服務連不上）。確認網路有連上，按「返回」重試；或用備援 QR 方式。");
+  });
+}
+function netShortHostAttempt(tries){
+  if(NET.panelStep!=="host"||NET.role!=="host"||NET.connected)return;
+  var code=netMakeShortCode(),peer;
+  NET.shortCode=code;NET.shortReady=false;
+  try{peer=new window.Peer(netShortPeerId(code),netShortOptions())}
+  catch(e){
+    netShortFail("6 碼房間開不起來。確認網路有連上，按「返回」重試；或用備援 QR 方式。");
+    return;
+  }
+  NET.peer=peer;NET.connecting=true;NET.intentionalClose=false;
+  netShortClearTimer();
+  NET.shortTimer=setTimeout(function(){
+    if(NET.peer===peer&&!NET.shortReady&&!NET.connected)
+      netShortFail("房間產生太久了。確認網路有連上，按「返回」重新開房；或用備援 QR 方式。");
+  },15000);
+  peer.on("open",function(){
+    if(NET.peer!==peer)return;
+    netShortClearTimer();NET.shortReady=true;
+    var el=$("netShortCode");if(el)el.textContent=code;
+    netSetPanelState("等對方輸入這組 6 碼…他輸入後會自動連上，你不用回傳任何東西。","ok");
+    netUpdateStatusUI();
+  });
+  peer.on("connection",function(conn){
+    if(NET.peer!==peer)return;
+    if(!conn.metadata||conn.metadata.game!=="qqyh-v1"||NET.connected||
+       (NET.dc&&NET.dc.readyState==="open")){
+      try{conn.close()}catch(e){}
+      return;
+    }
+    netSetPanelState("對方進來了，連線中…","");
+    netWirePeerConn(conn);netConnWatch();
+  });
+  peer.on("disconnected",function(){
+    if(NET.peer!==peer||NET.connected)return;
+    netSetPanelState("媒合中斷，重新連上中…","");
+    try{peer.reconnect()}catch(e){}
+  });
+  peer.on("error",function(err){
+    if(NET.peer!==peer||NET.connected)return;
+    var type=err&&err.type;
+    if(type==="unavailable-id"&&tries<9){
+      try{peer.destroy()}catch(e){}
+      if(NET.peer===peer)NET.peer=null;
+      netShortHostAttempt(tries+1);
+      return;
+    }
+    netShortFail("6 碼房間開不起來。確認網路有連上，按「返回」重新開房；或用備援 QR 方式。");
+  });
+  netUpdateStatusUI();
+}
+function netGuestStart(){
+  netConnWatchClear();netDisconnect(true);
+  NET.role="guest";NET.myTeam=1;NET.panelStep="guest";
+  NET.shortCode="";NET.shortReady=false;NET.shortBusy=false;
+  NET.panelCodeOut="";NET.panelCodeIn="";NET.hostAnswerCode="";NET.guestOfferCode="";
+  NET.intentionalClose=false;
+  netRenderPanel();renderSetup();
+}
+function netShortGuestJoin(){
+  if(NET.shortBusy||NET.connected)return;
+  var input=$("netShortInput");
+  var code=String((input&&input.value)||"").replace(/[^0-9]/g,"");
+  if(code.length!==6){
+    netSetPanelState("請輸入開房者給你的 6 位數字。","bad");
+    if(input&&input.focus)input.focus();
+    return;
+  }
+  NET.shortInput=code;NET.shortBusy=true;
+  var btn=$("netShortJoinBtn");if(btn)btn.disabled=true;
+  netConnWatchClear();netDisconnect(true);
+  NET.role="guest";NET.myTeam=1;NET.panelStep="guest";NET.shortInput=code;
+  NET.shortBusy=true;NET.connecting=true;NET.intentionalClose=false;
+  if(btn)btn.disabled=true;
+  netSetPanelState("連線中…不用再傳任何碼回去。","");
+  netUpdateStatusUI();
+  netLoadPeerJs().then(function(){
+    if(NET.panelStep!=="guest"||NET.role!=="guest"||NET.connected)return;
+    var peer;
+    try{peer=new window.Peer(netShortOptions())}
+    catch(e){throw e}
+    NET.peer=peer;
+    netShortClearTimer();
+    NET.shortTimer=setTimeout(function(){
+      if(NET.peer!==peer||NET.connected)return;
+      try{peer.destroy()}catch(e){}
+      if(NET.peer===peer)NET.peer=null;
+      NET.dc=null;NET.connecting=false;
+      netShortFail("還沒連上。確認 6 碼沒打錯、開房者還停在等待畫面，而且兩支手機都有網路，再按一次「連線」。");
+    },20000);
+    peer.on("open",function(){
+      if(NET.peer!==peer||NET.connected)return;
+      var conn=peer.connect(netShortPeerId(code),{
+        label:"game",serialization:"none",metadata:{game:"qqyh-v1"}
+      });
+      netWirePeerConn(conn);netConnWatch();
+    });
+    peer.on("disconnected",function(){
+      if(NET.peer!==peer||NET.connected)return;
+      try{peer.reconnect()}catch(e){}
+    });
+    peer.on("error",function(err){
+      if(NET.peer!==peer||NET.connected)return;
+      var type=err&&err.type;
+      try{peer.destroy()}catch(e){}
+      if(NET.peer===peer)NET.peer=null;
+      NET.dc=null;NET.connecting=false;
+      netShortFail(type==="peer-unavailable"
+        ?"找不到這個房間。確認 6 碼沒打錯，而且開房者還停在等待畫面，再按一次「連線」。"
+        :"連線失敗。確認兩支手機都有網路，再按一次「連線」；一直失敗就改用備援 QR 方式。");
+    });
+  }).catch(function(){
+    NET.connecting=false;
+    netShortFail("連線服務載入失敗。確認網路有連上，再按一次「連線」；或改用備援 QR 方式。");
+  });
+}
+function netManualHostStart(){
+  NET.role="host";NET.myTeam=0;NET.panelStep="manualHost";
   NET.panelCodeOut="";NET.panelCodeIn="";NET.hostAnswerCode="";NET.guestOfferCode="";
   netConnWatchClear();
   netRenderPanel();renderSetup();
@@ -50504,13 +50782,13 @@ function netHostStart(){
       :"產生 QR 碼失敗，請按「返回」重新開房。","bad");
   });
 }
-function netGuestStart(){
-  NET.role="guest";NET.myTeam=1;NET.panelStep="guest";
+function netManualGuestStart(){
+  NET.role="guest";NET.myTeam=1;NET.panelStep="manualGuest";
   NET.panelCodeOut="";NET.panelCodeIn="";NET.hostAnswerCode="";NET.guestOfferCode="";
-  netConnWatchClear();netDisconnect(true);NET.role="guest";NET.myTeam=1;NET.panelStep="guest";
+  netConnWatchClear();netDisconnect(true);NET.role="guest";NET.myTeam=1;NET.panelStep="manualGuest";
   netRenderPanel();renderSetup();
 }
-function netGuestJoin(){
+function netManualGuestJoin(){
   var code=($("netCodeIn")||{}).value||"";
   if(!String(code).trim()){
     netSetPanelState("還沒貼上連線碼。把開房者給你的連線碼完整貼上，再按「產生回應碼」。","bad");
@@ -50518,7 +50796,7 @@ function netGuestJoin(){
   }
   netSetPanelState("讀取中，產生回應 QR 碼…","");
   setTimeout(function(){
-    if(!NET.connected&&NET.panelStep==="guest"&&!NET.panelCodeOut)
+    if(!NET.connected&&NET.panelStep==="manualGuest"&&!NET.panelCodeOut)
       netSetPanelState("回應 QR 碼產生太久了。確認網路有連上，重新貼一次連線碼；一直失敗就換同一個 WiFi 再試。","bad");
   },12000);
   netDecodeCode(code).then(function(dec){
@@ -50564,7 +50842,7 @@ function netGuestJoin(){
       netSetPanelState("連線碼讀取失敗。掃描的話請重新掃一次；貼上的話請確認整串有完整複製（不要漏字），而且是開房者這次新產生的碼，舊碼不能用。","bad");
   });
 }
-function netHostAccept(){
+function netManualHostAccept(){
   var code=($("netCodeIn")||{}).value||"";
   if(!String(code).trim()){
     netSetPanelState("還沒貼上回應碼。把對方傳回來的回應碼完整貼上，再按「完成連線」。","bad");
@@ -50610,7 +50888,8 @@ function netOnConnState(st){
   else if(st==="connected")clearTimeout(NET.dropTimer);
 }
 function netOnOpen(){
-  NET.connected=true;NET.connecting=false;netConnWatchClear();
+  NET.connected=true;NET.connecting=false;netConnWatchClear();netShortClearTimer();
+  NET.shortBusy=false;
   NET.myTeam=NET.role==="host"?0:1;
   NET.panelStep="connected";
   gameMode="online";
@@ -50628,6 +50907,13 @@ function netOnOpen(){
 }
 function netOnDrop(){
   if(NET.intentionalClose)return;
+  if(NET.role==="host"&&NET.panelStep==="host"&&!NET.connected){
+    /* 6 碼房間還開著：對方這次沒連上不關房，等他重新輸入就好 */
+    NET.dc=null;NET.connecting=true;netConnWatchClear();
+    netSetPanelState("對方這次沒連上，請他確認 6 碼後再按一次「連線」。你不用做任何事。","bad");
+    netUpdateStatusUI();
+    return;
+  }
   var was=NET.connected||NET.connecting;
   NET.connected=false;NET.connecting=false;
   netConnWatchClear();
@@ -50641,14 +50927,22 @@ function netOnDrop(){
       "<button onclick='netLeaveToSetup()'>回到選角</button></div>");
     updatePanel();
   }else{
-    toast("連線失敗，請兩邊都重新開房／加入");
-    netSetPanelState("連線失敗，舊碼不能再用了。請兩邊都按「返回」重新開房／加入，用新碼重來；改連同一個 WiFi 最穩。","bad");
+    NET.shortBusy=false;
+    var joinBtn=$("netShortJoinBtn");if(joinBtn)joinBtn.disabled=false;
+    if(NET.panelStep==="guest"){
+      toast("連線失敗，請確認 6 碼再試一次");
+      netSetPanelState("連線失敗。確認 6 碼沒打錯、開房者還停在等待畫面，再按一次「連線」。","bad");
+    }else{
+      toast("連線失敗，請兩邊都重新開房／加入");
+      netSetPanelState("連線失敗，舊碼不能再用了。請兩邊都按「返回」重新開房／加入，用新碼重來；改連同一個 WiFi 最穩。","bad");
+    }
     renderSetup();
   }
 }
 function netDisconnect(intentional){
   NET.intentionalClose=!!intentional;
-  clearTimeout(NET.dropTimer);netConnWatchClear();
+  clearTimeout(NET.dropTimer);netConnWatchClear();netShortClearTimer();
+  NET.shortCode="";NET.shortReady=false;NET.shortBusy=false;
   NET.guestOfferCode="";NET.hostAnswerCode="";
   netStopPing();netClosePeer();
   NET.connected=false;NET.connecting=false;
