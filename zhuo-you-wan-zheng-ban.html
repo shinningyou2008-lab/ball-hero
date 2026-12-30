@@ -20176,7 +20176,15 @@ var NEW_STORY=[
 "深淵的力量灌進他的槍，子彈從此充滿惡意，出血一層一層疊在活物身上。畫面切回裂谷邊——雙槍對射，彈雨撕開橋面，狙擊手全力一槍被扭曲的空間吞沒，奈落的出血印記爆發。狙擊手肩頭見血，卻一步不退。奈落的槍口，第一次遲疑了一瞬。\n\n"+
 "王國的號角響起，援軍到了。奈落退入深淵之門，只留下一句：「下次見面，我來改變這個世界。」狙擊手望著裂谷，擦掉肩上的血：「來吧。」\n\n"+
 "一個守王國，一個投深淵。宿敵的死鬥，就在下一集。\n\n"+
-"— 第 9 集・完 —"]
+"— 第 9 集・完 —"],
+["第 10 集・宿敵死鬥",
+"幾天後，深淵之門再次打開。大量被人們稱為「深影」的深淵造物湧入王國內部——牠們近乎無視城牆，穿牆而入，殺害了很多衛隊及村民。\n\n"+
+"狙擊手正忙著對付深影的時候，奈落從門裡現身了。瞬間一槍襲來，狙擊手敏捷地閃過。他回來了。\n\n"+
+"一場狙擊手之間的對決。他們在掩體後面互相開槍試探，誰也不先露頭。率先打破僵局的，是奈落——他犧牲了一隻深影的性命，瞬移至狙擊手身旁。狙擊手以極快的反應迅速開槍，奈落快速躲過。\n\n"+
+"他們在空地展開激烈對射。一槍，又一槍，子彈追著影子跑。但最終，狙擊手略勝一籌——一槍爆頭。\n\n"+
+"奈落應聲倒地。他最後，只能不甘地想：理念不合的兩人，是不是可能相互理解的？\n\n"+
+"奈落死後，所有深影接連死去，化為灰燼，落滿了王國的街道。\n\n"+
+"— 第 10 集・完 —"]
 ];
 function worldStoryHTML(){
   return "<h3>球球英雄世界觀大故事</h3>"+
@@ -20187,7 +20195,7 @@ function worldStoryHTML(){
       "<span id='waHeadNote'>動畫短片・每章約 40 秒・播完自動接下一章</span></div>"+
       "<div class='waTabs waGroup' id='waGroup'>"+
       "<button type='button' data-wa-group='0'>世界觀・六章</button>"+
-      "<button type='button' data-wa-group='1'>新故事・登天者（第 1–9 集）</button>"+
+      "<button type='button' data-wa-group='1'>新故事・登天者（第 1–10 集）</button>"+
       "</div>"+
       "<div class='waTabs' id='waTabs'></div>"+
       "<div class='waStage'><canvas id='waCanvas' width='640' height='360'></canvas>"+
@@ -20213,7 +20221,7 @@ function worldStoryHTML(){
           return "<p>"+esc(par)+"</p>"}).join("")+"</div></div>";
     }).join("")+
     "<div class='longHead' id='longStoryTop'><h3>新故事・登天者</h3>"+
-    "<div class='worldSub'>十 八 集 ・ 第 1 集 6 分 鐘 ・ 第 7–9 集 3 分 鐘 快 切 決 戰</div>"+
+    "<div class='worldSub'>十 八 集 ・ 第 1 集 6 分 鐘 ・ 第 7–10 集 3 分 鐘 快 切 決 戰</div>"+
     "<div class='worldQuote'>磚的顏色，是紅的。<br>"+
     "那塔，不對勁。</div>"+
     "<button class='waJump' type='button' data-wa-jump='6'>"+
@@ -20233,7 +20241,9 @@ function worldStoryHTML(){
     "<button class='waJump' type='button' data-wa-jump='13'>"+
     "▶ 看第 8 集動畫《赫曼決戰機械》（約 3 分鐘・配音・快切・族人全滅・怪獸怒吼・復仇潰逃）</button>"+
     "<button class='waJump' type='button' data-wa-jump='14'>"+
-    "▶ 看第 9 集動畫《奈落身世》（約 3 分鐘・配音・快切・先對打再穿插身世・宿敵對射）</button></div>"+
+    "▶ 看第 9 集動畫《奈落身世》（約 3 分鐘・配音・快切・先對打再穿插身世・宿敵對射）</button>"+
+    "<button class='waJump' type='button' data-wa-jump='15'>"+
+    "▶ 看第 10 集動畫《宿敵死鬥》（約 3 分鐘・配音・快切・深影入侵・一槍爆頭・深影化灰）</button></div>"+
     NEW_STORY.map(function(ch,i){
       return "<div class='worldCh longCh' id='longCh"+i+"'><h4>"+
         esc(ch[0])+"</h4>"+
@@ -20332,7 +20342,7 @@ var waChapterSel=1; /* 預設第一章（跟之前一樣） */
 /* 章節編號：0–5 世界觀六章（每章 40 秒），6 起為新故事《登天者》
    （第 1 集 36 場戲×10 秒＝6 分鐘，之後每集 24 場＝4 分鐘）。
    WA_LONG 在下方定義；同一播放器、同一時間只跑一支，效能與六章相同。 */
-var WA_TOTAL=15; /* 六章＋新故事第 1–9 集，之後每加一集 +1 */
+var WA_TOTAL=16; /* 六章＋新故事第 1–10 集，之後每加一集 +1 */
 function waChAt(i){return i<6?WA_CHAPTERS[i]:WA_LONG[i-6]}
 function waChapter(){return waChAt(WA?WA.chapter:waChapterSel)}
 function waDur(){return waChapter().dur||WA_DUR}
@@ -21113,6 +21123,34 @@ function waFigure(g,x,y,s,col,kind,alpha,t){
     waHalo(g,0,-52,44*pulse2,"140,220,255",0.95);
     g.fillStyle="#fff7e0";g.beginPath();
     g.arc(0,-52,13*pulse2,0,Math.PI*2);g.fill();
+  }else if(kind==="shenying"){
+    /* 深影：深淵造物，人形影子＋紫眼＋利爪，邊緣不斷潰散 */
+    var shw=Math.sin((t||0)*3.4+x*0.07)*5;
+    g.globalAlpha*=0.92;
+    g.beginPath();
+    g.moveTo(-16,0);g.quadraticCurveTo(-24,-38+shw,-13,-58);
+    g.quadraticCurveTo(-6,-84,2,-88);
+    g.quadraticCurveTo(14,-84,15,-58);
+    g.quadraticCurveTo(24,-34-shw,16,0);
+    g.quadraticCurveTo(8,-12+shw,0,0);
+    g.quadraticCurveTo(-8,-12-shw,-16,0);g.closePath();g.fill();
+    g.strokeStyle=col;g.lineWidth=5;g.lineCap="round";
+    g.beginPath();g.moveTo(-13,-46);
+    g.quadraticCurveTo(-34,-34+shw,-42,-16+shw);g.stroke();
+    g.beginPath();g.moveTo(13,-46);
+    g.quadraticCurveTo(34,-36-shw,44,-20-shw);g.stroke();
+    g.lineWidth=2.6;
+    for(var scli=0;scli<3;scli++){
+      g.beginPath();g.moveTo(-42,-16+shw);
+      g.lineTo(-50,-8+scli*6+shw);g.stroke();
+      g.beginPath();g.moveTo(44,-20-shw);
+      g.lineTo(52,-12+scli*6-shw);g.stroke();}
+    g.lineCap="butt";
+    waHalo(g,-6,-70,17,"170,100,255",0.95);
+    waHalo(g,8,-70,17,"170,100,255",0.95);
+    g.fillStyle="#e9dcff";
+    g.beginPath();g.ellipse(-6,-70,3.4,5.6,0,0,Math.PI*2);
+    g.ellipse(8,-70,3.4,5.6,0,0,Math.PI*2);g.fill();
   }else if(kind==="shadowblob"){
     /* 黑暗：學會思考的一團黑 */
     g.beginPath();
@@ -23224,7 +23262,191 @@ var WA_LONG=[
      "eyes",[640,300]),
    waS("深淵的眼睛，在他背後睜開。|奈落狙擊手，登場。",
      "abyssgate",[waF("nailuo",480,"#241430","奈落狙擊手",{s:1.8,ring:170})],
-     "abyssgatefx",[480,320])] }
+     "abyssgatefx",[480,320])] },
+ {short:"第 10 集",title:"第 10 集・宿敵死鬥",end:"— 第 10 集・完 —",
+  /* 3 分鐘快切照第 7 集標準：36 鏡×5 秒，每鏡場景／特效／站位／
+     運鏡全不同。深影入侵→奈落現身一槍→掩體試探→獻祭深影
+     瞬移→空地激烈對射→一槍爆頭→奈落不甘→深影化灰。
+     槍戲一幕一發（照第 9 集重做標準），每一槍都是原版
+     狙擊手開槍聲（origshot／奈落 origdark 疊原版黑彈層），
+     開槍時刻對齊畫面 lt5.5（每鏡 +1.83 秒）、命中 +2.33 秒 */
+  sceneDur:5,fire:[0.05,0.9,0.16],epic:1,duel:1,duelMusic:1,musicArc:3,
+  calm:[0,12,13,32,33,34,35],
+  booms:[[7.3,0.9],[42.3,0.95],[47.3,0.95],[57.3,1],[72.3,0.9],
+    [77.3,0.9],[87.3,0.9],[107.3,1],[112.3,0.9],[117.3,0.95],
+    [122.3,0.9],[127.3,0.95],[132.3,0.9],[137.3,0.95],[142.3,0.9],
+    [147.3,1],[157.3,1]],
+  sfx:[[1,"whisper"],[6,"horn"],[7.2,"whisper"],[11,"whisper"],
+    [16,"whisper"],[21,"clang"],[26,"whisper"],[31,"flamesfx"],
+    [36,"march"],[41.83,"origshot"],[46.83,"origshot"],
+    [51,"whisper"],[56.83,"origdark"],[61,"whisper"],
+    [66,"rainfx"],[71.83,"origshot"],[76.83,"origdark"],
+    [81,"whisper"],[86.83,"origshot"],[91,"whisper"],
+    [96,"whisper"],[101,"whisper"],[106.83,"origshot"],
+    [111.83,"origshot"],[116.83,"origshot"],[121.83,"origdark"],
+    [126.83,"origshot"],[131.83,"origdark"],[136.83,"origshot"],
+    [141.83,"origdark"],[146.83,"origshot"],[151,"whisper"],
+    [156.83,"origshot"],[161,"rainfx"],[166,"whisper"],
+    [171,"whisper"],[176,"rainfx"]],
+  sky:[[0,"#2c3a4a","#f0d9a0"],[10,"#1c1428","#7a5aa8"],
+    [30,"#241612","#c96a3a"],[55,"#1c1a2c","#e08a5a"],
+    [90,"#14101e","#8a6ac8"],[120,"#2c1420","#ff7a4a"],
+    [150,"#1a1024","#a87ae0"],[165,"#10101e","#8a7ab8"],
+    [180,"#2c3448","#d9c9a8"]],
+  scenes:[
+   waS("幾天後，王國的清晨。|狙擊手照常巡城，街道安靜。",
+     "kingdom",[waF("sniper",380,"#2c3a4a","狙擊手",{s:1.55,drift:90}),
+       waF("worker",640,"#4a3a2c","村民",{delay:0.6,s:1.2})],
+     "sun",[700,260]),
+   waS("城外，天空忽然裂開——|深淵之門，再次打開！",
+     "gatefield",[waF("soldier",300,"#2c3a4a","衛隊",{s:1.4}),
+       waF("soldier",420,"#2c3a4a",null,{delay:0.5,s:1.3})],
+     "abyssgatefx",[480,330]),
+   waS("大量深淵造物湧入王國！|人們叫牠們——深影。",
+     "gatefield",[waF("shenying",560,"#18102a","深影",{s:1.5,drift:-120}),
+       waF("shenying",720,"#18102a",null,{delay:0.4,s:1.3,drift:-150}),
+       waF("shenying",860,"#18102a",null,{delay:0.8,s:1.15,drift:-170})],
+     "shadowtide",[640,340]),
+   waS("深影漫過原野，|像一片黑色的潮水。",
+     "expedition",[waF("shenying",700,"#18102a",null,{s:1.45,drift:-190}),
+       waF("shenying",520,"#18102a","深影",{delay:0.4,s:1.25,drift:-160}),
+       waF("soldier",240,"#2c3a4a","衛隊",{delay:0.8,s:1.3})],
+     "shadowtide",[420,350]),
+   waS("城牆在牠們面前——|像不存在一樣，穿牆而入！",
+     "wall",[waF("shenying",640,"#18102a","深影",{s:1.5,drift:-230,alpha:0.9}),
+       waF("shenying",800,"#18102a",null,{delay:0.4,s:1.3,drift:-210,alpha:0.85}),
+       waF("soldier",330,"#2c3a4a","衛隊",{delay:0.7,s:1.35,y:398})],
+     "wallphase",[520,340]),
+   waS("衛隊列陣迎戰！|長矛，卻刺不中影子。",
+     "siege",[waF("soldier",340,"#2c3a4a","衛隊",{s:1.45,drift:70}),
+       waF("soldier",220,"#2c3a4a",null,{delay:0.4,s:1.3,drift:60}),
+       waF("shenying",660,"#18102a","深影",{delay:0.5,s:1.5,drift:-110})],
+     "sparks",[500,340]),
+   waS("深影穿過衛隊——|衛隊一個一個倒下。",
+     "siege",[waF("shenying",520,"#18102a","深影",{s:1.55,drift:-90}),
+       waF("soldier",360,"#2c3a4a","衛隊",{delay:0.4,s:1.35,fadeOut:true}),
+       waF("soldier",640,"#2c3a4a",null,{delay:0.8,s:1.25,fadeOut:true})],
+     "eyes",[520,320]),
+   waS("村民四散奔逃，|深影追進了街道。",
+     "citywar",[waF("worker",360,"#4a3a2c","村民",{s:1.25,drift:-130}),
+       waF("worker",520,"#4a3a2c",null,{delay:0.4,s:1.15,drift:-150,fadeOut:true}),
+       waF("shenying",720,"#18102a","深影",{delay:0.5,s:1.5,drift:-170})],
+     "burnvillagefx",[560,350]),
+   waS("狙擊手趕到——一槍！|一隻深影，當場潰散。",
+     "citywar",[waF("sniper",300,"#2c3a4a","狙擊手",{s:1.6,ring:120}),
+       waF("shenying",680,"#18102a","深影",{delay:0.4,s:1.5,fadeOut:true})],
+     "headshot",[680,360],[402,348]),
+   waS("深影從四面圍上來！|狙擊手翻身換位，再一槍！",
+     "ruins",[waF("sniper",340,"#2c3a4a","狙擊手",{s:1.6,bounce:true,drift:80}),
+       waF("shenying",700,"#18102a","深影",{delay:0.4,s:1.45,drift:-80,fadeOut:true}),
+       waF("shenying",850,"#18102a",null,{delay:0.7,s:1.25,drift:-110})],
+     "headshot",[700,365],[442,348]),
+   waS("他正忙著對付深影——|門裡，走出一個人。",
+     "abyssgate",[waF("nailuo",480,"#241430","奈落",{s:1.7,ring:150}),
+       waF("shenying",260,"#18102a",null,{delay:0.5,s:1.25,alpha:0.9}),
+       waF("shenying",710,"#18102a",null,{delay:0.8,s:1.25,alpha:0.9})],
+     "abyssdoor",[480,340]),
+   waS("瞬間，一槍襲來！|狙擊手敏捷地閃過！",
+     "greenNB",[waF("nailuo",690,"#241430","奈落",{s:1.6}),
+       waF("sniper",330,"#2c3a4a","狙擊手",{delay:0.3,s:1.6,bounce:true,drift:-90})],
+     "bulletrain",[210,330],[730,350]),
+   waS("子彈擦過耳邊，釘進牆裡。|「……他回來了。」",
+     "wall",[waF("sniper",320,"#2c3a4a","狙擊手",{s:1.6,ring:120}),
+       waF("nailuo",680,"#241430","奈落",{delay:0.5,s:1.6})],
+     "finalstare",[500,310]),
+   waS("兩人各自躲進掩體。|街道，只剩風聲。",
+     "ruins",[waF("sniper",300,"#2c3a4a","狙擊手",{s:1.45,alpha:0.95}),
+       waF("nailuo",700,"#241430","奈落",{delay:0.5,s:1.45,alpha:0.95})],
+     "hesitation",[500,330]),
+   waS("掩體後，第一槍試探！|碎石飛濺，誰也沒露頭。",
+     "ruins",[waF("sniper",290,"#2c3a4a","狙擊手",{s:1.55,drift:40}),
+       waF("nailuo",710,"#241430",null,{delay:0.5,s:1.4,alpha:0.9})],
+     "headshot",[660,380],[392,350]),
+   waS("奈落還擊一槍！|掩體，被打穿一個洞。",
+     "siege",[waF("nailuo",700,"#241430","奈落",{s:1.55,drift:-40}),
+       waF("sniper",300,"#2c3a4a",null,{delay:0.5,s:1.4,alpha:0.9})],
+     "bulletrain",[350,375],[740,352]),
+   waS("換位、停頓、再試探。|兩把槍，都在等對方先動。",
+     "expedition",[waF("sniper",280,"#2c3a4a","狙擊手",{s:1.5,drift:110}),
+       waF("nailuo",720,"#241430","奈落",{delay:0.5,s:1.5,drift:-110})],
+     "finalstare",[500,320]),
+   waS("狙擊手探頭一槍！|奈落的掩體邊緣，粉碎！",
+     "burnvillage",[waF("sniper",320,"#2c3a4a","狙擊手",{s:1.6,bounce:true}),
+       waF("nailuo",700,"#241430","奈落",{delay:0.4,s:1.45,drift:60})],
+     "headshot",[655,370],[422,345]),
+   waS("僵局——率先打破僵局的，|是奈落。",
+     "greenNB",[waF("nailuo",560,"#241430","奈落",{s:1.65,ring:140}),
+       waF("sniper",300,"#2c3a4a",null,{delay:0.5,s:1.45,alpha:0.95})],
+     "glyphs",[560,320]),
+   waS("他抓住一隻深影——|獻祭了牠的性命！",
+     "abyssbg",[waF("nailuo",520,"#241430","奈落",{s:1.65,drift:-60}),
+       waF("shenying",660,"#18102a","深影",{delay:0.4,s:1.4,fadeOut:true})],
+     "sacwarp",[660,360]),
+   waS("深影化作血霧——|奈落瞬移至狙擊手身旁！",
+     "green",[waF("nailuo",540,"#241430","奈落",{s:1.7,drift:-70}),
+       waF("sniper",370,"#2c3a4a","狙擊手",{delay:0.3,s:1.6})],
+     "bloodteleport",[470,345]),
+   waS("狙擊手極快的反應——|回身，就是一槍！",
+     "ruins",[waF("sniper",380,"#2c3a4a","狙擊手",{s:1.65,drift:-50}),
+       waF("nailuo",560,"#241430","奈落",{delay:0.3,s:1.65,bounce:true,drift:90})],
+     "headshot",[760,335],[482,348]),
+   waS("奈落快速躲過！|子彈擦著他的披風飛過。",
+     "wall",[waF("nailuo",620,"#241430","奈落",{s:1.65,bounce:true,drift:80}),
+       waF("sniper",330,"#2c3a4a","狙擊手",{delay:0.4,s:1.55})],
+     "headshot",[880,320],[432,350]),
+   waS("空地上，激烈對射開始！|一槍，又一槍！",
+     "expedition",[waF("sniper",300,"#2c3a4a","狙擊手",{s:1.6,drift:90}),
+       waF("nailuo",690,"#241430","奈落",{delay:0.3,s:1.6,drift:-90})],
+     "bulletclash",[660,350],[402,348]),
+   waS("奈落黑彈襲來！|狙擊手側身，肩頭擦出血痕。",
+     "green",[waF("nailuo",680,"#241430","奈落",{s:1.65,drift:-60}),
+       waF("sniper",330,"#2c3a4a","狙擊手",{delay:0.3,s:1.6,drift:-70})],
+     "bleedmark",[340,340],[720,350]),
+   waS("狙擊手還擊！|奈落腳邊的地面，炸開！",
+     "ruins",[waF("sniper",310,"#2c3a4a","狙擊手",{s:1.65,drift:70}),
+       waF("nailuo",700,"#241430","奈落",{delay:0.3,s:1.6,bounce:true})],
+     "headshot",[690,430],[412,348]),
+   waS("兩人邊跑邊射，|子彈追著影子跑。",
+     "burnvillage",[waF("nailuo",700,"#241430","奈落",{s:1.6,drift:-180}),
+       waF("sniper",280,"#2c3a4a","狙擊手",{delay:0.3,s:1.6,drift:180})],
+     "bulletrain",[430,345],[740,350]),
+   waS("狙擊手躍上廢墟高處！|居高臨下，一槍壓制！",
+     "siege",[waF("sniper",340,"#2c3a4a","狙擊手",{s:1.6,y:392}),
+       waF("nailuo",700,"#241430","奈落",{delay:0.4,s:1.55,drift:70})],
+     "headshot",[745,375],[442,292]),
+   waS("奈落影遁換位，|從側面開槍！",
+     "camp",[waF("nailuo",640,"#241430","奈落",{s:1.65,drift:-150}),
+       waF("sniper",330,"#2c3a4a","狙擊手",{delay:0.3,s:1.55,bounce:true})],
+     "bulletrain",[360,340],[680,350]),
+   waS("對射越來越快——|誰先慢一瞬，誰就死。",
+     "greenNB",[waF("sniper",310,"#2c3a4a","狙擊手",{s:1.65,bounce:true,drift:60}),
+       waF("nailuo",690,"#241430","奈落",{delay:0.3,s:1.65,bounce:true,drift:-60})],
+     "bulletclash",[650,345],[412,345]),
+   waS("但最終——|狙擊手，略勝一籌。",
+     "wall",[waF("sniper",330,"#2c3a4a","狙擊手",{s:1.7,ring:150}),
+       waF("nailuo",680,"#241430","奈落",{delay:0.5,s:1.6})],
+     "hesitation",[510,330]),
+   waS("一槍——|爆頭。",
+     "ruins",[waF("sniper",320,"#2c3a4a","狙擊手",{s:1.7,ring:160}),
+       waF("nailuo",680,"#241430","奈落",{delay:0.3,s:1.65})],
+     "finalshot",[686,343],[422,347]),
+   waS("奈落應聲倒地。|槍，脫手落在塵土裡。",
+     "ruins",[waF("nailuo",600,"#241430","奈落",{s:1.5,y:468,alpha:0.94}),
+       waF("sniper",320,"#2c3a4a","狙擊手",{delay:0.6,s:1.55})],
+     "ashfall",[500,380]),
+   waS("他最後只能不甘地想——|理念不合的兩人，能相互理解嗎？",
+     "abyssbg",[waF("nailuo",560,"#241430","奈落",{s:1.6,y:464,alpha:0.95}),
+       waF("sniper",310,"#2c3a4a",null,{delay:0.7,s:1.45,alpha:0.95})],
+     "hesitation",[520,330]),
+   waS("奈落死了。所有深影接連死去，|化為灰燼。",
+     "citywar",[waF("shenying",300,"#18102a","深影",{s:1.4,fadeOut:true}),
+       waF("shenying",520,"#18102a",null,{delay:0.5,s:1.5,fadeOut:true}),
+       waF("shenying",740,"#18102a",null,{delay:1,s:1.35,fadeOut:true}),
+       waF("sniper",150,"#2c3a4a","狙擊手",{delay:0.8,s:1.45})],
+     "ashdeath",[520,360]),
+   waS("灰燼落滿街道。|狙擊手放下槍，站了很久。",
+     "kingdom",[waF("sniper",460,"#2c3a4a","狙擊手",{s:1.7,ring:150})],
+     "ashfall",[480,340])] }
 ];
 /* 由場景資料推出每集長度／字幕窗／鼓點（場景切換時敲一下） */
 (function(){
@@ -23262,8 +23484,9 @@ function waC(kind,x,o){var a={t:"c",kind:kind,x:x,y:330,s:0.95};
   if(o)for(var k in o)a[k]=o[k];return a}
 function waT(x,col,label,o){var a={t:"tent",x:x,y:456,h:150,col:col,label:label};
   if(o)for(var k in o)a[k]=o[k];return a}
-function waS(sub,bg,actors,fx,fxAt){
-  return {sub:sub,bg:bg,a:actors,fx:fx||"",fxAt:fxAt||null}}
+function waS(sub,bg,actors,fx,fxAt,fxFrom){
+  return {sub:sub,bg:bg,a:actors,fx:fx||"",fxAt:fxAt||null,
+    fxFrom:fxFrom||null}}
 var WA_RIVERS={
   clear:{from:["#bfe8dc","#3d8a7d"],to:["#bfe8dc","#3d8a7d"],
     line:"rgba(255,255,255,.5)",glow:null},
@@ -23321,7 +23544,10 @@ var WA_BGS={
   expedition:{ground:"#2a2c1e",river:"muddy",burnt:0.35,prop:"expedition"},
   burnvillage:{ground:"#241612",river:"muddy",burnt:0.85,prop:"expedition"},
   camp:{ground:"#1c2026",river:"darkgreen",burnt:0.4,prop:"camp"},
-  abyssgate:{ground:"#120e1c",river:"darkgreen",burnt:0.7,prop:"abyssgate"}};
+  abyssgate:{ground:"#120e1c",river:"darkgreen",burnt:0.7,prop:"abyssgate"},
+  /* 第 10 集宿敵死鬥：深影入侵的王國街道／門前焦土 */
+  citywar:{ground:"#1e1a20",river:"darkgreen",burnt:0.6,prop:"city"},
+  gatefield:{ground:"#16101e",river:"darkgreen",burnt:0.9,prop:"abyssgate"}};
 /* 新故事場景佈景：王國城鎮／城牆／登天塔／海岸（剪影＋燈火，
    全部便宜路徑、無 shadowBlur，防卡頓） */
 function waProp(g,prop,t,u){
@@ -25516,11 +25742,13 @@ function waDrawLong(g,t){
      開場也一樣：一幕就是一發，沒有例外。 */
   if(fx==="bulletclash"||fx==="bulletrain"||fx==="twinsnipers"||
      fx==="coverfire"||fx==="retreatfire"||fx==="headshot"||
-     fx==="bloodbullet"||fx==="voidswallow"||fx==="bleedmark"){
+     fx==="bloodbullet"||fx==="voidswallow"||fx==="bleedmark"||
+     fx==="finalshot"){
     var darkShot=(fx==="bulletrain"||fx==="bloodbullet"||
       fx==="bleedmark");
     /* 出發點＝射手槍口方向，落點＝at（場景已標好命中處） */
     var sx9=darkShot?700:320,sy9=330;
+    if(sc.fxFrom){sx9=sc.fxFrom[0];sy9=sc.fxFrom[1]}
     if(fx==="bloodbullet"){sx9=at[0]-30;sy9=at[1]}
     if(fx==="bleedmark"){sx9=660;sy9=320}
     var tx9=at[0],ty9=at[1];
@@ -25555,13 +25783,18 @@ function waDrawLong(g,t){
     }
     /* 命中：一個亮點＋一圈衝擊環＋四點火花，乾淨收尾 */
     if(hitU>0&&hitU<1){
-      var ia9=1-hitU;
-      waHalo(g,tx9,ty9,26+hitU*46,
+      var ia9=1-hitU,fin9=fx==="finalshot"?1.9:1;
+      waHalo(g,tx9,ty9,(26+hitU*46)*fin9,
         fx==="voidswallow"||darkShot?"180,110,255":"255,224,160",
         ia9*0.9);
       g.strokeStyle="rgba(255,248,230,"+(ia9*0.85)+")";
       g.lineWidth=3.2*(1-hitU)+0.8;g.beginPath();
-      g.arc(tx9,ty9,8+hitU*86,0,Math.PI*2);g.stroke();
+      g.arc(tx9,ty9,(8+hitU*86)*fin9,0,Math.PI*2);g.stroke();
+      if(fx==="finalshot"){
+        /* 爆頭那一瞬：一點紅，隨即被衝擊環帶走，不灑血 */
+        g.fillStyle="rgba(235,60,70,"+(0.55+ia9*0.45)+")";
+        g.beginPath();g.ellipse(tx9,ty9+8,6,9,0,0,Math.PI*2);
+        g.fill();}
       g.strokeStyle=darkShot?"rgba(205,150,255,"+(ia9*0.9)+")":
         "rgba(255,220,140,"+(ia9*0.9)+")";g.lineWidth=2.6;
       for(var sk9=0;sk9<4;sk9++){
@@ -25637,6 +25870,90 @@ function waDrawLong(g,t){
       g.fillStyle="#f2e2c4";g.beginPath();
       g.ellipse(fx9+8,at[1],11,5.5,0,0,Math.PI*2);g.fill();
       g.restore();g.lineCap="butt";}
+  }
+  /* ===== 第 10 集宿敵死鬥專屬特效（深影／獻祭／化灰；
+     槍戲照舊一幕一發，粒子有上限、低畫質減量） ===== */
+  if(fx==="shadowtide"||fx==="wallphase"){
+    /* 深影湧入／穿牆：影子潮流橫越畫面，紫眼一對一對亮起；
+       wallphase 更透、帶穿牆的紫色拖痕 */
+    var nSh=(WA.q||0)>=2?7:13;
+    for(var shi9=0;shi9<nSh;shi9++){
+      var shu=((lt*0.16+waRnd(shi9*3.9))%1);
+      var shx=waLerp(1010,-80,shu);
+      var shy=318+waRnd(shi9*7.7)*128+Math.sin(t*3+shi9*1.9)*7;
+      var shs=0.7+waRnd(shi9*5.3)*0.85;
+      g.save();g.globalAlpha=(fx==="wallphase"?0.5:0.82)*
+        Math.sin(shu*Math.PI);
+      g.fillStyle="#140e22";g.beginPath();
+      g.ellipse(shx,shy,30*shs,42*shs,0,0,Math.PI*2);g.fill();
+      g.beginPath();
+      g.moveTo(shx-24*shs,shy+34*shs);
+      g.quadraticCurveTo(shx,shy+58*shs,shx+24*shs,shy+34*shs);
+      g.quadraticCurveTo(shx,shy+44*shs,shx-24*shs,shy+34*shs);
+      g.fill();
+      if(fx==="wallphase"){
+        g.strokeStyle="rgba(170,100,255,.5)";g.lineWidth=3;
+        g.beginPath();g.moveTo(shx+30*shs,shy-16*shs);
+        g.lineTo(shx+96*shs,shy-16*shs);g.stroke();}
+      g.fillStyle="#c9a8ff";g.beginPath();
+      g.ellipse(shx-9*shs,shy-16*shs,3.2*shs,5*shs,0,0,Math.PI*2);
+      g.ellipse(shx+9*shs,shy-16*shs,3.2*shs,5*shs,0,0,Math.PI*2);
+      g.fill();g.restore();}
+    g.save();g.globalCompositeOperation="lighter";
+    waHalo(g,at[0],at[1],260,"130,70,230",0.55);g.restore();
+  }
+  if(fx==="sacwarp"){
+    /* 獻祭深影瞬移：影子被吸進一點、紫環收縮後爆開——
+       奈落就在那一瞬間換了位置 */
+    var scU=waSeg(lt,2.5,7.0),scB=waSeg(lt,7.0,10.5);
+    g.save();g.globalCompositeOperation="lighter";
+    if(scU>0&&scU<1){
+      waHalo(g,at[0],at[1],190*(1-scU*0.55),"170,90,255",0.9);
+      g.strokeStyle="rgba(205,150,255,"+(0.35+scU*0.6)+")";
+      g.lineWidth=4;g.beginPath();
+      g.arc(at[0],at[1],150*(1-scU)+16,t*5,t*5+4.8);g.stroke();
+      g.strokeStyle="rgba(150,80,240,.75)";g.lineWidth=3;
+      for(var sci9=0;sci9<6;sci9++){
+        var sca=sci9*Math.PI/3+t*2.4,scd=170*(1-scU)+24;
+        g.beginPath();
+        g.moveTo(at[0]+Math.cos(sca)*scd,at[1]+Math.sin(sca)*scd*0.8);
+        g.lineTo(at[0],at[1]);g.stroke();}}
+    if(scB>0&&scB<1){
+      waHalo(g,at[0],at[1],40+scB*120,"190,120,255",(1-scB)*0.95);
+      g.strokeStyle="rgba(230,205,255,"+((1-scB)*0.9)+")";
+      g.lineWidth=3.4*(1-scB)+0.8;g.beginPath();
+      g.arc(at[0],at[1],14+scB*150,0,Math.PI*2);g.stroke();
+      g.fillStyle="rgba(40,26,60,"+(1-scB)+")";
+      for(var scj9=0;scj9<8;scj9++){
+        var scb=scj9*Math.PI/4+0.4,scd2=20+scB*130;
+        g.beginPath();
+        g.ellipse(at[0]+Math.cos(scb)*scd2,
+          at[1]+Math.sin(scb)*scd2*0.75-scB*36,7,10,0,0,Math.PI*2);
+        g.fill();}}
+    g.restore();
+  }
+  if(fx==="ashdeath"){
+    /* 深影接連死去、化為灰燼：一隻接一隻潰散，灰燼往上飄 */
+    var ashX=[150,320,480,645,810];
+    for(var adi9=0;adi9<ashX.length;adi9++){
+      var adU=waSeg(lt,1.5+adi9*2.1,6.5+adi9*2.1);
+      if(adU<=0)continue;
+      var nAsh=(WA.q||0)>=2?6:11;
+      for(var adj9=0;adj9<nAsh;adj9++){
+        var adu=((adU*1.15+waRnd(adj9*4.7+adi9))%1);
+        g.save();
+        g.globalAlpha=Math.sin(adu*Math.PI)*(1-adU*0.35)*0.95;
+        g.fillStyle=adj9%3?"rgba(196,188,205,.95)":
+          "rgba(150,120,200,.95)";
+        g.beginPath();
+        g.ellipse(ashX[adi9]+(waRnd(adj9*8.3+adi9*3)-0.5)*86+
+          Math.sin(t*2+adj9)*14,448-adu*240,
+          3.4+waRnd(adj9*2.9)*3.4,2.4+waRnd(adj9*6.1)*2.6,
+          adu*4,0,Math.PI*2);
+        g.fill();g.restore();}
+      if(adU<0.55){
+        g.save();g.globalAlpha=(0.55-adU)*1.1;
+        waHalo(g,ashX[adi9],392,74,"150,90,240",0.8);g.restore();}}
   }
   if(fx==="oathgun"||fx==="marchbanners"||fx==="badgefall"||
      fx==="carrywounded"){
@@ -25714,7 +26031,9 @@ function waDrawLong(g,t){
       fx==="twinsnipers"||fx==="coverfire"||fx==="retreatfire"||
       fx==="headshot"||fx==="bloodbullet"||fx==="voidswallow"||
       fx==="bleedmark"||fx==="bleedburst"||fx==="gunfu"||
-      fx==="flashbackbullet"||fx==="hesitation"||fx==="finalstare");
+      fx==="flashbackbullet"||fx==="hesitation"||fx==="finalstare"||
+      fx==="finalshot"||fx==="shadowtide"||fx==="wallphase"||
+      fx==="sacwarp"||fx==="ashdeath");
     var nRay=gunClean?0:((WA.q||0)>=2?3:6);
     for(var ryi=0;ryi<nRay;ryi++){
       var ryx=90+ryi*160+Math.sin(t*0.5+ryi*1.9)*30;
@@ -25816,6 +26135,9 @@ function waVoiceSpeak(text){
     else if(/族長：|活下去|記得我們/.test(text)){u.rate*=0.88;u.pitch=0.6}
     else if(/赫曼|龜族|族人|祖靈/.test(text)){u.rate*=0.95;u.pitch=0.62}
     else if(/改變這個世界|改變世界|不是來當狗/.test(text)){u.rate*=0.98;u.pitch=0.5}
+    else if(/理念不合|相互理解/.test(text)){u.rate*=0.82;u.pitch=0.48}
+    else if(/他回來了/.test(text)){u.rate*=0.92;u.pitch=0.68}
+    else if(/深影|化為灰燼|接連死去/.test(text)){u.rate*=0.94;u.pitch=0.6}
     else if(/奈落|黑彈|出血|惡意/.test(text)){u.rate*=0.97;u.pitch=0.56}
     else if(/深淵低語|低語：|不用忍耐|祭司|祭壇的眼睛/.test(text)){u.rate*=0.9;u.pitch=0.6}
     else if(/命令比人命|不留活口|軍官/.test(text)){u.rate*=1.04;u.pitch=0.78}
@@ -25957,7 +26279,12 @@ function waBoom(size){
 function waStorySfx(type){
   if(!WA||!WA.ac||!WA.soundOn||AU.muted||WA.ac.state!=="running")return;
   try{var ac=WA.ac,t0=ac.currentTime;
-    if(type==="laser"){
+    if(type==="origshot"||type==="origdark"){
+      /* 第 10 集：每一槍都是原版狙擊手開槍聲（直接呼叫遊戲
+         本來的 sniperShot；奈落再疊原版黑彈層 nailuoDark） */
+      if(typeof sfx==="function"){sfx("sniperShot");
+        if(type==="origdark")sfx("nailuoDark",1);}
+    }else if(type==="laser"){
       var o=ac.createOscillator(),gn=ac.createGain();
       o.type="sawtooth";o.frequency.setValueAtTime(1900,t0);
       o.frequency.exponentialRampToValueAtTime(180,t0+0.32);
@@ -26479,7 +26806,11 @@ function waDuelChord(step,tNow){
     var arc=waChapter().musicArc;
     /* 第 9 集：開場對打驅動→回憶授槍稀疏→遠征戰爭→動搖哀歌
        （85–110 秒）→低語抉擇漸強→現在決戰銅管→深淵收尾 */
-    var phase=arc===2?(tNow<25?2:(tNow<50?0:(tNow<85?1:
+    /* 第 10 集：清晨稀疏→深影入侵推進→奈落現身驅動→掩體
+       試探收緊→空地對射激烈→爆頭高潮→悲壯哀歌收尾 */
+    var phase=arc===3?(tNow<10?0:(tNow<50?1:(tNow<65?2:
+      (tNow<90?1:(tNow<145?2:(tNow<160?3:4))))))
+      :arc===2?(tNow<25?2:(tNow<50?0:(tNow<85?1:
       (tNow<110?5:(tNow<140?2:(tNow<165?3:4))))))
       :arc?(tNow<25?0:(tNow<85?1:(tNow<95?5:
       (tNow<140?2:(tNow<160?3:4)))))
@@ -26957,7 +27288,7 @@ function renderCodex(){
         esc(ch[0])+"</b></button>";
     }).join("")+
     "<button class='card worldCard longCard' data-long='-1'><b>"+
-      "新故事・登天者（十八集・第 1 集約 6 分鐘・第 7、8 集約 3 分鐘快切決戰）</b></button>"+
+      "新故事・登天者（十八集・第 1 集約 6 分鐘・第 7–10 集約 3 分鐘快切決戰）</b></button>"+
     NEW_STORY.map(function(ch,i){
       return "<button class='card worldCard longCard' data-long='"+i+"'><b>"+
         esc(ch[0])+"</b></button>";
@@ -27090,6 +27421,8 @@ var SNIPER_FLAME_INTRO_HTML=
    按鈕在選角畫面右欄（#btnChangelog，紅色），對戰畫面沒有這個按鈕。 */
 var CHANGELOG=[
  {date:"2026-12-31",groups:[
+  {title:"新故事《登天者》第 10 集《宿敵死鬥》動畫・3 分鐘快切・深影入侵・一槍爆頭・深影化灰",items:[
+   ["第 10 集動畫上線（約 3 分鐘・深淵門再開・深影無視城牆殺衛隊村民・掩體試探・獻祭深影瞬移・空地激烈對射・一槍爆頭・深影接連化灰）","作者口述第 10 集劇情並裁示可以做了：幾天後深淵門再開，大量被人們稱為深影的深淵造物湧入王國內部，近乎無視城牆，殺害了很多衛隊及村民；狙擊手正忙著對付他們的時候，奈落從門裡現身，瞬間一槍襲來，狙擊手敏捷地閃過——他回來了。一場狙擊手之間的對決：他們在掩體後面互相開槍試探，率先打破僵局的是奈落，他犧牲深影的性命瞬移至狙擊手身旁，狙擊手以極快的反應迅速開槍，奈落快速躲過；他們在空地展開激烈對射，但最終狙擊手略勝一籌，一槍爆頭，奈落應聲倒地，他最後只能不甘地想——理念不合的兩人，是不是可能相互理解的。奈落死後，所有深影接連死去，化為灰燼。照第 7 集標準高標準製作：36 鏡×5 秒＝3 分鐘快切，每鏡場景／特效／站位／運鏡全不同、零重複畫面，決戰運鏡 12 種輪換＋命中猛推白閃強震，掩體試探與結尾六鏡放慢。槍戲照第 9 集重做標準一幕只射一發、簡化乾淨但衝擊力拉滿，而且每一槍都是原版狙擊手開槍的聲音——直接呼叫遊戲本來的大口徑槍聲（音爆脆裂、槍口爆轟、破空撕裂、遠山回音、退殼叮噹），奈落的每一槍再疊原版黑彈扭曲低鳴層，開槍時刻與畫面子彈出膛、命中衝擊完全同步；爆頭那一發衝擊環加倍，只留一點紅，不灑血。新增深影剪影（人形影子、紫眼、利爪、邊緣潰散）與特效：深影潮流湧入、穿牆而入的紫色拖痕、獻祭深影被吸進一點再爆開瞬移、深影接連潰散化為灰燼往上飄；新增場景：深影入侵的王國街道、深淵門前焦土。音樂隨劇情與情緒起伏：清晨稀疏、深影入侵推進、奈落現身驅動、掩體試探收緊、空地對射激烈、爆頭銅管高潮、奈落倒地與深影化灰轉悲壯哀歌收尾。角色聲音分聲線：奈落低沉、他回來了狙擊手沉穩、深影與化灰陰森、理念不合能否相互理解是奈落最後一句放慢放沉，配警報號角、深淵低語、火焰、雨聲與灰燼風聲，每鏡都有聲。播完第 9 集自動接第 10 集，圖鑑新增第 10 集文字版與播放按鈕。防卡頓不變：24fps 上限、解析度跟顯示大小、自動降畫質（新特效粒子低畫質自動減量）、看門狗；立繪沒有動。"]]},
   {title:"第 9 集槍特效重做・一幕一發・簡化乾淨但衝擊力拉滿",items:[
    ["第 9 集槍的特效太雜亂，重新改：一幕只射一發","作者裁示第 9 集槍特效太雜亂、要簡化乾淨、重新改槍特效，一幕射出一發就好，但那一發要有足夠的衝擊力，立繪不動。舊版每幕同時八條曳光彈道滿天飛、每顆子彈還帶光暈、命中星芒四射、出血滿天血滴加三圈紅環、槍托兩道大交叉光、子彈飛入回憶四圈光環，全部拆掉重做。新版設計是「靜→一發→命中」：開槍前畫面完全乾淨沒有任何粒子蓄勢，槍口只閃一小點，子彈加速飛出只留一條細曳光（金彈暖金、奈落黑彈紫），命中那一瞬間與既有的猛推近白閃、強震、鼓點完全同步，只留一個亮點、一圈擴散衝擊環、四點火花，隨即淡出回到乾淨畫面——衝擊力來自對比與同步，不來自粒子數量。開場也一樣只射一發金彈，沒有例外；每一幕都只射一發：黑彈擦肩只亮一滴出血印記、翻身還擊一槍碎石柱、訓練場一槍、雙狙並肩一槍、狙殺敵將一槍、連射救人改一槍、黑彈連射改一發黑彈、掩護撤退一槍、打掉軍官的槍一槍、深淵之力灌槍後一發惡意子彈、決戰對射改一發黑彈、全力一槍被扭曲空間一圈紫環吞掉、出血三層爆發不射新子彈只讓印記一瞬間爆開、槍托對槍托只在相撞瞬間一點火花、子彈飛入回憶一發子彈慢慢飛過鏡頭、遲疑與對望兩幕完全不加特效只留兩個人對看。槍戲同時不再疊斜射光束層，畫面更乾淨。劇情、字幕、配音、音樂、音效、運鏡全不變，立繪沒有動。"]]},
   {title:"新故事《登天者》第 9 集《奈落身世》動畫・3 分鐘快切・先對打再穿插身世",items:[
