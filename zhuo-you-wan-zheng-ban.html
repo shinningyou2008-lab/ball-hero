@@ -2465,7 +2465,7 @@ var SPECIALS=[
 {id:"mofang",name:"模仿者",evo:0,desc:"特性：敵方特殊角色用技能時可打斷並複製（限一次），下回合前可用該技能（無進化效果）。"},
 {id:"jingti",name:"晶體",evo:8,desc:"特性：受移動傷害時無效該次移動（攻擊者可再滑），下回合前免疫傷害。\n進化：死亡後留下水晶（2血，可被破壞），離水晶最近的敵方普通兵不可移動。"},
 {id:"jupao",name:"巨砲",evo:11,desc:"特性：自身不可移動，每回合發射2顆砲彈（不保存）\n進化：死亡後原處召喚普通兵。"},
-{id:"shenying",name:"深影",evo:9,desc:"特性：3個身體；接觸左右邊緣傳送至另一側。\n進化：3個都存在時可融合為一體，於我方核心處召喚，保留之前特性；融合後每次穿越牆體（左右邊緣／障礙）移動永久+0.1格（上限0.6格），達上限血量+1。"},
+{id:"shenying",name:"深影",evo:7,desc:"特性：3個身體；接觸左右邊緣傳送至另一側。\n進化：3個都存在時可融合為一體，於我方核心處召喚，保留之前特性；融合後每次穿越牆體（左右邊緣／障礙）移動永久+0.1格（上限0.5格），達上限血量+1。"},
 {id:"gongxiang",name:"共享者",evo:6,desc:"特性：選定1名敵方非英雄，雙方互不可傷害與影響。\n進化：與該單位互換位置。"},
 {id:"yinan",name:"陰暗魔蟹",evo:9,desc:"特性：進河流不損血；河內可射勾爪，命中敵方1傷害（限一次）\n進化：勾爪可用2次。"},
 {id:"chaonong",name:"嘲弄之眼",evo:9,desc:"特性：友軍移動後自身追加移動（1回合1次），自身移動不造成傷害。回合結束時正前方1.2格寬、無限距離內敵方+1層標記；3層者移動不造成傷害。不可先手。\n進化：4層者不可用技能。"},
@@ -2491,7 +2491,7 @@ var HEROES=[
 {id:"xupuer",name:"宇宙鐵官・蓄普爾星人",diff:"2",desc:"特性：每回合丟正極或負極磁鐵，1.6格內目標變為同極性，自身極性同上一顆磁鐵。同極2.3格內互相排斥各退2.1格；異極2.3格內互相吸引至重疊。觸發者下回合前不可用技能與造成傷害，極性消失。"},
 {id:"fubai",name:"腐敗海怪",diff:"1.5",desc:"特性：移動前射吐息（射程+0.2格），命中+2層腐蝕，痕跡末端產生腐敗團可再射出留痕（腐敗團射程+0.1格；2回合一次）。移動也留痕；痕跡圍成的腐敗區內目標+1層腐蝕。2層腐蝕受2傷害並清空；擁有腐蝕的敵方移動距離減少0.3格，自身免疫。\n絕：選1處腐敗區，中心放2×2紫色強酸猛毒流域（場上不標字），接觸直接死亡（停留或滑過都算，雙方都死，自身免疫；限一次）。"},
 {id:"liuguai",name:"瘤怪",diff:"1",desc:"特性：自身處放1×1圖騰，或射碎片於末端放2×2圖騰（命中者下回合前不可用技能），兩種可同回合各用一次（各自冷卻2回合）。敵方穿越圖騰時結束敵方回合，自身傳送至圖騰處並破壞圖騰；停在圖騰內則破壞圖騰。自身死亡圖騰消失。我方普通兵死亡後變為1×1圖騰。\n絕：觸發圖騰1次後，於我方領地再召喚1名瘤怪（不可用絕技）。"},
-{id:"nailuo",name:"奈落狙擊手",diff:"1.5",desc:"特性：射子彈（射程+1.7格）命中+1層出血；出血者每次移動或用技能+1層，3層受99傷害；整回合無動作-1層（3回合一次）。\n絕：擊殺1名友軍並傳送至該處，出血敵方再+1層。"},
+{id:"nailuo",name:"奈落狙擊手",diff:"1.5",desc:"特性：射子彈（射程+1.8格）命中+1層出血；出血者每次移動或用技能+1層，3層受99傷害；整回合無動作-1層（3回合一次）。\n絕：擊殺1名友軍並傳送至該處，出血敵方再+1層。"},
 {id:"jisuwanzi",name:"疾速丸子",diff:"3",desc:"特性：放2根竹籤（中心距≥4格，第一根橫、第二根直，長2格），放完第一根可先移動再放第二根。移動終點停在籤身0.8格內自動移至中心並追加移動（1回合1次）；未停在籤上，場上竹籤全損壞。竹籤存在1回合（冷卻3回合，皆未停上改2回合）。\n絕：死亡下回合2格內爆熱汁2傷害。"},
 {id:"xiying",name:"襲影",diff:"3",desc:"特性：移動終點0.5格內有障礙時追加移動（1回合限5次），不能攻擊核心。每回合首次移動痕跡化為黑影，可瞬移至黑影處（2回合一次，黑影全損壞）。死亡單位變為不可穿越的黑暗造物。\n絕：地圖任一側生成5×2黑暗造物（與核心、河流至少2格，該處不可有目標）。"},
 {id:"juntuan",name:"軍團",diff:"1",desc:"特性：頭目入場召喚1隻普通兵，普通兵全變士兵。頭目附於核心上時每回合選1種（移動前）：進攻號角（我方領地無敵方時移動所有士兵）、防守訊號（領地有敵方時士兵傳送至頭目旁）、奇襲（士兵移動+0.5格）。士兵死亡+1黏菌，2黏菌在頭目旁召喚普通兵。\n絕：只剩頭目時吸收所有核心駕駛進攻，每顆核心與每消耗2黏菌+1血；無法傷單位、可傷核心。"},
@@ -20184,7 +20184,21 @@ var NEW_STORY=[
 "他們在空地展開激烈對射。一槍，又一槍，子彈追著影子跑。但最終，狙擊手略勝一籌——一槍爆頭。\n\n"+
 "奈落應聲倒地。他最後，只能不甘地想：理念不合的兩人，是不是可能相互理解的？\n\n"+
 "奈落死後，所有深影接連死去，化為灰燼，落滿了王國的街道。\n\n"+
-"— 第 10 集・完 —"]
+"— 第 10 集・完 —"],
+["第 11 集・星外來客",
+"宿敵死鬥之後，大陸還沒喘過氣。裂谷深處，忽然爆發出一股突發的巨大能量——光柱沖天而起，能量波紋一圈一圈傳向宇宙。\n\n"+
+"這股能量，吸引了外星系的其他族群前來掠奪。星外來客有三方：軍團、蓄普爾星人、能量星人。至於能量與能量・改，那是機械陣營的造物，不是星外來客。\n\n"+
+"軍團率先登陸地表。燃燒的鐵艙一顆一顆砸進原野，頭目站在艙門口，看著周圍巨大的能量源，眼睛都亮了。它一聲號角，放出軍團士兵，開始大肆掠奪——晶體、糧食、鐵礦，扛得走的全扛走。\n\n"+
+"隨後趕到的能量星人不買帳。他嗡嗡作響地飄到半空：「嗡嗡嗡……這麼大的能量波動，怎麼可以被你們獨佔！」說完，他直接攻擊軍團：能量殘渣四處爆開，拉力把士兵一個一個拽向半空。\n\n"+
+"軍團也不是好惹的。號角再響，士兵群起圍攻，黏菌黏住能量星人的腳。兩邊打得難分難捨，誰也不肯退。\n\n"+
+"就在這時，一塊巨大的磁鐵從天而降！磁力轟然爆發，把在場眾人全部彈飛，摔得失去行動力。\n\n"+
+"蓄普爾星人到場了。他是宇宙極惡掠奪組織第二侵略分隊的隊長，看似呆呆的，威嚴全在磁鐵上。他指著滿地爬不起來的人訓斥：「你們的目的地不是這裡！而且——誰準你們打架的！」\n\n"+
+"軍團與能量星人不敢再打，爬起來，灰溜溜地離去了，重新飄向浩瀚的宇宙。能量源還在原地，靜靜發光。\n\n"+
+"可是巨大的能量，驚醒了天空的兩隻獵手。雲海之上，裂空翼龍與蒼空獵手被能量刺激得癲狂，展開了激烈的空戰，爭奪同一片空域。\n\n"+
+"翼龍以射羽毛為主攻擊：巨翼一振，羽刃如雨射出，釘滿雲海的石柱。蒼空獵手以撕咬為主：扭曲的身軀貼身纏鬥，利爪與喙一口一口撕向翼龍的翼膜。\n\n"+
+"羽刃撕開雲層，撕咬扯裂巨翼。兩隻天空的獵手纏鬥了不知多久，最後兩敗俱傷：翼龍墜回雲海高原，巨翼上留下一道撕裂；蒼空獵手拖著扭曲的身軀，徘徊在那片天空，再也沒有離開。\n\n"+
+"空域還沒分出勝負。而遠方的夜色裡，有人在笑。\n\n"+
+"— 第 11 集・完 —"]
 ];
 function worldStoryHTML(){
   return "<h3>球球英雄世界觀大故事</h3>"+
@@ -20195,7 +20209,7 @@ function worldStoryHTML(){
       "<span id='waHeadNote'>動畫短片・每章約 40 秒・播完自動接下一章</span></div>"+
       "<div class='waTabs waGroup' id='waGroup'>"+
       "<button type='button' data-wa-group='0'>世界觀・六章</button>"+
-      "<button type='button' data-wa-group='1'>新故事・登天者（第 1–10 集）</button>"+
+      "<button type='button' data-wa-group='1'>新故事・登天者（第 1–11 集）</button>"+
       "</div>"+
       "<div class='waTabs' id='waTabs'></div>"+
       "<div class='waStage'><canvas id='waCanvas' width='640' height='360'></canvas>"+
@@ -20221,7 +20235,7 @@ function worldStoryHTML(){
           return "<p>"+esc(par)+"</p>"}).join("")+"</div></div>";
     }).join("")+
     "<div class='longHead' id='longStoryTop'><h3>新故事・登天者</h3>"+
-    "<div class='worldSub'>十 八 集 ・ 第 1 集 6 分 鐘 ・ 第 7–10 集 3 分 鐘 快 切 決 戰</div>"+
+    "<div class='worldSub'>十 八 集 ・ 第 1 集 6 分 鐘 ・ 第 7–11 集 3 分 鐘 快 切 決 戰</div>"+
     "<div class='worldQuote'>磚的顏色，是紅的。<br>"+
     "那塔，不對勁。</div>"+
     "<button class='waJump' type='button' data-wa-jump='6'>"+
@@ -20243,7 +20257,9 @@ function worldStoryHTML(){
     "<button class='waJump' type='button' data-wa-jump='14'>"+
     "▶ 看第 9 集動畫《奈落身世》（約 3 分鐘・配音・快切・先對打再穿插身世・宿敵對射）</button>"+
     "<button class='waJump' type='button' data-wa-jump='15'>"+
-    "▶ 看第 10 集動畫《宿敵死鬥》（約 3 分鐘・配音・快切・深影入侵・一槍爆頭・深影化灰）</button></div>"+
+    "▶ 看第 10 集動畫《宿敵死鬥》（約 3 分鐘・配音・快切・深影入侵・一槍爆頭・深影化灰）</button>"+
+    "<button class='waJump' type='button' data-wa-jump='16'>"+
+    "▶ 看第 11 集動畫《星外來客》（約 3 分鐘・配音・快切・軍團掠奪・磁鐵彈飛・翼龍蒼空空戰）</button></div>"+
     NEW_STORY.map(function(ch,i){
       return "<div class='worldCh longCh' id='longCh"+i+"'><h4>"+
         esc(ch[0])+"</h4>"+
@@ -20342,7 +20358,7 @@ var waChapterSel=1; /* 預設第一章（跟之前一樣） */
 /* 章節編號：0–5 世界觀六章（每章 40 秒），6 起為新故事《登天者》
    （第 1 集 36 場戲×10 秒＝6 分鐘，之後每集 24 場＝4 分鐘）。
    WA_LONG 在下方定義；同一播放器、同一時間只跑一支，效能與六章相同。 */
-var WA_TOTAL=16; /* 六章＋新故事第 1–10 集，之後每加一集 +1 */
+var WA_TOTAL=17; /* 六章＋新故事第 1–11 集，之後每加一集 +1 */
 function waChAt(i){return i<6?WA_CHAPTERS[i]:WA_LONG[i-6]}
 function waChapter(){return waChAt(WA?WA.chapter:waChapterSel)}
 function waDur(){return waChapter().dur||WA_DUR}
@@ -21123,6 +21139,112 @@ function waFigure(g,x,y,s,col,kind,alpha,t){
     waHalo(g,0,-52,44*pulse2,"140,220,255",0.95);
     g.fillStyle="#fff7e0";g.beginPath();
     g.arc(0,-52,13*pulse2,0,Math.PI*2);g.fill();
+  }else if(kind==="yilong"){
+    /* 裂空翼龍：深紅巨翼＋刃狀頭冠＋骨色長喙＋羽刃尾（照首領戰造型） */
+    var yflap=Math.sin((t||0)*3.6)*14;
+    g.fillStyle="#8f1d2c";
+    g.beginPath();g.moveTo(0,-56);
+    g.quadraticCurveTo(-70,-112-yflap,-122,-72-yflap);
+    g.quadraticCurveTo(-84,-66,-62,-44);g.quadraticCurveTo(-40,-58,-24,-40);
+    g.quadraticCurveTo(-10,-52,0,-44);
+    g.quadraticCurveTo(10,-52,24,-40);g.quadraticCurveTo(40,-58,62,-44);
+    g.quadraticCurveTo(84,-66,122,-72-yflap);
+    g.quadraticCurveTo(70,-112-yflap,0,-56);g.fill();
+    g.strokeStyle="rgba(255,150,120,.55)";g.lineWidth=2.6;
+    g.beginPath();g.moveTo(-8,-54);g.quadraticCurveTo(-66,-96-yflap,-116,-72-yflap);
+    g.moveTo(8,-54);g.quadraticCurveTo(66,-96-yflap,116,-72-yflap);g.stroke();
+    g.fillStyle="#5a1220";g.beginPath();
+    g.ellipse(0,-46,16,24,0,0,Math.PI*2);g.fill();
+    g.fillStyle="#a8323e";g.beginPath();
+    g.moveTo(-6,-66);g.lineTo(-2,-102);g.lineTo(6,-104);g.lineTo(10,-68);
+    g.closePath();g.fill();
+    g.fillStyle="#e8dcc0";g.beginPath();
+    g.moveTo(8,-64);g.lineTo(46,-50);g.lineTo(10,-44);g.closePath();g.fill();
+    g.fillStyle="#ff3a3a";g.beginPath();
+    g.arc(6,-60,3.8+Math.sin((t||0)*7)*0.8,0,Math.PI*2);g.fill();
+    g.strokeStyle="#8f1d2c";g.lineWidth=5;g.lineCap="round";
+    var ysw=Math.sin((t||0)*2.8)*8;
+    g.beginPath();g.moveTo(-4,-24);g.quadraticCurveTo(-26,-6,-44+ysw,8);g.stroke();
+    g.beginPath();g.moveTo(4,-24);g.quadraticCurveTo(24,-8,40-ysw,6);g.stroke();
+    g.lineCap="butt";
+  }else if(kind==="xupuer"){
+    /* 蓄普爾星人：紅白藍磁鐵隊長＋大頭天線＋正負極磁場環 */
+    var xpu=Math.sin((t||0)*2.6)*4;
+    waHalo(g,0,-52,58,"120,180,255",0.75);
+    g.strokeStyle="rgba(220,60,60,.8)";g.lineWidth=3;
+    g.beginPath();g.ellipse(0,-52,44+xpu,44+xpu,0,Math.PI*0.6,Math.PI*1.7);g.stroke();
+    g.strokeStyle="rgba(56,150,248,.8)";
+    g.beginPath();g.ellipse(0,-52,44+xpu,44+xpu,0,Math.PI*-0.4,Math.PI*0.6);g.stroke();
+    g.fillStyle="#f2f4f6";g.beginPath();
+    g.moveTo(-15,-52);g.lineTo(15,-52);g.lineTo(18,0);g.lineTo(-18,0);
+    g.closePath();g.fill();
+    g.fillStyle="#dc2626";g.fillRect(-15,-52,30,10);
+    g.fillStyle="#2563eb";g.fillRect(-16,-14,32,9);
+    g.fillStyle="#e8d8c8";g.beginPath();
+    g.ellipse(0,-72,20,17,0,0,Math.PI*2);g.fill();
+    g.strokeStyle="#8a97a8";g.lineWidth=3.4;
+    g.beginPath();g.moveTo(0,-87);g.lineTo(0,-106);g.stroke();
+    g.fillStyle="#ffdf6a";g.beginPath();g.arc(0,-109,5,0,Math.PI*2);g.fill();
+    g.fillStyle="#0d1420";
+    g.beginPath();g.ellipse(-7,-72,4.2,6.4,0.3,0,Math.PI*2);
+    g.ellipse(7,-72,4.2,6.4,-0.3,0,Math.PI*2);g.fill();
+    g.strokeStyle="#c23b4a";g.lineWidth=10;g.lineCap="round";
+    g.beginPath();g.arc(42,-46,17,Math.PI*0.85,Math.PI*2.1);g.stroke();
+    g.strokeStyle="#2563eb";
+    g.beginPath();g.arc(42,-46,17,Math.PI*-0.1,Math.PI*0.85);g.stroke();
+    g.lineCap="butt";
+    g.fillStyle="#fff";g.font="900 15px serif";g.textAlign="center";
+    g.fillText("+",26,-66);g.fillText("−",58,-24);
+  }else if(kind==="nengxing"){
+    /* 能量星人：灰綠大頭＋紅眼＋嗡嗡能量環＋殘渣光點 */
+    var npu=1+Math.sin((t||0)*5.2)*0.07;
+    waHalo(g,0,-54,52*npu,"255,220,120",0.9);
+    g.strokeStyle="rgba(255,215,110,.75)";g.lineWidth=2.6;
+    for(var nri=0;nri<3;nri++){g.beginPath();
+      g.ellipse(0,-54,(30+nri*13)*npu,(30+nri*13)*npu*0.82,0,
+        (t||0)*(0.9+nri*0.3),(t||0)*(0.9+nri*0.3)+Math.PI*1.25);g.stroke();}
+    g.fillStyle=col;g.beginPath();
+    g.moveTo(-14,-50);g.lineTo(14,-50);g.lineTo(17,0);g.lineTo(-17,0);
+    g.closePath();g.fill();
+    g.fillStyle="#6e7f88";g.beginPath();
+    g.ellipse(0,-74,22,18,0,0,Math.PI*2);g.fill();
+    g.fillStyle="#e11d2e";g.beginPath();
+    g.ellipse(-8,-74,5,7,0.3,0,Math.PI*2);
+    g.ellipse(8,-74,5,7,-0.3,0,Math.PI*2);g.fill();
+    g.strokeStyle="#3a4a52";g.lineWidth=3.4;
+    g.beginPath();g.moveTo(-10,-88);g.lineTo(-20,-104);
+    g.moveTo(10,-88);g.lineTo(20,-104);g.stroke();
+    g.fillStyle="#ffd76a";g.beginPath();
+    g.arc(-21,-106,4.4,0,Math.PI*2);g.arc(21,-106,4.4,0,Math.PI*2);g.fill();
+    g.fillStyle="#fff3cf";g.beginPath();g.arc(0,-34,7*npu,0,Math.PI*2);g.fill();
+    for(var nsi=0;nsi<5;nsi++){var nsa=(t||0)*2.4+nsi*1.26;
+      g.fillStyle="rgba(255,225,140,.9)";g.beginPath();
+      g.arc(Math.cos(nsa)*40,-54+Math.sin(nsa)*30,3,0,Math.PI*2);g.fill();}
+  }else if(kind==="juntuan"||kind==="slimesoldier"){
+    /* 軍團：異星黏菌頭目（銀白＋紅核＋號角）／黏菌士兵 */
+    var jwob=Math.sin((t||0)*4.2+x*0.06)*0.06;
+    g.save();g.scale(1+jwob,1-jwob);
+    g.fillStyle=kind==="juntuan"?"#d7dce2":"#7ec86e";g.beginPath();
+    g.ellipse(0,-30,36,32,0,Math.PI,0);
+    g.quadraticCurveTo(34,-4,20,0);g.quadraticCurveTo(8,-10,-4,0);
+    g.quadraticCurveTo(-18,-10,-28,0);g.quadraticCurveTo(-36,-8,-36,-30);
+    g.fill();
+    g.fillStyle=kind==="juntuan"?"rgba(139,147,156,.85)":"rgba(46,110,52,.8)";
+    g.beginPath();g.ellipse(-12,-48,15,11,-0.4,0,Math.PI*2);g.fill();
+    if(kind==="juntuan"){
+      waHalo(g,0,-34,36,"255,90,80",0.9);
+      g.fillStyle="#dc2626";g.beginPath();g.arc(0,-34,10,0,Math.PI*2);g.fill();
+      g.strokeStyle="#8b939c";g.lineWidth=6;g.lineCap="round";
+      g.beginPath();g.moveTo(24,-58);g.quadraticCurveTo(52,-78,66,-70);g.stroke();
+      g.fillStyle="#f0d47a";g.beginPath();
+      g.moveTo(66,-82);g.lineTo(84,-66);g.lineTo(64,-56);g.closePath();g.fill();
+      g.lineCap="butt";
+    }
+    g.fillStyle="#fff";
+    g.beginPath();g.arc(-12,-44,6,0,Math.PI*2);g.arc(12,-44,6,0,Math.PI*2);g.fill();
+    g.fillStyle="#14201a";
+    g.beginPath();g.arc(-11,-43,3,0,Math.PI*2);g.arc(13,-43,3,0,Math.PI*2);g.fill();
+    g.restore();
   }else if(kind==="shenying"){
     /* 深影：深淵造物，人形影子＋紫眼＋利爪，邊緣不斷潰散 */
     var shw=Math.sin((t||0)*3.4+x*0.07)*5;
@@ -23446,7 +23568,179 @@ var WA_LONG=[
      "ashdeath",[520,360]),
    waS("灰燼落滿街道。|狙擊手放下槍，站了很久。",
      "kingdom",[waF("sniper",460,"#2c3a4a","狙擊手",{s:1.7,ring:150})],
-     "ashfall",[480,340])] }
+     "ashfall",[480,340])] },
+ {short:"第 11 集",title:"第 11 集・星外來客",end:"— 第 11 集・完 —",
+  /* 3 分鐘快切照第 7 集標準：36 鏡×5 秒。巨大能量吸引星外
+     來客→軍團率先登陸掠奪→能量星人不滿獨佔開打→難分難捨
+     磁鐵彈飛眾人→蓄普爾訓斥離去宇宙→翼龍蒼空癲狂空戰
+     （翼龍射羽毛、蒼空撕咬）→兩敗俱傷。角色照遊戲內造型：
+     軍團黏菌頭目士兵、能量星人嗡嗡環、蓄普爾紅白藍磁鐵、
+     裂空翼龍深紅巨翼、蒼空扭曲巨鳥 */
+  sceneDur:5,fire:[0.04,0.88,0.14],epic:1,duel:1,duelMusic:1,musicArc:4,
+  calm:[0,4,9,17,18,19,20,21,33,34,35],
+  booms:[[17.3,0.95],[22.3,0.9],[62.3,0.9],[77.3,1],[82.3,0.95],
+    [127.3,1],[142.3,0.95],[162.3,1]],
+  sfx:[[1,"energyblast"],[6,"whoosh"],[11,"servo"],[16,"stomp"],
+    [21,"origjuntuan"],[26,"origjuntuan"],[31,"clang"],[36,"march"],
+    [41,"orignengxing"],[46,"orignengxing"],[51,"orignengpull"],
+    [56,"origjuntuan"],[61,"energyblast"],[66,"clang"],
+    [71,"magnetfx"],[76,"magnetfx"],[81,"stomp"],[86,"magnetfx"],
+    [91,"scoldfx"],[96,"scoldfx"],[101,"whoosh"],[106,"whoosh"],
+    [111,"energyblast"],[116,"roar"],[121,"wing"],[126,"slash"],
+    [131,"featherfx"],[136,"jawfx"],[141,"featherfx"],[146,"clawfx"],
+    [151,"whoosh"],[156,"jawfx"],[161,"wing"],[166,"stomp"],
+    [171,"wing"],[176,"whisper"]],
+  sky:[[0,"#1c2a3a","#f0d9a0"],[25,"#14202e","#ffd76a"],
+    [55,"#241c2c","#ff9a5a"],[85,"#10182c","#8ab8ff"],
+    [110,"#0a0e24","#5a6ec8"],[130,"#2c1c24","#ff8a5a"],
+    [160,"#1c2438","#e8a87a"],[180,"#10101e","#7a6a9a"]],
+  scenes:[
+   waS("裂谷深處，突發的巨大能量——|光柱，沖天而起！",
+     "energysource",[waF("energy",480,"#fff7e0",null,{s:1.6,y:330,ring:170})],
+     "energysurge",[480,300]),
+   waS("能量波紋一圈一圈，|傳向浩瀚的宇宙。",
+     "cosmosbg",[waF("energy",300,"#fff7e0",null,{s:1.1,y:300,fly:true})],
+     "energywave",[480,290]),
+   waS("外星系的族群被吸引而來——|星外來客，前來掠奪！",
+     "cosmosbg",[waF("juntuan",300,"#d7dce2","軍團",{s:1.1,y:320,fly:true}),
+       waF("nengxing",520,"#54666f","能量星人",{delay:0.4,s:1.05,y:280,fly:true}),
+       waF("xupuer",740,"#f2f4f6","蓄普爾星人",{delay:0.8,s:1.05,y:330,fly:true})],
+     "stars",[480,260]),
+   waS("軍團率先登陸地表！|燃燒的鐵艙，一顆一顆砸下！",
+     "energysource",[waF("juntuan",420,"#d7dce2","軍團頭目",{s:1.55,ring:130}),
+       waF("slimesoldier",640,"#7ec86e",null,{delay:0.5,s:1.2,bounce:true})],
+     "pods",[480,340]),
+   waS("頭目看著周圍巨大的能量源，|眼睛都亮了。",
+     "energysource",[waF("juntuan",380,"#d7dce2","軍團",{s:1.7,ring:150})],
+     "energysurge",[560,300]),
+   waS("進攻號角響起！|放出軍團士兵——",
+     "energysource",[waF("juntuan",340,"#d7dce2","軍團頭目",{s:1.6,ring:140}),
+       waF("slimesoldier",560,"#7ec86e","軍團士兵",{delay:0.4,s:1.25,bounce:true,drift:90}),
+       waF("slimesoldier",700,"#7ec86e",null,{delay:0.7,s:1.15,bounce:true,drift:120})],
+     "hornfx",[430,320]),
+   waS("士兵開始大肆掠奪！|晶體扛走，糧食扛走！",
+     "ruins",[waF("slimesoldier",360,"#7ec86e","軍團士兵",{s:1.35,bounce:true,drift:150}),
+       waF("slimesoldier",580,"#7ec86e",null,{delay:0.4,s:1.2,bounce:true,drift:170}),
+       waF("juntuan",190,"#d7dce2",null,{delay:0.7,s:1.3})],
+     "plunder",[520,350]),
+   waS("鐵礦、晶體、糧食——|扛得走的，全扛走！",
+     "expedition",[waF("slimesoldier",300,"#7ec86e",null,{s:1.3,bounce:true,drift:190}),
+       waF("slimesoldier",520,"#7ec86e","軍團士兵",{delay:0.4,s:1.25,bounce:true,drift:160}),
+       waF("slimesoldier",740,"#7ec86e",null,{delay:0.8,s:1.1,bounce:true,drift:130})],
+     "plunder",[560,350]),
+   waS("隨後趕到的能量星人，|嗡嗡作響地飄到半空。",
+     "energysource",[waF("nengxing",480,"#54666f","能量星人",{s:1.6,y:320,fly:true,ring:140}),
+       waF("juntuan",240,"#d7dce2",null,{delay:0.5,s:1.25})],
+     "humfx",[480,300]),
+   waS("「這麼大的能量，|怎麼可以被你們獨佔！」",
+     "energysource",[waF("nengxing",620,"#54666f","能量星人",{s:1.6,y:330,fly:true}),
+       waF("juntuan",330,"#d7dce2","軍團",{delay:0.5,s:1.45,ring:120})],
+     "finalstare",[480,310]),
+   waS("能量星人開始攻擊軍團！|拉力，把士兵拽向半空！",
+     "energysource",[waF("nengxing",660,"#54666f","能量星人",{s:1.6,y:320,fly:true}),
+       waF("slimesoldier",420,"#7ec86e","軍團士兵",{delay:0.3,s:1.25,y:380,bounce:true,drift:110}),
+       waF("juntuan",250,"#d7dce2",null,{delay:0.6,s:1.3})],
+     "energypull",[480,330]),
+   waS("軍團號角再響！|士兵群起圍攻，黏菌纏腳！",
+     "ruins",[waF("juntuan",300,"#d7dce2","軍團頭目",{s:1.55,ring:130}),
+       waF("slimesoldier",520,"#7ec86e",null,{delay:0.3,s:1.25,bounce:true,drift:110}),
+       waF("nengxing",730,"#54666f","能量星人",{delay:0.5,s:1.45,y:350,fly:true})],
+     "clash",[600,350]),
+   waS("能量殘渣四處爆開！|士兵被炸得東倒西歪！",
+     "expedition",[waF("nengxing",640,"#54666f","能量星人",{s:1.55,y:325,fly:true}),
+       waF("slimesoldier",400,"#7ec86e",null,{delay:0.3,s:1.25,bounce:true,drift:-90}),
+       waF("slimesoldier",540,"#7ec86e",null,{delay:0.6,s:1.1,bounce:true,drift:-60})],
+     "energyblastfx",[470,360]),
+   waS("兩邊打得難分難捨，|誰也不肯退！",
+     "energysource",[waF("juntuan",330,"#d7dce2","軍團",{s:1.55,drift:80}),
+       waF("nengxing",650,"#54666f","能量星人",{delay:0.3,s:1.55,y:335,fly:true,drift:-70}),
+       waF("slimesoldier",480,"#7ec86e",null,{delay:0.6,s:1.15,bounce:true})],
+     "clash",[490,340]),
+   waS("就在這時——|一塊巨大的磁鐵，從天而降！",
+     "energysource",[waF("juntuan",300,"#d7dce2",null,{s:1.4}),
+       waF("nengxing",680,"#54666f",null,{delay:0.3,s:1.4,y:340,fly:true})],
+     "magnetfly",[490,300]),
+   waS("磁力轟然爆發！|眾人被彈飛出去！",
+     "energysource",[waF("juntuan",330,"#d7dce2","軍團",{s:1.5,bounce:true,drift:-190}),
+       waF("nengxing",650,"#54666f","能量星人",{delay:0.2,s:1.5,y:330,bounce:true,drift:200}),
+       waF("slimesoldier",480,"#7ec86e",null,{delay:0.4,s:1.15,bounce:true,drift:-140})],
+     "magnetrepel",[490,330]),
+   waS("眾人摔得失去行動力，|滿地爬不起來。",
+     "ruins",[waF("juntuan",320,"#d7dce2","軍團",{s:1.35,y:470,alpha:0.92}),
+       waF("nengxing",660,"#54666f","能量星人",{delay:0.4,s:1.35,y:466,alpha:0.92})],
+     "ashfall",[490,380]),
+   waS("蓄普爾星人到場！|宇宙掠奪組織第二分隊隊長！",
+     "energysource",[waF("xupuer",480,"#f2f4f6","蓄普爾星人",{s:1.75,y:350,fly:true,ring:170})],
+     "magnetfield",[480,320]),
+   waS("蓄普爾：「你們的目的地，|不是這裡！」",
+     "energysource",[waF("xupuer",480,"#f2f4f6","蓄普爾星人",{s:1.8,y:345,fly:true,ring:160}),
+       waF("juntuan",220,"#d7dce2",null,{delay:0.5,s:1.15,y:468,alpha:0.9}),
+       waF("nengxing",750,"#54666f",null,{delay:0.8,s:1.15,y:466,alpha:0.9})],
+     "scold",[480,300]),
+   waS("「而且——|誰準你們打架的！」",
+     "energysource",[waF("xupuer",480,"#f2f4f6","蓄普爾星人",{s:1.9,y:340,fly:true,ring:180})],
+     "scold",[480,290]),
+   waS("軍團與能量星人不敢再打，|爬起來，灰溜溜地離去。",
+     "expedition",[waF("juntuan",360,"#d7dce2","軍團",{s:1.35,drift:-170,fadeOut:true}),
+       waF("nengxing",620,"#54666f","能量星人",{delay:0.3,s:1.35,y:360,fly:true,drift:180,fadeOut:true}),
+       waF("xupuer",480,"#f2f4f6",null,{delay:0.6,s:1.3,y:330,fly:true})],
+     "motes",[480,330]),
+   waS("他們重新飄向——|浩瀚的宇宙。",
+     "cosmosbg",[waF("juntuan",330,"#d7dce2",null,{s:1.0,y:300,fly:true,drift:-120,alpha:0.9}),
+       waF("nengxing",560,"#54666f",null,{delay:0.4,s:1.0,y:270,fly:true,drift:60,alpha:0.9}),
+       waF("xupuer",760,"#f2f4f6",null,{delay:0.8,s:1.0,y:320,fly:true,drift:130,alpha:0.9})],
+     "stars",[480,260]),
+   waS("能量源還在原地發光。|而雲海之上，有甚麼被驚醒了。",
+     "cloudsea",[waF("energy",480,"#fff7e0",null,{s:1.3,y:360,ring:150})],
+     "energysurge",[480,330]),
+   waS("裂空翼龍被能量刺激得癲狂！|深紅巨翼，遮住天空！",
+     "cloudsea",[waF("yilong",480,"#8f1d2c","裂空翼龍",{s:1.7,y:300,fly:true,ring:170})],
+     "frenzy",[480,290]),
+   waS("蒼空獵手也癲狂了！|扭曲的身軀，徘徊在天空！",
+     "skywar",[waF("hawk",480,"#574d42","蒼空獵手",{s:1.85,y:300,fly:true,ring:160})],
+     "frenzy",[480,290]),
+   waS("兩隻天空的獵手，|爭奪同一片空域！",
+     "cloudsea",[waF("yilong",320,"#8f1d2c","裂空翼龍",{s:1.55,y:300,fly:true,drift:110}),
+       waF("hawk",660,"#574d42","蒼空獵手",{delay:0.3,s:1.6,y:310,fly:true,drift:-110})],
+     "wingclash",[490,300]),
+   waS("翼龍巨翼一振——|羽刃如雨，射向蒼空！",
+     "skywar",[waF("yilong",300,"#8f1d2c","裂空翼龍",{s:1.6,y:290,fly:true}),
+       waF("hawk",700,"#574d42","蒼空獵手",{delay:0.3,s:1.55,y:320,fly:true,bounce:true})],
+     "featherrain",[640,320]),
+   waS("蒼空貼身纏鬥——|利爪與喙，撕咬而上！",
+     "cloudsea",[waF("hawk",560,"#574d42","蒼空獵手",{s:1.75,y:300,fly:true,drift:-90}),
+       waF("yilong",330,"#8f1d2c","裂空翼龍",{delay:0.3,s:1.55,y:300,fly:true,drift:-50})],
+     "bite",[450,300]),
+   waS("羽刃旋風捲起！|石柱上，釘滿了巨羽！",
+     "skywar",[waF("yilong",480,"#8f1d2c","裂空翼龍",{s:1.7,y:285,fly:true,ring:180}),
+       waF("hawk",760,"#574d42",null,{delay:0.4,s:1.4,y:340,fly:true,bounce:true})],
+     "featherstorm",[560,320]),
+   waS("蒼空的獵場痕跡圍成圈——|圈內，就是他的地盤！",
+     "cloudsea",[waF("hawk",620,"#574d42","蒼空獵手",{s:1.65,y:295,fly:true}),
+       waF("yilong",340,"#8f1d2c","裂空翼龍",{delay:0.3,s:1.5,y:315,fly:true,bounce:true})],
+     "huntfield",[470,320]),
+   waS("翼龍收起翅膀俯衝！|像一支紅色的箭砸下！",
+     "skywar",[waF("yilong",420,"#8f1d2c","裂空翼龍",{s:1.75,y:270,fly:true,drift:130}),
+       waF("hawk",700,"#574d42","蒼空獵手",{delay:0.3,s:1.5,y:350,fly:true,bounce:true})],
+     "dive",[620,360]),
+   waS("蒼空反咬一口——|翼龍的巨翼，被撕開一道裂口！",
+     "cloudsea",[waF("hawk",540,"#574d42","蒼空獵手",{s:1.8,y:300,fly:true,drift:-70}),
+       waF("yilong",330,"#8f1d2c","裂空翼龍",{delay:0.3,s:1.6,y:305,fly:true})],
+     "bite",[440,300]),
+   waS("羽刃與撕咬，誰也不退——|最後，兩敗俱傷！",
+     "skywar",[waF("yilong",330,"#8f1d2c","裂空翼龍",{s:1.55,y:330,fly:true,drift:-70,alpha:0.95}),
+       waF("hawk",650,"#574d42","蒼空獵手",{delay:0.3,s:1.6,y:340,fly:true,drift:70,alpha:0.95})],
+     "featherfall",[490,340]),
+   waS("翼龍墜回雲海高原，|巨翼上的撕裂，就是這一戰留下的。",
+     "cloudsea",[waF("yilong",440,"#8f1d2c","裂空翼龍",{s:1.5,y:430,alpha:0.94})],
+     "featherfall",[440,380]),
+   waS("蒼空拖著扭曲的身軀，|徘徊在那片天空，再也沒有離開。",
+     "skywar",[waF("hawk",480,"#574d42","蒼空獵手",{s:1.7,y:300,fly:true,alpha:0.95,ring:150})],
+     "motes",[480,300]),
+   waS("空域還沒分出勝負。|而遠方的夜色裡，有人在笑。",
+     "cosmosbg",[waF("hawk",300,"#574d42",null,{s:1.2,y:280,fly:true,alpha:0.85}),
+       waF("yilong",680,"#8f1d2c",null,{delay:0.5,s:1.15,y:360,alpha:0.85})],
+     "stars",[480,250])] }
 ];
 /* 由場景資料推出每集長度／字幕窗／鼓點（場景切換時敲一下） */
 (function(){
@@ -23547,7 +23841,12 @@ var WA_BGS={
   abyssgate:{ground:"#120e1c",river:"darkgreen",burnt:0.7,prop:"abyssgate"},
   /* 第 10 集宿敵死鬥：深影入侵的王國街道／門前焦土 */
   citywar:{ground:"#1e1a20",river:"darkgreen",burnt:0.6,prop:"city"},
-  gatefield:{ground:"#16101e",river:"darkgreen",burnt:0.9,prop:"abyssgate"}};
+  gatefield:{ground:"#16101e",river:"darkgreen",burnt:0.9,prop:"abyssgate"},
+  /* 第 11 集星外來客：能量源荒原／宇宙／雲海高原 */
+  energysource:{ground:"#1c2026",river:"darkgreen",burnt:0.5,prop:"energysource"},
+  cosmosbg:{ground:"#0a0e1e",river:"darkgreen",burnt:0.2,prop:"cosmos"},
+  cloudsea:{ground:"#24303c",river:"clear",burnt:0.15,prop:"cloudsea"},
+  skywar:{ground:"#1c2634",river:"clear",burnt:0.3,prop:"cloudsea"}};
 /* 新故事場景佈景：王國城鎮／城牆／登天塔／海岸（剪影＋燈火，
    全部便宜路徑、無 shadowBlur，防卡頓） */
 function waProp(g,prop,t,u){
@@ -23866,6 +24165,61 @@ function waProp(g,prop,t,u){
       g.fillStyle="rgba(20,14,8,.9)";g.beginPath();
       g.ellipse(bx+22,356,13,7,0,0,Math.PI*2);g.fill();
       g.fillStyle="rgba(216,178,60,.92)";});
+    }else if(prop==="energysource"){
+      /* 巨大能量源：晶體柱＋光柱＋碎石 */
+      waHalo(g,480,330,300,"255,220,130",0.85);
+      g.fillStyle="rgba(255,240,200,.20)";
+      g.beginPath();g.moveTo(452,330);g.lineTo(472,60);g.lineTo(492,60);
+      g.lineTo(510,330);g.closePath();g.fill();
+      var cry=[[480,300,54,190],[408,352,34,120],[556,352,38,132],
+        [350,386,24,76],[616,386,26,84]];
+      for(var cri=0;cri<cry.length;cri++){var C=cry[cri];
+        g.fillStyle="rgba(190,230,255,.88)";g.beginPath();
+        g.moveTo(C[0],C[1]-C[3]);g.lineTo(C[0]+C[2]/2,C[1]-C[3]*0.35);
+        g.lineTo(C[0]+C[2]/3,C[1]+60);g.lineTo(C[0]-C[2]/3,C[1]+60);
+        g.lineTo(C[0]-C[2]/2,C[1]-C[3]*0.35);g.closePath();g.fill();
+        g.fillStyle="rgba(255,246,210,.8)";g.beginPath();
+        g.moveTo(C[0],C[1]-C[3]);g.lineTo(C[0]+C[2]/5,C[1]-C[3]*0.3);
+        g.lineTo(C[0],C[1]+60);g.lineTo(C[0]-C[2]/5,C[1]-C[3]*0.3);
+        g.closePath();g.fill();}
+      g.fillStyle="rgba(20,26,36,.92)";
+      [[90,420,150],[720,414,170]].forEach(function(R){
+        g.beginPath();g.moveTo(R[0],470);g.lineTo(R[0]+R[2]*0.4,R[1]);
+        g.lineTo(R[0]+R[2],470);g.closePath();g.fill();});
+    }else if(prop==="cosmos"){
+      /* 浩瀚宇宙：星點＋遠行星＋星雲 */
+      if((WA.q||0)<2){waHalo(g,760,150,190,"120,140,255",0.55);
+        waHalo(g,200,330,220,"255,150,190",0.4);}
+      g.fillStyle="rgba(255,246,220,.9)";
+      var nStar=(WA.q||0)>=2?40:80;
+      for(var sti2=0;sti2<nStar;sti2++){
+        if(Math.sin(t*2+sti2*1.7)>-0.5){g.beginPath();
+          g.arc(waRnd(sti2*3.1)*950+5,waRnd(sti2*7.3)*400+40,
+            1.6,0,Math.PI*2);g.fill();}}
+      waHalo(g,792,138,86,"150,200,255",0.9);
+      g.fillStyle="#3a6e9e";g.beginPath();g.arc(792,138,42,0,Math.PI*2);g.fill();
+      g.fillStyle="rgba(190,230,255,.75)";g.beginPath();
+      g.ellipse(776,122,24,11,-0.4,0,Math.PI*2);g.fill();
+      g.strokeStyle="rgba(200,220,255,.65)";g.lineWidth=5;
+      g.beginPath();g.ellipse(792,142,76,17,-0.22,0,Math.PI*2);g.stroke();
+    }else if(prop==="cloudsea"){
+      /* 雲海高原：風蝕石柱（插滿巨羽）＋雲層 */
+      g.fillStyle="rgba(30,40,54,.95)";
+      [[110,300,64],[300,348,48],[660,330,56],[836,286,72]].forEach(
+        function(P){g.fillRect(P[0],P[1],P[2],470-P[1]);
+          g.beginPath();g.moveTo(P[0]-8,P[1]);g.lineTo(P[0]+P[2]/2,P[1]-34);
+          g.lineTo(P[0]+P[2]+8,P[1]);g.closePath();g.fill();
+          g.strokeStyle="rgba(240,220,190,.8)";g.lineWidth=3;
+          for(var fei=0;fei<3;fei++){g.beginPath();
+            g.moveTo(P[0]+10+fei*16,P[1]+16+fei*22);
+            g.lineTo(P[0]+2+fei*16,P[1]-14+fei*22);g.stroke();}});
+      var nCl=(WA.q||0)>=2?5:9;
+      for(var cli2=0;cli2<nCl;cli2++){
+        var clx=((cli2*173+t*(10+cli2*3))%1150)-90;
+        var cly=392+(cli2%3)*30;
+        g.fillStyle="rgba(226,236,248,"+(0.30+(cli2%3)*0.12)+")";
+        g.beginPath();g.ellipse(clx,cly,96,22,0,0,Math.PI*2);
+        g.ellipse(clx+56,cly+8,64,17,0,0,Math.PI*2);g.fill();}
   }else if(prop==="shore"){
     /* 深海戰海岸：毒綠海面＋海之族漁村＋擱淺漁船＋珊瑚礁石＋戰旗 */
     g.fillStyle="rgba(10,58,66,.92)";g.fillRect(-160,318,1280,222);
@@ -26027,13 +26381,163 @@ function waDrawLong(g,t){
        fx==="whirlpool"||fx==="splash"?"140,240,225":"255,224,160"));
     g.save();g.globalCompositeOperation="lighter";
     /* 第 9 集槍戲不疊斜射光束：畫面乾淨，那一發才有衝擊力 */
+  if(fx==="energysurge"||fx==="energywave"){
+    /* 巨大能量：光柱＋擴散波紋＋光點上升 */
+    var esA=waSeg(lt,0.3,2.4);
+    waHalo(g,at[0],at[1],260,"255,220,130",0.85*esA);
+    g.fillStyle="rgba(255,242,205,"+(0.30*esA)+")";
+    g.beginPath();g.moveTo(at[0]-26,at[1]+130);g.lineTo(at[0]-9,40);
+    g.lineTo(at[0]+9,40);g.lineTo(at[0]+26,at[1]+130);g.closePath();g.fill();
+    var nRing=fx==="energywave"?4:3;
+    for(var eri=0;eri<nRing;eri++){
+      var eru=((lt*0.34+eri/nRing)%1);
+      g.strokeStyle="rgba(255,226,150,"+(0.75*(1-eru)*esA)+")";g.lineWidth=3.4;
+      g.beginPath();g.ellipse(at[0],at[1],40+eru*430,(40+eru*430)*0.42,
+        0,0,Math.PI*2);g.stroke();}
+    if((WA.q||0)<2)for(var epi=0;epi<16;epi++){
+      var epu=((lt*0.4+waRnd(epi*3.7))%1);
+      g.fillStyle="rgba(255,240,200,"+(0.85*(1-epu))+")";g.beginPath();
+      g.arc(at[0]+(waRnd(epi*9.1)-0.5)*260,at[1]+90-epu*300,3,0,Math.PI*2);
+      g.fill();}}
+  if(fx==="hornfx"||fx==="humfx"){
+    /* 號角聲波／嗡嗡能量環：同心圓擴散 */
+    for(var hri=0;hri<3;hri++){
+      var hru=((lt*0.5+hri/3)%1);
+      g.strokeStyle=(fx==="hornfx"?"rgba(240,212,122,":"rgba(255,225,140,")+
+        (0.7*(1-hru))+")";g.lineWidth=3.2;
+      g.beginPath();g.arc(at[0],at[1],26+hru*190,0,Math.PI*2);g.stroke();}}
+  if(fx==="plunder"){
+    /* 掠奪：晶體碎片＋糧袋被扛著跑的軌跡光點 */
+    var nPl=(WA.q||0)>=2?6:12;
+    for(var pli=0;pli<nPl;pli++){
+      var plu=((lt*0.55+waRnd(pli*4.3))%1);
+      var plx=waLerp(120,880,plu),ply=400-waRnd(pli*7.7)*60-
+        Math.abs(Math.sin(plu*22+pli))*26;
+      g.fillStyle=pli%3?"rgba(190,230,255,.92)":"rgba(255,215,130,.92)";
+      g.save();g.translate(plx,ply);g.rotate(plu*6+pli);
+      g.fillRect(-7,-7,14,14);g.restore();}}
+  if(fx==="energypull"){
+    /* 能量星人拉力：光線把目標拽向自己（照遊戲拉近） */
+    for(var pli2=0;pli2<5;pli2++){
+      var plu2=((lt*0.8+pli2/5)%1);
+      var plx2=waLerp(at[0]-190,at[0]+170,plu2);
+      var ply2=at[1]+Math.sin(plu2*9+pli2*2)*36;
+      g.strokeStyle="rgba(255,226,150,"+(0.85*(1-plu2))+")";g.lineWidth=3.4;
+      g.beginPath();g.moveTo(plx2-46,ply2);g.lineTo(plx2,ply2);g.stroke();
+      g.fillStyle="#fff3cf";g.beginPath();g.arc(plx2,ply2,4,0,Math.PI*2);g.fill();}
+    waHalo(g,at[0]+180,at[1],90,"255,220,130",0.85);}
+  if(fx==="energyblastfx"){
+    /* 能量殘渣爆發：光球四散＋衝擊圈 */
+    var ebU=waSeg(lt,1.2,4.2),ebA=1-ebU;
+    waHalo(g,at[0],at[1],180,"255,220,130",ebA);
+    g.strokeStyle="rgba(255,230,170,"+(0.8*ebA)+")";g.lineWidth=4;
+    g.beginPath();g.arc(at[0],at[1],30+ebU*260,0,Math.PI*2);g.stroke();
+    var nEb=(WA.q||0)>=2?10:20;
+    for(var ebi=0;ebi<nEb;ebi++){var eba=ebi/nEb*Math.PI*2+0.4;
+      var ebd=40+ebU*(190+waRnd(ebi*3.3)*130);
+      g.fillStyle="rgba(255,236,190,"+ebA+")";g.beginPath();
+      g.arc(at[0]+Math.cos(eba)*ebd,at[1]+Math.sin(eba)*ebd*0.7,4.4,
+        0,Math.PI*2);g.fill();}}
+  if(fx==="magnetfly"||fx==="magnetrepel"||fx==="magnetfield"||fx==="scold"){
+    /* 蓄普爾磁鐵：紅藍 U 型磁鐵＋磁力線；彈飛時衝擊圈爆開 */
+    var mgY=fx==="magnetfly"?waLerp(60,at[1]-70,waEase(waSeg(lt,0.4,4.6)))
+      :at[1]-120+Math.sin(t*2.2)*8;
+    var mgS=fx==="scold"?0.85:1.25;
+    g.save();g.translate(at[0],mgY);g.scale(mgS,mgS);
+    g.lineCap="round";g.lineWidth=26;
+    g.strokeStyle="#dc2626";g.beginPath();
+    g.arc(0,0,52,Math.PI*0.95,Math.PI*2.05);g.stroke();
+    g.strokeStyle="#2563eb";g.beginPath();
+    g.arc(0,0,52,Math.PI*-0.05,Math.PI*0.95);g.stroke();
+    g.lineCap="butt";
+    g.fillStyle="#fff";g.font="900 26px serif";g.textAlign="center";
+    g.fillText("+",-52,34);g.fillText("−",52,34);g.restore();
+    for(var mfi2=0;mfi2<6;mfi2++){
+      var mfu=((lt*0.6+mfi2/6)%1);
+      g.strokeStyle=(mfi2%2?"rgba(120,180,255,":"rgba(255,130,120,")+
+        (0.65*(1-mfu))+")";g.lineWidth=3;
+      g.beginPath();g.ellipse(at[0],mgY+40,60+mfu*300,(60+mfu*300)*0.5,
+        0,0,Math.PI*2);g.stroke();}
+    if(fx==="magnetrepel"){
+      var mrU=waSeg(lt,1.4,4.4);
+      g.strokeStyle="rgba(255,240,210,"+(0.9*(1-mrU))+")";g.lineWidth=6;
+      g.beginPath();g.arc(at[0],at[1],40+mrU*420,0,Math.PI*2);g.stroke();
+      waHalo(g,at[0],at[1],240,"190,205,255",0.9*(1-mrU));}
+    if(fx==="scold"&&(WA.q||0)<2){
+      g.fillStyle="rgba(255,240,210,.95)";g.font="900 34px serif";
+      g.textAlign="center";
+      var scB=Math.abs(Math.sin(lt*2.6))*10;
+      g.fillText("！",at[0]-150,at[1]-60-scB);
+      g.fillText("！",at[0]+150,at[1]-80-scB);}}
+  if(fx==="frenzy"){
+    /* 癲狂：紅眼光暈＋能量火花繞身 */
+    waHalo(g,at[0],at[1],210,"255,120,80",0.75);
+    var nFr=(WA.q||0)>=2?8:16;
+    for(var fri=0;fri<nFr;fri++){
+      var fra=(t*2.8+fri/nFr*Math.PI*2);
+      g.strokeStyle="rgba(255,190,110,.9)";g.lineWidth=3;
+      var frx=at[0]+Math.cos(fra)*150,fry=at[1]+Math.sin(fra)*86;
+      g.beginPath();g.moveTo(frx,fry);
+      g.lineTo(frx-Math.sin(fra)*30,fry+Math.cos(fra)*18);g.stroke();}}
+  if(fx==="wingclash"||fx==="dive"){
+    /* 空戰對衝／俯衝：風切線＋衝擊圈 */
+    var wcU=waSeg(lt,1.6,5);
+    g.strokeStyle="rgba(255,240,210,"+(0.85*(1-wcU))+")";g.lineWidth=5;
+    g.beginPath();g.arc(at[0],at[1],30+wcU*300,0,Math.PI*2);g.stroke();
+    waHalo(g,at[0],at[1],190,"255,205,150",0.85*(1-wcU));
+    if((WA.q||0)<2)for(var wci=0;wci<12;wci++){
+      var wcu=((lt*0.9+waRnd(wci*5.1))%1);
+      var wcx=fx==="dive"?waLerp(240,860,wcu):waLerp(880,120,wcu);
+      var wcy=180+waRnd(wci*8.3)*230;
+      g.strokeStyle="rgba(220,238,255,"+(0.55*(1-wcu))+")";g.lineWidth=2.6;
+      g.beginPath();g.moveTo(wcx,wcy);
+      g.lineTo(wcx+(fx==="dive"?-90:90),wcy+(fx==="dive"?-36:10));g.stroke();}}
+  if(fx==="featherrain"||fx==="featherstorm"||fx==="featherfall"){
+    /* 翼龍射羽毛：紅羽刃飛射／旋風／飄落 */
+    var nFe=(WA.q||0)>=2?10:20;
+    for(var fei2=0;fei2<nFe;fei2++){
+      var feu,fex,fey,fea;
+      if(fx==="featherrain"){
+        feu=((lt*0.75+waRnd(fei2*3.9))%1);
+        fex=waLerp(360,860,feu);fey=250+waRnd(fei2*6.7)*170+feu*40;
+        fea=0.25;}
+      else if(fx==="featherstorm"){
+        feu=((lt*0.5+fei2/nFe)%1);
+        var feAng=feu*Math.PI*4+fei2;
+        fex=at[0]+Math.cos(feAng)*(60+feu*280);
+        fey=at[1]+Math.sin(feAng)*(40+feu*150);fea=feAng+1.2;}
+      else{
+        feu=((lt*0.3+waRnd(fei2*4.7))%1);
+        fex=120+waRnd(fei2*9.3)*720+Math.sin(lt*2+fei2)*30;
+        fey=90+feu*360;fea=Math.sin(lt*2.4+fei2*1.7)*0.9;}
+      g.save();g.translate(fex,fey);g.rotate(fea);
+      g.fillStyle=fei2%4?"rgba(200,60,70,.94)":"rgba(240,220,190,.94)";
+      g.beginPath();g.moveTo(20,0);g.quadraticCurveTo(2,-7,-20,0);
+      g.quadraticCurveTo(2,7,20,0);g.fill();
+      g.strokeStyle="rgba(90,20,30,.8)";g.lineWidth=1.8;
+      g.beginPath();g.moveTo(-20,0);g.lineTo(20,0);g.stroke();g.restore();}}
+  if(fx==="huntfield"){
+    /* 蒼空獵場：移動痕跡圍成的圈 */
+    var hfA=waSeg(lt,0.6,3);
+    g.strokeStyle="rgba(190,230,255,"+(0.85*hfA)+")";g.lineWidth=3.4;
+    g.setLineDash([16,10]);g.lineDashOffset=-t*36;
+    g.beginPath();g.ellipse(at[0],at[1],300,150,0,0,Math.PI*2);g.stroke();
+    g.setLineDash([]);
+    g.strokeStyle="rgba(255,120,110,"+(0.6*hfA)+")";g.lineWidth=2.4;
+    g.beginPath();g.ellipse(at[0],at[1],268,132,0,0,Math.PI*2);g.stroke();}
     var gunClean=(fx==="bulletclash"||fx==="bulletrain"||
       fx==="twinsnipers"||fx==="coverfire"||fx==="retreatfire"||
       fx==="headshot"||fx==="bloodbullet"||fx==="voidswallow"||
       fx==="bleedmark"||fx==="bleedburst"||fx==="gunfu"||
       fx==="flashbackbullet"||fx==="hesitation"||fx==="finalstare"||
       fx==="finalshot"||fx==="shadowtide"||fx==="wallphase"||
-      fx==="sacwarp"||fx==="ashdeath");
+      fx==="sacwarp"||fx==="ashdeath"||fx==="energysurge"||
+      fx==="energywave"||fx==="magnetfly"||fx==="magnetrepel"||
+      fx==="magnetfield"||fx==="scold"||fx==="featherrain"||
+      fx==="featherstorm"||fx==="featherfall"||fx==="wingclash"||
+      fx==="dive"||fx==="frenzy"||fx==="huntfield"||
+      fx==="energypull"||fx==="energyblastfx"||fx==="plunder"||
+      fx==="hornfx"||fx==="humfx");
     var nRay=gunClean?0:((WA.q||0)>=2?3:6);
     for(var ryi=0;ryi<nRay;ryi++){
       var ryx=90+ryi*160+Math.sin(t*0.5+ryi*1.9)*30;
@@ -26128,7 +26632,12 @@ function waVoiceSpeak(text){
     /* 第 7 集快切（5 秒一鏡）：配音加快跟上畫面，不被下一句切斷 */
     if((waChapter().sceneDur||14)<10)
       u.rate=Math.max(1.1,Math.min(1.5,nCh/10.5));
-    if(/血債|怪獸的狂怒|復仇，開始/.test(text)){u.rate=1.0;u.pitch=0.42}
+    if(/誰準你們打架|目的地/.test(text)){u.rate*=1.14;u.pitch=1.18}
+    else if(/蓄普爾/.test(text)){u.rate*=1.05;u.pitch=1.05}
+    else if(/獨佔|嗡嗡/.test(text)){u.rate*=1.02;u.pitch=0.92}
+    else if(/軍團|掠奪|號角/.test(text)){u.rate*=0.97;u.pitch=0.66}
+    else if(/翼龍|蒼空|羽刃|撕咬|空域|兩敗俱傷/.test(text)){u.rate*=0.98;u.pitch=0.7}
+    else if(/血債|怪獸的狂怒|復仇，開始/.test(text)){u.rate=1.0;u.pitch=0.42}
     else if(/博士：|自爆/.test(text)){u.rate*=1.12;u.pitch=1.35}
     else if(/科學家：|電網/.test(text)){u.rate*=0.96;u.pitch=0.78}
     else if(/機械天使|鋼翼/.test(text)){u.rate*=0.94;u.pitch=0.55}
@@ -26279,7 +26788,33 @@ function waBoom(size){
 function waStorySfx(type){
   if(!WA||!WA.ac||!WA.soundOn||AU.muted||WA.ac.state!=="running")return;
   try{var ac=WA.ac,t0=ac.currentTime;
-    if(type==="origshot"||type==="origdark"){
+    if(type==="origjuntuan"||type==="orignengxing"||type==="orignengpull"){
+      /* 原版遊戲音效：軍團戰號／能量星人嗡嗡／拉力 */
+      if(typeof sfx==="function")sfx(type==="origjuntuan"?"juntuanWar":
+        type==="orignengpull"?"nengxingPull":"nengxingHum");
+    }else if(type==="magnetfx"||type==="featherfx"||type==="scoldfx"){
+      /* 磁鐵嗡鳴彈飛／羽刃破空／隊長訓斥嗶聲（即時合成） */
+      try{var ac9=WA.ac,t09=ac9.currentTime+0.02;
+        var o9=ac9.createOscillator(),g9=ac9.createGain();
+        o9.type=type==="scoldfx"?"square":"sawtooth";
+        if(type==="magnetfx"){o9.frequency.setValueAtTime(90,t09);
+          o9.frequency.exponentialRampToValueAtTime(720,t09+0.34);
+          o9.frequency.exponentialRampToValueAtTime(60,t09+0.62);}
+        else if(type==="featherfx"){o9.frequency.setValueAtTime(2400,t09);
+          o9.frequency.exponentialRampToValueAtTime(700,t09+0.4);}
+        else{o9.frequency.setValueAtTime(880,t09);
+          o9.frequency.setValueAtTime(660,t09+0.16);
+          o9.frequency.setValueAtTime(880,t09+0.32);}
+        var fl9=ac9.createBiquadFilter();fl9.type="lowpass";
+        fl9.frequency.value=type==="scoldfx"?1800:2600;
+        g9.gain.setValueAtTime(0.0001,t09);
+        g9.gain.exponentialRampToValueAtTime(
+          type==="scoldfx"?0.05:0.11,t09+0.05);
+        g9.gain.exponentialRampToValueAtTime(0.0001,
+          t09+(type==="scoldfx"?0.55:0.7));
+        o9.connect(fl9);fl9.connect(g9);g9.connect(WA.master);
+        o9.start(t09);o9.stop(t09+0.8);}catch(e){}
+    }else if(type==="origshot"||type==="origdark"){
       /* 第 10 集：每一槍都是原版狙擊手開槍聲（直接呼叫遊戲
          本來的 sniperShot；奈落再疊原版黑彈層 nailuoDark） */
       if(typeof sfx==="function"){sfx("sniperShot");
@@ -26808,7 +27343,10 @@ function waDuelChord(step,tNow){
        （85–110 秒）→低語抉擇漸強→現在決戰銅管→深淵收尾 */
     /* 第 10 集：清晨稀疏→深影入侵推進→奈落現身驅動→掩體
        試探收緊→空地對射激烈→爆頭高潮→悲壯哀歌收尾 */
-    var phase=arc===3?(tNow<10?0:(tNow<50?1:(tNow<65?2:
+    var phase=arc===4?(tNow<10?0:(tNow<35?1:(tNow<70?2:
+      (tNow<85?3:(tNow<110?5:(tNow<120?0:(tNow<160?2:
+      (tNow<172?3:4))))))))
+      :arc===3?(tNow<10?0:(tNow<50?1:(tNow<65?2:
       (tNow<90?1:(tNow<145?2:(tNow<160?3:4))))))
       :arc===2?(tNow<25?2:(tNow<50?0:(tNow<85?1:
       (tNow<110?5:(tNow<140?2:(tNow<165?3:4))))))
@@ -27421,6 +27959,12 @@ var SNIPER_FLAME_INTRO_HTML=
    按鈕在選角畫面右欄（#btnChangelog，紅色），對戰畫面沒有這個按鈕。 */
 var CHANGELOG=[
  {date:"2026-12-31",groups:[
+  {title:"奈落狙擊手加強・子彈射程改為+1.8格",items:[
+   ["奈落狙擊手的技能距離改為1.8","作者裁示奈落狙擊手加強、距離變加 1.8：子彈射程由滑動距離 +1.7 格改為 +1.8 格、最遠可射到 7.1 格（原本 7.0 格）。出血 1 層、移動／用技能再疊 1 層、3 層 99 傷害、整回合無動作 -1 層、冷卻 3 回合、大招擊殺友軍傳送全不變；惡獸飛劍射程維持 +1.7 格不動。選角／圖鑑敘述與技能按鈕說明同步，玩家、電腦、訓練場、模仿者複製、勝率平衡表模擬與連線同一套，立繪不動。"]]},
+  {title:"深影進化改第 7 輪、融合移動加成上限改 0.5 格",items:[
+   ["深影進化輪次 9→7，融合體穿越牆體移動加成上限 0.6→0.5 格","作者裁示深影進化輪次改為 7、移動上距離上限變 0.5。深影進化由第 9 輪提早到第 7 輪（與英雄登場同輪）：3 個深影都存在時可融合為一體、於我方核心處召喚、保留邊緣傳送，融合後每次穿越牆體移動永久 +0.1 格，上限由 0.6 格改為 0.5 格（最遠 5.3→5.8 格），達上限血量 +1 照舊。選角／圖鑑敘述、技能按鈕說明、面板標籤、戰況紀錄與浮字同步；玩家、電腦、訓練場、勝率平衡表模擬與連線同一套，立繪不動。"]]},
+  {title:"新故事《登天者》第 11 集《星外來客》動畫・3 分鐘快切・軍團掠奪・磁鐵彈飛・翼龍蒼空空戰",items:[
+   ["第 11 集動畫上線（約 3 分鐘・巨大能量吸引外星掠奪・軍團登陸掠奪・能量星人開打・蓄普爾磁鐵彈飛訓斥離去・翼龍蒼空癲狂空戰兩敗俱傷）","作者口述第 11 集劇情並裁示可以做了，角色貼合遊戲內的特效製作：突發的巨大能量吸引外星系族群前來掠奪，星外來客是軍團、蓄普爾星人、能量星人（能量與能量・改是機械、不是星外來客，文字版有寫明）。軍團率先登陸地表，看著周圍巨大的能量源，放出軍團士兵開始大肆掠奪；隨後趕到的能量星人不滿軍團獨佔，開始攻擊軍團，兩邊打得難分難捨之時，磁鐵襲來把眾人彈飛失去行動力，蓄普爾星人到場訓斥「你們的目的地不是這裡，而且誰準你們打架」，隨後他們離去、再次飄向浩瀚的宇宙。而裂空翼龍與蒼空獵手因為巨大的能量而癲狂，展開激烈的空戰爭空域：翼龍以射羽毛為主攻擊（羽刃如雨、羽刃旋風、俯衝如紅箭），蒼空以撕咬為主（貼身纏鬥、獵場痕跡圍圈、反咬撕裂翼膜），最後兩敗俱傷——翼龍墜回雲海高原、巨翼留下一道撕裂，蒼空拖著扭曲的身軀徘徊天空，空域未分勝負，結尾夜色裡有人在笑接第 12 集。照第 7 集標準：36 鏡×5 秒＝3 分鐘快切，每鏡場景／特效／站位／運鏡全不同，決戰運鏡 12 種輪換＋命中猛推白閃強震，訓斥與結尾放慢。角色照遊戲內造型與特效：軍團是異星黏菌頭目（銀白身、紅核、進攻號角）＋黏菌士兵群毆掠奪，號角用原版軍團戰號聲；能量星人灰綠大頭紅眼、嗡嗡能量環與殘渣光點，攻擊是遊戲裡的拉力拽人＋能量殘渣爆發，聲音用原版嗡嗡與拉力聲；蓄普爾星人紅白藍磁鐵隊長、正負極磁場環，磁鐵從天而降同極相斥彈飛眾人；裂空翼龍照首領戰造型深紅巨翼、刃狀頭冠、骨色長喙，蒼空獵手扭曲巨鳥。新增場景：能量源荒原（晶體柱光柱）、浩瀚宇宙（行星星雲）、雲海高原（風蝕石柱插滿巨羽、雲層）。音樂隨劇情起伏：能量爆發稀疏、掠奪推進、開打激烈、磁鐵彈飛高潮、訓斥段收成稀疏獨奏、離去宇宙放空、空戰再激烈、兩敗俱傷哀歌收尾。角色聲音分聲線：蓄普爾訓斥又快又高、能量星人嗡嗡、軍團低沉、翼龍蒼空沉，配磁鐵嗡鳴彈飛、羽刃破空、撕咬、號角與原版遊戲音效，每鏡都有聲。播完第 10 集自動接第 11 集，圖鑑新增第 11 集文字版與播放按鈕。防卡頓不變：24fps 上限、解析度跟顯示大小、自動降畫質（新特效粒子低畫質自動減量）、看門狗；立繪沒有動。"]]},
   {title:"新故事《登天者》第 10 集《宿敵死鬥》動畫・3 分鐘快切・深影入侵・一槍爆頭・深影化灰",items:[
    ["第 10 集動畫上線（約 3 分鐘・深淵門再開・深影無視城牆殺衛隊村民・掩體試探・獻祭深影瞬移・空地激烈對射・一槍爆頭・深影接連化灰）","作者口述第 10 集劇情並裁示可以做了：幾天後深淵門再開，大量被人們稱為深影的深淵造物湧入王國內部，近乎無視城牆，殺害了很多衛隊及村民；狙擊手正忙著對付他們的時候，奈落從門裡現身，瞬間一槍襲來，狙擊手敏捷地閃過——他回來了。一場狙擊手之間的對決：他們在掩體後面互相開槍試探，率先打破僵局的是奈落，他犧牲深影的性命瞬移至狙擊手身旁，狙擊手以極快的反應迅速開槍，奈落快速躲過；他們在空地展開激烈對射，但最終狙擊手略勝一籌，一槍爆頭，奈落應聲倒地，他最後只能不甘地想——理念不合的兩人，是不是可能相互理解的。奈落死後，所有深影接連死去，化為灰燼。照第 7 集標準高標準製作：36 鏡×5 秒＝3 分鐘快切，每鏡場景／特效／站位／運鏡全不同、零重複畫面，決戰運鏡 12 種輪換＋命中猛推白閃強震，掩體試探與結尾六鏡放慢。槍戲照第 9 集重做標準一幕只射一發、簡化乾淨但衝擊力拉滿，而且每一槍都是原版狙擊手開槍的聲音——直接呼叫遊戲本來的大口徑槍聲（音爆脆裂、槍口爆轟、破空撕裂、遠山回音、退殼叮噹），奈落的每一槍再疊原版黑彈扭曲低鳴層，開槍時刻與畫面子彈出膛、命中衝擊完全同步；爆頭那一發衝擊環加倍，只留一點紅，不灑血。新增深影剪影（人形影子、紫眼、利爪、邊緣潰散）與特效：深影潮流湧入、穿牆而入的紫色拖痕、獻祭深影被吸進一點再爆開瞬移、深影接連潰散化為灰燼往上飄；新增場景：深影入侵的王國街道、深淵門前焦土。音樂隨劇情與情緒起伏：清晨稀疏、深影入侵推進、奈落現身驅動、掩體試探收緊、空地對射激烈、爆頭銅管高潮、奈落倒地與深影化灰轉悲壯哀歌收尾。角色聲音分聲線：奈落低沉、他回來了狙擊手沉穩、深影與化灰陰森、理念不合能否相互理解是奈落最後一句放慢放沉，配警報號角、深淵低語、火焰、雨聲與灰燼風聲，每鏡都有聲。播完第 9 集自動接第 10 集，圖鑑新增第 10 集文字版與播放按鈕。防卡頓不變：24fps 上限、解析度跟顯示大小、自動降畫質（新特效粒子低畫質自動減量）、看門狗；立繪沒有動。"]]},
   {title:"第 9 集槍特效重做・一幕一發・簡化乾淨但衝擊力拉滿",items:[
@@ -30020,10 +30564,10 @@ function huanshuCloneDied(dead){
     log("幻術師分身全滅，本體也消失了",dead.team);
   }
 }
-/* 深影進化・融合（作者裁示）：進化第 9 輪，3 個深影都存在時
+/* 深影進化・融合（作者裁示）：進化第 7 輪，3 個深影都存在時
    可融合為一體，於我方核心處召喚，保留邊緣傳送。融合後每次
    穿越牆體（左右邊緣牆傳送／滑行穿過障礙牆體）永久移動
-   +0.1 格、上限 0.6 格，
+   +0.1 格、上限 0.5 格，
    達上限血量 +1（只加一次）。 */
 function shenyingBodies(team){
   return G.units.filter(function(a){
@@ -30069,7 +30613,7 @@ function shenyingFuse(u,core){
     "+0.1 格（上限 0.6 格，達上限血量 +1）",u.team);
   triggerAnnounce(u,"深影融合為一體！",
     teamName(u.team)+" 的深影三具身體融合為一體，於核心處召喚，"+
-    "保留邊緣傳送；穿越牆體移動 +0.1 格（上限 0.6 格）",true);
+    "保留邊緣傳送；穿越牆體移動 +0.1 格（上限 0.5 格）",true);
   return true;
 }
 /* 融合體穿越牆體成長：n＝本次穿越的牆體數（邊緣牆 1 道、
@@ -30078,25 +30622,25 @@ function shenyingFuse(u,core){
 function shenyingWallCross(u,n){
   if(!shenyingFused(u)||!n||!u.alive)return;
   var before=u.flags.syWallBonus||0;
-  if(before>=0.6)return;
-  var after=Math.min(0.6,Math.round((before+0.1*n)*10)/10);
+  if(before>=0.5)return;
+  var after=Math.min(0.5,Math.round((before+0.1*n)*10)/10);
   u.flags.syWallBonus=after;
   spawnFloat(u.x,u.y+1.25,
     "穿越牆體・移動 +"+after.toFixed(1)+" 格","#c4b5fd",true);
   log("深影融合體穿越牆體"+(n>1?"（本次 "+n+" 道）":"")+
     "，移動距離永久 +"+(0.1*n).toFixed(1)+" 格（累計 +"+
-    after.toFixed(1)+" 格，上限 0.6 格）",u.team);
+    after.toFixed(1)+" 格，上限 0.5 格）",u.team);
   triggerAnnounce(u,"穿越牆體・移動 +"+after.toFixed(1)+" 格",
     "深影融合體穿越牆體，移動距離永久累計 +"+after.toFixed(1)+
-    " 格（上限 0.6 格）");
-  if(after>=0.6&&!u.flags.syWallHp){
+    " 格（上限 0.5 格）");
+  if(after>=0.5&&!u.flags.syWallHp){
     u.flags.syWallHp=true;u.maxHp+=1;u.hp+=1;
     spawnBurst(u.x,u.y,"#a855f7","rgba(233,213,255,.95)",true);
     spawnFloat(u.x,u.y+1.7,"移動加成達上限・血量 +1","#ede9ff",true);
-    log("深影融合體移動加成達到上限 0.6 格，血量 +1（"+
+    log("深影融合體移動加成達到上限 0.5 格，血量 +1（"+
       u.hp+"／"+u.maxHp+"）",u.team);
     triggerAnnounce(u,"血量 +1！",
-      "深影融合體移動加成達上限 0.6 格，血量 +1（"+
+      "深影融合體移動加成達上限 0.5 格，血量 +1（"+
       u.hp+"／"+u.maxHp+"）",true);
   }
 }
@@ -30151,7 +30695,7 @@ function moveLimit(u){
   /* 腐敗海怪腐蝕：擁有腐蝕的敵方移動距離固定 -0.3 格（作者裁示），
      腐蝕還在就一直扣、清空解除，與其他加減速照常疊加 */
   if(corrosionSlows(u))penalty-=0.3;
-  /* 深影融合體：穿越牆體累計的永久移動加成（上限 0.6 格） */
+  /* 深影融合體：穿越牆體累計的永久移動加成（上限 0.5 格） */
   if(shenyingFused(u))bonus+=u.flags.syWallBonus||0;
   return Math.round(clamp(base+bonus+penalty,0,9)*100)/100;
 }
@@ -36108,13 +36652,13 @@ jupao:[S("shell","發射砲彈","shot",function(u,end){
   sub:"可以射 5.3 格，命中 1 傷害；每回合 2 發，用不完消失，不可保存"})],
 shenying:[
  S("info","被動：邊緣傳送","self",function(u){toast(shenyingFused(u)?
-   "融合體：碰左右邊緣傳送到另一側；穿越牆體移動永久 +"+(u.flags.syWallBonus||0).toFixed(1)+"／0.6 格"+(u.flags.syWallHp?"，血量已 +1":"，達上限血量 +1"):
+   "融合體：碰左右邊緣傳送到另一側；穿越牆體移動永久 +"+(u.flags.syWallBonus||0).toFixed(1)+"／0.5 格"+(u.flags.syWallHp?"，血量已 +1":"，達上限血量 +1"):
    "碰左右邊緣傳送到另一側"+(u.evolved?"；進化：3 個都存在時可融合為一體":""))},{ignoreBlock:true}),
  S("fuse","融合為一體（選核心召喚）","core",function(u,core){
    return shenyingFuse(u,core);
  },{uses:1,can:shenyingFuseCan,ignoreBlock:true,
    pointHint:"點選一顆我方核心，3 個深影將融合為一體在該核心處召喚（保留邊緣傳送）",
-   sub:"進化限定：3 個都存在時融合為一體於我方核心處召喚；保留之前特性，穿越牆體移動永久 +0.1 格（上限 0.6 格，達上限血量 +1）"})
+   sub:"進化限定：3 個都存在時融合為一體於我方核心處召喚；保留之前特性，穿越牆體移動永久 +0.1 格（上限 0.5 格，達上限血量 +1）"})
 ],
 gongxiang:[
  S("bind","選定共享目標","enemyNonHero",function(u,t){
@@ -37569,7 +38113,7 @@ SKILLS.nailuo=[
    sfx("nailuoDark",nCnt);
    if(typeof G!=="undefined"&&G)G._nailuoHit={x:nIx,y:nIy,hit:!!t,count:nCnt};
    if(t)addBleed(t,1,u);else log("子彈沒有命中",u.team);
- },{range:MAX_SLIDE+1.7,cd:3,sfx:"none",sub:"射得更遠 +1.7 格，冷卻 3 回合"}),
+ },{range:MAX_SLIDE+1.8,cd:3,sfx:"none",sub:"射得更遠 +1.8 格，冷卻 3 回合"}),
  S("ult","大招・血祭傳送","ally",function(u,t){
    var x=t.x,y=t.y,ox=u.x,oy=u.y;
    spawnNailuoUltFx(ox,oy,x,y);
@@ -56545,7 +57089,7 @@ function updatePanel(){
   }
   if(u.charId==="shenying"){
     if(shenyingFused(u))tags.push("<span class='tag good'>融合體・穿越牆體移動 +"+
-      (u.flags.syWallBonus||0).toFixed(1)+"／0.6 格"+
+      (u.flags.syWallBonus||0).toFixed(1)+"／0.5 格"+
       (u.flags.syWallHp?"・血量已 +1":"・達上限血量 +1")+"</span>");
     else{
       var syN=shenyingBodies(u.team).length;
@@ -57481,7 +58025,7 @@ function cpuChooseMoveScored(u){
     cands.push({x:mid.x,y:mid.y});
   });
   /* 深影融合體：往左右邊緣滑穿越牆體，永久移動 +0.1 格 */
-  if(shenyingFused(u)&&(u.flags.syWallBonus||0)<0.6){
+  if(shenyingFused(u)&&(u.flags.syWallBonus||0)<0.5){
     cands.push({x:0.55,y:u.y});cands.push({x:W-0.55,y:u.y});
   }
   BRIDGES.forEach(function(b){
@@ -57530,7 +58074,7 @@ function cpuChooseMoveScored(u){
     if(bad)return;
     var sc=cpuNoise(17);
     /* 融合體滑到左右邊緣＝穿越牆體成長，值得專程去滑 */
-    if(shenyingFused(u)&&(u.flags.syWallBonus||0)<0.6&&
+    if(shenyingFused(u)&&(u.flags.syWallBonus||0)<0.5&&
        (p.x<=0.8||p.x>=W-0.8))sc+=20;
     /* 危險區域：無數雙手橋雙方都扣 1 血（自己方的橋也避），
        流域／狩獵場扣 1 血，腐敗區疊腐蝕；殘血直接不走，
