@@ -19227,7 +19227,7 @@ var TUT_PAGES=[
   "兩支手機都打開遊戲（<b>同一個 WiFi 最穩</b>，不同網路也可以試），選角右側點「連線對戰」。",
   "一方<b>開房間</b>（藍方），按「<b>複製邀請連結</b>」把連結傳給對方，對方<b>點開就自動進房</b>，不用打碼。",
   "也可以把畫面上的 <b>6 碼</b>告訴對方，對方選<b>加入</b>（紅方）輸入 6 碼按「連線」，兩邊自動連上，<b>不用再回傳任何碼</b>。連線合作首領開房也一樣有邀請連結，點開直接進合作房。",
-  "6 碼方式需要兩支手機都有網路，不同 WiFi、iPhone 跟安卓之間也可以連（跨網路會自動走中繼轉送）。iPhone 請用 Safari 開、安卓用 Chrome，不要用 LINE／IG 內建瀏覽器，兩邊都重新整理到最新版。連不上時，連線面板下方還有備援 QR 方式（舊方式，要雙方互掃）。",
+  "6 碼方式需要兩支手機都有網路，不同 WiFi、iPhone 跟安卓之間也可以連（訊息經 Firebase 房間轉送，不用登入）。兩邊都重新整理到最新版再連；iPhone 用 Safari、安卓用 Chrome 最穩。連不上時，連線面板下方還有備援 QR 方式（舊方式，要雙方互掃）。",
   "連上後各自選自己的特殊＋英雄，兩邊都準備好就投硬幣開戰；各自的畫面以自己那方在下方。",
   "滑動、技能、召喚、進化、結束回合，都會即時同步到對方手機。"],
  remember:"記住：開房複製邀請連結傳過去，對方點開就進房；給 6 碼輸入也可以。"},
@@ -22789,6 +22789,8 @@ var SNIPER_FLAME_INTRO_HTML=
    按鈕在選角畫面右欄（#btnChangelog，紅色），對戰畫面沒有這個按鈕。 */
 var CHANGELOG=[
  {date:"2026-12-30",groups:[
+  {title:"6 碼連線改走 Firebase・iOS 開不了房修復",items:[
+   ["iOS 甚至沒有辦法開房間，更新前後都不行，6碼連線 iOS 跟安卓用不了","iPhone 用舊的點對點媒合（PeerJS）開不了房，補中繼也沒用，所以 6 碼房間與邀請連結改走 Firebase Firestore 當連線通道：開房者在 rooms 集合建房間、加入者進房，雙方訊息經房間即時傳送，不用登入、不用點對點直連，iPhone 跟安卓、不同 WiFi、行動網路都能連，LINE／IG 內建瀏覽器也不再被擋。舊的 PeerJS 方式保留當備援：Firestore 開不起來（規則還沒開通、載不到、逾時）會自動改用舊方式開房／加入，備援 QR 互掃也照舊。作者第一次要用要先開通：到 Firebase 主控台 → Firestore Database → 規則，把下面整段貼上取代後按「發布」（連線面板下方「作者第一次設定」也有同一份可直接複製）：rules_version = '2'; service cloud.firestore { match /databases/{database}/documents { match /saves/{uid} { allow read, write: if request.auth != null && request.auth.uid == uid; } match /rooms/{code} { allow read: if true; allow create: if request.resource.data.keys().hasOnly(['sid','hostToken','guestToken','state','bossCoop','bossId','createdAt','hostAt','guestAt']); allow update: if true; allow delete: if false; match /msgs/{msg} { allow read: if true; allow create: if request.resource.data.keys().hasOnly(['sid','from','seq','body','at']) && request.resource.data.body is string && request.resource.data.body.size() < 20000 && request.resource.data.seq is int; allow update, delete: if false; } } } }（saves 那段是雲端存檔、要留著；連線面板那份有換行、比較好貼）。沒開通前遊戲會跳提醒並自動用舊方式。房間滿了、房間過期、對方斷線都有對應提示；心跳改 10 秒一次省 Firebase 免費額度。選角準備、投硬幣、局面同步與首領合作規則全不變，立繪不動。"]]},
   {title:"6 碼連線修復・iOS 跟安卓連不上",items:[
    ["6碼連線用不了，iOS跟安卓之間用不了","修好 iPhone 跟安卓之間 6 碼連不上的問題。原因：6 碼連線只用了查外網位址的 STUN，把中繼伺服器（TURN）蓋掉了——兩支手機在同一個 WiFi 還能直連，但不同網路、尤其用行動網路時直連穿不過電信商的 NAT，就永遠連不上。現在 6 碼、邀請連結與備援 QR 三種方式都補上中繼伺服器（PeerJS 預設中繼＋公開備援中繼，含 443 連接埠），直連不通會自動改走中繼轉送，iOS 跟安卓、不同 WiFi、行動網路都能連。備援 QR 短碼也改成能打包中繼位址、產生 QR 時會等中繼位址到齊；局面同步的分段改小（每段 12000 字），避免 iPhone 單包上限把整包局面丟掉；加入等待時間放寬到 35 秒，跨網路建立連線比較慢也不會太早放棄。連線面板與教學同步加提醒：iPhone 用 Safari、安卓用 Chrome，不要用 LINE／IG 內建瀏覽器，兩邊都重新整理到最新版再連。選角準備、投硬幣、局面同步與首領合作規則全不變，立繪不動。"]]},
   {title:"邀請連結・點了直接進房",items:[
@@ -23714,7 +23716,34 @@ var NET={pc:null,dc:null,role:null,myTeam:0,connected:false,connecting:false,bos
   queue:[],animating:false,chunks:{},chunkSeq:0,pingTimer:null,lastActivity:0,
   lastResyncToast:0,intentionalClose:false,panelStep:null,lastBanner:null,lastTriggers:[],
   panelCodeOut:"",panelCodeIn:"",guestOfferCode:"",hostAnswerCode:"",connTimer:null,
-  peer:null,shortCode:"",shortReady:false,shortInput:"",shortBusy:false,shortTimer:null,inviteRetries:0};
+  peer:null,shortCode:"",shortReady:false,shortInput:"",shortBusy:false,shortTimer:null,inviteRetries:0,
+  transport:null,fs:null,fsDb:null,fsGuestToken:"",fsLeave:false,fsRulesWarned:false};
+/* Firestore 連線房間要貼的規則（連線面板與更新日誌共用同一份） */
+var NET_FS_RULES="rules_version = '2';\n"+
+"service cloud.firestore {\n"+
+"  match /databases/{database}/documents {\n"+
+"    match /saves/{uid} {\n"+
+"      allow read, write: if request.auth != null && request.auth.uid == uid;\n"+
+"    }\n"+
+"    match /rooms/{code} {\n"+
+"      allow read: if true;\n"+
+"      allow create: if request.resource.data.keys().hasOnly(\n"+
+"        ['sid','hostToken','guestToken','state','bossCoop','bossId',\n"+
+"         'createdAt','hostAt','guestAt']);\n"+
+"      allow update: if true;\n"+
+"      allow delete: if false;\n"+
+"      match /msgs/{msg} {\n"+
+"        allow read: if true;\n"+
+"        allow create: if request.resource.data.keys().hasOnly(\n"+
+"            ['sid','from','seq','body','at'])\n"+
+"          && request.resource.data.body is string\n"+
+"          && request.resource.data.body.size() < 20000\n"+
+"          && request.resource.data.seq is int;\n"+
+"        allow update, delete: if false;\n"+
+"      }\n"+
+"    }\n"+
+"  }\n"+
+"}";
 function isCpuMode(){return gameMode==="cpu"}
 function isSpectateMode(){return gameMode==="spectate"}
 /* 這個隊伍是不是電腦在操控（模擬雙方／觀戰雙方／對電腦的紅方）：
@@ -55914,17 +55943,18 @@ function netSetPanelState(text,cls){
   if(el){el.textContent=text;el.className="netstate "+(cls||"")}
 }
 function netOpenPanel(){
-  if(!window.RTCPeerConnection){
-    showModal("<h2>連線對戰</h2><p>這個瀏覽器不支援點對點連線（WebRTC），沒辦法用連線碼對戰。請換用手機瀏覽器直接開啟遊戲再試。</p>"+
-      "<div class='row'><button class='primary' onclick='hideModal()'>知道了</button></div>");
-    return;
-  }
+  /* 6 碼房間主通道走 Firestore（不用 WebRTC），iPhone 內建瀏覽器
+     就算不支援點對點連線也能開房；只有備援 QR 需要 WebRTC。 */
   if(NET.connected)NET.panelStep="connected";
   else if(!NET.panelStep||NET.panelStep==="connected")NET.panelStep="choose";
-  if(!NET.connected&&NET.panelStep==="host"&&(!NET.peer||NET.peer.destroyed)){
+  if(!NET.connected&&NET.panelStep==="host"&&NET.transport!=="fs"&&
+     (!NET.peer||NET.peer.destroyed)){
     netHostStart();return;
   }
-  if(!NET.connected)netLoadPeerJs().catch(function(){});
+  if(!NET.connected){
+    netLoadFirestore().catch(function(){});
+    netLoadPeerJs().catch(function(){});
+  }
   netRenderPanel();
 }
 function netRenderPanel(){
@@ -55937,7 +55967,7 @@ function netRenderPanel(){
   if(step==="choose"){
     showModal((NET.bossCoop?"<h2>連線合作首領</h2>":"<h2>連線對戰</h2>")+
       "<p>開房的人可以<b>複製邀請連結</b>傳給對方，對方點開就自動進房、不用打碼；也可以給一組 <b>6 碼</b>讓對方輸入。兩邊自動連上，<b>不用回傳任何碼</b>。兩支手機都要有網路，不同 WiFi、iPhone 跟安卓之間也可以。</p>"+
-      "<p>iPhone 請用 <b>Safari</b> 開遊戲、安卓用 <b>Chrome</b>，不要用 LINE／IG 的內建瀏覽器（連線會被擋）；兩邊都重新整理到最新版再連。</p>"+
+      "<p>兩邊都重新整理到最新版再連；iPhone 用 <b>Safari</b>、安卓用 <b>Chrome</b> 開遊戲最穩。</p>"+
       "<div class='netstep'><h3>誰開房間？</h3>"+
       "<p>開房的人是 <b>○ 藍方</b>，加入的人是 <b>△ 紅方</b>。各自的畫面以自己那方在下方。</p>"+
       "<div class='row'><button class='primary' onclick='netHostStart()'>我要開房間（藍方）</button>"+
@@ -55946,6 +55976,10 @@ function netRenderPanel(){
       "<p>舊方式不用網路媒合，但要雙方互掃 QR 碼（或互貼長連線碼）。</p>"+
       "<div class='row'><button onclick='netManualHostStart()'>備援開房</button>"+
       "<button onclick='netManualGuestStart()'>備援加入</button></div></details>"+
+      "<details class='netbackup'><summary>作者第一次設定：開通連線房間（Firebase 規則）</summary>"+
+      "<p>6 碼房間走 Firebase 的 rooms 集合傳訊息，不用登入也能連。第一次要用，作者要到 Firebase 主控台 → Firestore Database → 規則，把下面整段貼上取代後按「發布」（saves 那段是雲端存檔、要留著）。沒開通時遊戲會自動改用舊的點對點方式，iPhone 可能開不了房。</p>"+
+      "<textarea class='netcode' id='netRulesText' readonly>"+esc(NET_FS_RULES)+"</textarea>"+
+      "<div class='row'><button onclick=\\\"netCopyCode('netRulesText')\\\">複製規則</button></div></details>"+
       "<div class='row'><button onclick='netPanelClose()'>取消</button></div>");
   }else if(step==="host"){
     showModal((NET.bossCoop?"<h2>開房間・合作首領（玩家1）</h2>":"<h2>開房間（○ 藍方）</h2>")+
@@ -56023,11 +56057,11 @@ function netRenderPanel(){
 }
 function netPanelClose(){hideModal();renderSetup();netUpdateStatusUI()}
 function netPanelBack(){
-  netDisconnect(true);NET.role=null;NET.panelStep="choose";
+  NET.fsLeave=true;netDisconnect(true);NET.role=null;NET.panelStep="choose";
   netRenderPanel();renderSetup();
 }
 function netDisconnectBtn(){
-  netDisconnect(true);NET.panelStep=null;hideModal();
+  NET.fsLeave=true;netDisconnect(true);NET.panelStep=null;hideModal();
   toast("已中斷連線");
   if(!G)renderSetup();else updatePanel();
 }
@@ -56046,10 +56080,11 @@ var NET_ICE_SERVERS=[
   {urls:"turn:openrelay.metered.ca:443?transport=tcp",username:"openrelayproject",credential:"openrelayproject"}
 ];
 function netClosePeer(){
-  try{if(NET.dc)NET.dc.close()}catch(e){}
+  netFsCleanup();
+  try{if(NET.dc&&NET.transport!=="fs")NET.dc.close()}catch(e){}
   try{if(NET.pc)NET.pc.close()}catch(e){}
   try{if(NET.peer)NET.peer.destroy()}catch(e){}
-  NET.dc=null;NET.pc=null;NET.peer=null;
+  NET.dc=null;NET.pc=null;NET.peer=null;NET.transport=null;
 }
 function netNewPeer(){
   netClosePeer();
@@ -56069,7 +56104,7 @@ function netNewPeer(){
   return pc;
 }
 function netWireChannel(dc){
-  NET.dc=dc;
+  NET.dc=dc;NET.transport="peer";
   dc.onopen=function(){if(NET.dc===dc)netOnOpen()};
   dc.onclose=function(){if(NET.dc===dc)netOnDrop()};
   dc.onerror=function(){};
@@ -56227,7 +56262,6 @@ function netInviteAutoJoin(){
   }catch(e){}
   if(inv.coop&&bossDef(inv.boss))selectedBossId=inv.boss;
   setGameMode(inv.coop?"onlineCoop":"online");
-  if(!window.RTCPeerConnection)return; /* 不支援的提示已由連線面板跳出 */
   NET.shortInput=inv.room;
   netGuestStart();
   NET.inviteRetries=1; /* 房間還在產生中就自動再試一次 */
@@ -56243,7 +56277,8 @@ function netWirePeerConn(conn){
     send:function(str){conn.send(str)},
     close:function(){try{conn.close()}catch(e){}}
   };
-  NET.dc=adapter;NET.connecting=true;NET.intentionalClose=false;
+  NET.dc=adapter;NET.transport="peer";
+  NET.connecting=true;NET.intentionalClose=false;
   conn.on("open",function(){
     adapter.readyState="open";
     if(NET.dc===adapter)netOnOpen();
@@ -56280,8 +56315,23 @@ function netHostStart(){
   NET.panelCodeOut="";NET.panelCodeIn="";NET.hostAnswerCode="";NET.guestOfferCode="";
   NET.connecting=true;NET.intentionalClose=false;
   netRenderPanel();renderSetup();
+  /* 主通道 Firestore 房間（iOS 也能開房）；開不起來自動改舊方式 */
+  netFsHostStart().then(function(ok){
+    if(ok||NET.panelStep!=="host"||NET.role!=="host"||NET.connected)return;
+    NET.shortReady=false;
+    var el=$("netShortCode");if(el)el.textContent="產生中…";
+    var ib=$("netInviteBtn");if(ib)ib.disabled=true;
+    var sb=$("netInviteShareBtn");if(sb)sb.disabled=true;
+    netSetPanelState(NET.fsRulesWarned
+      ?"連線房間還沒開通（Firebase 規則未設定，範本在連線面板下方），改用舊方式開房中…"
+      :"改用舊方式開房中…","");
+    netPeerHostStart();
+  });
+}
+function netPeerHostStart(){
   netLoadPeerJs().then(function(){
-    if(NET.panelStep==="host"&&NET.role==="host")netShortHostAttempt(0);
+    if(NET.panelStep==="host"&&NET.role==="host"&&!NET.connected)
+      netShortHostAttempt(0);
   }).catch(function(){
     if(NET.panelStep==="host")
       netShortFail("6 碼房間開不起來（媒合服務連不上）。確認網路有連上，按「返回」重試；或用備援 QR 方式。");
@@ -56367,6 +56417,17 @@ function netShortGuestJoin(fromInvite){
     ?"邀請連結：自動加入房間 "+code+"，連線中…不用打碼，也不用傳任何碼回去。"
     :"連線中…不用再傳任何碼回去。","");
   netUpdateStatusUI();
+  /* 主通道 Firestore 房間；找不到房間／還沒開通就改舊方式
+     （開房者是舊版或用備援開房時，房間在舊通道那邊） */
+  netFsGuestJoin(code,fromInvite).then(function(ok){
+    if(ok||NET.panelStep!=="guest"||NET.role!=="guest"||NET.connected)return;
+    netSetPanelState(NET.fsRulesWarned
+      ?"連線房間還沒開通（Firebase 規則未設定，範本在連線面板下方），改用舊方式連線中…"
+      :"連線中…不用再傳任何碼回去。","");
+    netPeerGuestJoin(code,fromInvite);
+  });
+}
+function netPeerGuestJoin(code,fromInvite){
   netLoadPeerJs().then(function(){
     if(NET.panelStep!=="guest"||NET.role!=="guest"||NET.connected)return;
     var peer;
@@ -56418,7 +56479,312 @@ function netShortGuestJoin(fromInvite){
     netShortFail("連線服務載入失敗。確認網路有連上，再按一次「連線」；或改用備援 QR 方式。");
   });
 }
+/* ---------- 6 碼房間主通道：Firestore rooms 集合 ----------
+   iOS 用 PeerJS 開不了房（媒合／WebRTC 被擋），改走 Firebase：
+   開房者在 rooms/{6碼} 建房間文件，加入者填 guestToken 進房，
+   雙方訊息寫進 rooms/{6碼}/msgs 子集合、即時監聽對方的訊息，
+   不用登入、不用 WebRTC，iPhone 跟安卓、不同網路都能連。
+   訊息帶序號、照序號交付（缺號等 8 秒就跳過，局面是整包快照）。
+   Firestore 開不起來（規則還沒開通／載不到 SDK／逾時）就自動
+   改用 PeerJS 舊方式備援，備援 QR 也保留。規則範本 NET_FS_RULES。 */
+var NET_FS_LOAD=null;
+function netLoadFirestore(){
+  if(NET.fsDb)return Promise.resolve(NET.fsDb);
+  if(NET_FS_LOAD)return NET_FS_LOAD;
+  NET_FS_LOAD=new Promise(function(resolve,reject){
+    var t0=Date.now(),loading=false,done=false,timer=null;
+    var finish=function(db){
+      if(done)return;done=true;clearInterval(timer);
+      if(db){NET.fsDb=db;resolve(db)}
+      else{NET_FS_LOAD=null;reject(new Error("firestore unavailable"))}
+    };
+    var tryInit=function(){
+      try{
+        if(window.__qqDb)return window.__qqDb;
+        if(window.firebase&&window.__qqFirebaseConfig){
+          if(!firebase.apps.length)
+            firebase.initializeApp(window.__qqFirebaseConfig);
+          return firebase.firestore();
+        }
+      }catch(e){}
+      return null;
+    };
+    /* 登入那段 script 在遊戲後面載入，等它把 db 準備好；
+       SDK 載入失敗就自己補載 app＋firestore 兩支。 */
+    timer=setInterval(function(){
+      var db=tryInit();if(db){finish(db);return}
+      if(!loading&&window.__qqFirebaseConfig&&!window.firebase){
+        loading=true;
+        var srcs=[
+          "https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js",
+          "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"];
+        var i=0;
+        var next=function(){
+          var db2=tryInit();if(db2){finish(db2);return}
+          if(i>=srcs.length){finish(null);return}
+          var s=document.createElement("script");
+          s.src=srcs[i++];s.async=false;
+          s.onload=next;s.onerror=function(){finish(null)};
+          document.head.appendChild(s);
+        };
+        next();
+      }
+      if(Date.now()-t0>10000)finish(null);
+    },200);
+    var db0=tryInit();if(db0)finish(db0);
+  });
+  return NET_FS_LOAD;
+}
+function netFsToken(){
+  try{
+    var b=new Uint32Array(2);crypto.getRandomValues(b);
+    return b[0].toString(36)+b[1].toString(36);
+  }catch(e){
+    return Math.random().toString(36).slice(2)+Date.now().toString(36);
+  }
+}
+function netFsRulesWarn(){
+  if(NET.fsRulesWarned)return;NET.fsRulesWarned=true;
+  toast("連線房間還沒開通：作者要先到 Firebase 貼上 rooms 規則（連線面板下方有範本）");
+}
+function netFsCleanup(){
+  var fs=NET.fs;if(!fs)return;NET.fs=null;
+  fs.closed=true;
+  clearInterval(fs.heartbeat);clearTimeout(fs.gapTimer);
+  (fs.unsubs||[]).forEach(function(u){try{u()}catch(e){}});
+  if(fs.adapter)fs.adapter.readyState="closed";
+  if(NET.dc===fs.adapter)NET.dc=null;
+  if(NET.transport==="fs")NET.transport=null;
+  /* 房間收尾：開房者離開就關房；加入者按返回才清掉自己的位置，
+     重按「連線」重試不清除（同一個 token 直接重進）。 */
+  try{
+    if(fs.db&&fs.code){
+      var ref=fs.db.collection("rooms").doc(fs.code);
+      if(fs.role==="host"&&fs.claimed){
+        ref.update({state:"closed",hostAt:Date.now()}).catch(function(){});
+      }else if(fs.role==="guest"&&fs.joined&&NET.fsLeave){
+        fs.db.runTransaction(function(tx){
+          return tx.get(ref).then(function(snap){
+            var d=snap.exists?snap.data():null;
+            if(d&&d.guestToken===fs.token)
+              tx.update(ref,{guestToken:null,state:"waiting",guestAt:0});
+          });
+        }).catch(function(){});
+      }
+    }
+  }catch(e){}
+  NET.fsLeave=false;
+}
+function netFsWire(fs){
+  var adapter={
+    readyState:"open",
+    send:function(str){netFsSend(fs,str)},
+    close:function(){netFsCleanup()}
+  };
+  fs.adapter=adapter;NET.dc=adapter;NET.transport="fs";
+  NET.connecting=true;NET.intentionalClose=false;
+}
+function netFsSend(fs,str){
+  if(fs.closed)return;
+  var seq=++fs.seq;
+  fs.db.collection("rooms").doc(fs.code).collection("msgs").add({
+    sid:fs.sid,from:fs.role==="host"?"h":"g",seq:seq,body:str,at:Date.now()
+  }).catch(function(err){
+    if(fs.closed||NET.fs!==fs)return;
+    if(err&&err.code==="permission-denied"){
+      netFsRulesWarn();
+      if(NET.connected)netOnDrop();
+    }
+    /* 其他錯誤交給 SDK 自己排隊重送，不斷線 */
+  });
+}
+function netFsDeliver(fs){
+  if(!fs.opened)return;
+  while(fs.buffer[fs.nextSeq]!==undefined){
+    var body=fs.buffer[fs.nextSeq];
+    delete fs.buffer[fs.nextSeq];fs.nextSeq++;
+    if(NET.fs===fs&&!fs.closed)netOnRawMessage(body);
+  }
+  /* 缺號太久就跳過（局面是整包快照，下一包會蓋過去） */
+  clearTimeout(fs.gapTimer);
+  if(Object.keys(fs.buffer).length){
+    fs.gapTimer=setTimeout(function(){
+      if(fs.closed||NET.fs!==fs)return;
+      var seqs=Object.keys(fs.buffer).map(Number)
+        .sort(function(a,b){return a-b});
+      if(seqs.length){fs.nextSeq=seqs[0];netFsDeliver(fs)}
+    },8000);
+  }
+}
+function netFsListenMsgs(fs){
+  var peerKey=fs.role==="host"?"g":"h";
+  var unsub=fs.db.collection("rooms").doc(fs.code).collection("msgs")
+    .onSnapshot(function(snap){
+      if(fs.closed||NET.fs!==fs)return;
+      snap.docChanges().forEach(function(ch){
+        if(ch.type!=="added")return;
+        var d=ch.doc.data();
+        if(!d||d.sid!==fs.sid||d.from!==peerKey)return;
+        fs.lastPeerAt=Date.now();
+        var seq=d.seq|0;
+        if(seq<fs.nextSeq)return;
+        fs.buffer[seq]=d.body;
+      });
+      netFsDeliver(fs);
+    },function(err){
+      if(fs.closed||NET.fs!==fs)return;
+      if(err&&err.code==="permission-denied"){
+        netFsRulesWarn();
+        if(NET.connected)netOnDrop();
+      }
+    });
+  fs.unsubs.push(unsub);
+}
+function netFsHostStart(){
+  return netLoadFirestore().then(function(db){
+    return netFsHostAttempt(db,0);
+  }).catch(function(){return false});
+}
+function netFsHostAttempt(db,tries){
+  if(NET.panelStep!=="host"||NET.role!=="host"||NET.connected)
+    return Promise.resolve(true);
+  var code=netMakeShortCode();
+  var fs={db:db,code:code,role:"host",token:netFsToken(),sid:netFsToken(),
+    seq:0,nextSeq:1,buffer:{},unsubs:[],closed:false,opened:false,
+    claimed:false,joined:false,guestSeen:false,lastPeerAt:0,
+    heartbeat:null,gapTimer:null,adapter:null};
+  NET.fs=fs;NET.shortCode=code;NET.shortReady=false;
+  var ref=db.collection("rooms").doc(code);
+  var claim=db.runTransaction(function(tx){
+    return tx.get(ref).then(function(snap){
+      var d=snap.exists?snap.data():null,now=Date.now();
+      /* 房間還有人在等就換一組碼；舊房間（沒心跳）直接接手，
+         舊訊息用 sid 區分，不會重播上一局。 */
+      if(d&&d.state!=="closed"&&now-(d.hostAt||0)<90000)
+        throw {code:"room-taken"};
+      tx.set(ref,{sid:fs.sid,hostToken:fs.token,guestToken:null,
+        state:"waiting",bossCoop:!!NET.bossCoop,bossId:selectedBossId,
+        createdAt:now,hostAt:now,guestAt:0});
+    });
+  });
+  claim.then(function(){
+    fs.claimed=true;
+    if(fs.closed) /* 逾時改備援後才建好：把房間關掉別讓人誤入 */
+      ref.update({state:"closed",hostAt:Date.now()}).catch(function(){});
+  },function(){});
+  var timeout=new Promise(function(resolve,reject){
+    setTimeout(function(){reject({code:"timeout"})},10000);
+  });
+  return Promise.race([claim,timeout]).then(function(){
+    if(fs.closed||NET.fs!==fs||NET.panelStep!=="host")return true;
+    NET.transport="fs";NET.shortReady=true;
+    var el=$("netShortCode");if(el)el.textContent=code;
+    var ib=$("netInviteBtn");if(ib)ib.disabled=false;
+    var sb=$("netInviteShareBtn");if(sb)sb.disabled=false;
+    netSetPanelState("房間好了：複製邀請連結傳給對方，他點開就自動進房；或把 6 碼告訴他輸入。你停在這裡等就好。","ok");
+    netFsWire(fs); /* 通道先備好，客人進來才算連上 */
+    netFsListenMsgs(fs);
+    var unsub=ref.onSnapshot(function(snap){
+      if(fs.closed||NET.fs!==fs)return;
+      var d=snap.exists?snap.data():null;
+      if(d&&d.sid===fs.sid&&d.guestToken&&!fs.guestSeen){
+        fs.guestSeen=true;fs.lastPeerAt=Date.now();
+        clearInterval(fs.heartbeat);fs.heartbeat=null;
+        fs.opened=true;
+        netSetPanelState("對方進來了，連線中…","");
+        netOnOpen();netFsDeliver(fs);
+      }
+    },function(err){
+      if(fs.closed||NET.fs!==fs)return;
+      if(err&&err.code==="permission-denied")netFsRulesWarn();
+    });
+    fs.unsubs.push(unsub);
+    /* 等人時定期心跳，讓加入者知道房間還活著 */
+    fs.heartbeat=setInterval(function(){
+      if(fs.closed||NET.fs!==fs){clearInterval(fs.heartbeat);return}
+      ref.update({hostAt:Date.now()}).catch(function(){});
+    },20000);
+    netUpdateStatusUI();
+    return true;
+  }).catch(function(err){
+    if(NET.fs===fs)netFsCleanup();
+    if(err&&err.code==="room-taken"&&tries<9&&
+       NET.panelStep==="host"&&NET.role==="host")
+      return netFsHostAttempt(db,tries+1);
+    if(err&&err.code==="permission-denied")netFsRulesWarn();
+    return false;
+  });
+}
+function netFsGuestJoin(code,fromInvite){
+  return netLoadFirestore().then(function(db){
+    if(NET.panelStep!=="guest"||NET.role!=="guest"||NET.connected)
+      return true;
+    if(!NET.fsGuestToken)NET.fsGuestToken=netFsToken();
+    var fs={db:db,code:code,role:"guest",token:NET.fsGuestToken,sid:"",
+      seq:0,nextSeq:1,buffer:{},unsubs:[],closed:false,opened:false,
+      claimed:false,joined:false,guestSeen:false,lastPeerAt:0,
+      heartbeat:null,gapTimer:null,adapter:null,bossCoop:null,bossId:""};
+    NET.fs=fs;
+    var ref=db.collection("rooms").doc(code);
+    return ref.get().then(function(snap){
+      var d=snap.exists?snap.data():null,now=Date.now();
+      if(!d||d.state==="closed"||now-(d.hostAt||0)>90000)
+        throw {code:"room-not-found"};
+      if(d.guestToken&&d.guestToken!==fs.token)throw {code:"room-full"};
+      fs.sid=d.sid;fs.bossCoop=d.bossCoop;fs.bossId=d.bossId||"";
+      netFsListenMsgs(fs);
+      var join=db.runTransaction(function(tx){
+        return tx.get(ref).then(function(s2){
+          var d2=s2.exists?s2.data():null;
+          if(!d2||d2.sid!==fs.sid||d2.state==="closed")
+            throw {code:"room-not-found"};
+          if(d2.guestToken&&d2.guestToken!==fs.token)
+            throw {code:"room-full"};
+          tx.update(ref,{guestToken:fs.token,state:"full",
+            guestAt:Date.now()});
+        });
+      });
+      join.then(function(){
+        fs.joined=true;
+        if(fs.closed){ /* 逾時改備援後才進房：把位置清掉 */
+          NET.fsLeave=true;
+          var keep=NET.fs;NET.fs=fs;netFsCleanup();NET.fs=keep;
+        }
+      },function(){});
+      var timeout=new Promise(function(resolve,reject){
+        setTimeout(function(){reject({code:"timeout"})},10000);
+      });
+      return Promise.race([join,timeout]);
+    }).then(function(){
+      if(fs.closed||NET.fs!==fs)return true;
+      /* 合作首領跟著開房者的房間設定走 */
+      if(typeof fs.bossCoop==="boolean"&&fs.bossCoop!==NET.bossCoop){
+        NET.bossCoop=fs.bossCoop;gameMode="online";refreshModeUI();
+      }
+      if(NET.bossCoop&&bossDef(fs.bossId))selectedBossId=fs.bossId;
+      NET.transport="fs";fs.lastPeerAt=Date.now();
+      netFsWire(fs);fs.opened=true;
+      netOnOpen();netFsDeliver(fs);
+      return true;
+    }).catch(function(err){
+      if(NET.fs===fs)netFsCleanup();
+      if(err&&err.code==="room-full"){
+        NET.shortBusy=false;NET.connecting=false;
+        var btn=$("netShortJoinBtn");if(btn)btn.disabled=false;
+        netSetPanelState("這個房間已經有人加入了。請開房者重新開一個房間，再給你新的 6 碼（或邀請連結）。","bad");
+        netUpdateStatusUI();
+        return true; /* 房間在主通道、只是滿了，不用改備援 */
+      }
+      if(err&&err.code==="permission-denied")netFsRulesWarn();
+      return false; /* 找不到房間／還沒開通／逾時：改 PeerJS 備援 */
+    });
+  }).catch(function(){return false});
+}
 function netManualHostStart(){
+  if(!window.RTCPeerConnection){
+    toast("這個瀏覽器不支援備援 QR 連線，請用 6 碼／邀請連結，或換 Safari／Chrome 開");
+    return;
+  }
   NET.role="host";NET.myTeam=0;NET.panelStep="manualHost";
   NET.panelCodeOut="";NET.panelCodeIn="";NET.hostAnswerCode="";NET.guestOfferCode="";
   netConnWatchClear();
@@ -56459,6 +56825,10 @@ function netManualGuestStart(){
   netRenderPanel();renderSetup();
 }
 function netManualGuestJoin(){
+  if(!window.RTCPeerConnection){
+    netSetPanelState("這個瀏覽器不支援備援 QR 連線，請用 6 碼／邀請連結，或換 Safari／Chrome 開。","bad");
+    return;
+  }
   var code=($("netCodeIn")||{}).value||"";
   if(!String(code).trim()){
     netSetPanelState("還沒貼上連線碼。把開房者給你的連線碼完整貼上，再按「產生回應碼」。","bad");
@@ -56586,6 +56956,7 @@ function netOnDrop(){
     netUpdateStatusUI();
     return;
   }
+  if(NET.transport==="fs")netFsCleanup();
   var was=NET.connected||NET.connecting;
   NET.connected=false;NET.connecting=false;
   netConnWatchClear();
@@ -57588,11 +57959,16 @@ function netOnAck(msg){
 /* ---------- 心跳核對 ---------- */
 function netStartPing(){
   netStopPing();
+  /* Firestore 通道每則訊息都是一次寫入，心跳放慢到 10 秒省額度；
+     對方超過 40 秒沒任何訊息就當斷線（Firestore 沒有斷線通知）。 */
+  var iv=NET.transport==="fs"?10000:4000;
   NET.pingTimer=setInterval(function(){
     if(!NET.connected)return;
+    if(NET.transport==="fs"&&NET.fs&&NET.fs.lastPeerAt&&
+       Date.now()-NET.fs.lastPeerAt>40000){netOnDrop();return}
     var hash=(NET.started&&G&&!NET.animating&&!NET.queue.length)?netCurrentHash():null;
     netSend({t:"ping",hash:hash});
-  },4000);
+  },iv);
 }
 function netStopPing(){
   if(NET.pingTimer)clearInterval(NET.pingTimer);
@@ -57637,6 +58013,8 @@ var firebaseConfig={
   appId:"1:599735051771:web:176d3c9c5ed2112479975e",
   measurementId:"G-Y2JHM9FSD5"
 };
+/* 給連線對戰用：6 碼房間走 Firestore rooms 集合（不用登入） */
+window.__qqFirebaseConfig=firebaseConfig;
 var EQUIP_AT_KEY="qiuqiu-sniper-flame-equip-at";
 var btn=document.getElementById("btnCloudAuth");
 var statusEl=document.getElementById("cloudStatus");
@@ -57974,6 +58352,7 @@ try{
   if(!firebase.apps.length)firebase.initializeApp(firebaseConfig);
   auth=firebase.auth();
   db=firebase.firestore();
+  window.__qqDb=db;
   auth.onAuthStateChanged(function(u){
     user=u;ready=false;renderAuth();
     if(u)syncOnLogin();
