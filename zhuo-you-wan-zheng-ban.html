@@ -20911,8 +20911,98 @@ function waTentacle(g,x,y,h,phase,col){
   }
   g.lineCap="butt";
 }
-/* 簡單人物剪影：kind 決定道具，label 由呼叫端另外畫 */
-function waFigure(g,x,y,s,col,kind,alpha,t){
+/* 動畫人物＝遊戲裡的小人（作者裁示更貼近遊戲造型，立繪不動）：
+   不再畫另一套剪影，直接用遊戲本體 drawSprite（靜態本體有
+   快取、逐幀只 drawImage，不增加卡頓）坐在同款圓球上，
+   球色用場景給的 col，比例照選角小圖（球心上移 6.7）。
+   kind→角色對照如下；標籤能分辨的（騎士／法師／年輕奈落／
+   機械天使）依 label 換正確小人。沒有對應角色的通用人物
+   （工匠村民、深淵者、天使／惡魔使者）保留剪影，但同樣
+   坐在圓球上，跟遊戲單位同一個樣子。赫曼守護者剪影不變。 */
+var WA_KIND_CHAR={robe:"huangyi",mech:"jinghai",kraken:"kelaken",
+  dragon:"shuilong",crab:"moxie",bat:"feihong",eye:"chaonong",
+  crystal:"jingti",fossil:"wenyin",shrimp:"qixia",koi:"liyi",
+  slime:"soldier",worm:"mulajibu",giant:"giant",hawk:"cangkong",
+  energy:"nengliang",yilong:"yilong",xupuer:"xupuer",
+  nengxing:"nengxing",juntuan:"juntuan",slimesoldier:"soldier",
+  shenying:"shenying",shadowblob:"heian",doll:"tidai",
+  cannon:"jupao",mechangel:"tianshi",android:"jinghai",
+  energybot:"nenggai",doctor:"doctor",sniper:"juji",
+  nailuo:"nailuo",knight:"jiandun",guard:"tiewei",
+  prince:"wangzi",mage:"xiaomodao",scientist:"kexuejia",
+  hermit:"yinshi",sweeper:"saochu",storm:"baliesi",
+  strong:"dalishi",hunter:"lieying",star:"tianyan",
+  ghost:"wangling",mirror:"mofang",bomb:"quzhu",
+  violin:"xiaotiqin",alien:"xupuer",scales:"pingdeng",
+  hook:"chuxing",cards:"caice",jester:"huanshu",beast:"eshou",
+  totem:"liuguai",seasoldier:"minion",shellguard:"shenhai",
+  soldier:"basic",legion:"soldier",demon:"demon",
+  heretic:"yiduan",marks:"nenggai"};
+var WA_KIND_SCALE={kraken:2.5,yilong:2.15,hawk:2.3,giant:2.2,
+  mechangel:1.75,dragon:2.0,bat:2.0,eye:2.0,juntuan:2.0,
+  knight:1.85};
+function waBallBase(g,col){
+  /* 遊戲同款圓球：球心在原點、半徑 BALL_LOCAL_R，縫線＋反光 */
+  var base=/^#[0-9a-fA-F]{6}$/.test(col||"")?col:"#64748b";
+  var bg=g.createRadialGradient(-BALL_LOCAL_R*0.35,
+    -BALL_LOCAL_R*0.4,1.5,0,0,BALL_LOCAL_R*1.15);
+  bg.addColorStop(0,waMix(base,"#ffffff",0.38));
+  bg.addColorStop(0.55,base);
+  bg.addColorStop(1,waMix(base,"#000000",0.5));
+  g.fillStyle=bg;g.beginPath();
+  g.arc(0,0,BALL_LOCAL_R,0,Math.PI*2);g.fill();
+  g.strokeStyle="rgba(236,226,200,.75)";g.lineWidth=0.9;
+  g.beginPath();g.arc(0,0,BALL_LOCAL_R-0.45,0,Math.PI*2);g.stroke();
+  g.strokeStyle="rgba(255,255,255,.22)";g.lineWidth=0.7;
+  g.beginPath();g.ellipse(0,0,BALL_LOCAL_R*0.62,
+    BALL_LOCAL_R*0.94,0.35,0,Math.PI*2);g.stroke();
+  g.fillStyle="rgba(255,255,255,.75)";g.beginPath();
+  g.arc(-BALL_LOCAL_R*0.42,-BALL_LOCAL_R*0.5,0.85,0,Math.PI*2);
+  g.fill();
+}
+function waGameFigure(g,x,y,s,col,kind,alpha,t,label){
+  var id=WA_KIND_CHAR[kind];
+  if(!id)return false;
+  if(label){
+    if(kind==="knight"&&/騎士/.test(label)&&!/英勇/.test(label))
+      id="knight";
+    else if(kind==="mage"&&/法師/.test(label))id="mage";
+    else if(kind==="sniper"&&/奈落/.test(label))id="nailuo";
+    else if(kind==="mech"&&/機械天使/.test(label))id="tianshi";
+    else if(kind==="mech"&&/機械獸/.test(label))id="moxie";
+    else if(kind==="robe"&&/深淵/.test(label))return false;
+    else if(kind==="demon"&&/使者/.test(label))return false;
+  }
+  var k=(WA_KIND_SCALE[kind]||1.9)*s;
+  var bob=Math.sin((t||0)*2+x*0.05)*2*s;
+  g.save();if(alpha!==undefined)g.globalAlpha=alpha;
+  g.fillStyle="rgba(0,0,0,.4)";g.beginPath();
+  g.ellipse(x,y+4,27*s,6.5*s,0,0,Math.PI*2);g.fill();
+  g.translate(x,y+bob);g.scale(k,k);
+  g.save();g.translate(0,-BALL_LOCAL_R);waBallBase(g,col);
+  g.restore();
+  g.translate(0,-BALL_LOCAL_R-6.7);
+  drawSprite(g,id,{time:(t||0)*1000});
+  g.restore();
+  return true;
+}
+/* 通用人物剪影（工匠／深淵者／使者）：坐在同款圓球上 */
+function waFigure(g,x,y,s,col,kind,alpha,t,label){
+  if(alpha!==undefined&&alpha<=0.01)return;
+  if(waGameFigure(g,x,y,s,col,kind,alpha,t,label))return;
+  if(kind==="worker"||kind==="cultist"||kind==="angel"||
+     kind==="robe"||kind==="demon"){
+    g.save();if(alpha!==undefined)g.globalAlpha=alpha;
+    g.fillStyle="rgba(0,0,0,.4)";g.beginPath();
+    g.ellipse(x,y+4,27*s,6.5*s,0,0,Math.PI*2);g.fill();
+    g.translate(x,y-25*s);g.scale(1.9*s,1.9*s);
+    waBallBase(g,col);g.restore();
+    waFigureSilhouette(g,x,y-36*s,s*0.86,col,kind,alpha,t);
+    return;
+  }
+  waFigureSilhouette(g,x,y,s,col,kind,alpha,t);
+}
+function waFigureSilhouette(g,x,y,s,col,kind,alpha,t){
   if(alpha!==undefined&&alpha<=0.01)return;
   g.save();if(alpha!==undefined)g.globalAlpha=alpha;
   g.translate(x,y);g.scale(s,s);
@@ -24856,7 +24946,7 @@ function waDrawLong(g,t){
         A.cracks,A.ember,A.eye);
       g.restore();
     }else if(A.t==="f"){
-      waFigure(g,ax,ay,A.s,A.col,A.kind,alpha,t+(A.ph||0));
+      waFigure(g,ax,ay,A.s,A.col,A.kind,alpha,t+(A.ph||0),A.label);
     }else if(A.t==="b"){
       waBallUnit(g,ax,ay,(A.r||27)*Math.min(1,e+0.25),A.col,A.emblem,alpha);
     }else if(A.t==="c"){
@@ -24872,7 +24962,7 @@ function waDrawLong(g,t){
         0,0,Math.PI*2);g.stroke()}
     if(A.label){
       var la=waSeg(lt,delay+1.7,delay+3.2)*alpha;
-      var ly=ay+(A.ly||(A.t==="b"?-58:-148));
+      var ly=ay+(A.ly||(A.t==="b"?-58:-(105*(A.s||1.12)+38)));
       waLabel(g,A.label,ax,ly,la,23,A.lcol)}}
   /* 前景特效 */
   if(bg.rain||fx==="rain")waRainFall(g,t,36);
@@ -27959,6 +28049,8 @@ var SNIPER_FLAME_INTRO_HTML=
    按鈕在選角畫面右欄（#btnChangelog，紅色），對戰畫面沒有這個按鈕。 */
 var CHANGELOG=[
  {date:"2026-12-31",groups:[
+  {title:"動畫人物改用遊戲小人造型",items:[
+   ["動畫裡的人更貼近遊戲裡的小人","作者裁示動畫裡的人更貼近遊戲裡的小人造型、立繪不動、不要卡頓。世界觀六章與《登天者》第 1–11 集動畫的演員不再畫另一套剪影，全部改用遊戲本體的小人造型坐在同款圓球上（球色照場景、比例照選角小圖）：狙擊手、奈落、英勇劍盾、王子、鐵衛、巴列斯、軍團頭目與士兵、能量星人、蓄普爾星人、裂空翼龍、蒼空獵手、私語克拉肯、深影、機械天使、驚駭、能量・改、博士、恐怖巨人、深海眷屬、普通兵等，每個角色都是遊戲裡那一隻的樣子；標籤分得出的騎士／法師／年輕奈落也換正確小人。沒有對應角色的工匠村民、深淵者與天使／惡魔使者保留剪影，但同樣坐在圓球上；赫曼守護者剪影、劇情、字幕、配音、音樂、特效與運鏡全不變。小人本體走遊戲既有的快取圖、逐幀只貼圖，防卡頓（24fps 上限、自動降畫質、看門狗）不變，立繪沒有動。"]]},
   {title:"奈落狙擊手加強・子彈射程改為+1.8格",items:[
    ["奈落狙擊手的技能距離改為1.8","作者裁示奈落狙擊手加強、距離變加 1.8：子彈射程由滑動距離 +1.7 格改為 +1.8 格、最遠可射到 7.1 格（原本 7.0 格）。出血 1 層、移動／用技能再疊 1 層、3 層 99 傷害、整回合無動作 -1 層、冷卻 3 回合、大招擊殺友軍傳送全不變；惡獸飛劍射程維持 +1.7 格不動。選角／圖鑑敘述與技能按鈕說明同步，玩家、電腦、訓練場、模仿者複製、勝率平衡表模擬與連線同一套，立繪不動。"]]},
   {title:"深影進化改第 7 輪、融合移動加成上限改 0.5 格",items:[
