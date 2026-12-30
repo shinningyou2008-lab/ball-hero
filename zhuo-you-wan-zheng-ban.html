@@ -880,9 +880,9 @@ label.netfile{display:inline-flex;align-items:center;justify-content:center;flex
 .card.worldCard.longCard{border-color:rgba(167,196,181,.65)}
 .card.worldCard.longCard b{color:#cfe6d8}
 .card.worldCard{justify-content:center;text-align:center}
-/* ===== 世界觀動畫（序章＋五章，每章約40秒，圖鑑內播放） ===== */
+/* ===== 世界觀動畫（新故事《登天者》第 1–13 集，圖鑑內播放） ===== */
 /* 不用 clip-path：畫布每幀重畫時 clip-path 會逼整區重新裁切合成，手機上會卡 */
-/* 電影院式排版：雙層框、置中片名、分段切換、六格章節列、字幕底襯。
+/* 電影院式排版：雙層框、置中片名、集數列、字幕底襯。
    全部靜態樣式（無動畫、無 backdrop-filter、無 clip-path），
    播放時不增加每幀合成負擔，防卡頓優先。 */
 .worldAnim{position:relative;margin:20px auto 12px;max-width:900px;
@@ -900,20 +900,13 @@ body.waPlaying .codex-detail{clip-path:none}
   border:1px solid rgba(167,196,181,.35);border-radius:999px;padding:2px 12px;
   background:rgba(167,196,181,.08)}
 .waTabs{display:flex;gap:6px;flex-wrap:wrap;padding:0 2px 8px}
-.waTabs:not(.waGroup){display:grid;grid-template-columns:repeat(6,1fr);padding-bottom:11px}
+.waTabs{display:grid;padding-bottom:11px}
 .waTabs button{flex:1 1 auto;min-height:36px;padding:5px 8px;font-size:13px;cursor:pointer;
   color:#d8dfec;background:linear-gradient(180deg,rgba(38,54,90,.65),rgba(20,31,56,.65));
   border:1px solid rgba(240,212,122,.3);border-radius:8px;clip-path:none;white-space:nowrap;
   box-shadow:none;transition:none}
 .waTabs button.on{color:#fff3cf;background:linear-gradient(180deg,#8a6d1c,#5c470e);
   border-color:#f0d47a;font-weight:900;box-shadow:inset 0 -3px 0 #f0d47a}
-/* 分組切換做成分段控制：世界觀六章／長篇十二幕，播完都自動接下一集 */
-.waGroup{padding:3px;margin:0 2px 9px;border:1px solid rgba(167,196,181,.35);
-  border-radius:999px;background:rgba(167,196,181,.09)}
-.waGroup button{font-family:"Noto Serif TC",serif;font-size:13.5px;letter-spacing:.1em;
-  color:#a7c4b5;border:0;border-radius:999px;background:transparent;white-space:normal;line-height:1.35}
-.waGroup button.on{color:#0c1a14;background:linear-gradient(180deg,#cfe6d8,#7fae95);
-  box-shadow:0 2px 10px rgba(0,0,0,.45)}
 .waTabs.acts{grid-template-columns:repeat(auto-fit,minmax(72px,1fr))}
 .waTabs.acts button{font-size:12.5px;padding:4px 2px;min-height:34px}
 .waJump{display:block;width:fit-content;margin:6px auto 16px;min-height:40px;padding:8px 22px;
@@ -960,9 +953,8 @@ body.waPlaying .codex-detail{clip-path:none}
 @media(max-width:640px){.worldAnim{padding:13px 10px 10px;outline-offset:3px}
   .worldAnim .waHead b{font-size:16px}
   .worldAnim .waHead span{font-size:11px;letter-spacing:.06em}
-  .waTabs:not(.waGroup){gap:4px}
+  .waTabs{gap:4px}
   .waTabs button{font-size:11.5px;padding:4px 1px;min-height:34px}
-  .waGroup button{font-size:12px;padding:6px 4px}
   .waBar{gap:5px;padding:6px 8px}
   .waBar button{padding:5px 8px;font-size:12.5px}
   .waBar #waToggle{min-width:74px}
@@ -982,10 +974,9 @@ body.waPlaying .codex-detail{clip-path:none}
 .worldAnim.waZoom .waStage{flex:none;margin:0 auto}
 .worldAnim.waZoom .waSub{font-size:clamp(16px,3.4vmin,30px)}
 .worldAnim.waZoom .waHead,.worldAnim.waZoom .waTabs,.worldAnim.waZoom .waBar{flex:none}
-/* 放大時隱藏分組列與長篇十二幕列：兩列按鈕在手機高度裡會折成
-   三四列，把舞台擠小、控制列擠出畫面（看起來像卡住）。長篇播完
-   自動接下一幕，放大時不需要切幕；世界觀六章一列放得下，保留。 */
-.worldAnim.waZoom .waGroup,.worldAnim.waZoom .waTabs.acts{display:none}
+/* 放大時隱藏集數列：按鈕在手機高度裡會折成三四列，把舞台擠小、
+   控制列擠出畫面（看起來像卡住）。播完自動接下一集，放大時不需切集。 */
+.worldAnim.waZoom .waTabs.acts{display:none}
 
 .card.worldCard b{font-family:"Noto Serif TC",serif;font-size:15px;line-height:1.5}
 .skilldesc{color:#d8dfec}
@@ -20032,7 +20023,6 @@ function applyCharTheme(el,baseClass,c){
   el.style.setProperty("--thGlow",themeRgba(th[1],THEME_LEGEND[c.id]?0.75:0.55));
   el.style.setProperty("--thMotif","\""+th[3]+"\"");
 }
-var WORLD_STORY=[["序章・河還清澈的時候", "很久很久以前，這片土地上只有一條河。河水清得能看見水底的石頭，兩岸的森林一路連到天邊，萬物在流域裡棲息，彼此不分你我。那時候沒有橋，因為沒有人需要跨過去打誰；也沒有核心，因為沒有什麼東西需要被守護到要拿命去換。\n\n流域有一個守護者。牠活了數百年，步伐慢得像季節本身，背上的殼刻滿了年歲。鳥在牠背上築巢，小獸在牠腳邊喝水，牠記得每一條支流的名字、每一棵老樹的位置、每一個在河邊出生又老去的生命。對牠來說，守護不是戰鬥，而是記得——記得這片流域原本的樣子。\n\n所以後來發生的事，才會那麼痛。因為牠什麼都記得。"], ["第一章・火與鋼鐵", "侵略者來的那一天，先到的是火。火焰吞沒森林，鋼鐵撕裂河流，牠奮戰到最後，殼上添了一道又一道傷，卻還是沒能守住任何東西。流域在牠眼前變成廢墟，牠背負著殘軀離開，從此開始了數百年的流浪。\n\n流浪的路上，牠把祖靈印一枚一枚收好。那是牠僅剩的、與故鄉有關的東西。只是數百年過去，牠記得的越來越少：先忘了支流的名字，再忘了老樹的位置，最後連那些在河邊出生又老去的面孔，也一張一張模糊下去。唯獨憤怒不曾褪去，反而在心底燒得越來越旺。\n\n流域少了一位守護者，多了一個殘虐的傳說。傳說說，牠所到之處，侵略者無一倖免。沒有人問過，牠到底是在復仇，還是在找一條回家的路——而那條路，牠自己也快要想不起來了。"], ["第二章・河變綠的那天", "再後來，戰爭把整個世界都拖下了水。核污水灌進河流，清澈的河變成泛著綠光的毒流，碰到的人非死即變。世界被這條河硬生生切成兩半，兩岸的人、獸、機械與怪物，再也回不到同一邊。\n\n也是在那時，天上落下了核心。一邊是跳動的惡魔心臟，一邊是盛著聖光的天界聖杯，誰也說不清它們是武器、是詛咒，還是某個更高存在隨手丟下的棋子。核心洩漏出的能量改變了所有生靈：為了在這片戰場活下去，每個生命都被包進一顆球殼裡，滑行、碰撞、一次接觸就可能分出生死——大多數人，只剩一滴血的命。\n\n第一個站在這片戰場上的，是一個狙擊手。那時還沒有橋、沒有核心、沒有規則，只有他和一支槍。後來者一個一個被這條河吸引而來：特殊兵種先到，英雄們被封印在更深處，要等到第七輪的鐘聲響起才能登場——因為他們太強了，強到規則必須先給其他人留一條活路。"], ["第三章・橋、核心與第七輪的鐘", "於是戰場的約定成形了：每邊三顆核心，橋是唯一能跨河的路，滑過去、碰到核心，一擊就能讓它破碎。誰的核心先全滅，誰就輸掉這片流域的歸屬。聽起來像遊戲，但每一顆核心碎掉的時候，河水都會抖一下，像有什麼古老的東西在水底翻身。\n\n在這片戰場待得越久，身體就被河的能量改寫得越深——這就是進化。有人進化後能召喚亡者，有人能回溯時間，有人的影子能吞掉技能。日夜也跟著亂了套：日出、正午、黃昏、深夜輪替著來，夜裡總是下雨，雨裡總有眼睛睜開。\n\n而牠——那位流浪了數百年的守護者——也走進了這片戰場。沒有人認出牠，牠也不再認得任何人。牠只是覺得，這條河的味道，和記憶裡某個燒焦的下午，一模一樣。"], ["第四章・河兩岸的眾生", "這條河聚集了全世界最奇怪的住客。深海的私語克拉肯把觸手伸進領地，水面會先安靜下來；與他纏鬥千年的海族鬥士英勇劍盾提著劍盾再戰一次，誰也不肯先睡。深海眷屬帶著不會碎的貝殼上岸，水龍頂著一顆關不緊的水龍頭，走到哪裡就漏出一片危險流域——大家都想湊近看他的頭，除了那一個說不好笑的人。\n\n天上也不安寧：機械天使從未來穿越而來，伸手就能把回合倒轉；黃衣之主披著襤褸黃衣站在湖邊，但那只是無數分身中的一個，真正的祂沉眠在群星與湖底之間。巴列斯向眾神挑戰失敗，變成禁忌的存在，他登場的那一刻，所有技能與召喚物都被抹去，活著的人一個個變成惡魔。至於小魔導，他根本不是來打仗的——這片戰場的生死在他眼裡，不過是一盤還算有趣的棋。\n\n人類那邊，王子衝鋒的時候，鐵衛永遠先到；精銳騎士團只剩兩個人，騎士說兩個人也是團。共享者把自己的命運綁在敵人身上，因為弟弟死後，那是他僅剩的家人。科學家還在研究怎麼淨化這條河，隱士在河變綠那天下了山，掃除默默回收著戰場的殘骸。每個人都有來到這裡的理由，每個理由，說到底都跟這條河有關。"], ["第五章・牠記得的最後一件事", "所以每一場戰鬥，其實都是同一場戰鬥。橋上滑過的身影、核心破碎的聲音、夜雨裡睜開的眼睛——對牠來說，全都是數百年前那場火的回音。牠看著兩岸的人為了核心互相廝殺，就像看著當年的侵略者換了一批又一批，永遠學不會停手。\n\n牠的憤怒因此從不熄滅。只要侵略者敢踏進牠的領地，牠便要他們血債血償。祖靈印在牠懷裡一枚一枚亮起來，像故鄉在很遠的地方，一下一下敲著門。牠想不起門後是什麼了，只知道不能讓任何人再把那扇門燒掉。\n\n也許有一天，核心會全部碎掉，河水會重新變清，森林會從灰燼裡長回來。那一天，牠會慢慢地、一步一步地走回流域中央，趴下來，像數百年前一樣，讓鳥在牠背上築巢。在那之前，牠還在走。步伐很慢，殼很重，記得的越來越少——但只要還走得動，流域就還沒有真正失去它的守護者。"]];
 /* ===== 新故事《登天者》：十八集，第 1 集 6 分鐘、之後每集 4 分鐘 =====
    巴別塔神話：主角狙擊手（王國守衛隊長，與王子同國），
    維克爾與巴列斯建塔登天惹怒眾神。舊長篇《河的兩岸》已刪除。
@@ -20223,78 +20213,68 @@ var NEW_STORY=[
 "面對這始作俑者，黃衣之主只是看了一眼天空。那一眼沒有怒火，只有注視。\n\n"+
 "無數深淵觸手沖天而起，吞沒了光，吞沒了鐘聲，吞沒了天神的殿堂。天，逐漸變黑，星星一顆一顆熄滅。然後，降下了血雨。\n\n"+
 "血雨落在灰燼上，落在那頂尖帽上。深淵派跟著祂轉身離去，門在他們身後緩緩合上，像從來沒有打開過。黃衣之主消失得無影無蹤，彷彿不曾到來過一樣。\n\n"+
-"天上，神忙著清理纏滿殿堂的觸手，再也無暇看向人間。而在沒人看見的地方，有人抬起頭，望著空無一物的天，開始重新丈量塔基——塔，可以重新建了。\n\n"+
+"天上，神忙著清理纏滿殿堂的觸手，再也無暇看向人間。\n\n"+
 "這就是，舊日支配者的力量。\n\n"+
 "— 第 13 集・完 —"]
 ];
 function worldStoryHTML(){
   return "<h3>球球英雄世界觀大故事</h3>"+
-    "<div class='worldSub'>一 條 河 ・ 兩 岸 ・ 數 百 年</div>"+
-    "<div class='worldQuote'>牠記得這條河原本的樣子。<br>所以牠回來了。</div>"+
+    "<div class='worldSub'>新 故 事 ・ 登 天 者（第 1–13 集）</div>"+
+    "<div class='worldQuote'>磚的顏色，是紅的。<br>"+
+    "那塔，不對勁。</div>"+
     "<div class='worldAnim' id='worldAnim'>"+
-      "<div class='waHead'><b id='waHeadTitle'>第一章・火與鋼鐵</b>"+
-      "<span id='waHeadNote'>動畫短片・每章約 40 秒・播完自動接下一章</span></div>"+
-      "<div class='waTabs waGroup' id='waGroup'>"+
-      "<button type='button' data-wa-group='0'>世界觀・六章</button>"+
-      "<button type='button' data-wa-group='1'>新故事・登天者（第 1–13 集）</button>"+
-      "</div>"+
-      "<div class='waTabs' id='waTabs'></div>"+
+      "<div class='waHead'><b id='waHeadTitle'>第 1 集・登天者</b>"+
+      "<span id='waHeadNote'>新故事《登天者》・本集約 6 分鐘・十八集連載中</span></div>"+
+      "<div class='waTabs acts' id='waTabs'></div>"+
       "<div class='waStage'><canvas id='waCanvas' width='640' height='360'></canvas>"+
       "<div class='waSub' id='waSub'></div>"+
       "<button class='waPlay' id='waPlayBig' type='button' aria-label='播放動畫'>"+
-      "<span class='waTri'>▶</span><b id='waPlayTitle'>第一章・火與鋼鐵</b>"+
-      "<span id='waPlayHint'>點一下播放・約 40 秒・播完自動接下一集</span></button></div>"+
+      "<span class='waTri'>▶</span><b id='waPlayTitle'>第 1 集・登天者</b>"+
+      "<span id='waPlayHint'>點一下播放・約 6 分鐘・播完自動接下一集</span></button></div>"+
       "<div class='waBar'>"+
       "<button id='waToggle' type='button'>▶ 播放</button>"+
       "<button id='waRestart' type='button' aria-label='重新播放'>↺</button>"+
       "<button id='waNext' type='button' aria-label='下一集' title='下一集'>⏭</button>"+
-      "<input id='waSeek' type='range' min='0' max='40' step='0.1' value='0' aria-label='動畫進度'>"+
-      "<span class='waTime' id='waTime'>0:00 / 0:40</span>"+
+      "<input id='waSeek' type='range' min='0' max='360' step='0.1' value='0' aria-label='動畫進度'>"+
+      "<span class='waTime' id='waTime'>0:00 / 6:00</span>"+
       "<button id='waSound' type='button' aria-label='聲音開關'>🔊</button>"+
       "<button id='waVoice' type='button' aria-label='配音開關' "+
       "title='配音開關'>🎙</button>"+
       "<button id='waFull' type='button' aria-label='放大螢幕（全螢幕）' title='放大螢幕'>⛶</button>"+
       "</div></div>"+
-    WORLD_STORY.map(function(ch,i){
-      return "<div class='worldCh' id='worldCh"+i+"'><h4>"+esc(ch[0])+"</h4>"+
-        "<button class='waJump' type='button' data-wa-jump='"+i+"'>▶ 看這章動畫（約 40 秒）</button>"+
-        "<div class='story'>"+ch[1].split("\n\n").map(function(par){
-          return "<p>"+esc(par)+"</p>"}).join("")+"</div></div>";
-    }).join("")+
     "<div class='longHead' id='longStoryTop'><h3>新故事・登天者</h3>"+
     "<div class='worldSub'>十 八 集 ・ 第 1 集 6 分 鐘 ・ 第 7–13 集 3 分 鐘 快 切 決 戰</div>"+
-    "<div class='worldQuote'>磚的顏色，是紅的。<br>"+
-    "那塔，不對勁。</div>"+
-    "<button class='waJump' type='button' data-wa-jump='6'>"+
+    "<button class='waJump' type='button' data-wa-jump='0'>"+
     "▶ 看第 1 集動畫《登天者》（約 6 分鐘・配音・守城戰）</button>"+
-    "<button class='waJump' type='button' data-wa-jump='7'>"+
+    "<button class='waJump' type='button' data-wa-jump='1'>"+
     "▶ 看第 2 集動畫《血磚真相》（約 4 分鐘・配音・夜襲磚窯）</button>"+
-    "<button class='waJump' type='button' data-wa-jump='8'>"+
+    "<button class='waJump' type='button' data-wa-jump='2'>"+
     "▶ 看第 3 集動畫《王國被圍》（約 4 分鐘・配音・圍城大戰）</button>"+
-    "<button class='waJump' type='button' data-wa-jump='9'>"+
+    "<button class='waJump' type='button' data-wa-jump='3'>"+
     "▶ 看第 4 集動畫《眾神神判》（約 4 分鐘・配音・使者降臨・大陸崩裂）</button>"+
-    "<button class='waJump' type='button' data-wa-jump='10'>"+
+    "<button class='waJump' type='button' data-wa-jump='4'>"+
     "▶ 看第 5 集動畫《裂土爭奪》（約 4 分鐘・配音・各陣營搶資源・機械侵略・深淵祭品）</button>"+
-    "<button class='waJump' type='button' data-wa-jump='11'>"+
+    "<button class='waJump' type='button' data-wa-jump='5'>"+
     "▶ 看第 6 集動畫《深海來襲》（約 4 分鐘・配音・深海族大戰・砍斷觸手）</button>"+
-    "<button class='waJump' type='button' data-wa-jump='12'>"+
+    "<button class='waJump' type='button' data-wa-jump='6'>"+
     "▶ 看第 7 集動畫《決戰克拉肯》（約 3 分鐘・配音・快切・最激烈打鬥・砍觸手）</button>"+
-    "<button class='waJump' type='button' data-wa-jump='13'>"+
+    "<button class='waJump' type='button' data-wa-jump='7'>"+
     "▶ 看第 8 集動畫《赫曼決戰機械》（約 3 分鐘・配音・快切・族人全滅・怪獸怒吼・復仇潰逃）</button>"+
-    "<button class='waJump' type='button' data-wa-jump='14'>"+
+    "<button class='waJump' type='button' data-wa-jump='8'>"+
     "▶ 看第 9 集動畫《奈落身世》（約 3 分鐘・配音・快切・先對打再穿插身世・宿敵對射）</button>"+
-    "<button class='waJump' type='button' data-wa-jump='15'>"+
+    "<button class='waJump' type='button' data-wa-jump='9'>"+
     "▶ 看第 10 集動畫《宿敵死鬥》（約 3 分鐘・配音・快切・深影入侵・一槍爆頭・深影化灰）</button>"+
-    "<button class='waJump' type='button' data-wa-jump='16'>"+
+    "<button class='waJump' type='button' data-wa-jump='10'>"+
     "▶ 看第 11 集動畫《星外來客》（約 3 分鐘・配音・快切・軍團掠奪・磁鐵彈飛・翼龍蒼空空戰）</button>"+
-    "<button class='waJump' type='button' data-wa-jump='17'>"+
+    "<button class='waJump' type='button' data-wa-jump='11'>"+
     "▶ 看第 12 集動畫《夜咒祭品》（約 3 分鐘・配音・快切・深淵屠村・魔女獻祭・黃衣之主降臨）</button>"+
-    "<button class='waJump' type='button' data-wa-jump='18'>"+
-    "▶ 看第 13 集動畫《血雨吞天》（約 3 分鐘・配音・快切・天使惡魔再次出征・觸手撕裂・血雨）</button></div>"+
+    "<button class='waJump' type='button' data-wa-jump='12'>"+
+    "▶ 看第 13 集動畫《血雨吞天》（約 3 分鐘・配音・快切・天使惡魔再次出征・觸手撕裂・血雨）</button>"+
+    "</div>"+
     NEW_STORY.map(function(ch,i){
       return "<div class='worldCh longCh' id='longCh"+i+"'><h4>"+
         esc(ch[0])+"</h4>"+
-        "<button class='waJump' type='button' data-wa-jump='"+(6+i)+"'>"+
+        "<button class='waJump' type='button' data-wa-jump='"+i+"'>"+
         "▶ 看第 "+(i+1)+" 集動畫（約 "+(i===0?6:(i>=6?3:4))+" 分鐘・配音）</button>"+
         "<div class='story'>"+ch[1].split("\n\n").map(function(par){
           return "<p>"+esc(par)+"</p>"}).join("")+"</div></div>";
@@ -20302,95 +20282,16 @@ function worldStoryHTML(){
     "<div class='worldEnd'>— 未 完 ・ 待 續 —</div>";
 }
 
-/* ================= 世界觀第一章動畫（約40秒） =================
-   圖鑑「世界觀大故事」內播放的手繪短片：火、鋼鐵、守護者背影、
-   流浪與記憶消散。主角只用剪影暗示、不明說；立繪不動。
-   字幕取自第一章原文。點播放才開始（聲音也由該次點擊啟動）。 */
-var WA_DUR=40;
-/* 六章動畫資料：字幕取自各章原文；每章約 40 秒、同一播放器切換，
-   同一時間只跑一章，效能與第一章相同（30fps、解析度跟顯示大小）。 */
-var WA_BEATS=[3.5,8,13,18,22,27,31,35];
-var WA_CHAPTERS=[
- {short:"序章",title:"序章・河還清澈的時候",end:"— 序章・完 —",draw:waDrawCh0,
-  fire:[0.04,0.10,0.06], /* [底噪, 峰值, 結尾] 火聲包絡 */
-  sky:[[0,"#173a3a","#8fc7ae"],[8,"#1d4a4a","#c9d9a8"],[16,"#2a5a52","#e8d9a0"],
-       [24,"#3a4a3a","#d9a86a"],[32,"#2c3448","#8a7a68"],[40,"#141a2a","#3d4458"]],
-  subs:[[3.5,8,"很久很久以前，這片土地上只有一條河。"],
-    [8,13,"河水清得能看見水底的石頭，森林一路連到天邊。"],
-    [13,18,"流域有一個守護者，步伐慢得像季節本身。"],
-    [18,22,"鳥在牠背上築巢，小獸在牠腳邊喝水。"],
-    [22,27,"牠記得每一條支流的名字、每一棵老樹的位置。"],
-    [27,31,"對牠來說，守護不是戰鬥，而是記得。"],
-    [31,35,"記得這片流域原本的樣子。"],
-    [35,40,"所以後來發生的事，才會那麼痛。"]]},
- {short:"第一章",title:"第一章・火與鋼鐵",end:"— 第一章・完 —",draw:null,
-  fire:[0.12,0.97,0.12],
-  sky:[[0,"#1d3a3a","#7fae9b"],[6,"#3a2418","#c96a2e"],[13,"#2a0f0c","#8a2f16"],
-       [20,"#1c1a1c","#5a4a42"],[27,"#232b3d","#7a6a55"],[34,"#101623","#3d3a4a"],
-       [40,"#05070c","#141824"]],
-  subs:[[3.5,8,"侵略者來的那一天，先到的是火。"],
-    [8,13,"火焰吞沒森林，鋼鐵撕裂河流。"],
-    [13,18,"牠奮戰到最後，殼上添了一道又一道傷——"],
-    [18,22,"卻還是沒能守住任何東西。"],
-    [22,27,"流域在牠眼前變成廢墟，牠背負著殘軀離開。"],
-    [27,31,"從此開始了數百年的流浪。"],
-    [31,35,"牠記得的越來越少……唯獨憤怒，不曾褪去。"],
-    [35,40,"流域少了一位守護者，多了一個殘虐的傳說。"]]},
- {short:"第二章",title:"第二章・河變綠的那天",end:"— 第二章・完 —",draw:waDrawCh2,
-  fire:[0.30,0.85,0.25],
-  sky:[[0,"#2a2c30","#6a6a62"],[8,"#33261c","#a86a3a"],[16,"#1c2a1c","#4a7a3a"],
-       [24,"#14231c","#3d6a4a"],[32,"#101a24","#2c4a3d"],[40,"#050a0c","#16302a"]],
-  subs:[[3.5,8,"再後來，戰爭把整個世界都拖下了水。"],
-    [8,13,"核污水灌進河流，清澈的河變成泛著綠光的毒流。"],
-    [13,18,"世界被這條河硬生生切成兩半。"],
-    [18,22,"也是在那時，天上落下了核心。"],
-    [22,27,"一邊是跳動的惡魔心臟，一邊是盛著聖光的天界聖杯。"],
-    [27,31,"每個生命都被包進一顆球殼裡，滑行、碰撞。"],
-    [31,35,"第一個站在這片戰場上的，是一個狙擊手。"],
-    [35,40,"英雄們被封印在更深處，要等第七輪的鐘聲響起。"]]},
- {short:"第三章",title:"第三章・橋、核心與第七輪的鐘",end:"— 第三章・完 —",draw:waDrawCh3,
-  fire:[0.16,0.45,0.20],
-  sky:[[0,"#3a3a4a","#c98a5a"],[8,"#2c4a6a","#a8c8d8"],[16,"#4a3a3a","#d88a4a"],
-       [24,"#1c2438","#5a5a7a"],[32,"#0c1220","#2c3448"],[40,"#05070c","#141824"]],
-  subs:[[3.5,8,"於是戰場的約定成形了：每邊三顆核心。"],
-    [8,13,"橋是唯一能跨河的路，滑過去、碰到核心——"],
-    [13,18,"一擊就能讓它破碎，河水都會抖一下。"],
-    [18,22,"在這片戰場待得越久，身體就被改寫得越深。"],
-    [22,27,"這就是進化。日夜也跟著亂了套。"],
-    [27,31,"夜裡總是下雨，雨裡總有眼睛睜開。"],
-    [31,35,"而牠，也走進了這片戰場。"],
-    [35,40,"這條河的味道，和記憶裡某個燒焦的下午，一模一樣。"]]},
- {short:"第四章",title:"第四章・河兩岸的眾生",end:"— 第四章・完 —",draw:waDrawCh4,
-  fire:[0.10,0.35,0.14],
-  sky:[[0,"#1c3440","#7ab0a0"],[10,"#243448","#8aa8b8"],[20,"#2c2c44","#9a8ab0"],
-       [30,"#1c2438","#6a7a98"],[40,"#0a101c","#2c3a4a"]],
-  subs:[[3.5,8,"這條河聚集了全世界最奇怪的住客。"],
-    [8,13,"深海的私語把觸手伸進領地，水面會先安靜下來。"],
-    [13,18,"天上也不安寧，機械天使從未來穿越而來。"],
-    [18,22,"黃衣之主站在湖邊，但那只是無數分身中的一個。"],
-    [22,27,"王子衝鋒的時候，鐵衛永遠先到。"],
-    [27,31,"精銳騎士團只剩兩個人，騎士說兩個人也是團。"],
-    [31,35,"每個人都有來到這裡的理由。"],
-    [35,40,"每個理由，說到底都跟這條河有關。"]]},
- {short:"第五章",title:"第五章・牠記得的最後一件事",end:"— 第五章・完 —",draw:waDrawCh5,
-  fire:[0.35,0.70,0.05],
-  sky:[[0,"#141824","#4a4258"],[10,"#241c20","#8a5a3d"],[20,"#2c2430","#7a6a55"],
-       [28,"#2a3d3a","#a8c8a0"],[35,"#3d5a52","#e0d9a8"],[40,"#2c4a4a","#c9d9ae"]],
-  subs:[[3.5,8,"所以每一場戰鬥，其實都是同一場戰鬥。"],
-    [8,13,"橋上滑過的身影、核心破碎的聲音——"],
-    [13,18,"全都是數百年前那場火的回音。"],
-    [18,22,"牠的憤怒因此從不熄滅。"],
-    [22,27,"祖靈印一枚一枚亮起來，像故鄉在敲著門。"],
-    [27,31,"也許有一天，河水會重新變清。"],
-    [31,35,"森林會從灰燼裡長回來，鳥在牠背上築巢。"],
-    [35,40,"在那之前，牠還在走。步伐很慢，殼很重。"]]}
-];
-var waChapterSel=1; /* 預設第一章（跟之前一樣） */
-/* 章節編號：0–5 世界觀六章（每章 40 秒），6 起為新故事《登天者》
-   （第 1 集 36 場戲×10 秒＝6 分鐘，之後每集 24 場＝4 分鐘）。
-   WA_LONG 在下方定義；同一播放器、同一時間只跑一支，效能與六章相同。 */
-var WA_TOTAL=19; /* 六章＋新故事第 1–13 集，之後每加一集 +1 */
-function waChAt(i){return i<6?WA_CHAPTERS[i]:WA_LONG[i-6]}
+/* ================= 世界觀動畫播放器 =================
+   只播新故事《登天者》第 1–13 集（資料在 WA_LONG）；舊的六章
+   （序章＋第一至五章）已移除。點播放才開始，聲音由該次點擊啟動。 */
+var WA_DUR=40; /* 備用長度（WA_LONG 每集自帶 dur） */
+var waChapterSel=0; /* 預設第 1 集 */
+/* 章節編號：0 起為新故事《登天者》第 1 集（第 1 集 36 場戲×10 秒
+   ＝6 分鐘，之後每集 24 場＝4 分鐘，第 7 集起 36 鏡×5 秒＝3 分鐘）。
+   WA_LONG 在下方定義；同一播放器、同一時間只跑一支。 */
+var WA_TOTAL=13; /* 新故事第 1–13 集，之後每加一集 +1 */
+function waChAt(i){return WA_LONG[i]}
 function waChapter(){return waChAt(WA?WA.chapter:waChapterSel)}
 function waDur(){return waChapter().dur||WA_DUR}
 function waDurText(){var d=waDur();
@@ -20463,10 +20364,10 @@ function waResizeCanvas(){
   }
   WA.scale=WA.cv.width/960;
 }
-/* 天空關鍵色：每章一份（WA_CHAPTERS.sky） */
+/* 天空關鍵色：每集一份（WA_LONG.sky） */
 function waSky(t,pal){
   pal=pal||waChapter().sky;
-  /* 關鍵色時間以該集秒數寫（六章 0–40 秒、第 1 集 0–360 秒）；
+  /* 關鍵色時間以該集秒數寫（第 1 集 0–360 秒）；
      依總長正規化到關鍵色刻度，全程光色隨劇情走 */
   t=t/waDur()*pal[pal.length-1][0];
   for(var i=0;i<pal.length-1;i++){var a=pal[i],b=pal[i+1];
@@ -20549,229 +20450,7 @@ function waFlame(g,x,y,h,t,i){
     g.moveTo(x-w/2,y);g.quadraticCurveTo(x-w*0.2,y-hh*0.55,x+sway,y-hh);
     g.quadraticCurveTo(x+w*0.25,y-hh*0.5,x+w/2,y);g.closePath();g.fill()}
 }
-function waDrawCh1(t){
-  if(!WA||!WA.g)return;
-  var g=WA.g,W=960,H=540;
-  /* 鏡頭：緩慢推近／橫移 */
-  var zoom=1+0.1*waEase(waSeg(t,0,13))-0.06*waEase(waSeg(t,22,31))
-    +0.16*waEase(waSeg(t,31,36))-0.1*waEase(waSeg(t,36,40));
-  var panX=-26*waEase(waSeg(t,0,13))+40*waEase(waSeg(t,22,31));
-  var S=WA.scale||1;
-  g.setTransform(S,0,0,S,0,0);g.clearRect(0,0,W,H);
-  g.translate(W/2,H/2);g.scale(zoom,zoom);g.translate(-W/2+panX,-H/2+6);
-  /* 天空（漸層快取：顏色每 0.2 秒才變一格，不必每幀重建） */
-  var skyKey=WA.chapter*1000+Math.round(t*5);
-  if(WA.skyKey!==skyKey){WA.skyKey=skyKey;
-    var sky=waSky(t),gr=g.createLinearGradient(0,-40,0,H);
-    gr.addColorStop(0,sky[0]);gr.addColorStop(0.72,sky[1]);gr.addColorStop(1,sky[0]);
-    WA.skyGrad=gr;}
-  g.fillStyle=WA.skyGrad;g.fillRect(-160,-80,W+320,H+160);
-  /* 遠山 */
-  g.fillStyle="rgba(10,16,20,.55)";g.beginPath();g.moveTo(-160,330);
-  var peaks=[[0,250],[150,300],[300,225],[470,295],[620,240],[790,300],[960,255],[1120,320]];
-  for(var i=0;i<peaks.length;i++)g.lineTo(peaks[i][0],peaks[i][1]);
-  g.lineTo(1120,360);g.lineTo(-160,360);g.closePath();g.fill();
-  /* 火光地平線 */
-  var fireGlow=waSeg(t,3,10)*(1-waSeg(t,20,27));
-  if(fireGlow>0){var fgKey=Math.round(fireGlow*20);
-    if(WA.fgKey!==fgKey){WA.fgKey=fgKey;var fgA=fgKey/20;
-      var fg=g.createRadialGradient(240,345,10,240,345,560);
-      fg.addColorStop(0,"rgba(255,140,40,"+(0.75*fgA)+")");
-      fg.addColorStop(0.5,"rgba(220,70,15,"+(0.35*fgA)+")");
-      fg.addColorStop(1,"rgba(200,50,10,0)");WA.fgGrad=fg;}
-    g.fillStyle=WA.fgGrad;g.fillRect(-160,0,W+320,H)}
-  /* 地面 */
-  var groundCol=t<20?"#16211a":(t<27?"#1a1512":"#14161c");
-  g.fillStyle=groundCol;g.beginPath();g.moveTo(-160,352);
-  g.quadraticCurveTo(300,330,560,352);g.quadraticCurveTo(820,372,1120,350);
-  g.lineTo(1120,H+80);g.lineTo(-160,H+80);g.closePath();g.fill();
-  /* 河：由清澈到被撕裂、變暗 */
-  var riverDark=waSeg(t,9,18);
-  g.save();g.beginPath();
-  g.moveTo(120,H+80);g.bezierCurveTo(330,470,430,430,470,378);
-  g.bezierCurveTo(500,340,520,330,600,332);g.lineTo(1120,332);
-  g.lineTo(1120,372);g.bezierCurveTo(760,368,600,366,545,392);
-  g.bezierCurveTo(480,424,430,486,340,H+80);g.closePath();g.clip();
-  var rgKey=Math.round(riverDark*20);
-  if(WA.rgKey!==rgKey){WA.rgKey=rgKey;var rgA=rgKey/20;
-    var rg=g.createLinearGradient(0,330,0,H);
-    rg.addColorStop(0,waMix("#9fd4c8","#3d2c22",rgA));
-    rg.addColorStop(1,waMix("#2e6b66","#17110d",rgA));
-    WA.rgGrad=rg;}
-  g.fillStyle=WA.rgGrad;g.fillRect(-160,320,W+320,H);
-  g.strokeStyle="rgba(255,255,240,"+(0.35-0.25*riverDark)+")";g.lineWidth=2;
-  for(var r=0;r<9;r++){var ry=352+r*22,off=Math.sin(t*1.4+r*1.3)*16;
-    g.beginPath();g.moveTo(180+off+r*8,ry);
-    g.quadraticCurveTo(480+off,ry-8,860-off,ry+4);g.stroke()}
-  /* 火倒影 */
-  if(fireGlow>0){g.fillStyle="rgba(255,120,35,"+(0.4*fireGlow)+")";
-    for(var q=0;q<WA_REFL.length;q++){var RF=WA_REFL[q];
-      g.fillRect(RF.x+Math.sin(t*6+RF.ph)*7,RF.y,RF.w,3)}}
-  g.restore();
-  /* 森林：火線由左往右吞沒 */
-  var burnFront=waLerp(-120,1080,waEase(waSeg(t,5,17)));
-  var seasonWash=waSeg(t,27,31); /* 流浪歲月色洗 */
-  var washCol=t>=27?waMix("#12291e","#2a2f3d",seasonWash*0.7):null;
-  var pineItems=[],flameItems=[];
-  for(var ti=0;ti<WA_TREES.length;ti++){
-    var TR=WA_TREES[ti];
-    if(TR.skip)continue; /* 河道留空 */
-    var burnt=waClamp((burnFront-TR.x)/90,0,1);
-    var col=burnt>0.6?"#0a0908":(burnt>0.15?"#2c1a10":"#12291e");
-    if(t>=27&&burnt<=0.15)col=washCol;
-    if(t>=27&&burnt>0.6)col="#101014";
-    var swayT=Math.sin(t*0.9+TR.ph)*1.6*(1-burnt);
-    pineItems.push({x:TR.x+swayT,y:TR.y,h:TR.h*(1-0.35*burnt),col:col});
-    if(burnt>0.12&&burnt<0.97&&t<22)
-      flameItems.push({x:TR.x,y:TR.y-TR.h*0.32,
-        h:TR.h*0.62*waSeg(burnt,0.12,0.55),ph:TR.ph});
-  }
-  waPines(g,pineItems);
-  for(var fi=0;fi<flameItems.length;fi++)
-    waFlame(g,flameItems[fi].x,flameItems[fi].y,flameItems[fi].h,t,flameItems[fi].ph);
-  /* 鋼鐵侵略者剪影（8–18秒自左壓境） */
-  var inv=waEase(waSeg(t,8,13))*(1-waSeg(t,17.5,20));
-  if(inv>0.01){g.save();g.globalAlpha=inv;
-    for(var ii=0;ii<7;ii++){
-      var ix=waLerp(-140,120+ii*62,waEase(waSeg(t,8+ii*0.35,12.5+ii*0.35)));
-      var iy=392+ (ii%3)*26, ih=86+(ii%2)*30;
-      var march=Math.sin(t*5+ii*1.4)*4;
-      g.fillStyle="#0d0f14";
-      /* 機甲身軀 */
-      g.beginPath();g.moveTo(ix-20,iy);g.lineTo(ix-14,iy-ih*0.55);
-      g.lineTo(ix+16,iy-ih*0.62);g.lineTo(ix+24,iy);g.lineTo(ix+8,iy);
-      g.lineTo(ix+2,iy-ih*0.3);g.lineTo(ix-6,iy);g.closePath();g.fill();
-      g.fillRect(ix-9,iy-ih*0.82,20,ih*0.24); /* 頭 */
-      /* 長矛／鋼刃 */
-      g.strokeStyle="#0d0f14";g.lineWidth=5;g.beginPath();
-      g.moveTo(ix+8,iy-ih*0.5);g.lineTo(ix+66,iy-ih*0.95+march);g.stroke();
-      g.fillStyle="rgba(210,225,240,.85)";g.beginPath();
-      g.moveTo(ix+66,iy-ih*0.95+march);g.lineTo(ix+84,iy-ih*1.02+march);
-      g.lineTo(ix+68,iy-ih*0.82+march);g.closePath();g.fill();
-      /* 紅眼 */
-      g.fillStyle="rgba(255,60,40,.9)";g.fillRect(ix+2,iy-ih*0.74,7,3);
-    }
-    /* 落下的鋼鐵碎片 */
-    g.strokeStyle="rgba(200,215,230,.55)";g.lineWidth=2.4;
-    for(var si=0;si<10;si++){var sp=((t*0.55+waRnd(si+7))%1);
-      var sx=140+waRnd(si+21)*560, sy=waLerp(40,380,sp);
-      g.beginPath();g.moveTo(sx,sy);g.lineTo(sx+16,sy+30);g.stroke()}
-    g.restore()}
-  /* 廢墟（20秒後） */
-  var ruin=waSeg(t,19,23);
-  if(ruin>0){g.save();g.globalAlpha=ruin;g.fillStyle="#0c0b0b";
-    var ruins=[[90,392,26,74],[150,398,18,48],[700,390,30,66],[772,398,20,42],[838,394,24,56]];
-    for(var ui=0;ui<ruins.length;ui++){var R=ruins[ui];
-      g.beginPath();g.moveTo(R[0],R[1]);g.lineTo(R[0]+3,R[1]-R[3]);
-      g.lineTo(R[0]+R[2]*0.55,R[1]-R[3]*0.78);g.lineTo(R[0]+R[2],R[1]-R[3]*0.94);
-      g.lineTo(R[0]+R[2],R[1]);g.closePath();g.fill()}
-    g.restore()}
-  /* ===== 守護者走位 ===== */
-  var gx,gy,gs,flip=false,cracks=0,ember=0,eye=0,walkPh=t*2.1;
-  if(t<8){ /* 河邊緩步，尚未察覺 */
-    gx=waLerp(700,620,waEase(waSeg(t,0,8)));gy=414;gs=1.06;flip=true;
-    eye=waSeg(t,6.5,8)*0.5;
-  }else if(t<13){ /* 轉身迎火 */
-    gx=waLerp(620,520,waEase(waSeg(t,8,11)));gy=418;gs=1.18;flip=true;
-    eye=0.5+waSeg(t,8,13)*0.5;cracks=waSeg(t,11,13)*0.34;
-    walkPh=t*3.4;
-  }else if(t<18){ /* 奮戰：衝撞、火花、裂痕加深 */
-    var lunge=Math.sin(waSeg(t,13,18)*Math.PI*3)*46;
-    gx=500-lunge;gy=422-Math.abs(Math.sin(waSeg(t,13,18)*Math.PI*3))*10;
-    gs=1.22;flip=true;eye=1;cracks=0.34+waSeg(t,13,18)*0.66;ember=waSeg(t,15,18)*0.7;
-    walkPh=t*5;
-    /* 撞擊火花 */
-    g.strokeStyle="rgba(255,190,90,.9)";g.lineWidth=2.6;
-    for(var fi=0;fi<14;fi++){var fa=waRnd(fi+Math.floor(t*2))*Math.PI*2;
-      var fd=30+waRnd(fi+50)*70;
-      var fx=gx-120+Math.cos(fa)*fd*0.5, fy=gy-80+Math.sin(fa)*fd*0.5;
-      g.beginPath();g.moveTo(fx,fy);
-      g.lineTo(fx+Math.cos(fa)*16,fy+Math.sin(fa)*16);g.stroke()}
-  }else if(t<22){ /* 停在廢墟前，低頭 */
-    gx=500;gy=424;gs=1.22;flip=true;eye=0.85;cracks=1;ember=0.7;
-    walkPh=18*5; /* 靜止 */
-  }else if(t<31){ /* 背負殘軀離開→數百年流浪（季節色洗、祖靈印） */
-    var wu=waEase(waSeg(t,22,31));
-    gx=waLerp(500,760,wu);gy=waLerp(424,412,wu);gs=waLerp(1.18,0.86,wu);
-    flip=false;eye=0.8;cracks=1;ember=0.7+waSeg(t,27,31)*0.3;
-    /* 祖靈印：一枚枚亮起，收進懷裡 */
-    var seals=Math.floor(waSeg(t,23.5,30.5)*5);
-    for(var ei=0;ei<5;ei++){if(ei>=seals)continue;
-      var ex=gx-70+ei*30, ey2=gy-168+Math.sin(t*2+ei*1.3)*6;
-      var pulse=0.65+0.35*Math.sin(t*3+ei);
-      waHalo(g,ex,ey2,20,"240,180,70",pulse);
-      g.strokeStyle="rgba(255,240,200,.95)";g.lineWidth=2;
-      g.beginPath();g.arc(ex,ey2,7.5,0,Math.PI*2);g.stroke();
-      g.beginPath();g.arc(ex,ey2,3,0,Math.PI*2);g.stroke()}
-    /* 季節：落雪／落葉掠過 */
-    g.fillStyle="rgba(230,238,248,.75)";
-    for(var wi=0;wi<WA_SNOW.length;wi++){var SN=WA_SNOW[wi];
-      var wx=((SN.x+t*SN.vx)%1120)-80;
-      var wy=60+((SN.y+t*22)%400);
-      g.beginPath();g.arc(wx,wy,SN.r,0,Math.PI*2);g.fill()}
-  }else if(t<36){ /* 記憶消散：支流、老樹、面孔一一模糊 */
-    gx=560;gy=434;gs=1.46;flip=false;eye=1;cracks=1;ember=1;
-    walkPh=t*1.6;
-    var mem=[["支流",300,150],["老樹",470,108],["面孔",650,140]];
-    g.textAlign="center";
-    for(var mi=0;mi<3;mi++){
-      var fade=1-waSeg(t,31.6+mi*1.15,33+mi*1.15);
-      if(fade<=0.01)continue;
-      g.save();g.globalAlpha=fade*0.9;
-      g.fillStyle="#ffeec4";g.font="700 30px 'Noto Serif TC',serif";
-      var drift=(1-fade)*46;
-      g.fillText(mem[mi][0],mem[mi][1],mem[mi][2]-drift);
-      /* 消散粒子 */
-      g.fillStyle="rgba(255,238,196,.8)";
-      for(var pi=0;pi<10;pi++){var px=mem[mi][1]-36+waRnd(pi+mi*20)*72;
-        var py=mem[mi][2]-drift-waRnd(pi+mi*31)*44*(1-fade+0.2);
-        g.beginPath();g.arc(px,py,1.8,0,Math.PI*2);g.fill()}
-      g.restore()}
-  }else{ /* 走入黑暗，只剩眼與餘燼 */
-    var du=waEase(waSeg(t,36,40));
-    gx=waLerp(560,700,du);gy=waLerp(434,420,du);gs=waLerp(1.42,0.92,du);
-    flip=false;eye=1;cracks=1;ember=1;
-  }
-  /* 影子 */
-  g.fillStyle="rgba(0,0,0,.45)";g.beginPath();
-  g.ellipse(gx,gy+8,120*gs,15*gs,0,0,Math.PI*2);g.fill();
-  waGuardian(g,gx,gy,gs,walkPh,flip,cracks,ember,eye);
-  /* 火星／灰燼 */
-  var emberN=t<22?40:20;
-  for(var ni=0;ni<emberN;ni++){var EM=WA_EMBERS[ni];
-    var nx=((EM.x+t*EM.vx)%1120)-80;
-    var ny=H-((EM.y+t*EM.vy)%560);
-    var hot=t<22&&EM.hot;
-    g.fillStyle=hot?"rgba(255,"+EM.hue+",40,.85)"
-      :"rgba(200,200,205,.5)";
-    g.beginPath();g.arc(nx,ny,hot?2.2:2.6,0,Math.PI*2);g.fill()}
-  /* 片頭／片尾字卡（不用 shadowBlur，手機畫布上最吃效能；改畫一層暗字墊底） */
-  g.setTransform(S,0,0,S,0,0);
-  var titleA=ch.duel?waSeg(t,0.2,0.8)*(1-waSeg(t,1.7,2.3))
-    :waSeg(t,0.3,1.2)*(1-waSeg(t,3,3.8));
-  if(titleA>0.01){g.save();g.globalAlpha=titleA;g.textAlign="center";
-    g.font="900 54px 'Noto Serif TC',serif";
-    g.fillStyle="rgba(0,0,0,.85)";g.fillText(waChapter().title,W/2+3,243);
-    g.fillStyle="#f0d47a";g.fillText(waChapter().title,W/2,240);
-    g.font="400 20px 'Noto Serif TC',serif";
-    g.fillStyle="rgba(0,0,0,.85)";g.fillText("球 球 英 雄 世 界 觀",W/2+2,290);
-    g.fillStyle="#e8dcc0";g.fillText("球 球 英 雄 世 界 觀",W/2,288);g.restore()}
-  var endA=waSeg(t,37.6,38.6);
-  if(endA>0.01){g.save();g.globalAlpha=endA;g.textAlign="center";
-    g.font="700 30px 'Noto Serif TC',serif";
-    g.fillStyle="rgba(0,0,0,.9)";g.fillText(waChapter().end,W/2+2,152);
-    g.fillStyle="#f0d47a";g.fillText(waChapter().end,W/2,150);g.restore()}
-  /* 黑場進出＋暗角（快取）＋上下黑邊 */
-  var black=Math.max(1-waSeg(t,0,1.1),waSeg(t,39.2,40)*0.55);
-  if(black>0.01){g.fillStyle="rgba(0,0,0,"+black+")";g.fillRect(0,0,W,H)}
-  if((WA.q||0)<2){ /* 低畫質階跳過全屏暗角漸層，省一整屏填色 */
-    if(!WA.vgGrad){var vg=g.createRadialGradient(W/2,H/2,H*0.42,W/2,H/2,H*0.95);
-      vg.addColorStop(0,"rgba(0,0,0,0)");vg.addColorStop(1,"rgba(0,0,0,.52)");
-      WA.vgGrad=vg;}
-    g.fillStyle=WA.vgGrad;g.fillRect(0,0,W,H);}
-  g.fillStyle="#000";g.fillRect(0,0,W,34);g.fillRect(0,H-34,W,34);
-}
-/* ===== 其餘章節共用畫法（跟第一章同一套輕量原則） =====
+/* ===== 動畫共用畫法（輕量原則） =====
    不用 shadowBlur；天空／河面漸層快取；場景資料預先算好（WA_TREES 等）；
    每幀只畫幾十個簡單形狀，30fps 上限在 waFrame。 */
 function waCam(g,t,zoom,panX,panY,roll){
@@ -20926,6 +20605,65 @@ function waBridge(g,x1,x2,y){
   g.fillRect(x1,y+16,12,64);g.fillRect(x2-12,y+16,12,64);
   g.strokeStyle="rgba(220,190,140,.65)";g.lineWidth=3;
   g.beginPath();g.moveTo(x1,y-16);g.quadraticCurveTo((x1+x2)/2,y+6,x2,y-16);g.stroke();
+}
+/* 深淵觸手（第 13 集專屬）：沿二次曲線取點、寬度向尖端漸細，
+   一次填出整條輪廓＋一條紫色高光＋環節線＋吸盤，尖端可帶黃眼。
+   比舊版兩條等寬描邊更像活物，繪圖次數相近、低畫質自動減取點。 */
+function waAbyssTentacle(g,x0,y0,x1,y1,w,phase,t,eye,alpha){
+  var dx=x1-x0,dy=y1-y0,len=Math.max(1,Math.hypot(dx,dy));
+  var nx=-dy/len,ny=dx/len;
+  var sway=Math.sin(t*2.6+phase)*Math.min(96,len*0.22);
+  var cx=(x0+x1)/2+nx*sway,cy=(y0+y1)/2+ny*sway-len*0.03;
+  var N=(WA&&WA.q>=2)?7:11,pts=[],i,u,iu,px,py,tx2,ty2,tl,ww;
+  for(i=0;i<=N;i++){u=i/N;iu=1-u;
+    px=iu*iu*x0+2*iu*u*cx+u*u*x1;
+    py=iu*iu*y0+2*iu*u*cy+u*u*y1;
+    var wig=Math.sin(t*3.1+phase+u*5.4)*23*u;
+    px+=nx*wig;py+=ny*wig;
+    tx2=2*iu*(cx-x0)+2*u*(x1-cx)+nx*Math.cos(t*3.1+phase+u*5.4)*8;
+    ty2=2*iu*(cy-y0)+2*u*(y1-cy)+ny*Math.cos(t*3.1+phase+u*5.4)*8;
+    tl=Math.max(1,Math.hypot(tx2,ty2));
+    ww=w*(1-u*0.84)*(0.88+0.12*Math.sin(u*9-t*4.2+phase));
+    pts.push([px,py,-ty2/tl,tx2/tl,Math.max(1.6,ww)]);}
+  var a=(alpha==null?1:alpha);
+  g.save();g.globalAlpha*=a;
+  g.fillStyle="rgba(62,32,102,.97)";g.beginPath();
+  g.moveTo(pts[0][0]+pts[0][2]*pts[0][4],pts[0][1]+pts[0][3]*pts[0][4]);
+  for(i=1;i<=N;i++)g.lineTo(pts[i][0]+pts[i][2]*pts[i][4],
+    pts[i][1]+pts[i][3]*pts[i][4]);
+  for(i=N;i>=0;i--)g.lineTo(pts[i][0]-pts[i][2]*pts[i][4],
+    pts[i][1]-pts[i][3]*pts[i][4]);
+  g.closePath();g.fill();
+  g.strokeStyle="rgba(10,4,22,.92)";g.lineWidth=2.2;g.stroke();
+  /* 紫色高光沿一側走，讀得出圓柱感 */
+  g.strokeStyle="rgba(196,140,255,.46)";g.lineCap="round";
+  g.lineWidth=Math.max(2.4,w*0.17);g.beginPath();
+  for(i=0;i<=N;i++){var hx=pts[i][0]+pts[i][2]*pts[i][4]*0.42,
+      hy=pts[i][1]+pts[i][3]*pts[i][4]*0.42;
+    if(i===0)g.moveTo(hx,hy);else g.lineTo(hx,hy);}
+  g.stroke();
+  /* 環節線＋吸盤（低畫質只畫吸盤） */
+  if(!WA||WA.q<2){g.strokeStyle="rgba(126,76,190,.5)";g.lineWidth=2;
+    g.beginPath();
+    [0.24,0.44,0.64,0.82].forEach(function(uu){
+      var q=pts[Math.round(uu*N)];
+      g.moveTo(q[0]+q[2]*q[4]*0.9,q[1]+q[3]*q[4]*0.9);
+      g.lineTo(q[0]-q[2]*q[4]*0.9,q[1]-q[3]*q[4]*0.9);});
+    g.stroke();}
+  g.fillStyle="rgba(216,180,254,.82)";
+  [0.3,0.52,0.72].forEach(function(uu){
+    var q=pts[Math.round(uu*N)],r=Math.max(1.8,q[4]*0.34);
+    g.beginPath();
+    g.arc(q[0]-q[2]*q[4]*0.34,q[1]-q[3]*q[4]*0.34,r,0,Math.PI*2);
+    g.fill();});
+  if(eye){var tip=pts[N],er=Math.max(4,w*0.3);
+    g.fillStyle="#ffe98a";g.beginPath();
+    g.ellipse(tip[0],tip[1],er,er*0.66,Math.atan2(dy,dx),0,Math.PI*2);
+    g.fill();
+    g.fillStyle="#1c0f2c";g.beginPath();
+    g.ellipse(tip[0],tip[1],er*0.24,er*0.52,Math.atan2(dy,dx),0,
+      Math.PI*2);g.fill();}
+  g.restore();g.lineCap="butt";
 }
 function waTentacle(g,x,y,h,phase,col){
   g.strokeStyle=col;g.lineCap="round";
@@ -21889,364 +21627,6 @@ function waTitleEnd(g,t){
       WA.vgGrad=vg;}
     g.fillStyle=WA.vgGrad;g.fillRect(0,0,960,540);}
   g.fillStyle="#000";g.fillRect(0,0,960,34);g.fillRect(0,506,960,34);
-}
-/* 序章：清澈的河、守護者、鳥巢與記憶 */
-function waDrawCh0(g,t){
-  waCam(g,t,1+0.05*waEase(waSeg(t,0,20)),-14*waEase(waSeg(t,0,27)));
-  waBackdrop(g,t,{ground:"#1a2e20",riverU:0,
-    riverFrom:["#bfe8dc","#3d8a7d"],riverTo:["#bfe8dc","#3d8a7d"],
-    riverLine:"rgba(255,255,255,.5)",burnt:0});
-  /* 太陽弧線 */
-  var sunU=waSeg(t,0,40),sunX=waLerp(140,820,sunU),
-      sunY=300-Math.sin(sunU*Math.PI)*190;
-  waHalo(g,sunX,sunY,90,"255,215,130",1);
-  /* 守護者緩步，結尾停下 */
-  var gx=waLerp(250,610,waEase(waSeg(t,3,35))),gy=428;
-  var walkPh=Math.min(t,35)*1.7;
-  g.fillStyle="rgba(0,0,0,.4)";g.beginPath();
-  g.ellipse(gx,gy+8,130,16,0,0,Math.PI*2);g.fill();
-  waGuardian(g,gx,gy,1.14,walkPh,false,0,0,0);
-  /* 鳥：盤旋後在殼上築巢 */
-  var settle=waEase(waSeg(t,16,22));
-  for(var bi=0;bi<5;bi++){
-    var ang=t*0.7+bi*1.26;
-    var bx=waLerp(gx+Math.cos(ang)*190,gx-24+bi*15,settle);
-    var by=waLerp(150+Math.sin(ang)*46,gy-140-Math.abs(Math.sin(bi*2.1))*7,settle);
-    var flap=Math.sin(t*14+bi*2)*(1-settle)*7;
-    g.strokeStyle="#20303a";g.lineWidth=3;g.lineCap="round";
-    g.beginPath();g.moveTo(bx-11,by-flap);g.quadraticCurveTo(bx,by+3,bx+11,by-flap);
-    g.stroke();g.lineCap="butt";
-  }
-  if(settle>0.3){g.strokeStyle="rgba(120,90,50,"+settle+")";g.lineWidth=4;
-    g.beginPath();g.ellipse(gx+4,gy-132,42,11,0,0,Math.PI);g.stroke();}
-  /* 小獸在河邊喝水 */
-  var drinkA=waSeg(t,13,18);
-  [[300,452,1],[716,446,-1]].forEach(function(p,i){
-    if(drinkA<=0)return;
-    g.save();g.globalAlpha=drinkA;g.fillStyle="#10181c";
-    var dip=Math.sin(t*1.6+i*2)*5;
-    g.beginPath();g.ellipse(p[0],p[1]-16,26,15,0,0,Math.PI*2);g.fill();
-    g.beginPath();g.arc(p[0]+p[2]*26,p[1]-22+dip,10,0,Math.PI*2);g.fill();
-    g.fillRect(p[0]-18,p[1]-8,6,16);g.fillRect(p[0]+12,p[1]-8,6,16);
-    g.beginPath();g.moveTo(p[0]+p[2]*20,p[1]-30+dip);
-    g.lineTo(p[0]+p[2]*16,p[1]-46+dip);g.lineTo(p[0]+p[2]*26,p[1]-32+dip);
-    g.closePath();g.fill();g.restore();
-  });
-  /* 記憶的名字一一浮現並留著 */
-  var mem=[["支流",250,150],["老樹",480,104],["面孔",700,146]];
-  for(var mi=0;mi<3;mi++)
-    waLabel(g,mem[mi][0],mem[mi][1],mem[mi][2],
-      waSeg(t,22+mi*1.6,24+mi*1.6)*0.92,30,"#fff3cf");
-  waMotes(g,t,16,false);
-  waTitleEnd(g,t);
-}
-/* 第二章：河變綠、核心落下、球殼與狙擊手、第七輪封印 */
-function waDrawCh2(g,t){
-  waCam(g,t,1+0.06*waEase(waSeg(t,13,27)),0);
-  var green=waEase(waSeg(t,8,17));
-  waBackdrop(g,t,{ground:waMix("#2a2a26","#1c2a1c",green),riverU:green,
-    riverFrom:["#9fd4c8","#2e6b66"],riverTo:["#7ee83a","#1d5a1e"],
-    riverLine:"rgba(190,255,150,"+(0.15+0.4*green)+")",
-    riverGlow:green>0.4?"rgba(140,255,80,"+(0.35*green)+")":null,
-    burnt:0.55});
-  /* 遠方戰火閃光 */
-  if(t<16){for(var fi=0;fi<4;fi++){
-    var fx=140+fi*230,fy=300-(fi%2)*36;
-    var fl=Math.max(0,Math.sin(t*2.6+fi*2.4))*waSeg(t,1,4)*(1-waSeg(t,12,16));
-    if(fl>0.05)waHalo(g,fx,fy,80,"255,150,70",fl);}}
-  /* 世界被切成兩半的裂痕 */
-  var crack=waEase(waSeg(t,13,19));
-  if(crack>0){g.strokeStyle="rgba(8,10,8,.9)";g.lineWidth=3+7*crack;
-    g.beginPath();g.moveTo(480,330);
-    g.lineTo(462,392);g.lineTo(492,448);g.lineTo(470,540);g.stroke();
-    g.strokeStyle="rgba(140,255,80,"+(0.5*crack)+")";g.lineWidth=2;
-    g.beginPath();g.moveTo(480,330);g.lineTo(462,392);
-    g.lineTo(492,448);g.lineTo(470,540);g.stroke();}
-  /* 核心自天上落下 */
-  [[300,"heart",13],[660,"grail",14.2]].forEach(function(c){
-    var u=waEase(waSeg(t,c[2],c[2]+4.6));
-    if(u<=0)return;
-    var cy=waLerp(-70,318,u*u*(3-2*u));
-    if(u<1){g.strokeStyle=c[1]==="heart"?"rgba(255,110,80,.65)":"rgba(255,225,140,.65)";
-      g.lineWidth=4;g.beginPath();g.moveTo(c[0],cy-130);g.lineTo(c[0],cy-34);g.stroke();}
-    waCoreDraw(g,c[0],cy,1.15,c[1],1,0);
-    var land=waSeg(t,c[2]+4.6,c[2]+6.4);
-    if(land>0&&land<1){g.strokeStyle="rgba(255,240,200,"+(0.7*(1-land))+")";
-      g.lineWidth=3;g.beginPath();
-      g.ellipse(c[0],356,40+120*land,12+26*land,0,0,Math.PI*2);g.stroke();}
-  });
-  /* 球殼包住眾生，兩邊列隊 */
-  var balls=[[180,442,"#3a4a6e","○"],[268,462,"#5a3a3a","△"],
-    [356,446,"#2c5a4a","✦"],[604,446,"#6e5a2c","♔"],
-    [692,462,"#4a3a6e","☾"],[780,442,"#3a5a6e","≋"]];
-  balls.forEach(function(b,i){
-    var u=waEase(waSeg(t,18+i*0.9,20+i*0.9));
-    if(u<=0)return;
-    var bobY=Math.sin(t*2+i*1.7)*3;
-    waBallUnit(g,b[0],b[1]+bobY,30*u,b[2],b[3],u);
-  });
-  /* 狙擊手第一個站上戰場 */
-  var snA=waSeg(t,27,30);
-  waFigure(g,480,452,1.25,"#141a20","sniper",snA,t);
-  waLabel(g,"狙擊手",480,318,snA*0.9,24);
-  /* 第七輪封印 */
-  var sealA=waSeg(t,31,35);
-  if(sealA>0){
-    g.save();g.globalAlpha=sealA*0.9;
-    g.strokeStyle="rgba(240,212,122,.9)";g.lineWidth=3;
-    g.beginPath();g.arc(480,238,86,0,Math.PI*2);g.stroke();
-    g.lineWidth=1.8;g.beginPath();g.arc(480,238,70,0,Math.PI*2);g.stroke();
-    for(var si=0;si<7;si++){var a2=t*0.25+si*Math.PI*2/7;
-      g.fillStyle="#f0d47a";g.beginPath();
-      g.arc(480+Math.cos(a2)*78,238+Math.sin(a2)*78,4,0,Math.PI*2);g.fill();}
-    g.restore();
-    waLabel(g,"第七輪",480,248,sealA,34,"#f0d47a");
-  }
-  waMotes(g,t,22,true);
-  waTitleEnd(g,t);
-}
-/* 第三章：橋與核心、進化、日夜輪替、守護者入場 */
-function waDrawCh3(g,t){
-  var shake=(t>15.6&&t<16.6)?Math.sin(t*70)*3*(1-(t-15.6)):0;
-  waCam(g,t,1+0.04*waEase(waSeg(t,22,35)),shake);
-  waBackdrop(g,t,{ground:"#1e2226",riverU:1,
-    riverFrom:["#7ee83a","#1d5a1e"],riverTo:["#7ee83a","#1d5a1e"],
-    riverLine:"rgba(190,255,150,.5)",
-    riverGlow:"rgba(140,255,80,.3)",burnt:0.7});
-  waBridge(g,372,588,398);
-  /* 每邊三顆核心 */
-  var coreHit=waSeg(t,15.8,17);
-  [92,168,244].forEach(function(x,i){
-    waCoreDraw(g,x,330,0.92,"heart",waSeg(t,2+i*0.7,4+i*0.7),0);});
-  [716,792,868].forEach(function(x,i){
-    waCoreDraw(g,x,330,0.92,"grail",waSeg(t,2.4+i*0.7,4.4+i*0.7),
-      i===0?coreHit:0);});
-  /* 球滑過橋碰核心 */
-  var slideU=waEase(waSeg(t,8,15.8));
-  var bx=waLerp(300,676,slideU),by=392-Math.sin(slideU*Math.PI)*8;
-  if(t<22)waBallUnit(g,bx,by,27,"#3a4a6e","○",waSeg(t,6,8));
-  if(slideU>0&&slideU<1){g.strokeStyle="rgba(200,220,255,.45)";g.lineWidth=3;
-    g.beginPath();g.moveTo(bx-70*slideU,by+16);g.lineTo(bx-24,by+16);g.stroke();}
-  if(coreHit>0&&coreHit<1){
-    g.strokeStyle="rgba(255,240,200,"+(0.85*(1-coreHit))+")";g.lineWidth=3;
-    g.beginPath();g.ellipse(716,402,30+150*coreHit,9+34*coreHit,0,0,Math.PI*2);
-    g.stroke();}
-  /* 進化：光環一圈圈長大 */
-  var evo=waSeg(t,18,24);
-  if(evo>0){
-    var ex=300,ey=448;
-    waBallUnit(g,ex,ey,30,"#2c5a4a","✦",1);
-    for(var ri=0;ri<3;ri++){
-      var ru=(evo*1.4+ri/3)%1;
-      g.strokeStyle="rgba(190,160,255,"+(0.75*(1-ru)*evo)+")";
-      g.lineWidth=3;g.beginPath();
-      g.ellipse(ex,ey+26,26+64*ru,9+20*ru,0,0,Math.PI*2);g.stroke();}
-    waLabel(g,"進化",ex,368,evo*(1-waSeg(t,26,28)),26,"#d9c8ff");
-  }
-  /* 日夜輪替：太陽落、月亮升、夜雨與眼睛 */
-  var dayU=waSeg(t,24,34);
-  if(dayU>0){
-    var sx=waLerp(200,760,dayU),sy=300-Math.sin(dayU*Math.PI)*170;
-    var isNight=dayU>0.62;
-    waHalo(g,sx,sy,70,isNight?"190,205,255":"255,215,130",1);
-    if(isNight){g.fillStyle="#e8eef8";g.beginPath();
-      g.arc(sx,sy,17,0,Math.PI*2);g.fill();
-      g.fillStyle="rgba(12,18,32,.9)";g.beginPath();
-      g.arc(sx+8,sy-4,14,0,Math.PI*2);g.fill();}
-  }
-  var rainA=waSeg(t,30,33);
-  if(rainA>0)waRainFall(g,t,Math.round(34*rainA));
-  var eyeA=waSeg(t,32,35);
-  if(eyeA>0){[[150,300],[330,268],[620,286],[840,258]].forEach(function(p,i){
-    var blink=Math.sin(t*1.3+i*2.2)>-0.75?1:0.12;
-    g.save();g.globalAlpha=eyeA*blink;g.fillStyle="#ffe98a";
-    g.beginPath();g.ellipse(p[0]-9,p[1],5,3.4,0,0,Math.PI*2);g.fill();
-    g.beginPath();g.ellipse(p[0]+9,p[1],5,3.4,0,0,Math.PI*2);g.fill();
-    g.restore();});}
-  /* 守護者走進戰場 */
-  var gA=waSeg(t,31,34);
-  if(gA>0){
-    var gx2=waLerp(920,712,waEase(waSeg(t,31,40)));
-    g.save();g.globalAlpha=gA;
-    g.fillStyle="rgba(0,0,0,.45)";g.beginPath();
-    g.ellipse(gx2,462,110,14,0,0,Math.PI*2);g.fill();
-    waGuardian(g,gx2,454,1.02,t*2.2,true,1,0.8,1);
-    g.restore();
-  }
-  waMotes(g,t,18,true);
-  waTitleEnd(g,t);
-}
-/* 第四章：河兩岸的眾生一一登場，最後齊聚兩岸 */
-function waDrawCh4(g,t){
-  waCam(g,t,1.02-0.08*waEase(waSeg(t,30,38)),0);
-  waBackdrop(g,t,{ground:"#1c2426",riverU:1,
-    riverFrom:["#5ac83a","#1d4a22"],riverTo:["#5ac83a","#1d4a22"],
-    riverLine:"rgba(190,255,150,.4)",
-    riverGlow:"rgba(140,255,80,.22)",burnt:0.35});
-  waBridge(g,400,560,402);
-  function groupWin(a,b){return waSeg(t,a,a+2)*(1-waSeg(t,b-2,b))}
-  /* 第一組：深海與水 */
-  var a1=groupWin(3.5,14);
-  if(a1>0){
-    g.save();g.globalAlpha=a1;
-    waTentacle(g,190,452,150,t*1.8,"#123a3a");
-    g.restore();
-    waLabel(g,"克拉肯",190,272,a1,25);
-    waFigure(g,356,452,1.15,"#2c3e50","knight",a1,t);
-    waLabel(g,"英勇劍盾",356,318,a1,25);
-    /* 深海眷屬與貝殼 */
-    waBallUnit(g,512,436,27,"#0f766e","≋",a1);
-    [-52,0,52].forEach(function(dx,i){
-      g.save();g.globalAlpha=a1;g.fillStyle="#cfe8dd";
-      g.beginPath();g.ellipse(512+dx,472,24,13,0,Math.PI,0);g.fill();
-      g.strokeStyle="rgba(20,60,55,.6)";g.lineWidth=2;
-      g.beginPath();g.ellipse(512+dx,472,15,8,0,Math.PI,0);g.stroke();
-      g.restore();});
-    waLabel(g,"深海眷屬",512,362,a1,25);
-    waFigure(g,700,452,1.15,"#1d4e6e","dragon",a1,t);
-    waLabel(g,"水龍",700,318,a1,25);
-  }
-  /* 第二組：天上與禁忌 */
-  var a2=groupWin(12,23);
-  if(a2>0){
-    waFigure(g,190,452,1.2,"#5a6e8a","angel",a2,t);
-    /* 回溯時鐘環 */
-    g.save();g.globalAlpha=a2*0.85;
-    g.strokeStyle="rgba(190,220,255,.85)";g.lineWidth=3;
-    g.beginPath();g.arc(190,318,34,0,Math.PI*2);g.stroke();
-    var ha=-t*1.4;
-    g.beginPath();g.moveTo(190,318);
-    g.lineTo(190+Math.cos(ha)*24,318+Math.sin(ha)*24);g.stroke();
-    g.restore();
-    waLabel(g,"機械天使",190,262,a2,25);
-    waFigure(g,372,458,1.3,"#8a7414","robe",a2,t);
-    waLabel(g,"黃衣之主",372,306,a2,25);
-    waFigure(g,548,452,1.2,"#2c1c44","storm",a2,t);
-    if(Math.sin(t*7)>0.55){g.save();g.globalAlpha=a2;
-      g.strokeStyle="rgba(216,180,255,.9)";g.lineWidth=3;
-      g.beginPath();g.moveTo(548,120);g.lineTo(528,190);
-      g.lineTo(546,188);g.lineTo(522,262);g.stroke();g.restore();}
-    waLabel(g,"巴列斯",548,300,a2,25);
-    waFigure(g,716,452,1.1,"#33245e","mage",a2,t);
-    /* 小魔導的棋盤 */
-    g.save();g.globalAlpha=a2;
-    for(var cy2=0;cy2<3;cy2++)for(var cx2=0;cx2<4;cx2++){
-      g.fillStyle=(cx2+cy2)%2?"#2c3448":"#cbb98a";
-      g.fillRect(664+cx2*24,462+cy2*13,23,12);}
-    g.restore();
-    waLabel(g,"小魔導",716,318,a2,25);
-  }
-  /* 第三組：人類與同伴 */
-  var a3=groupWin(21,33);
-  if(a3>0){
-    waFigure(g,140,452,1.12,"#6e2430","prince",a3,t);
-    waLabel(g,"王子",140,320,a3,25);
-    waFigure(g,252,456,1.18,"#3d4654","guard",a3,t);
-    waLabel(g,"鐵衛",252,316,a3,25);
-    waFigure(g,372,452,1.05,"#4a5a3a","knight",a3,t);
-    waFigure(g,438,458,0.95,"#54664a","knight",a3,t+1);
-    waLabel(g,"精銳騎士團",405,318,a3,24);
-    waLabel(g,"兩個人也是團",405,348,a3*0.9,19,"#d8dfec");
-    /* 共享者：命運相連的兩顆球 */
-    waBallUnit(g,548,434,25,"#3d6e5a","∞",a3);
-    waBallUnit(g,622,434,25,"#6e3d4a","∞",a3);
-    g.save();g.globalAlpha=a3;
-    g.strokeStyle="rgba(255,220,150,.9)";g.lineWidth=3;
-    g.beginPath();g.moveTo(573,434);
-    g.quadraticCurveTo(585,414+Math.sin(t*3)*4,597,434);g.stroke();
-    g.restore();
-    waLabel(g,"共享者",585,376,a3,25);
-    waFigure(g,716,452,1.05,"#2c4a44","scientist",a3,t);
-    waLabel(g,"科學家",716,322,a3,25);
-    waFigure(g,820,452,1.05,"#4a3d2c","hermit",a3,t);
-    waLabel(g,"隱士",820,322,a3,25);
-    waFigure(g,902,458,0.95,"#3d3d44","sweeper",a3,t);
-    waLabel(g,"掃除",902,336,a3,24);
-  }
-  /* 結尾：眾生齊聚兩岸，守護者在遠處 */
-  var a4=waSeg(t,31,35);
-  if(a4>0){
-    var kinds=["knight","angel","robe","mage","prince","guard",
-               "scientist","hermit","sweeper","storm","dragon","knight"];
-    kinds.forEach(function(k,i){
-      var left=i<6, x=left?86+i*66:560+(i-6)*66;
-      waFigure(g,x,458,0.72,"#141c24",k,a4*0.92,t+i);
-    });
-    g.save();g.globalAlpha=a4*0.8;
-    waGuardian(g,480,404,0.62,t*1.6,false,1,0.6,0.9);
-    g.restore();
-  }
-  waMotes(g,t,16,false);
-  waTitleEnd(g,t);
-}
-/* 第五章：戰鬥回音、祖靈印、河水重新變清、回家 */
-function waDrawCh5(g,t){
-  waCam(g,t,1+0.07*waEase(waSeg(t,13,27))-0.05*waEase(waSeg(t,31,40)),0);
-  var clear=waEase(waSeg(t,25,36));
-  waBackdrop(g,t,{ground:waMix("#201c1c","#1e3222",clear),riverU:clear,
-    riverFrom:["#7ee83a","#1d5a1e"],riverTo:["#bfe8dc","#3d8a7d"],
-    riverLine:clear>0.5?"rgba(255,255,255,.5)":"rgba(190,255,150,.45)",
-    riverGlow:clear<0.7?"rgba(140,255,80,"+(0.3*(1-clear))+")":null,
-    burnt:1-clear,treeGrow:0.55+0.45*clear});
-  waBridge(g,384,576,400);
-  /* 戰鬥回音：球影滑過、核心破碎 */
-  var echo=1-waSeg(t,13,17);
-  if(echo>0){
-    for(var bi=0;bi<3;bi++){
-      var u=((t*0.14+bi/3)%1);
-      var bx=waLerp(240,720,u),by=392-Math.sin(u*Math.PI)*10;
-      waBallUnit(g,bx,by,24,bi%2?"#5a3a3a":"#3a4a6e",bi%2?"△":"○",
-        echo*0.75*Math.sin(u*Math.PI));
-    }
-    waCoreDraw(g,800,332,0.95,"grail",echo,waSeg(t,10,13));
-    waCoreDraw(g,160,332,0.95,"heart",echo,0);
-  }
-  var breakA=waSeg(t,12.6,14.2);
-  if(breakA>0&&breakA<1){
-    g.strokeStyle="rgba(255,240,200,"+(0.85*(1-breakA))+")";g.lineWidth=3;
-    g.beginPath();g.ellipse(800,398,30+160*breakA,9+36*breakA,0,0,Math.PI*2);
-    g.stroke();}
-  /* 守護者：憤怒、祖靈印敲門、最後回家趴下 */
-  var home=waEase(waSeg(t,31,38));
-  var gx=waLerp(500,480,home),gy=waLerp(448,456,home);
-  var gs=waLerp(1.32,1.18,home);
-  var eye=waLerp(1,0.35,home);
-  g.fillStyle="rgba(0,0,0,.45)";g.beginPath();
-  g.ellipse(gx,gy+9,140*gs,16*gs,0,0,Math.PI*2);g.fill();
-  var walkPh=t<31?t*2.0:31*2.0+Math.min(t-31,4)*1.2;
-  waGuardian(g,gx,gy,gs,walkPh,false,1,waLerp(1,0.4,home),eye);
-  var seals=Math.floor(waSeg(t,18,27)*5);
-  for(var ei=0;ei<5;ei++){
-    if(ei>=seals)continue;
-    var ex=gx-120+ei*58,ey=gy-196+Math.sin(t*2+ei*1.3)*7;
-    waSeal(g,ex,ey,11,(1-home*0.55),t,ei);
-    /* 敲門的漣漪 */
-    var knock=((t*0.5+ei*0.2)%1);
-    g.strokeStyle="rgba(255,225,150,"+(0.4*(1-knock)*(1-home))+")";
-    g.lineWidth=2;g.beginPath();
-    g.arc(ex,ey,16+34*knock,0,Math.PI*2);g.stroke();
-  }
-  /* 希望：太陽升起、鳥回來築巢 */
-  var hope=waEase(waSeg(t,27,36));
-  if(hope>0){
-    var sunX=waLerp(760,640,hope),sunY=waLerp(320,150,hope);
-    waHalo(g,sunX,sunY,100,"255,215,130",hope);
-    for(var bi2=0;bi2<4;bi2++){
-      var bu=waEase(waSeg(t,32+bi2*0.8,36+bi2*0.8));
-      if(bu<=0)continue;
-      var bx2=waLerp(880-bi2*60,gx-30+bi2*18,bu);
-      var by2=waLerp(120+bi2*22,gy-152-Math.abs(Math.sin(bi2*2))*6,bu);
-      var flap=Math.sin(t*14+bi2*2)*(1-bu)*7;
-      g.strokeStyle="#20303a";g.lineWidth=3;g.lineCap="round";
-      g.beginPath();g.moveTo(bx2-11,by2-flap);
-      g.quadraticCurveTo(bx2,by2+3,bx2+11,by2-flap);g.stroke();
-      g.lineCap="butt";
-    }
-    if(home>0.5){g.strokeStyle="rgba(120,90,50,"+home+")";g.lineWidth=4;
-      g.beginPath();g.ellipse(gx,gy-144,44,11,0,0,Math.PI);g.stroke();}
-  }
-  waMotes(g,t,20,t<25);
-  waTitleEnd(g,t);
 }
 /* ===== 新故事《登天者》資料：第 1 集 36 場＝6 分鐘，之後每集 24 場＝4 分鐘 =====
    登天計劃＋狙擊手守王國＋守城戰；英勇劍盾（海之族）短暫穿插，
@@ -24057,7 +23437,7 @@ var WA_LONG=[
      出征→降下攻擊霎那時間停住→無數觸手伸出撕裂拖向虛無→
      只是分身力量→黃衣只看一眼天空→觸手吞沒天神→天空變黑
      降血雨→深淵派隨他離去→黃衣消失無影無蹤→舊日支配者→
-     神忙清理觸手、塔可以重新建了（維克爾伏筆）。
+     神忙清理觸手。
      角色照遊戲小人：黃衣之主本體、狙擊手、巴列斯；天使／惡魔
      使者與深淵者無對應角色保留剪影坐在圓球上。 */
   sceneDur:5,fire:[0.04,0.92,0.1],epic:1,duel:1,duelMusic:1,musicArc:6,
@@ -24149,12 +23529,12 @@ var WA_LONG=[
      "heavenwar",[waF("angel",480,"#e8eef8","天使使者",{y:270,s:1.65,fly:true}),
        waT(220,"#241430",null,{h:270,delay:0.4}),
        waT(740,"#1c0f2c",null,{h:300,delay:0.7})],
-     "tentacles",[480,320]),
+     "abysscut",[480,320]),
    waS("惡魔燒斷一條，|百條纏住了他！",
      "abyssbg",[waF("demon",480,"#2c1420","惡魔使者",{y:285,s:1.6,fly:true}),
        waT(250,"#241430",null,{h:290,delay:0.4}),
        waT(710,"#1c0f2c",null,{h:260,delay:0.7})],
-     "wrap",[480,300]),
+     "abysswrap",[480,300]),
    waS("僅僅一個照面。|片刻之間——",
      "voidfield",[waF("angel",390,"#e8eef8",null,{y:275,s:1.5,fly:true,fadeOut:true}),
        waF("demon",580,"#2c1420",null,{y:285,s:1.45,fly:true,fadeOut:true})],
@@ -24188,7 +23568,7 @@ var WA_LONG=[
    waS("觸手吞沒了光。|吞沒了鐘聲。",
      "heaven",[waF("angel",300,"#e8eef8",null,{y:260,s:1.3,fly:true,fadeOut:true,alpha:0.9}),
        waF("angel",660,"#dfe8f8",null,{y:240,s:1.2,fly:true,fadeOut:true,alpha:0.9})],
-     "voidswallow",[480,240]),
+     "abyssswallow",[480,240]),
    waS("天神的殿堂，|在觸手裡崩塌！",
      "heavenwar",[waF("robe",480,"#b7a400",null,{s:1.6,ring:170})],
      "collapse",[480,320]),
@@ -24219,9 +23599,9 @@ var WA_LONG=[
      "heavenwar",[waF("angel",330,"#e8eef8",null,{y:260,s:1.35,fly:true}),
        waF("angel",630,"#dfe8f8",null,{y:245,s:1.25,fly:true,delay:0.5})],
      "godcleanup",[480,280]),
-   waS("這就是，舊日支配者的力量。|而塔——可以重新建了。",
-     "tower",[waF("storm",480,"#33245e","巴列斯",{s:1.55,ring:140})],
-     "towerreborn",[480,300])] }
+   waS("這就是，舊日支配者的力量。",
+     "ruins",[waF("sniper",480,"#2c3a4a","狙擊手",{s:1.55,ring:135})],
+     "embers",[480,320])] }
 ];
 /* 由場景資料推出每集長度／字幕窗／鼓點（場景切換時敲一下） */
 (function(){
@@ -24245,7 +23625,7 @@ var WA_LONG=[
 
 /* ===== 新故事《登天者》動畫（場場 10 秒；第 1 集 6 分鐘、之後 4 分鐘）=====
    資料驅動：場景＝背景預設＋演員清單＋特效＋字幕。
-   防卡頓原則與六章相同：30fps 上限、解析度跟顯示大小、看門狗、
+   防卡頓原則：30fps 上限、解析度跟顯示大小、看門狗、
    自動降畫質；每幀演員數有上限（≤9）、粒子有上限、不用 shadowBlur、
    天空／河面漸層快取。播 6 分鐘也不累積任何狀態（時間只往前走，
    快取鍵固定），不會越播越卡。立繪不動，主角只用守護者剪影。 */
@@ -25172,10 +24552,11 @@ function waGrade(g,bg,fx){
     fx==="flashbackbullet"||fx==="hesitation"||fx==="finalstare")
     col="rgba(255,215,140,0.10)";
   else if(fx==="godwrath"||fx==="judgespear"||fx==="godcleanup"||
-    fx==="towerreborn"||fx==="glance")
+    fx==="glance")
     col="rgba(255,214,140,0.13)";
   else if(fx==="tentacleswarm"||fx==="tentaclebind"||
-    fx==="tentaclesky"||fx==="voiddrag"||fx==="endlessclones"||
+    fx==="tentaclesky"||fx==="abysscut"||fx==="abysswrap"||
+    fx==="abyssswallow"||fx==="voiddrag"||fx==="endlessclones"||
     fx==="skyblacken"||fx==="vanish")
     col="rgba(60,30,110,0.18)";
   else if(fx==="bloodrain"||fx==="tearshards"||fx==="shardburst")
@@ -25448,7 +24829,16 @@ function waDrawLong(g,t){
       waCoreDraw(g,ax,ay,A.s,A.kind,alpha,A.crack||0);
     }else if(A.t==="tent"){
       g.save();g.globalAlpha=alpha;
-      waTentacle(g,ax,ay,A.h,t*1.8+(A.ph||0),A.col);g.restore();
+      if(A.col==="#241430"||A.col==="#1c0f2c"){
+        /* 深淵觸手演員：三條漸細觸手，最高的尖端帶黃眼 */
+        waAbyssTentacle(g,ax-40,ay+12,ax-58,ay-A.h*0.72,15,
+          (A.ph||0)+2.1,t,false,0.82);
+        waAbyssTentacle(g,ax+42,ay+12,ax+64,ay-A.h*0.8,17,
+          (A.ph||0)+4.2,t,false,0.9);
+        waAbyssTentacle(g,ax,ay+12,ax+Math.sin(t*1.8+(A.ph||0))*26,
+          ay-A.h,23,A.ph||0,t,true,1);
+      }else waTentacle(g,ax,ay,A.h,t*1.8+(A.ph||0),A.col);
+      g.restore();
     }
     if(A.ring){var ru=(lt*0.24+(A.ph||0))%1;
       g.strokeStyle="rgba(190,160,255,"+(0.7*(1-ru)*alpha)+")";
@@ -27285,43 +26675,131 @@ function waDrawLong(g,t){
       g.lineTo(acx+52,acy+74);g.stroke();}
     waHalo(g,at[0],at[1],330,"190,205,255",0.4);}
   if(fx==="tentacleswarm"||fx==="tentaclebind"){
-    /* 無數深淵觸手從周圍伸出／纏住中心：邊緣伸向中心，
-       尖端黃眼，低畫質減半 */
-    var tsGrow=waEase(waSeg(lt,0.2,3.4));
-    var nTs=(WA.q||0)>=2?7:13;
-    g.lineCap="round";
+    /* 無數深淵觸手從周圍伸出／纏住中心：漸細觸手分層次伸入，
+       遠的細而淡、近的粗而實，錯開伸入時機；尖端黃眼盯著中心，
+       低畫質減量。bind 再加三圈越勒越緊的纏繞圈。 */
+    var nTs=(WA.q||0)>=2?8:14;
     for(var tsi=0;tsi<nTs;tsi++){
-      var tsa=tsi/nTs*Math.PI*2+0.35;
-      var tsx0=at[0]+Math.cos(tsa)*560,tsy0=at[1]+Math.sin(tsa)*330;
-      var tsReach=fx==="tentaclebind"?0.16:0.3;
-      var tsx1=waLerp(tsx0,at[0]+Math.cos(tsa+2.4)*120*tsReach*3,
-        tsGrow);
-      var tsy1=waLerp(tsy0,at[1]+Math.sin(tsa+2.4)*90*tsReach*3,
-        tsGrow);
-      var tsw=Math.sin(t*2.8+tsi*1.9)*34;
-      g.strokeStyle=tsi%3?"rgba(28,14,44,.96)":"rgba(44,20,64,.96)";
-      g.lineWidth=17-(tsi%4)*2.4;g.beginPath();
-      g.moveTo(tsx0,tsy0);
-      g.quadraticCurveTo((tsx0+tsx1)/2+tsw,(tsy0+tsy1)/2-tsw,
-        tsx1,tsy1);g.stroke();
-      g.strokeStyle="rgba(150,90,220,.5)";g.lineWidth=3;
-      g.beginPath();g.moveTo(tsx0,tsy0);
-      g.quadraticCurveTo((tsx0+tsx1)/2+tsw,(tsy0+tsy1)/2-tsw,
-        tsx1,tsy1);g.stroke();
-      if(tsGrow>0.55){g.fillStyle="#ffe98a";g.beginPath();
-        g.ellipse(tsx1,tsy1,6,4,tsa,0,Math.PI*2);g.fill();
-        g.fillStyle="#1c0f2c";g.beginPath();
-        g.arc(tsx1,tsy1,2.2,0,Math.PI*2);g.fill();}}
-    g.lineCap="butt";
+      var tsa=tsi/nTs*Math.PI*2+0.35+waRnd(tsi*3.7)*0.3;
+      var tsx0=at[0]+Math.cos(tsa)*580,tsy0=at[1]+Math.sin(tsa)*345;
+      var tsDelay=(tsi%5)*0.3;
+      var tsGrow=waEase(waSeg(lt,0.15+tsDelay,2.9+tsDelay));
+      if(tsGrow<=0.01)continue;
+      var tsReach=(fx==="tentaclebind"?86:132)+waRnd(tsi*7.1)*76;
+      var tsx1=waLerp(tsx0,at[0]+Math.cos(tsa)*tsReach,tsGrow);
+      var tsy1=waLerp(tsy0,at[1]+Math.sin(tsa)*tsReach*0.74,tsGrow);
+      var tsFar=tsi%3===0;
+      waAbyssTentacle(g,tsx0,tsy0,tsx1,tsy1,
+        tsFar?13:(21-(tsi%4)*2),tsi*1.9,t,
+        tsGrow>0.6&&!tsFar,tsFar?0.55:0.97);}
     if(fx==="tentaclebind"){
-      g.strokeStyle="rgba(28,14,44,.9)";g.lineWidth=13;
-      g.lineCap="round";
+      var tbTight=1.1-0.24*waEase(waSeg(lt,0.4,5));
       for(var tbi=0;tbi<3;tbi++){
+        var tbR=(152-tbi*36)*tbTight;
+        g.strokeStyle="rgba(25,11,42,.94)";g.lineWidth=15-tbi*2.4;
+        g.lineCap="round";g.beginPath();
+        g.ellipse(at[0],at[1]+6,tbR,tbR*0.72,0,
+          t*(1.6+tbi*0.4)+tbi*2,t*(1.6+tbi*0.4)+tbi*2+4.6);
+        g.stroke();
+        g.strokeStyle="rgba(172,112,242,.5)";g.lineWidth=3;
         g.beginPath();
-        g.ellipse(at[0],at[1]+6,150-tbi*34,(150-tbi*34)*0.72,0,
+        g.ellipse(at[0],at[1]+2,tbR,tbR*0.72,0,
           t*(1.6+tbi*0.4)+tbi*2,t*(1.6+tbi*0.4)+tbi*2+4.6);
         g.stroke();}
       g.lineCap="butt";}}
+  if(fx==="abysscut"){
+    /* 天使斬斷一條、十條補上來：四面觸手圍攻，右側主觸手被
+       金光斬斷、斷段墜落噴紫液，斷口隨即再生出四條細觸手。 */
+    var nAc=(WA.q||0)>=2?5:8;
+    for(var aci=0;aci<nAc;aci++){
+      var aca=aci/nAc*Math.PI*2+0.8;
+      var acGrow=waEase(waSeg(lt,0.2+(aci%4)*0.3,3.2+(aci%4)*0.3));
+      if(acGrow<=0.01)continue;
+      waAbyssTentacle(g,at[0]+Math.cos(aca)*580,
+        at[1]+Math.sin(aca)*345,
+        waLerp(at[0]+Math.cos(aca)*580,
+          at[0]+Math.cos(aca)*150,acGrow),
+        waLerp(at[1]+Math.sin(aca)*345,
+          at[1]+Math.sin(aca)*112,acGrow),
+        aci%3===0?13:20,aci*2.3,t,acGrow>0.65&&aci%3!==0,
+        aci%3===0?0.55:0.95);}
+    var acCut=waSeg(lt,6,7.2);
+    var acTipX=waLerp(1010,at[0]+96,waEase(waSeg(lt,0.2,3.4)));
+    if(acCut<1){
+      waAbyssTentacle(g,1010,at[1]-150,acTipX,at[1]-64,26,0.7,t,
+        acCut<0.4,1);}
+    if(acCut>0&&acCut<1){
+      g.save();g.globalCompositeOperation="lighter";
+      g.strokeStyle="rgba(255,244,200,"+(0.95*(1-acCut))+")";
+      g.lineWidth=6;g.lineCap="round";g.beginPath();
+      g.moveTo(at[0]+30,at[1]-168);g.lineTo(at[0]+168,at[1]+6);
+      g.stroke();g.restore();g.lineCap="butt";
+      waHalo(g,at[0]+100,at[1]-80,110,"255,230,170",0.9*(1-acCut));}
+    if(acCut>=1){
+      var acFall=waSeg(lt,7.2,12.5);
+      waAbyssTentacle(g,at[0]+150+acFall*70,at[1]-40+acFall*300,
+        at[0]+66+acFall*40,at[1]+36+acFall*330,20,2.9,t,false,
+        0.95*(1-acFall*0.65));
+      g.fillStyle="rgba(190,120,255,.9)";
+      for(var adi=0;adi<((WA.q||0)>=2?5:10);adi++){
+        var adu=((lt*0.8+waRnd(adi*5.3))%1);
+        g.beginPath();
+        g.arc(at[0]+100+(waRnd(adi*8.1)-0.5)*150,
+          at[1]-80+adu*190,3.4-adu*1.6,0,Math.PI*2);g.fill();}
+      var acRe=waEase(waSeg(lt,8.6,12.8));
+      if(acRe>0.01)for(var ari=0;ari<4;ari++){
+        var ara=-2.5+ari*0.62;
+        waAbyssTentacle(g,1010,at[1]-150,
+          waLerp(1010,at[0]+Math.cos(ara)*128,acRe),
+          waLerp(at[1]-150,at[1]+Math.sin(ara)*96,acRe),
+          10+ari*1.6,ari*1.7+1,t,acRe>0.7,0.96);}}}
+  if(fx==="abysswrap"){
+    /* 惡魔燒斷一條、百條纏住：纏繞圈越勒越緊，左側一條被
+       黑焰燒得縮回，其餘觸手從四面補上、尖端黃眼全盯著他。 */
+    var nAw=(WA.q||0)>=2?5:8;
+    for(var awi=0;awi<nAw;awi++){
+      var awa=awi/nAw*Math.PI*2+0.4;
+      var awGrow=waEase(waSeg(lt,0.2+(awi%4)*0.28,3+(awi%4)*0.28));
+      if(awGrow<=0.01)continue;
+      waAbyssTentacle(g,at[0]+Math.cos(awa)*580,
+        at[1]+Math.sin(awa)*345,
+        waLerp(at[0]+Math.cos(awa)*580,
+          at[0]+Math.cos(awa)*128,awGrow),
+        waLerp(at[1]+Math.sin(awa)*345,
+          at[1]+Math.sin(awa)*96,awGrow),
+        awi%3===0?13:20,awi*2.1,t,awGrow>0.65&&awi%3!==0,
+        awi%3===0?0.55:0.95);}
+    var awTight=1.14-0.3*waEase(waSeg(lt,0.4,6));
+    for(var awr=0;awr<4;awr++){
+      var awR=(158-awr*34)*awTight;
+      g.strokeStyle="rgba(25,11,42,.95)";g.lineWidth=16-awr*2.2;
+      g.lineCap="round";g.beginPath();
+      g.ellipse(at[0],at[1]-52+awr*40,awR,awR*0.3,
+        Math.sin(t*2+awr)*0.07,t*1.3+awr*1.8,t*1.3+awr*1.8+4.9);
+      g.stroke();
+      g.strokeStyle="rgba(172,112,242,.5)";g.lineWidth=3;
+      g.beginPath();
+      g.ellipse(at[0],at[1]-56+awr*40,awR,awR*0.3,
+        Math.sin(t*2+awr)*0.07,t*1.3+awr*1.8,t*1.3+awr*1.8+4.9);
+      g.stroke();}
+    g.lineCap="butt";
+    var awBurn=waEase(waSeg(lt,5.4,8.2));
+    waAbyssTentacle(g,-60,at[1]-120,
+      waLerp(at[0]-120,at[0]-330,awBurn),
+      waLerp(at[1]-70,at[1]-150,awBurn),21,3.4,t,awBurn<0.4,0.97);
+    if(awBurn>0.05&&awBurn<0.98){
+      var awFx=waLerp(at[0]-120,at[0]-330,awBurn);
+      var awFy=waLerp(at[1]-70,at[1]-150,awBurn);
+      for(var awf=0;awf<3;awf++){
+        var awH=64-awf*15+Math.sin(t*13+awf*2)*9;
+        g.fillStyle=awf===0?"rgba(18,6,14,.92)":
+          (awf===1?"rgba(90,16,60,.85)":"rgba(240,120,40,.8)");
+        g.beginPath();g.moveTo(awFx-15+awf*5,awFy+8);
+        g.quadraticCurveTo(awFx-6+awf*4,awFy-awH*0.6,
+          awFx+Math.sin(t*9+awf)*10,awFy-awH);
+        g.quadraticCurveTo(awFx+13-awf*4,awFy-awH*0.5,
+          awFx+15-awf*5,awFy+8);g.closePath();g.fill();}
+      waHalo(g,awFx,awFy-24,76,"255,120,50",0.55*(1-awBurn));}}
   if(fx==="tearshards"||fx==="shardburst"){
     /* 撕裂成無數碎塊：白羽／黑焰／金光碎片爆散旋轉 */
     var tdU=waEase(waSeg(lt,0.4,5.2));
@@ -27410,29 +26888,26 @@ function waDrawLong(g,t){
     g.beginPath();g.ellipse(at[0],at[1],150,62*glOpen,0,
       0,Math.PI*2);g.stroke();
     waHalo(g,at[0],at[1],260,"255,233,138",0.7*glA);}
-  if(fx==="tentaclesky"){
-    /* 觸手沖天吞沒天神：巨觸手升向天頂纏住聖光 */
-    var tkGrow=waEase(waSeg(lt,0.2,3.8));
-    var nTk=(WA.q||0)>=2?6:10;
-    g.lineCap="round";
+  if(fx==="tentaclesky"||fx==="abyssswallow"){
+    /* 觸手沖天吞沒天神／吞沒光：巨觸手分層次升向天頂、尖端
+       向中心捲曲帶黃眼，聖光被一層層遮住而熄滅。 */
+    var tkGrow=waEase(waSeg(lt,0.2,4.2));
+    var nTk=(WA.q||0)>=2?6:11;
     for(var tki=0;tki<nTk;tki++){
-      var tkx=70+tki*(820/Math.max(1,nTk-1));
-      var tkTop=waLerp(470,30+((tki*67)%90),tkGrow);
-      var tkSw=Math.sin(t*2.4+tki*1.8)*46;
-      g.strokeStyle=tki%3?"rgba(28,14,44,.97)":"rgba(46,22,68,.97)";
-      g.lineWidth=22-(tki%4)*3;g.beginPath();
-      g.moveTo(tkx,480);
-      g.quadraticCurveTo(tkx+tkSw,300,tkx+tkSw*1.6,tkTop);
-      g.stroke();
-      g.strokeStyle="rgba(150,90,220,.45)";g.lineWidth=3.4;
-      g.beginPath();g.moveTo(tkx,480);
-      g.quadraticCurveTo(tkx+tkSw,300,tkx+tkSw*1.6,tkTop);
-      g.stroke();
-      if(tkGrow>0.6){g.fillStyle="#ffe98a";g.beginPath();
-        g.ellipse(tkx+tkSw*1.6,tkTop,7,4.6,0.4,0,Math.PI*2);
-        g.fill();}}
-    g.lineCap="butt";
-    waHalo(g,480,110,300,"255,226,165",0.5*(1-tkGrow*0.7));}
+      var tkFar=tki%3===0;
+      var tkx=40+tki*(880/Math.max(1,nTk-1))+(tkFar?26:0);
+      var tkDelay=(tki%4)*0.32;
+      var tkG=waEase(waSeg(lt,0.15+tkDelay,3.6+tkDelay));
+      if(tkG<=0.01)continue;
+      var tkTop=waLerp(500,8+((tki*67)%96),tkG);
+      var tkTipX=tkx+(480-tkx)*0.2*tkG+Math.sin(t*2.2+tki*1.8)*30;
+      waAbyssTentacle(g,tkx,512,tkTipX,tkTop,
+        tkFar?13:(24-(tki%4)*3),tki*1.8,t,
+        tkG>0.62&&!tkFar,tkFar?0.5:0.97);}
+    waHalo(g,480,104,310,"255,226,165",0.55*(1-tkGrow*0.85));
+    if(fx==="abyssswallow"){
+      g.fillStyle="rgba(6,2,14,"+(0.42*tkGrow)+")";
+      g.fillRect(-160,-80,1280,300*tkGrow+80);}}
   if(fx==="skyblacken"){
     /* 天空逐漸變黑：黑幕自天頂壓下＋星星熄滅＋血色天際 */
     var sbU=waEase(waSeg(lt,0.3,9));
@@ -27481,59 +26956,27 @@ function waDrawLong(g,t){
       g.arc(vnx,vny,3.4-vnU*1.6,0,Math.PI*2);g.fill();g.restore();}
     waHalo(g,at[0],at[1]-40,200,"232,200,106",0.6*(1-vnU));}
   if(fx==="godcleanup"){
-    /* 神忙清理觸手：聖光刃斬斷天上觸手、斷段墜落 */
+    /* 神忙清理觸手：聖光刃輪番斬斷垂在天上的觸手，斷段墜落；
+       觸手漸細帶吸盤，斬擊錯開時機、斷口閃聖光。 */
     var nGc=(WA.q||0)>=2?5:8;
-    g.lineCap="round";
     for(var gci=0;gci<nGc;gci++){
-      var gcx=110+gci*(740/Math.max(1,nGc-1));
-      var gcSw=Math.sin(t*2.2+gci*1.9)*30;
-      g.strokeStyle="rgba(28,14,44,.95)";g.lineWidth=16;
-      g.beginPath();g.moveTo(gcx,-30);
-      g.quadraticCurveTo(gcx+gcSw,140,gcx+gcSw*1.5,250);
-      g.stroke();
-      var gcCut=((lt*0.5+gci*0.23)%1);
-      if(gcCut<0.4){
-        var gcA=1-gcCut/0.4;
+      var gcx=96+gci*(768/Math.max(1,nGc-1));
+      var gcTipX=gcx+Math.sin(t*2+gci*1.9)*36;
+      waAbyssTentacle(g,gcx,-46,gcTipX,252,gci%3===0?12:17,
+        gci*1.9,t,false,gci%3===0?0.6:0.95);
+      var gcCut=((lt*0.42+gci*0.23)%1);
+      if(gcCut<0.36){
+        var gcA=1-gcCut/0.36;
+        g.save();g.globalCompositeOperation="lighter";
         g.strokeStyle="rgba(255,246,220,"+(0.95*gcA)+")";
-        g.lineWidth=5;g.beginPath();
-        g.moveTo(gcx-64,196);g.lineTo(gcx+64,268);g.stroke();
-        waHalo(g,gcx,232,70,"255,226,165",0.85*gcA);}
-      var gcFall=((lt*0.34+gci*0.31)%1);
-      g.strokeStyle="rgba(36,18,56,"+(0.9*(1-gcFall))+")";
-      g.lineWidth=13;g.beginPath();
-      g.moveTo(gcx+gcSw*1.5,258+gcFall*210);
-      g.quadraticCurveTo(gcx+gcSw*1.5+26,300+gcFall*210,
-        gcx+gcSw*1.5+8,344+gcFall*210);g.stroke();}
-    g.lineCap="butt";}
-  if(fx==="towerreborn"){
-    /* 塔可以重新建了：塔影自塔基升起＋丈量虛線＋紅磚上浮 */
-    var trU=waEase(waSeg(lt,0.4,8));
-    var trH=300*trU;
-    g.save();g.globalAlpha=0.34+0.3*trU;
-    g.fillStyle="#7a2a22";g.beginPath();
-    g.moveTo(at[0]-72,452);g.lineTo(at[0]-34,452-trH);
-    g.lineTo(at[0]+34,452-trH);g.lineTo(at[0]+72,452);
-    g.closePath();g.fill();
-    g.strokeStyle="rgba(255,205,150,.85)";g.lineWidth=2.6;
-    for(var tri2=1;tri2<7;tri2++){
-      var try2=452-trH*tri2/7, trw=72-38*tri2/7;
-      g.beginPath();g.moveTo(at[0]-trw,try2);
-      g.lineTo(at[0]+trw,try2);g.stroke();}
-    g.restore();
-    g.strokeStyle="rgba(255,233,160,.8)";g.lineWidth=2.2;
-    g.setLineDash([10,8]);g.lineDashOffset=-t*30;
-    g.beginPath();g.moveTo(at[0]+110,452);
-    g.lineTo(at[0]+110,452-trH);g.stroke();
-    g.beginPath();g.moveTo(at[0]-110,452-trH);
-    g.lineTo(at[0]+110,452-trH);g.stroke();g.setLineDash([]);
-    var nTr=(WA.q||0)>=2?6:12;
-    for(var tbi2=0;tbi2<nTr;tbi2++){
-      var tbu=((lt*0.4+waRnd(tbi2*5.7))%1);
-      g.save();g.globalAlpha=Math.sin(tbu*Math.PI)*0.95;
-      g.translate(at[0]+(waRnd(tbi2*8.3)-0.5)*220,
-        452-tbu*(trH+40));g.rotate(tbu*2.4+tbi2);
-      g.fillStyle="#a83a2c";g.fillRect(-13,-6,26,12);g.restore();}
-    waHalo(g,at[0],452-trH,150,"255,205,150",0.6*trU);}
+        g.lineWidth=5;g.lineCap="round";g.beginPath();
+        g.moveTo(gcTipX-68,196);g.lineTo(gcTipX+68,270);
+        g.stroke();g.restore();g.lineCap="butt";
+        waHalo(g,gcTipX,233,74,"255,226,165",0.85*gcA);}
+      var gcFall=((lt*0.3+gci*0.31)%1);
+      waAbyssTentacle(g,gcTipX,262+gcFall*196,
+        gcTipX+30+Math.sin(t*3+gci)*16,352+gcFall*196,13,
+        gci*2.6,t,false,0.9*(1-gcFall));}}
     var gunClean=(fx==="bulletclash"||fx==="bulletrain"||
       fx==="twinsnipers"||fx==="coverfire"||fx==="retreatfire"||
       fx==="headshot"||fx==="bloodbullet"||fx==="voidswallow"||
@@ -27553,10 +26996,11 @@ function waDrawLong(g,t){
        fx==="blackholefx"||fx==="gateclose"||
        fx==="godwrath"||fx==="judgespear"||fx==="attackfreeze"||
        fx==="tentacleswarm"||fx==="tentaclebind"||
+       fx==="abysscut"||fx==="abysswrap"||fx==="abyssswallow"||
        fx==="tearshards"||fx==="shardburst"||fx==="voiddrag"||
        fx==="endlessclones"||fx==="glance"||fx==="tentaclesky"||
        fx==="skyblacken"||fx==="bloodrain"||fx==="vanish"||
-       fx==="godcleanup"||fx==="towerreborn");
+       fx==="godcleanup");
     var nRay=gunClean?0:((WA.q||0)>=2?3:6);
     for(var ryi=0;ryi<nRay;ryi++){
       var ryx=90+ryi*160+Math.sin(t*0.5+ryi*1.9)*30;
@@ -27585,14 +27029,14 @@ function waDrawLong(g,t){
   waTitleEnd(g,t);
 }
 
-/* 依目前章節分派繪圖；第一章用原本的 waDrawCh1 */
+/* 依目前集數分派繪圖（WA_LONG 每集 draw=waDrawLong） */
 function waDraw(t){
   if(!WA||!WA.g||!WA.cv.width)return false;
   /* 繪圖出錯只跳過這一幀並回報失敗：封面／拖進度／放大時呼叫 waDraw
      若直接拋錯，會連圖鑑渲染一起拖垮、看起來像整個卡住 */
   try{
     var ch=waChapter();
-    if(ch.draw)ch.draw(WA.g,t);else waDrawCh1(t);
+    if(ch.draw)ch.draw(WA.g,t);
     return true;
   }catch(e){return false}
 }
@@ -27658,7 +27102,7 @@ function waVoiceSpeak(text){
     else if(/更高維度|無數分身|分身之後/.test(text)){u.rate*=0.88;u.pitch=0.52}
     else if(/觸怒了神|再次出征/.test(text)){u.rate*=0.95;u.pitch=0.8}
     else if(/血雨|逐漸變黑/.test(text)){u.rate*=0.85;u.pitch=0.6}
-    else if(/清理觸手|重新建/.test(text)){u.rate*=0.9;u.pitch=0.66}
+    else if(/清理觸手/.test(text)){u.rate*=0.9;u.pitch=0.66}
     else if(/手無寸鐵|戰爭受傷/.test(text)){u.rate*=0.8;u.pitch=0.62}
     else if(/黃衣之主|降臨人間/.test(text)){u.rate*=0.85;u.pitch=0.45}
     else if(/用我|沒有情感|甘願成為祭品/.test(text)){u.rate*=0.86;u.pitch=1.15}
@@ -28573,7 +28017,7 @@ function waFrame(ts){
     var rawDt=(ts-WA.lastTs)/1000;WA.lastTs=ts;
     var dt=rawDt>1?0.04:Math.min(0.25,Math.max(0,rawDt));
     var prev=WA.t;WA.t+=dt;
-    var beats=waChapter().beats||WA_BEATS;
+    var beats=waChapter().beats||[];
     for(var i=0;i<beats.length;i++)
       if(prev<beats[i]&&WA.t>=beats[i])
         waDrum(beats[i]===13||beats[i]===35||i%4===3);
@@ -28603,8 +28047,7 @@ function waFrame(ts){
         WA.musicStep=(WA.musicStep||0)+1;
         WA.nextMusicAt=WA.t+2.5;}
     }else WA.nextMusicAt=0;
-    /* 播完自動接下一集：世界觀六章接著播、第五章接新故事第 1 集，
-       播到最後一集才停（作者要求自動播放下一集）。 */
+    /* 播完自動接下一集，播到最後一集才停（作者要求自動播放下一集）。 */
     if(WA.t>=waDur()){
       if(WA.chapter<WA_TOTAL-1){waSetChapter(WA.chapter+1,true);return}
       WA.t=waDur();WA.playing=false;
@@ -28771,12 +28214,11 @@ document.addEventListener("keydown",function(e){
   var box=$("worldAnim");
   if(box&&box.classList.contains("waZoom"))waExitFull();
 });
-/* 章節列依目前分組重畫：世界觀 6 顆、長篇 12 顆（折行顯示，不橫捲） */
+/* 章節列重畫：第 1–13 集按鈕（折行顯示，不橫捲） */
 function waRenderTabs(){
   var tabs=$("waTabs");if(!tabs||!WA)return;
-  var long=WA.chapter>=6;
-  tabs.className="waTabs"+(long?" acts":"");
-  var list=long?WA_LONG:WA_CHAPTERS,base=long?6:0;
+  tabs.className="waTabs acts";
+  var list=WA_LONG,base=0;
   /* 同分組自動接下一集時只換 .on，不重建整列按鈕 DOM
      （重建會逼整頁重排版，集與集之間頓一下）。 */
   if(tabs.children.length!==list.length||
@@ -28794,10 +28236,6 @@ function waRenderTabs(){
   Array.prototype.forEach.call(tabs.children,function(b,i){
     var on=WA.chapter===base+i;
     if(b.classList.contains("on")!==on)b.classList.toggle("on",on);});
-  Array.prototype.forEach.call(
-    document.querySelectorAll("[data-wa-group]"),function(b){
-      var on=+b.getAttribute("data-wa-group")===(long?1:0);
-      if(b.classList.contains("on")!==on)b.classList.toggle("on",on);});
   if(waIsFull())waFitZoom(); /* 按鈕列數變了，放大舞台跟著重算 */
 }
 /* 切換章節：停下目前播放、換標題／字幕／封面，autoplay 時直接播 */
@@ -28815,9 +28253,8 @@ function waSetChapter(i,autoplay){
   var ch=waChapter();
   var head=$("waHeadTitle");if(head)head.textContent=ch.title;
   var note=$("waHeadNote");
-  if(note)note.textContent=i>=6?
-    "新故事《登天者》・本集"+waDurText()+"・十八集連載中":
-    "動畫短片・每章約 40 秒・播完自動接下一章";
+  if(note)note.textContent=
+    "新故事《登天者》・本集"+waDurText()+"・十八集連載中";
   var pt=$("waPlayTitle");if(pt)pt.textContent=ch.title;
   var ph=$("waPlayHint");
   if(ph)ph.textContent="點一下播放・"+waDurText()+
@@ -28925,12 +28362,6 @@ function initWorldAnim(){
   WA.seek.addEventListener("pointerup",waSeekEnd);
   WA.seek.addEventListener("pointercancel",waSeekEnd);
   Array.prototype.forEach.call(
-    document.querySelectorAll("[data-wa-group]"),function(b){
-      b.onclick=function(){
-        var g=+b.getAttribute("data-wa-group");
-        if((WA.chapter>=6)===(g===1))return; /* 已在該分組就不重播 */
-        waSetChapter(g?6:0,false)};});
-  Array.prototype.forEach.call(
     document.querySelectorAll("[data-wa-jump]"),function(b){
       b.onclick=function(){
         waSetChapter(+b.getAttribute("data-wa-jump"),true);
@@ -28948,10 +28379,7 @@ function renderCodex(){
   $("codexTabWorld").className=codexTab==="world"?"on":"";
   $("codexSearch").style.display=codexTab==="world"?"none":"";
   if(codexTab==="world"){
-    $("codexGrid").innerHTML=WORLD_STORY.map(function(ch,i){
-      return "<button class='card worldCard' data-ch='"+i+"'><b>"+
-        esc(ch[0])+"</b></button>";
-    }).join("")+
+    $("codexGrid").innerHTML=
     "<button class='card worldCard longCard' data-long='-1'><b>"+
       "新故事・登天者（十八集・第 1 集約 6 分鐘・第 7–10 集約 3 分鐘快切決戰）</b></button>"+
     NEW_STORY.map(function(ch,i){
@@ -28964,15 +28392,11 @@ function renderCodex(){
         if(longIdx!==null){
           /* 播放器先切到該幕（會停下目前播放，不耗效能），
              再跳到該幕文字；想看動畫點文字上方的播放按鈕 */
-          if(WA)waSetChapter(6+Math.max(0,+longIdx),false);
+          if(WA)waSetChapter(Math.max(0,+longIdx),false);
           var lt=(+longIdx<0)?$("longStoryTop"):$("longCh"+longIdx);
           if(lt)$("codexDetail").scrollTop=lt.offsetTop-12;
           return;
         }
-        var chIdx=+el.getAttribute("data-ch");
-        if(WA&&WA.chapter!==chIdx)waSetChapter(chIdx,false);
-        var target=chIdx===1?$("worldAnim"):$("worldCh"+chIdx);
-        if(target)$("codexDetail").scrollTop=target.offsetTop-12;
       };
     });
     $("codexDetail").className="codex-detail world";
@@ -29086,10 +28510,14 @@ var SNIPER_FLAME_INTRO_HTML=
    按鈕在選角畫面右欄（#btnChangelog，紅色），對戰畫面沒有這個按鈕。 */
 var CHANGELOG=[
  {date:"2026-12-31",groups:[
+  {title:"舊故事六章移除・第 13 集深淵觸手優化・結尾最後一句移除",items:[
+   ["之前的故事移除，只留新故事第 1–13 集","作者裁示把之前的故事移除——之前做的 6 集赫曼主角的舊故事（序章＋第一至五章）文字與動畫全部拿掉：圖鑑「世界觀大故事」左欄、播放器分組切換與舊章節按鈕一併移除，開啟圖鑑直接是新故事《登天者》第 1 集，播完自動接下一集到第 13 集。角色圖鑑、赫曼本人的故事與立繪不動。"],
+   ["第 13 集深淵觸手優化","作者裁示第 13 集的深淵觸手優化：觸手改成專屬畫法——向尖端漸細、帶環節線與吸盤、尖端黃眼盯著目標，遠近分層（遠的細而淡、近的粗而實）並錯開伸入時機。無數觸手伸出／纏住天使惡魔、沖天吞沒天神與光、神忙清理觸手這幾幕全換新畫法；天使斬斷一條那幕改成專屬演出（斬斷、斷段墜落、斷口再生出四條），惡魔燒斷一條那幕改成黑焰燒退一條、其餘越勒越緊，不再借用克拉肯的青色觸手。低畫質自動減量，不增加卡頓。"],
+   ["第 13 集結尾最後一句移除","作者裁示把第 13 集最後一句移掉：圖鑑文字版與動畫字幕同步拿掉，最後一鏡改為狙擊手站在灰燼裡、只留「這就是，舊日支配者的力量。」作結。"]]},
   {title:"劇情登場角色的故事補進圖鑑・原文保留、後面多加劇情段落",items:[
    ["第 1–13 集登場過的角色，故事全部補上劇情段落","作者裁示再加入一些角色的故事進圖鑑——劇情登場過的。之前已補的狙擊手、奈落狙擊手、英勇劍盾、私語克拉肯、赫曼、軍團、維克爾、巴列斯、黃衣之主、蒼空獵手與首領夜咒魔女、裂空翼龍不動；這次把第 1–13 集登場過、還沒補的十五位全補上：王子（拒絕臣服、夜襲磚窯救工匠、旗語指揮全城）、鐵衛（擋流箭、頂城門、身體堵城牆裂口、拖礦工）、精銳騎士團（圍城黃昏殺進城、兩個人也是團、拖住鋼鐵軍）、科學家（鋼鐵城高塔、流域能量歸機械與科學、被赫曼逼逃）、巨砲（轟塌礦場）、機械天使（博士仿造神判天使、晶體成熟警告、時間環被赫曼撞碎）、深海眷屬（被毒海逼上岸、貝殼如雨）、驚駭（最基礎進攻單位、臉上裂痕是赫曼撞的）、能量・改（殼上自爆、核心被咬碎、機械造物非星外來客）、恐怖巨人＆博士（仿造天使狂笑、控制台被咬碎一起倒下）、深影（漫過街道、穿牆入王國、奈落死後化灰）、能量（機械陣營造物、鋼鐵城燈火）、晶體（裂谷邊長出的能量晶體、裂成兩半、碎片被機械派夾走）、蓄普爾星人（磁鐵彈飛眾人、訓斥離去）、能量星人（不滿軍團獨佔開打、被訓斥離去）。每位原文一字不動，後面各加一段「在《登天者》的劇情裡」；立繪、技能與數值不動。"]]},
   {title:"新故事《登天者》第 13 集《血雨吞天》動畫・3 分鐘快切・天使惡魔再次出征・觸手撕裂・黃衣消失",items:[
-   ["第 13 集動畫上線（約 3 分鐘・深淵觸怒神・天使惡魔再次出征・更高維度・觸手撕裂拖向虛無・血雨・黃衣消失）","作者口述第 13 集劇情並裁示可以做了：深淵的動靜再次觸怒了神，上天的使者天使與惡魔再次出征；只不過這次遇到了更高維度的存在——僅是天使惡魔要降下攻擊的霎那間，無數深淵觸手從周圍伸出，片刻便將他們兩個撕裂成無數碎塊並拖向虛無，而這僅僅是黃衣之主無數分身中其中一個所擁有的力量。面對這始作俑者，黃衣之主只是看了一眼天空，無數深淵觸手吞沒天神，天空逐漸變黑並降下血雨。深淵派隨他離去，黃衣之主在之後消失得無影無蹤，彷彿不曾到來過一樣——這就是舊日支配者的力量。結尾埋下伏筆：天上神忙著清理黃衣的觸手，再也無暇看向人間，塔可以重新建了（維克爾重新造塔）。照第 7 集標準：36 鏡×5 秒＝3 分鐘快切，每鏡場景／特效／站位／運鏡全不同、零重複畫面，決戰運鏡 12 種輪換＋命中猛推白閃強震，降臨／凝固／分身／一眼／變黑／消失／結尾九鏡放慢。角色貼合遊戲小人特效：黃衣之主直接用遊戲本體小人放大登場、狙擊手與巴列斯同款，天使／惡魔使者與深淵者無對應角色保留剪影坐在圓球上；新增天神殿堂場景（雲海、神殿柱列、天門）與十六種特效：神怒金環怒目、光矛黑鏈列陣、攻擊霎那凝固、無數觸手從周圍伸出纏住、撕裂碎塊爆散、碎塊螺旋拖向虛無、無數分身一排排睜眼、巨眼看天、觸手沖天吞天、天空變黑星星熄滅、血雨、光塵消失、神清理觸手、塔影自塔基升起丈量。角色聲音音樂情緒：舊日支配者一句壓到最低最慢、消失與一眼放沉、撕裂虛無沉、使者出征莊重，配新增神之鐘、撕裂聲、拖向虛無聲與原版觸手拍擊／低語／暗鐘，每鏡都有聲；音樂降臨稀疏→出征推進→凝固緊繃→撕裂銅管高潮→分身一眼獨奏→吞天血雨再高潮→消失哀歌收尾。播完第 12 集自動接第 13 集，圖鑑新增第 13 集文字版與播放按鈕，黃衣之主的故事同步補上血雨與消失。防卡頓不變：24fps 上限、解析度跟顯示大小、自動降畫質（新特效粒子低畫質自動減量）、看門狗；立繪沒有動。"]]},
+   ["第 13 集動畫上線（約 3 分鐘・深淵觸怒神・天使惡魔再次出征・更高維度・觸手撕裂拖向虛無・血雨・黃衣消失）","作者口述第 13 集劇情並裁示可以做了：深淵的動靜再次觸怒了神，上天的使者天使與惡魔再次出征；只不過這次遇到了更高維度的存在——僅是天使惡魔要降下攻擊的霎那間，無數深淵觸手從周圍伸出，片刻便將他們兩個撕裂成無數碎塊並拖向虛無，而這僅僅是黃衣之主無數分身中其中一個所擁有的力量。面對這始作俑者，黃衣之主只是看了一眼天空，無數深淵觸手吞沒天神，天空逐漸變黑並降下血雨。深淵派隨他離去，黃衣之主在之後消失得無影無蹤，彷彿不曾到來過一樣——這就是舊日支配者的力量。結尾：天上神忙著清理黃衣的觸手，再也無暇看向人間。照第 7 集標準：36 鏡×5 秒＝3 分鐘快切，每鏡場景／特效／站位／運鏡全不同、零重複畫面，決戰運鏡 12 種輪換＋命中猛推白閃強震，降臨／凝固／分身／一眼／變黑／消失／結尾九鏡放慢。角色貼合遊戲小人特效：黃衣之主直接用遊戲本體小人放大登場、狙擊手與巴列斯同款，天使／惡魔使者與深淵者無對應角色保留剪影坐在圓球上；新增天神殿堂場景（雲海、神殿柱列、天門）與十六種特效：神怒金環怒目、光矛黑鏈列陣、攻擊霎那凝固、無數觸手從周圍伸出纏住、撕裂碎塊爆散、碎塊螺旋拖向虛無、無數分身一排排睜眼、巨眼看天、觸手沖天吞天、天空變黑星星熄滅、血雨、光塵消失、神清理觸手、塔影自塔基升起丈量。角色聲音音樂情緒：舊日支配者一句壓到最低最慢、消失與一眼放沉、撕裂虛無沉、使者出征莊重，配新增神之鐘、撕裂聲、拖向虛無聲與原版觸手拍擊／低語／暗鐘，每鏡都有聲；音樂降臨稀疏→出征推進→凝固緊繃→撕裂銅管高潮→分身一眼獨奏→吞天血雨再高潮→消失哀歌收尾。播完第 12 集自動接第 13 集，圖鑑新增第 13 集文字版與播放按鈕，黃衣之主的故事同步補上血雨與消失。防卡頓不變：24fps 上限、解析度跟顯示大小、自動降畫質（新特效粒子低畫質自動減量）、看門狗；立繪沒有動。"]]},
   {title:"重改第 12 集《夜咒祭品》・魔女沒有情感・村莊照屠・黃衣之主降臨",items:[
    ["第 12 集重改（魔女沒有情感、甘願獻祭、村莊還是有殺、黃衣之主降臨）","作者裁示重改這集：魔女沒有情感，她只是獻上生命甘願成為祭品，村莊還是有殺，黃衣之主降臨。舊版魔女心軟背叛深淵、救下村民、門未開的劇情全部拿掉。重改後：深淵者掠奪屠殺一個又一個小村莊收集祭品照舊，夜咒魔女從門後走出平靜清點、只差最後一個；她沒有情感——不是冷酷，是喜怒哀樂與憐憫恐懼全都隨著名字被夜晚收走了，最後一個村莊村民跪地求饒、孩子在哭，她的歌聲一瞬都沒有停，鎖鏈落下、黑魔法陣爆發，村莊照樣被屠、一個都沒有放過。祭品還差最後一個，她平靜地說「用我」，自己走上祭壇獻上生命、甘願成為最後的祭品，沒有猶豫、沒有不捨；分身回到她身上又一個一個熄滅，尖帽落下、歌聲斷了，祭品滿了。深淵之門轟然大開，黃衣之主降臨人間（遊戲本體小人放大登場、觸手遮天、深淵者全部跪下），遠方的狙擊手握緊了槍卻什麼都做不了。天亮村莊只剩灰燼、灰裡一頂尖帽，狙擊手說「她沒有救任何人。她只是，完成了祭品。」結尾加上作者的話：戰爭受傷的，永遠只是手無寸鐵的平民。圖鑑文字版、播放按鈕、夜咒魔女與黃衣之主的故事同步重改；36 鏡×5 秒＝3 分鐘快切、配音（魔女空洞無情感、黃衣之主降臨壓到最沉、結尾放慢）、音樂與特效照舊，防卡頓不變，立繪沒有動。"]]},
   {title:"新故事《登天者》第 12 集《夜咒祭品》動畫・3 分鐘快切・深淵掠奪村莊・夜咒魔女犧牲",items:[
