@@ -19227,7 +19227,7 @@ var TUT_PAGES=[
   "兩支手機都打開遊戲（<b>同一個 WiFi 最穩</b>，不同網路也可以試），選角右側點「連線對戰」。",
   "一方<b>開房間</b>（藍方），按「<b>複製邀請連結</b>」把連結傳給對方，對方<b>點開就自動進房</b>，不用打碼。",
   "也可以把畫面上的 <b>6 碼</b>告訴對方，對方選<b>加入</b>（紅方）輸入 6 碼按「連線」，兩邊自動連上，<b>不用再回傳任何碼</b>。連線合作首領開房也一樣有邀請連結，點開直接進合作房。",
-  "6 碼方式需要兩支手機都有網路。連不上時，連線面板下方還有備援 QR 方式（舊方式，要雙方互掃）。",
+  "6 碼方式需要兩支手機都有網路，不同 WiFi、iPhone 跟安卓之間也可以連（跨網路會自動走中繼轉送）。iPhone 請用 Safari 開、安卓用 Chrome，不要用 LINE／IG 內建瀏覽器，兩邊都重新整理到最新版。連不上時，連線面板下方還有備援 QR 方式（舊方式，要雙方互掃）。",
   "連上後各自選自己的特殊＋英雄，兩邊都準備好就投硬幣開戰；各自的畫面以自己那方在下方。",
   "滑動、技能、召喚、進化、結束回合，都會即時同步到對方手機。"],
  remember:"記住：開房複製邀請連結傳過去，對方點開就進房；給 6 碼輸入也可以。"},
@@ -22789,6 +22789,8 @@ var SNIPER_FLAME_INTRO_HTML=
    按鈕在選角畫面右欄（#btnChangelog，紅色），對戰畫面沒有這個按鈕。 */
 var CHANGELOG=[
  {date:"2026-12-30",groups:[
+  {title:"6 碼連線修復・iOS 跟安卓連不上",items:[
+   ["6碼連線用不了，iOS跟安卓之間用不了","修好 iPhone 跟安卓之間 6 碼連不上的問題。原因：6 碼連線只用了查外網位址的 STUN，把中繼伺服器（TURN）蓋掉了——兩支手機在同一個 WiFi 還能直連，但不同網路、尤其用行動網路時直連穿不過電信商的 NAT，就永遠連不上。現在 6 碼、邀請連結與備援 QR 三種方式都補上中繼伺服器（PeerJS 預設中繼＋公開備援中繼，含 443 連接埠），直連不通會自動改走中繼轉送，iOS 跟安卓、不同 WiFi、行動網路都能連。備援 QR 短碼也改成能打包中繼位址、產生 QR 時會等中繼位址到齊；局面同步的分段改小（每段 12000 字），避免 iPhone 單包上限把整包局面丟掉；加入等待時間放寬到 35 秒，跨網路建立連線比較慢也不會太早放棄。連線面板與教學同步加提醒：iPhone 用 Safari、安卓用 Chrome，不要用 LINE／IG 內建瀏覽器，兩邊都重新整理到最新版再連。選角準備、投硬幣、局面同步與首領合作規則全不變，立繪不動。"]]},
   {title:"邀請連結・點了直接進房",items:[
    ["做邀請連結，點了直接進房","作者裁示做邀請連結：線上對戰與線上合作首領開房後，除了 6 位數房間碼，新增「複製邀請連結」按鈕（手機支援時還有「分享邀請連結」），連結帶房間碼參數，合作首領另外帶合作模式與關卡，朋友點開遊戲就自動進那個房間、不用手打碼，進房後網址上的房間碼會自動拿掉，重新整理不會重進。房間還在產生中就點連結會自動再試一次；連不上時加入畫面留著房間碼，按「連線」就能重試，6 碼輸入與備援 QR 方式全保留。邀請連結用的是你開遊戲那個網址——同步到 GitHub Pages 後從那邊開房複製，朋友點開就是同一個遊戲。連線面板標題與教學「6 碼連線對戰」同步改寫，選角準備、投硬幣、局面同步與首領合作規則全不變，立繪不動。"]]},
   {title:"信箱＋密碼登入・Google 改備用",items:[
@@ -55478,7 +55480,7 @@ function netCompactEncode(type,sdp){
       if((m=line.match(/^a=candidate:\S+ (\d+) (udp|tcp) \d+ (\S+) (\d+) typ (host|srflx|relay|prflx)(?: (.*))?$/i))){
         if(m[1]!=="1")return null;
         var ctype=m[5].toLowerCase();
-        if(ctype!=="host"&&ctype!=="srflx")return null; /* relay 等退回長版 */
+        if(ctype!=="host"&&ctype!=="srflx"&&ctype!=="relay")return null;
         var proto=m[2].toLowerCase()==="udp"?0:1,raddr=null,rport=0;
         var rest=(m[6]||"").split(/\s+/).filter(Boolean);
         for(var j=0;j+1<rest.length;j+=2){
@@ -55489,8 +55491,9 @@ function netCompactEncode(type,sdp){
           else if(rest[j]==="rport"){rport=+rest[j+1]}
           else if(["generation","network-id","network-cost","ufrag"].indexOf(rest[j])<0)return null;
         }
-        if(ctype==="srflx"&&!raddr)return null;
-        cands.push({proto:proto,addr:m[3],port:+m[4],ctype:ctype==="srflx"?1:0,
+        if(ctype!=="host"&&!raddr){raddr=m[3];rport=+m[4]}
+        cands.push({proto:proto,addr:m[3],port:+m[4],
+          ctype:ctype==="srflx"?1:ctype==="relay"?2:0,
           raddr:raddr,rport:rport,ord:cands.length});
         continue;
       }
@@ -55508,10 +55511,16 @@ function netCompactEncode(type,sdp){
     });
     var score=function(cd){
       var v6=cd.addr.indexOf(":")>=0;
-      return (cd.proto>0?4:0)+(v6?2:0)+cd.ctype;
+      return (cd.proto>0?10:0)+cd.ctype*2+(v6?1:0);
     };
     uniq.sort(function(a,b){return score(a)-score(b)||a.ord-b.ord});
-    cands=uniq.slice(0,6);
+    cands=uniq.slice(0,8);
+    /* 外網與中繼位址各至少保留一個，跨網路才連得上 */
+    [1,2].forEach(function(ct){
+      if(cands.some(function(cd){return cd.ctype===ct}))return;
+      var extra=uniq.filter(function(cd){return cd.ctype===ct})[0];
+      if(extra){if(cands.length>=8)cands[cands.length-1]=extra;else cands.push(extra)}
+    });
     var out=[];
     var pushStr=function(str){
       if(str.length>255)return false;
@@ -55536,7 +55545,7 @@ function netCompactEncode(type,sdp){
       if(!pushAddr(cd.addr))return null;
       out.push((cd.port>>8)&255,cd.port&255);
       out.push(cd.ctype);
-      if(cd.ctype===1){
+      if(cd.ctype===1||cd.ctype===2){
         if(!pushAddr(cd.raddr))return null;
         out.push((cd.rport>>8)&255,cd.rport&255);
       }
@@ -55598,13 +55607,14 @@ function netCompactDecode(code){
     var proto=rd(),addr=rdAddr();
     var port=(rd()<<8)|rd();
     var ctype=ver===3?rd():0,raddr=null,rport=0;
-    if(ctype===1){raddr=rdAddr();rport=(rd()<<8)|rd()}
+    if(ctype===1||ctype===2){raddr=rdAddr();rport=(rd()<<8)|rd()}
     else if(ctype!==0)throw new Error("ctype");
     var isTcp=proto>0;
-    var prio=isTcp?1518280447:(ctype===1?1694498815:2130706431);
+    var prio=isTcp?1518280447:(ctype===2?16777215:ctype===1?1694498815:2130706431);
     candLines.push("a=candidate:"+(ci+1)+" 1 "+(isTcp?"tcp":"udp")+" "+
-      prio+" "+addr+" "+port+" typ "+(ctype===1?"srflx":"host")+
-      (ctype===1?" raddr "+raddr+" rport "+rport:"")+
+      prio+" "+addr+" "+port+" typ "+
+      (ctype===2?"relay":ctype===1?"srflx":"host")+
+      (ctype!==0?" raddr "+raddr+" rport "+rport:"")+
       (isTcp?" tcptype "+["","active","passive","so"][proto]:"")+" generation 0");
   }
   var sessId=0;
@@ -55926,7 +55936,8 @@ function netRenderPanel(){
   var step=NET.panelStep||"choose";
   if(step==="choose"){
     showModal((NET.bossCoop?"<h2>連線合作首領</h2>":"<h2>連線對戰</h2>")+
-      "<p>開房的人可以<b>複製邀請連結</b>傳給對方，對方點開就自動進房、不用打碼；也可以給一組 <b>6 碼</b>讓對方輸入。兩邊自動連上，<b>不用回傳任何碼</b>。兩支手機都要有網路，不同 WiFi 也可以。</p>"+
+      "<p>開房的人可以<b>複製邀請連結</b>傳給對方，對方點開就自動進房、不用打碼；也可以給一組 <b>6 碼</b>讓對方輸入。兩邊自動連上，<b>不用回傳任何碼</b>。兩支手機都要有網路，不同 WiFi、iPhone 跟安卓之間也可以。</p>"+
+      "<p>iPhone 請用 <b>Safari</b> 開遊戲、安卓用 <b>Chrome</b>，不要用 LINE／IG 的內建瀏覽器（連線會被擋）；兩邊都重新整理到最新版再連。</p>"+
       "<div class='netstep'><h3>誰開房間？</h3>"+
       "<p>開房的人是 <b>○ 藍方</b>，加入的人是 <b>△ 紅方</b>。各自的畫面以自己那方在下方。</p>"+
       "<div class='row'><button class='primary' onclick='netHostStart()'>我要開房間（藍方）</button>"+
@@ -56021,6 +56032,19 @@ function netDisconnectBtn(){
   if(!G)renderSetup();else updatePanel();
 }
 /* ---------- WebRTC 連線 ---------- */
+/* STUN 查外網位址直連；TURN 中繼是跨網路的關鍵：iPhone／安卓用行動網路
+   （電信商 NAT）或兩邊不同 WiFi 時直連常穿不過去，要靠中繼伺服器轉送。
+   之前只給 STUN、把 PeerJS 預設的 TURN 蓋掉了，所以 iOS 跟安卓之間連不上。
+   第一台是 PeerJS 預設中繼，後面是公開備援中繼，任一台通就能連。 */
+var NET_ICE_SERVERS=[
+  {urls:"stun:stun.l.google.com:19302"},
+  {urls:"stun:stun.cloudflare.com:3478"},
+  {urls:"turn:0.peerjs.com:3478",username:"peerjs",credential:"peerjsp"},
+  {urls:"turn:0.peerjs.com:3478?transport=tcp",username:"peerjs",credential:"peerjsp"},
+  {urls:"turn:openrelay.metered.ca:80",username:"openrelayproject",credential:"openrelayproject"},
+  {urls:"turn:openrelay.metered.ca:443",username:"openrelayproject",credential:"openrelayproject"},
+  {urls:"turn:openrelay.metered.ca:443?transport=tcp",username:"openrelayproject",credential:"openrelayproject"}
+];
 function netClosePeer(){
   try{if(NET.dc)NET.dc.close()}catch(e){}
   try{if(NET.pc)NET.pc.close()}catch(e){}
@@ -56029,12 +56053,9 @@ function netClosePeer(){
 }
 function netNewPeer(){
   netClosePeer();
-  /* STUN 只幫忙查自己的外網位址，讓連線碼同時帶區網＋外網位址：
-     同 WiFi 走區網，不同網路／路由器隔離時改走外網位址，對戰資料仍是點對點直連。 */
-  var pc=new RTCPeerConnection({iceServers:[
-    {urls:"stun:stun.l.google.com:19302"},
-    {urls:"stun:stun.cloudflare.com:3478"}
-  ]});
+  /* 連線碼同時帶區網＋外網＋中繼位址：同 WiFi 走區網，不同網路走外網，
+     直連穿不過 NAT（行動網路常見）就走 TURN 中繼，保證連得上。 */
+  var pc=new RTCPeerConnection({iceServers:NET_ICE_SERVERS});
   NET.pc=pc;NET.connecting=true;NET.intentionalClose=false;
   pc.onconnectionstatechange=function(){
     if(NET.pc!==pc)return; /* 舊連線的事件不要誤殺新連線 */
@@ -56057,7 +56078,8 @@ function netWireChannel(dc){
 function netCandKinds(pc){
   var sdp=(pc.localDescription&&pc.localDescription.sdp)||"";
   return {host:/a=candidate:\S+ \d+ \S+ \d+ \S+ \d+ typ host/i.test(sdp),
-          srflx:/a=candidate:\S+ \d+ \S+ \d+ \S+ \d+ typ srflx/i.test(sdp)};
+          srflx:/a=candidate:\S+ \d+ \S+ \d+ \S+ \d+ typ srflx/i.test(sdp),
+          relay:/a=candidate:\S+ \d+ \S+ \d+ \S+ \d+ typ relay/i.test(sdp)};
 }
 function netWaitIce(pc){
   return new Promise(function(resolve){
@@ -56066,11 +56088,12 @@ function netWaitIce(pc){
     var check=function(){
       if(pc.iceGatheringState==="complete"){finish();return}
       var k=netCandKinds(pc),elapsed=Date.now()-t0;
-      /* 區網＋外網位址都齊了就不用等收集結束；只有區網時多等一下外網位址，
-         但最多等 4.5 秒就先用手邊的（沒網路查不到外網位址時不卡住）。 */
-      if(k.host&&k.srflx&&elapsed>300){finish();return}
-      if((k.host||k.srflx)&&elapsed>4500){finish();return}
-      if(elapsed>9000)finish(); /* 連一個位址都沒有也放行，後面會提示 */
+      /* 區網＋外網＋中繼都齊了就不用等收集結束；中繼還沒到就多等一下，
+         跨網路（iOS／安卓不同網路）靠中繼才連得上，但最多等幾秒不卡住。 */
+      if(k.host&&k.srflx&&k.relay&&elapsed>300){finish();return}
+      if(k.host&&k.srflx&&elapsed>3000){finish();return}
+      if((k.host||k.srflx||k.relay)&&elapsed>6000){finish();return}
+      if(elapsed>10000)finish(); /* 連一個位址都沒有也放行，後面會提示 */
     };
     var timer=setInterval(check,150);
     pc.addEventListener("icegatheringstatechange",check);
@@ -56114,10 +56137,9 @@ function netLoadPeerJs(){
   return NET_PEERJS_LOAD;
 }
 function netShortOptions(){
-  return {debug:0,config:{iceServers:[
-    {urls:"stun:stun.l.google.com:19302"},
-    {urls:"stun:stun.cloudflare.com:3478"}
-  ]}};
+  /* 一定要帶 TURN 中繼：只給 STUN 會蓋掉 PeerJS 預設中繼，
+     iOS／安卓在不同網路（尤其行動網路）就永遠連不上。 */
+  return {debug:0,config:{iceServers:NET_ICE_SERVERS}};
 }
 function netMakeShortCode(){
   var n;
@@ -56358,7 +56380,7 @@ function netShortGuestJoin(fromInvite){
       if(NET.peer===peer)NET.peer=null;
       NET.dc=null;NET.connecting=false;
       netShortFail("還沒連上。確認 6 碼沒打錯、開房者還停在等待畫面，而且兩支手機都有網路，再按一次「連線」。");
-    },20000);
+    },35000);
     peer.on("open",function(){
       if(NET.peer!==peer||NET.connected)return;
       var conn=peer.connect(netShortPeerId(code),{
@@ -56415,7 +56437,7 @@ function netManualHostStart(){
   }).then(function(){
     if(NET.pc!==pc)return null;
     var k=netCandKinds(pc);
-    if(!k.host&&!k.srflx)throw new Error("no candidate");
+    if(!k.host&&!k.srflx&&!k.relay)throw new Error("no candidate");
     return netEncodeCode("offer",pc.localDescription.sdp);
   }).then(function(code){
     if(!code||NET.pc!==pc)return;
@@ -56471,7 +56493,7 @@ function netManualGuestJoin(){
     }).then(function(){
       if(NET.pc!==pc)return null;
       var k=netCandKinds(pc);
-      if(!k.host&&!k.srflx)throw new Error("no candidate");
+      if(!k.host&&!k.srflx&&!k.relay)throw new Error("no candidate");
       return netEncodeCode("answer",pc.localDescription.sdp);
     });
   }).then(function(code2){
@@ -56654,11 +56676,11 @@ function netSend(obj){
   if(!NET.dc||NET.dc.readyState!=="open")return false;
   var str=JSON.stringify(obj);
   try{
-    if(str.length>48000){
-      var id=++NET.chunkSeq,n=Math.ceil(str.length/32000);
+    if(str.length>12000){
+      var id=++NET.chunkSeq,n=Math.ceil(str.length/12000);
       for(var i=0;i<n;i++)
         NET.dc.send(JSON.stringify({t:"chunk",id:id,i:i,n:n,
-          data:str.slice(i*32000,(i+1)*32000)}));
+          data:str.slice(i*12000,(i+1)*12000)}));
     }else NET.dc.send(str);
     return true;
   }catch(e){return false}
