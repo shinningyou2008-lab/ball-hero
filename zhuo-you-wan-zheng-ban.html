@@ -2217,6 +2217,139 @@ button.primary:not(:disabled){
   .balSide,.balMain{padding:7px}
 }
 @media(prefers-reduced-motion:reduce){.card:hover{transform:none}}
+
+/* ===== 平板版面（2026-12-30 作者回報「平板排版跑掉了」）=====
+   病因：平板（小米 Pad 等，橫拿約 1067×711～1280×853、直拿旋轉後
+   同尺寸）高度超過手機緊湊版門檻（520px），吃的是桌機版尺寸；
+   選角右欄內容（登入區＋模式鈕＋確認一組）固定約 858px 高，
+   平板高度只有 711～853，確認／隨機／圖鑑／平衡表被擠出畫面下方，
+   右欄又沒有捲動（捲動只寫在手機版），按不到、看起來排版跑掉。
+   對戰左右欄 7.5% 在平板只有約 80px，右欄文字被擠成直排、
+   核心標籤被裁。修法：給平板自己的斷點（橫拿高 521～、寬 ≤1400；
+   直拿寬 521～、高 ≤1400，旋轉後等效尺寸相同）——右欄加寬到
+   234px 讓登入文字少折行、整欄壓高到約 645px 一屏放得下、
+   新手教學／更新日誌併一列，左欄步驟列固定一列不折行，
+   對戰左右欄加寬到約 110／98px。手機（橫拿高 ≤520／直拿寬 ≤520）
+   與大桌機（寬 >1400）完全不套用，排版不變。
+   保險：選角右欄在所有橫式尺寸都可捲動，任何高度都不裁按鈕。 */
+@media(orientation:landscape),(orientation:portrait){
+  .setupfoot{overflow-y:auto;overflow-x:hidden;min-height:0;
+    touch-action:pan-x pan-y;overscroll-behavior:contain;
+    -webkit-overflow-scrolling:touch;scrollbar-width:thin;
+    scrollbar-color:rgba(201,162,39,.7) transparent}
+  .setupfoot::-webkit-scrollbar{width:5px}
+  .setupfoot::-webkit-scrollbar-thumb{background:rgba(201,162,39,.7);border-radius:3px}
+}
+@media(orientation:landscape) and (min-height:521px) and (max-width:1400px),
+  (orientation:portrait) and (min-width:521px) and (max-height:1400px){
+  /* --- 選角三欄 --- */
+  #setup{grid-template-columns:minmax(320px,38%) minmax(0,1fr) 234px;gap:10px}
+  .setup-left{padding:7px}
+  .vsbar{margin:2px 0}
+  .vsteam{padding:5px 8px}
+  .vslot{margin-top:3px;font-size:13px}
+  .vsbar .avatar.small{width:32px;height:32px}
+  .vsmark{font-size:24px}
+  .stepbar{flex-wrap:nowrap;gap:4px;margin:6px 0 0}
+  .step{flex:1;min-width:0;text-align:center;padding:4px 0;font-size:11px;
+    letter-spacing:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .stepbar .step:nth-child(odd){flex:1.28}
+  .tabs{margin:6px 0}
+  .tabs button{min-height:36px;font-size:14px;padding:4px}
+  .search{padding:7px 10px 7px 34px;font-size:14px}
+  .grid{grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px;margin-top:8px}
+  .card{min-height:116px;padding:9px 5px 8px}
+  .card .avatar{width:54px;height:54px}
+  .card b{font-size:14.5px;margin-top:6px}
+  .detail{padding:12px 14px;gap:8px}
+  .detail .portrait{width:min(224px,32vh,84%)}
+  .detail h3{font-size:24px}
+  /* --- 選角右欄：加寬＋壓高，一屏放得下 --- */
+  .setupfoot{gap:5px;padding:7px 6px}
+  .cloudBox{padding:6px 7px;gap:4px}
+  .cloudBox #cloudStatus{font-size:11.5px;line-height:1.35}
+  .cloudBox .cloudForm{gap:4px}
+  .cloudBox .cloudForm input{min-height:31px;padding:4px 7px}
+  .cloudBox .cloudRow button{min-height:31px;font-size:13px;padding:4px 3px}
+  .cloudBox #btnForgotPass{min-height:20px;font-size:11.5px;padding:1px 4px}
+  .cloudBox #btnCloudAuth{min-height:28px;font-size:12.5px;padding:3px 4px}
+  .setupfoot .modeSel{gap:4px}
+  .setupfoot .modeSel button{min-height:31px;padding:3px 2px;font-size:12px;
+    white-space:nowrap;letter-spacing:0}
+  .setupfoot #netStatus{font-size:11.5px;line-height:1.4;padding:5px 7px}
+  .setupUtilRow{flex-direction:row;gap:5px}
+  .setupUtilRow button{flex:1 1 0;min-width:0;width:auto;min-height:34px;padding:4px 2px}
+  .setupUtilRow #btnHelp{font-size:13px;letter-spacing:.06em;white-space:nowrap}
+  .setupUtilRow #btnChangelog{gap:4px;font-size:12px;letter-spacing:.02em;white-space:nowrap}
+  .setupUtilRow #btnChangelog .chgDot{width:8px;height:8px}
+  .setupUtilRow #btnChangelog small{font-size:9.5px;padding:1px 4px}
+  .setupfoot #btnConfirm{min-height:54px;font-size:17px;line-height:1.3;padding:8px 6px;
+    white-space:nowrap}
+  .setupfoot #btnRandom{min-height:34px;padding:5px 6px;font-size:13.5px}
+  .setupfoot .rowBtns button{min-height:32px;padding:4px 2px;font-size:12px;white-space:nowrap}
+  .setupfoot #btnBalance{min-height:34px;padding:4px 6px;font-size:13.5px}
+  /* --- 首領戰選角 --- */
+  #setup.bossSetupMode .step{white-space:normal;font-size:12px;line-height:1.45}
+  #setup.bossSetupMode .detail{grid-template-columns:minmax(160px,42%) minmax(0,1fr)}
+  #setup.bossSetupMode .detail .portrait{max-height:52vh}
+  /* --- 圖鑑 --- */
+  .codexGrid{grid-template-columns:minmax(330px,40%) minmax(0,1fr);gap:10px}
+  .codex-detail .portrait{width:min(240px,74%)}
+  /* --- 對戰：左右欄加寬，文字不再直排被裁 --- */
+  .layout{grid-template-columns:minmax(110px,11%) minmax(0,1fr) minmax(98px,10%);gap:6px}
+  .skilldock{padding:7px 5px}
+  .skilldock .dockhead{font-size:14px}
+  .skilldock .skills button{min-height:64px;padding:40px 3px 6px}
+  .skilldock .skills button b{font-size:12.5px}
+  .skilldock .skills button small{font-size:10px}
+  .skilldock.many .skills button{min-height:52px;padding:30px 3px 4px}
+  .skilldock.many .skills button .sicon{width:24px;height:24px}
+  .skilldock.many .skills button b{font-size:11.5px}
+  #unitBox{width:min(264px,36cqw)}
+  .panel-right{gap:4px}
+  .panel-right .roundmid .round{font-size:14px}
+  .panel-right .roundmid .turn{font-size:11.5px}
+  .panel-right .corebar{padding:3px 5px}
+  .panel-right .corebar .clabel{font-size:10.5px}
+  .statusextra .pill.movePill{font-size:11px}
+  .statusextra button{font-size:12px;min-height:36px}
+  .panel-right>button,.rightscroll>button{min-height:34px;font-size:12px;padding:3px 2px}
+  .panel-right .rowBtns button{min-height:36px;font-size:12px;padding:3px 1px;line-height:1.3}
+  .trainBtns button{min-height:34px;font-size:11.5px;padding:3px 2px}
+  .panel-right .endturn{min-height:66px;font-size:16px}
+  .hintbar{font-size:12px}
+}
+/* 直拿旋轉：等效高度＝裝置寬度（dvw），立繪高度改用 dvw 算 */
+@media(orientation:portrait) and (min-width:521px) and (max-height:1400px){
+  .detail .portrait{width:min(224px,32dvw,84%)}
+  #setup.bossSetupMode .detail .portrait{max-height:52dvw}
+}
+/* 高一點的平板（橫拿高 ≥800／直拿寬 ≥800，如 1280×853）：
+   按鈕與立繪放大回來，不留一大塊空白 */
+@media(orientation:landscape) and (min-height:800px) and (max-width:1400px),
+  (orientation:portrait) and (min-width:800px) and (max-height:1400px){
+  .step{font-size:12.5px;padding:5px 4px}
+  .tabs button{min-height:40px}
+  .search{padding-top:9px;padding-bottom:9px}
+  .grid{grid-template-columns:repeat(auto-fill,minmax(100px,1fr))}
+  .card{min-height:128px}
+  .card .avatar{width:60px;height:60px}
+  .detail .portrait{width:min(252px,34vh,84%)}
+  .setupfoot{gap:7px;padding:9px 6px}
+  .cloudBox #cloudStatus{font-size:12px}
+  .cloudBox .cloudForm input{min-height:38px}
+  .cloudBox .cloudRow button{min-height:38px;font-size:13.5px}
+  .cloudBox #btnCloudAuth{min-height:34px;font-size:13px}
+  .setupfoot .modeSel button{min-height:38px;font-size:13px}
+  .setupUtilRow button{min-height:42px}
+  .setupfoot #btnConfirm{min-height:72px;font-size:18px}
+  .setupfoot #btnRandom{min-height:42px}
+  .setupfoot .rowBtns button{min-height:40px;font-size:12.5px}
+  .setupfoot #btnBalance{min-height:42px}
+}
+@media(orientation:portrait) and (min-width:800px) and (max-height:1400px){
+  .detail .portrait{width:min(252px,34dvw,84%)}
+}
 </style>
 </head>
 <body>
@@ -22789,6 +22922,8 @@ var SNIPER_FLAME_INTRO_HTML=
    按鈕在選角畫面右欄（#btnChangelog，紅色），對戰畫面沒有這個按鈕。 */
 var CHANGELOG=[
  {date:"2026-12-30",groups:[
+  {title:"平板排版修復・選角右欄不再被擠出畫面",items:[
+   ["平板排版跑掉了","修平板排版跑掉。原因：平板（橫拿約 1067×711～1280×853、直拿旋轉後同尺寸）高度比手機高，吃的是桌機版尺寸，選角右欄（登入區＋模式鈕＋確認一組）固定約 858px 高、比平板畫面還高，確認／隨機配一組／角色故事圖鑑／角色勝率平衡表被擠出畫面下方，右欄又不能捲，按不到；對戰左右欄在平板只有約 80px 寬，右欄文字被擠成直排、核心標籤被裁。現在平板有自己的版面：選角右欄加寬（登入文字少折行）並壓高，整欄一屏放得下，新手教學／更新日誌併成一列，左欄四個步驟固定一列不折行，中央立繪依平板高度縮放；對戰左技能欄與右欄加寬，回合／核心／戰況紀錄／結束回合文字正常橫排；首領戰與圖鑑欄寬也依平板調整。高一點的平板（1280×853 這級）按鈕與立繪自動放大，不留大塊空白；選角右欄在任何高度都可捲動當保險，不再裁掉按鈕。手機版排版完全不變（橫拿／直拿旋轉照舊），大桌機也不變；遊戲規則、數值與立繪全不變。"]]},
   {title:"iOS 連線不穩定修復・Firestore 長輪詢＋斷線自動恢復",items:[
    ["ios連線不穩定","修 iOS 連上 Firebase 房間後不穩定、容易斷線的問題，四處一起補：①連線通道改走長輪詢——iOS Safari 與 LINE／IG 內建瀏覽器會掐斷 Firestore 預設的串流連線（表面連著、訊息卻不再進來），長輪詢不會被掐，回合制感覺不到延遲差，雲端存檔也一起穩。②訊息監聽出錯自動重新訂閱——以前 iOS 切背景或換網路讓監聽失效後就再也收不到對方訊息，只能斷線重來；現在會自己接回來，舊訊息靠序號擋掉不重播。③每則訊息送失敗自動重送——以前送失敗就遺失，序號缺口被跳過會卡在準備／開戰或局面不同步；現在同一則會重送到成功。④切到背景／鎖屏不再誤殺對局——斷線判定由 40 秒放寬到 60 秒，自己在背景時不判定，回到前景給 30 秒寬限、立刻送心跳並自動重新同步局面；開房／加入等待也由 10 秒放寬到 20 秒，行動網路慢一點不會太早改走舊方式。兩邊都要重新整理到最新版再連；選角準備、投硬幣、局面同步與首領合作規則全不變，立繪不動。"]]},
   {title:"6 碼連線改走 Firebase・iOS 開不了房修復",items:[
