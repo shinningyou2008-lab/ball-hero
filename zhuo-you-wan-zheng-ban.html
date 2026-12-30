@@ -2351,6 +2351,31 @@ button.primary:not(:disabled){
 @media(orientation:portrait) and (min-width:800px) and (max-height:1400px){
   .detail .portrait{width:min(252px,34dvw,84%)}
 }
+
+/* ===== 全域聲音開關：固定左下角小藥丸，選角／戰鬥／圖鑑都能按，
+   不擠手機與平板的欄位；直拿時跟著 .wrap 一起旋轉 ===== */
+#btnSoundToggle{position:fixed;z-index:80;
+  left:calc(8px + env(safe-area-inset-left,0px));
+  bottom:calc(8px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  display:flex;align-items:center;gap:5px;min-height:44px;padding:6px 13px;
+  border-radius:999px;clip-path:none;font-size:13.5px;font-weight:700;letter-spacing:.06em;
+  color:#fff3cf;background:linear-gradient(180deg,rgba(49,73,122,.94),rgba(16,27,51,.94));
+  border:1px solid rgba(240,212,122,.75);
+  box-shadow:0 4px 16px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,240,190,.4);
+  touch-action:manipulation}
+#btnSoundToggle .sndIcon{font-size:17px;line-height:1}
+#btnSoundToggle.isMuted{color:#e2e8f0;border-color:rgba(248,113,113,.85);
+  background:linear-gradient(180deg,rgba(69,10,10,.94),rgba(24,10,14,.94))}
+@media(orientation:portrait){ /* 直拿旋轉後：本地左＝畫面頂（避瀏海）、本地下＝畫面左 */
+  #btnSoundToggle{left:calc(8px + env(safe-area-inset-top,0px));bottom:8px}}
+@media(orientation:landscape) and (max-height:520px),
+  (orientation:portrait) and (max-width:520px){ /* 手機：縮小一點不擋技能欄 */
+  #btnSoundToggle{min-height:40px;padding:5px 11px;font-size:12.5px}
+  #btnSoundToggle .sndIcon{font-size:15px}}
+@media(orientation:landscape) and (min-height:800px) and (max-width:1400px),
+  (orientation:portrait) and (min-width:800px) and (max-height:1400px){ /* 平板：放大好按 */
+  #btnSoundToggle{min-height:50px;padding:8px 16px;font-size:15px}
+  #btnSoundToggle .sndIcon{font-size:19px}}
 </style>
 </head>
 <body>
@@ -2545,6 +2570,7 @@ button.primary:not(:disabled){
   </div>
   <div class="modal" id="modal"><div class="sheet" id="modalSheet"></div></div>
   <div class="toast" id="toast"></div>
+  <button id="btnSoundToggle" type="button" aria-pressed="false" aria-label="關閉遊戲聲音" title="點一下關閉遊戲聲音（音樂＋音效＋配音）"><span class="sndIcon" aria-hidden="true">🔊</span><span class="sndTxt">聲音開</span></button>
 </div>
 
 <!-- QR 碼產生與掃描函式庫（直接內嵌，連線時不連任何外部伺服器）
@@ -7638,13 +7664,56 @@ document.addEventListener("visibilitychange",function(){
   if(document.visibilityState==="visible"){AU.resumeAt=0;auUnlock()}
 });
 window.addEventListener("pageshow",function(){AU.resumeAt=0;auUnlock()});
+/* ===== 全域聲音開關（左下角按鈕）：音樂＋音效＋故事配音一起關。
+   關閉時主音量淡出到 0、音樂排程與音效合成直接停（省效能、不卡頓），
+   震動照常（震動不跟聲音綁）；再按一次淡回來，音樂從原處接著播。 */
+function syncSoundBtn(){
+  var b=document.getElementById("btnSoundToggle");if(!b)return;
+  b.classList.toggle("isMuted",AU.muted);
+  b.setAttribute("aria-pressed",AU.muted?"true":"false");
+  b.setAttribute("aria-label",AU.muted?"開啟遊戲聲音":"關閉遊戲聲音");
+  b.title=AU.muted?"遊戲聲音已關閉，點一下開啟"
+    :"點一下關閉遊戲聲音（音樂＋音效＋配音）";
+  var ic=b.querySelector(".sndIcon"),tx=b.querySelector(".sndTxt");
+  if(ic)ic.textContent=AU.muted?"🔇":"🔊";
+  if(tx)tx.textContent=AU.muted?"已靜音":"聲音開";
+  var ws=document.getElementById("waSound");
+  if(ws&&typeof WA!=="undefined"&&WA)
+    ws.textContent=(WA.soundOn&&!AU.muted)?"🔊":"🔇";
+}
+function setGameMuted(m){
+  AU.muted=!!m;
+  if(AU.ctx&&AU.master){
+    var now=AU.ctx.currentTime,g=AU.master.gain;
+    try{g.cancelScheduledValues(now);g.setValueAtTime(g.value,now);
+      g.linearRampToValueAtTime(AU.muted?0:AU.vol,now+0.08);}
+    catch(e){g.value=AU.muted?0:AU.vol}
+  }
+  if(AU.muted){
+    try{if(window.speechSynthesis)window.speechSynthesis.cancel();}catch(e){}
+    if(typeof WA!=="undefined"&&WA){
+      WA.voiceSub=null;
+      if(typeof waAudioStop==="function")waAudioStop();
+    }
+  }else if(typeof WA!=="undefined"&&WA&&WA.playing&&WA.soundOn){
+    if(typeof waAudioStart==="function")waAudioStart();
+    WA.voiceSub=null;WA.uiSub=null;
+    if(typeof waSyncUI==="function")waSyncUI();
+  }
+  syncSoundBtn();
+}
+(function(){
+  var b=document.getElementById("btnSoundToggle");
+  if(b)b.addEventListener("click",function(){setGameMuted(!AU.muted);});
+  syncSoundBtn();
+})();
 function auEnv(gain,t,peak,attack,dur){
   gain.gain.setValueAtTime(0.0001,t);
   gain.gain.exponentialRampToValueAtTime(Math.max(peak,0.0002),t+attack);
   gain.gain.exponentialRampToValueAtTime(0.0001,t+dur);
 }
 function auTone(freq,dur,opts){
-  opts=opts||{};var ctx=AU.ctx;if(!ctx)return;
+  opts=opts||{};var ctx=AU.ctx;if(!ctx||AU.muted)return;
   var t=opts.when||ctx.currentTime;
   var o=ctx.createOscillator(),g=ctx.createGain();
   o.type=opts.type||"sine";o.frequency.setValueAtTime(freq,t);
@@ -7663,7 +7732,7 @@ function auTone(freq,dur,opts){
   g.connect(dest);o.start(t);o.stop(t+dur+0.05);
 }
 function auNoise(dur,opts){
-  opts=opts||{};var ctx=AU.ctx;if(!ctx||!AU.noiseBuf)return;
+  opts=opts||{};var ctx=AU.ctx;if(!ctx||!AU.noiseBuf||AU.muted)return;
   var t=opts.when||ctx.currentTime;
   var src=ctx.createBufferSource();src.buffer=AU.noiseBuf;src.loop=true;
   var f=ctx.createBiquadFilter();f.type=opts.filterType||"bandpass";
@@ -7707,7 +7776,7 @@ function auStrings(midi,when,dur,vol){
    ＋弓毛摩擦的氣聲；可由上一音滑音（portamento）接到這一音，
    像真的換把位。opts:{from:上一音 midi,slide:滑音秒數,music:走音樂通道} */
 function auViolin(midi,when,dur,vol,opts){
-  opts=opts||{};var ctx=AU.ctx;if(!ctx)return;
+  opts=opts||{};var ctx=AU.ctx;if(!ctx||AU.muted)return;
   var f=midiHz(midi),out=ctx.createGain();
   var body=ctx.createBiquadFilter();body.type="lowpass";body.Q.value=0.6;
   body.frequency.setValueAtTime(Math.min(4200,f*5.2),when);
@@ -7779,7 +7848,7 @@ function auVibrato(ctx,oscs,t,dur,cents){
 }
 /* 號角：雙鋸齒波微失諧＋低八度支撐，濾波器隨吹奏打開，帶一點顫音 */
 function auHorn(midi,when,dur,vol){
-  var ctx=AU.ctx;if(!ctx)return;
+  var ctx=AU.ctx;if(!ctx||AU.muted)return;
   var f=midiHz(midi),out=ctx.createGain();
   var filt=ctx.createBiquadFilter();filt.type="lowpass";filt.Q.value=0.8;
   filt.frequency.setValueAtTime(620,when);
@@ -7802,7 +7871,7 @@ function auHorn(midi,when,dur,vol){
 }
 /* 合唱墊底：多聲部微失諧，經母音共振峰濾波，慢起慢收 */
 function auChoir(midi,when,dur,vol){
-  var ctx=AU.ctx;if(!ctx)return;
+  var ctx=AU.ctx;if(!ctx||AU.muted)return;
   var f=midiHz(midi),out=ctx.createGain(),src=ctx.createGain();
   auSustainEnv(out,when,vol,0.55,dur,0.7);
   out.connect(AU.musicBus);
@@ -7826,7 +7895,7 @@ function auChoir(midi,when,dur,vol){
 }
 /* 弦樂墊底與推進短音 */
 function auStringPad(midi,when,dur,vol){
-  var ctx=AU.ctx;if(!ctx)return;
+  var ctx=AU.ctx;if(!ctx||AU.muted)return;
   var f=midiHz(midi),out=ctx.createGain();
   var filt=ctx.createBiquadFilter();filt.type="lowpass";filt.frequency.value=1550;
   filt.connect(out);out.connect(AU.musicBus);
@@ -7840,7 +7909,7 @@ function auStringPad(midi,when,dur,vol){
   auVibrato(ctx,oscs,when,dur,4);
 }
 function auStringHit(midi,when,dur,vol){
-  var ctx=AU.ctx;if(!ctx)return;
+  var ctx=AU.ctx;if(!ctx||AU.muted)return;
   var f=midiHz(midi),out=ctx.createGain();
   var filt=ctx.createBiquadFilter();filt.type="lowpass";filt.Q.value=0.6;
   filt.frequency.setValueAtTime(2350,when);
@@ -22803,7 +22872,7 @@ function waVoiceStop(){
   if(WA)WA.voiceSub=null;
 }
 function waVoiceSpeak(text){
-  if(!WA||!waVoiceOn||!WA.soundOn||!WA.playing)return;
+  if(!WA||!waVoiceOn||!WA.soundOn||!WA.playing||AU.muted)return;
   if(!window.speechSynthesis||!window.SpeechSynthesisUtterance)return;
   try{
     window.speechSynthesis.cancel(); /* 不排隊，永遠跟上畫面 */
@@ -22831,7 +22900,7 @@ function waVoiceSync(sub){
 }
 /* 聲音：低鳴＋火聲噪音＋章節鼓點（點播放才啟動） */
 function waAudioStart(){
-  if(!WA||!WA.soundOn)return;
+  if(!WA||!WA.soundOn||AU.muted)return;
   WA.stopToken=(WA.stopToken||0)+1; /* 取消先前排好的 suspend */
   try{
     if(!WA.ac){
@@ -22890,7 +22959,7 @@ function waAudioStop(){
   }catch(e){}
 }
 function waDrum(big){
-  if(!WA||!WA.ac||!WA.soundOn||WA.ac.state!=="running")return;
+  if(!WA||!WA.ac||!WA.soundOn||AU.muted||WA.ac.state!=="running")return;
   try{var t0=WA.ac.currentTime;
     var o=WA.ac.createOscillator(),gn=WA.ac.createGain();
     o.type="sine";o.frequency.setValueAtTime(big?72:58,t0);
@@ -23203,8 +23272,11 @@ function initWorldAnim(){
   if(waNextBtn){waNextBtn.disabled=WA.chapter>=WA_TOTAL-1;
     waNextBtn.onclick=function(){
       if(WA&&WA.chapter<WA_TOTAL-1)waSetChapter(WA.chapter+1,WA.playing)};}
+  $("waSound").textContent=(WA.soundOn&&!AU.muted)?"🔊":"🔇";
   $("waSound").onclick=function(){
-    WA.soundOn=!WA.soundOn;this.textContent=WA.soundOn?"🔊":"🔇";
+    WA.soundOn=!WA.soundOn;
+    if(WA.soundOn&&AU.muted)setGameMuted(false); /* 全域靜音中按這顆＝把聲音開回來 */
+    this.textContent=(WA.soundOn&&!AU.muted)?"🔊":"🔇";
     if(WA.soundOn&&WA.playing)waAudioStart();
     else{waAudioStop();waVoiceStop();}};
   var waVoiceBtn=$("waVoice");
@@ -23413,6 +23485,8 @@ var SNIPER_FLAME_INTRO_HTML=
    按鈕在選角畫面右欄（#btnChangelog，紅色），對戰畫面沒有這個按鈕。 */
 var CHANGELOG=[
  {date:"2026-12-31",groups:[
+  {title:"新增關閉遊戲聲音按鈕",items:[
+   ["左下角新增聲音開關：音樂、音效、配音一起關","作者要求新增關閉遊戲聲音的按鈕。畫面左下角常駐一顆小按鈕（🔊 聲音開／🔇 已靜音），選角、戰鬥、圖鑑、教學彈窗裡都按得到，直拿旋轉時跟著畫面一起轉；手機縮小一點不擋技能欄，平板放大好按。按下去音樂、音效與故事配音全部關閉，再按一次開回來、音樂接著播；關閉時音樂排程與音效合成直接停，不吃效能、不卡頓，震動照常。立繪沒有動。"]]},
   {title:"新故事《登天者》第 3 集《王國被圍》動畫",items:[
    ["第 3 集動畫上線（約 4 分鐘・王國被圍・鐵衛與精銳騎士團登場）","作者要求先做第 3 集。第 3 集《王國被圍》24 場戲×10 秒＝4 分鐘：語言分裂後登天派大軍四面圍城，狙擊手守城、王子用旗語指揮全城；鐵衛登場替王子擋下流箭、頂住城門，精銳騎士團只剩騎士與法師兩人殺進城來（「兩個人，也是團」），夜裡反衝出城、法師奧術光球炸開夜空。戰鬥場面照舊浮誇震撼（箭雨、槍聲曳光、火箭燒糧倉、攻城槌爆炸衝擊、刀光交鋒），配音唸字幕，播完第 2 集自動接第 3 集；圖鑑新增第 3 集文字版與播放按鈕。結尾巴列斯圖騰旗一揮、更多黑旗湧來，塔頂悶雷更響、天裂的光更寬，接第 4 集眾神使者降臨。防卡頓不變：24fps 上限、解析度跟顯示大小、自動降畫質、看門狗；立繪沒有動。"]]},
   {title:"新故事《登天者》第 2 集《血磚真相》動畫・全劇改十五集",items:[
