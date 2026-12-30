@@ -1646,7 +1646,6 @@ body.pushing .skilldock,body.pushing #unitBox{opacity:.14;pointer-events:none}
   .setupfoot #btnConfirm{min-height:50px;font-size:16.5px;line-height:1.3;padding:8px 6px}
   .setupfoot #btnRandom{min-height:32px;padding:5px 6px;font-size:13px}
   .setupfoot .rowBtns button{min-height:32px;padding:4px 2px;font-size:12px;white-space:nowrap}
-  .setupfoot #btnBalance{min-height:32px;padding:4px 6px}
 }
 
 /* ===== 手機版左欄技能排版修正 =====
@@ -1696,113 +1695,6 @@ body.pushing .skilldock,body.pushing #unitBox{opacity:.14;pointer-events:none}
   .skilldock.many .skills button .cdnum.used{font-size:10px;padding:2px 3px}
 }
 
-/* ===== 角色勝率平衡表（電腦對電腦模擬） ===== */
-#btnBalance{border-color:#7dd3fc;color:#e0f2fe;font-weight:900;
-background:linear-gradient(180deg,#1e3a5f,#0f2038)}
-#balance{height:100%;min-height:0;display:grid;gap:10px;
-grid-template-columns:minmax(232px,310px) minmax(0,1fr)}
-.balSide{min-height:0;min-width:0;overflow-y:auto;overflow-x:hidden;
-display:flex;flex-direction:column;gap:8px;padding-right:2px;
-touch-action:pan-x pan-y;overscroll-behavior:contain;
--webkit-overflow-scrolling:touch;scrollbar-width:thin;
-scrollbar-color:rgba(201,162,39,.7) transparent}
-.balSide::-webkit-scrollbar{width:5px}
-.balSide::-webkit-scrollbar-thumb{background:rgba(201,162,39,.7);border-radius:3px}
-.balMain{min-height:0;min-width:0;display:flex;flex-direction:column;gap:8px}
-#balance.hidden{display:none}
-.balHead{display:flex;align-items:center;gap:10px;flex-wrap:wrap;flex:none}
-.balHead h2{font-size:21px;color:var(--gold2);letter-spacing:.06em}
-.balHead .balSub{font-size:12.5px;color:var(--muted);line-height:1.45;flex:1 1 100%}
-#btnBalanceBack{min-height:40px;padding:5px 14px;font-weight:900}
-.balCtl{display:flex;flex-wrap:wrap;gap:6px;align-items:center;flex:none}
-.balCtl .balGroup{display:flex;gap:4px;align-items:center}
-.balCtl .balLabel{font-size:12px;color:var(--muted);letter-spacing:.12em}
-.balCtl button{min-height:38px;padding:5px 11px;font-size:13.5px}
-.balCtl button.on{background:linear-gradient(180deg,#d8b64a,#6e5410);color:#fff8dc;font-weight:900;
-border-color:#f0d47a;box-shadow:0 0 12px rgba(201,162,39,.5)}
-.balProgWrap{flex:none;display:flex;align-items:center;gap:10px}
-.balProg{flex:1;height:12px;border:1px solid var(--line);background:rgba(0,0,0,.6);
-position:relative;overflow:hidden;border-radius:2px}
-.balProg i{position:absolute;inset:0;transform-origin:left;transform:scaleX(0);
-background:linear-gradient(90deg,#0369a1,#38bdf8,#f0d47a)}
-.balProgText{font-size:13px;color:#e0f2fe;font-variant-numeric:tabular-nums;white-space:nowrap}
-.balSummary{display:flex;flex-wrap:wrap;gap:6px;flex:none}
-.balSummary .pill{font-size:12.5px;padding:4px 10px}
-.balSummary .pill b{color:var(--gold2)}
-.balTabs{display:flex;gap:6px;flex:none;flex-wrap:wrap;align-items:center}
-.balTabs button{min-height:36px;padding:4px 12px;font-size:13.5px}
-.balTabs button.on{background:linear-gradient(180deg,#8a6d1c,#5c470e);color:#fff3cf;font-weight:900}
-.balTabs .balSearch{flex:1 1 0;min-width:0;width:0;padding:8px 11px;font-size:14px;
-border:1px solid var(--line);border-radius:2px;background:rgba(7,11,20,.85);
-color:var(--ink);font-family:inherit}
-.balScroll{flex:1;min-height:0;overflow:auto;border:1px solid var(--line);
-background:rgba(9,15,29,.72);touch-action:pan-x pan-y;overscroll-behavior:contain;
--webkit-overflow-scrolling:touch;scrollbar-width:thin;
-scrollbar-color:rgba(201,162,39,.7) transparent}
-.balScroll::-webkit-scrollbar{width:5px;height:5px}
-.balScroll::-webkit-scrollbar-thumb{background:rgba(201,162,39,.7);border-radius:3px}
-table.balTable{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;
-table-layout:fixed}
-.balTable th:nth-child(1){width:40px}
-.balTable th:nth-child(3){width:52px}
-.balTable th:nth-child(4){width:96px}
-.balTable th:nth-child(5){width:27%}
-.balTable th:nth-child(6){width:76px}
-.balTable th:nth-child(7){width:72px}
-.balTable td.balEmptyCell{white-space:normal}
-.balTable th{position:sticky;top:0;z-index:2;background:#131f38;color:var(--gold2);
-font-family:"Noto Serif TC",serif;font-size:13px;letter-spacing:.08em;text-align:left;
-padding:8px 9px;border-bottom:2px solid var(--gold);white-space:nowrap}
-.balTable td{padding:5px 9px;border-bottom:1px solid rgba(201,162,39,.16);
-font-size:13.5px;vertical-align:middle;white-space:nowrap}
-.balTable tbody tr:nth-child(even){background:rgba(59,130,246,.05)}
-.balTable .balRank{color:var(--muted);font-weight:700;width:34px}
-.balTable .balRank.top{color:var(--gold2)}
-.balWho{display:flex;align-items:center;gap:9px;min-width:0}
-.balWho img{width:36px;height:36px;object-fit:cover;border-radius:6px;flex:none;
-border:1.5px solid var(--gold);background:#101c33}
-.balWho .balName{font-family:"Noto Serif TC",serif;font-weight:700;font-size:15px;color:#f5eeda}
-.balWho .balMeta{display:block;font-family:"Noto Sans TC",sans-serif;font-weight:400;
-font-size:11px;color:var(--muted);margin-top:1px}
-.balBarCell{min-width:150px}
-.balBar{position:relative;height:14px;background:rgba(0,0,0,.62);
-border:1px solid rgba(236,226,200,.28);border-radius:2px;overflow:hidden}
-.balBar i{position:absolute;top:0;bottom:0;left:0}
-.balBar .balMid{position:absolute;top:0;bottom:0;left:50%;width:2px;
-background:rgba(255,243,207,.85);z-index:1}
-.balRate{font-weight:900;font-size:15px}
-.balRate.hi{color:#7dd3fc}.balRate.lo{color:#fca5a5}.balRate.mid{color:var(--ink)}
-.balErr{color:var(--muted);font-size:12px}
-.balTag{display:inline-block;padding:2px 8px;border-radius:2px;font-size:12px;
-border:1px solid var(--line);color:var(--muted)}
-.balTag.strong{border-color:#38bdf8;color:#bae6fd;background:rgba(3,105,161,.35);font-weight:700}
-.balTag.weak{border-color:#f87171;color:#fecaca;background:rgba(127,29,29,.35);font-weight:700}
-.balTag.few{opacity:.75}
-.balEmpty{padding:26px 18px;text-align:center;color:var(--muted);line-height:1.8;font-size:14.5px}
-.balEmpty b{color:var(--gold2)}
-.balFoot{flex:none;font-size:12px;color:var(--muted);line-height:1.65;
-border:1px solid rgba(201,162,39,.3);background:rgba(7,11,20,.55);padding:8px 11px}
-.balFoot b{color:#e7d9ae}
-.balCombos{padding:10px 12px 14px}
-.balCombos h3{font-size:15px;color:var(--gold2);margin-bottom:6px}
-.balCombos .balComboRow{display:flex;flex-wrap:wrap;gap:5px}
-.balCombos .pill{font-size:12.5px}
-@media(max-width:860px){
-  #balance{grid-template-columns:minmax(190px,244px) minmax(0,1fr);gap:7px}
-  .balTable .balHide{display:none}
-  .balBarCell{min-width:96px}
-  .balHead h2{font-size:18px}
-  .balWho img{width:30px;height:30px}
-  .balTable td{padding:4px 6px;font-size:12.5px}
-  .balTable th{padding:6px;font-size:12px}
-}
-@media(max-height:520px){
-  #balance{gap:5px}
-  .balHead .balSub{display:none}
-  .balSummary .pill{font-size:11.5px;padding:3px 7px}
-  .balHead h2{font-size:17px}
-  .balCtl button,.balTabs button{min-height:32px;font-size:12.5px;padding:3px 9px}
-}
 /* ===== 全介面打磨（2026-12-28）：主畫面／選角／圖鑑／戰鬥／彈窗統一質感 =====
    只換視覺層：不改任何版面尺寸、欄寬、按鈕位置與判定，立繪不動。
    防卡頓：拿掉面板 backdrop-filter 模糊與常駐發光／漂浮動畫（手機每幀
@@ -2132,8 +2024,7 @@ button.primary:not(:disabled){
   #setup.bossSetupMode .setupfoot #btnConfirm{min-height:52px;font-size:15.5px}
   #setup.bossSetupMode .setupfoot .rowBtns button{min-height:32px;
     font-size:11px;white-space:normal;line-height:1.25;padding:4px 2px}
-  #setup.bossSetupMode .setupfoot #btnBalance{min-height:32px;font-size:12.5px}
-}
+  #setup.bossSetupMode}
 /* ===== 首領立繪放大（2026-12-29 作者裁示：首領的立繪放大、太小）=====
    只放大首領戰中央介紹的立繪顯示尺寸，立繪圖檔一張不動。
    桌機：立繪欄由 34% 加寬到 45%、高度上限 44vh→60vh，
@@ -2189,7 +2080,7 @@ button.primary:not(:disabled){
 .log div{border-radius:3px}
 .pill{border-radius:999px}
 #killfeed,#skillfeed{text-shadow:0 0 14px rgba(239,68,68,.85),0 2px 3px #000}
-/* ===== 彈窗／教學／更新日誌／結算／平衡表 ===== */
+/* ===== 彈窗／教學／更新日誌／結算 ===== */
 .modal{background:rgba(3,6,12,.82)}
 .modal .sheet{box-shadow:inset 0 1px 0 rgba(240,212,122,.4),
   inset 0 0 0 1px rgba(5,8,15,.85),0 24px 60px rgba(0,0,0,.7),0 0 34px rgba(201,162,39,.3)}
@@ -2201,12 +2092,6 @@ button.primary:not(:disabled){
 .chgTabs button.on{box-shadow:inset 0 1px 0 rgba(255,243,207,.4),0 0 12px rgba(240,168,50,.35)}
 .victory .vstat{clip-path:polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px)}
 .victory .vstat b{font-variant-numeric:tabular-nums}
-.balSide,.balMain{background:linear-gradient(170deg,rgba(26,40,70,.45),rgba(8,13,25,.62) 60%);
-  border:1px solid rgba(201,162,39,.28);padding:9px;
-  box-shadow:inset 0 1px 0 rgba(240,212,122,.18),0 12px 30px rgba(0,0,0,.45);
-  clip-path:polygon(14px 0,100% 0,100% calc(100% - 14px),calc(100% - 14px) 100%,0 100%,0 14px)}
-.balTable tbody tr:hover{background:rgba(201,162,39,.09)}
-.balBar{border-radius:3px}
 .toast{border-radius:999px;padding:8px 18px;font-weight:700;max-width:min(88vw,520px);font-size:14px;line-height:1.5}
 #banner .bsub{border-radius:999px}
 .coinTitle{text-shadow:0 0 18px rgba(201,162,39,.6),0 2px 4px #000}
@@ -2215,15 +2100,14 @@ button.primary:not(:disabled){
   .setup-left,.codex-left{padding:6px}
   .setupfoot{padding:7px 5px}
   .panel-right{padding:4px}
-  .balSide,.balMain{padding:7px}
-}
+  }
 @media(prefers-reduced-motion:reduce){.card:hover{transform:none}}
 
 /* ===== 平板版面（2026-12-30 作者回報「平板排版跑掉了」）=====
    病因：平板（小米 Pad 等，橫拿約 1067×711～1280×853、直拿旋轉後
    同尺寸）高度超過手機緊湊版門檻（520px），吃的是桌機版尺寸；
    選角右欄內容（登入區＋模式鈕＋確認一組）固定約 858px 高，
-   平板高度只有 711～853，確認／隨機／圖鑑／平衡表被擠出畫面下方，
+   平板高度只有 711～853，確認／隨機／圖鑑被擠出畫面下方，
    右欄又沒有捲動（捲動只寫在手機版），按不到、看起來排版跑掉。
    對戰左右欄 7.5% 在平板只有約 80px，右欄文字被擠成直排、
    核心標籤被裁。修法：給平板自己的斷點（橫拿高 521～、寬 ≤1400；
@@ -2288,7 +2172,6 @@ button.primary:not(:disabled){
     white-space:nowrap}
   .setupfoot #btnRandom{min-height:34px;padding:5px 6px;font-size:13.5px}
   .setupfoot .rowBtns button{min-height:32px;padding:4px 2px;font-size:12px;white-space:nowrap}
-  .setupfoot #btnBalance{min-height:34px;padding:4px 6px;font-size:13.5px}
   /* --- 首領戰選角 --- */
   #setup.bossSetupMode .step{white-space:normal;font-size:12px;line-height:1.45}
   #setup.bossSetupMode .detail{grid-template-columns:minmax(160px,42%) minmax(0,1fr)}
@@ -2346,18 +2229,18 @@ button.primary:not(:disabled){
   .setupfoot #btnConfirm{min-height:72px;font-size:18px}
   .setupfoot #btnRandom{min-height:42px}
   .setupfoot .rowBtns button{min-height:40px;font-size:12.5px}
-  .setupfoot #btnBalance{min-height:42px}
 }
 @media(orientation:portrait) and (min-width:800px) and (max-height:1400px){
   .detail .portrait{width:min(252px,34dvw,84%)}
 }
 
-/* ===== 全域聲音開關：固定左下角小藥丸，選角／戰鬥／圖鑑都能按，
-   不擠手機與平板的欄位；直拿時跟著 .wrap 一起旋轉 ===== */
-#btnSoundToggle{position:fixed;z-index:80;
-  left:calc(8px + env(safe-area-inset-left,0px));
+/* ===== 全域聲音開關：固定右下角小藥丸，選角／戰鬥／圖鑑都能按，
+   不擋左邊角色列表與技能欄；右欄底部預留一條空間給它，
+   確認／圖鑑／結束回合都不會被蓋住；直拿時跟著 .wrap 一起旋轉 ===== */
+#btnSoundToggle{position:fixed;z-index:80;left:auto;
+  right:calc(8px + env(safe-area-inset-right,0px));
   bottom:calc(8px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
-  display:flex;align-items:center;gap:5px;min-height:44px;padding:6px 13px;
+  display:flex;align-items:center;justify-content:center;gap:5px;min-height:44px;padding:6px 13px;
   border-radius:999px;clip-path:none;font-size:13.5px;font-weight:700;letter-spacing:.06em;
   color:#fff3cf;background:linear-gradient(180deg,rgba(49,73,122,.94),rgba(16,27,51,.94));
   border:1px solid rgba(240,212,122,.75);
@@ -2366,16 +2249,26 @@ button.primary:not(:disabled){
 #btnSoundToggle .sndIcon{font-size:17px;line-height:1}
 #btnSoundToggle.isMuted{color:#e2e8f0;border-color:rgba(248,113,113,.85);
   background:linear-gradient(180deg,rgba(69,10,10,.94),rgba(24,10,14,.94))}
-@media(orientation:portrait){ /* 直拿旋轉後：本地左＝畫面頂（避瀏海）、本地下＝畫面左 */
-  #btnSoundToggle{left:calc(8px + env(safe-area-inset-top,0px));bottom:8px}}
+/* 右欄底部留位：右欄本身縮短一條，藥丸坐在欄外的預留帶裡，
+   捲動內容也不會滑到藥丸底下，不蓋任何按鈕與角色 */
+@media(orientation:landscape) and (min-width:640px), (orientation:portrait){
+  .setupfoot,.panel-right,.codex-detail{height:calc(100% - 60px)}}
+@media(orientation:portrait){ /* 直拿旋轉後：本地右＝畫面底（避底部欄）、本地下＝畫面左 */
+  #btnSoundToggle{right:calc(8px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    bottom:8px}}
 @media(orientation:landscape) and (max-height:520px),
-  (orientation:portrait) and (max-width:520px){ /* 手機：縮小一點不擋技能欄 */
+  (orientation:portrait) and (max-width:520px){ /* 手機：縮小一點，右欄預留帶跟著縮 */
   #btnSoundToggle{min-height:40px;padding:5px 11px;font-size:12.5px}
-  #btnSoundToggle .sndIcon{font-size:15px}}
+  #btnSoundToggle .sndIcon{font-size:15px}
+  .setupfoot,.panel-right,.codex-detail{height:calc(100% - 56px)}
+  /* 戰鬥右欄手機只有約 68px 寬：只留喇叭圖標，不溢到地圖上擋角色 */
+  .wrap:has(#game:not(.hidden)) #btnSoundToggle{min-width:40px;padding:5px 10px}
+  .wrap:has(#game:not(.hidden)) #btnSoundToggle .sndTxt{display:none}}
 @media(orientation:landscape) and (min-height:800px) and (max-width:1400px),
   (orientation:portrait) and (min-width:800px) and (max-height:1400px){ /* 平板：放大好按 */
   #btnSoundToggle{min-height:50px;padding:8px 16px;font-size:15px}
-  #btnSoundToggle .sndIcon{font-size:19px}}
+  #btnSoundToggle .sndIcon{font-size:19px}
+  .setupfoot,.panel-right,.codex-detail{height:calc(100% - 66px)}}
 </style>
 </head>
 <body>
@@ -2434,7 +2327,6 @@ button.primary:not(:disabled){
         <button id="btnFlipSetup" type="button">視角翻轉：開</button>
         <button id="btnCodex">角色故事圖鑑</button>
       </div>
-      <button id="btnBalance" type="button">角色勝率平衡表</button>
     </div>
    </div>
   </section>
@@ -2456,57 +2348,6 @@ button.primary:not(:disabled){
     </div>
   </section>
 
-
-  <!-- ===== 角色勝率平衡表（電腦對電腦模擬） ===== -->
-  <section id="balance" class="hidden" aria-label="角色勝率平衡表">
-   <div class="balSide" id="balSide">
-    <div class="balHead">
-      <button id="btnBalanceBack" type="button" class="primary">← 返回選角</button>
-      <h2>角色勝率平衡表</h2>
-      <div class="balSub">電腦對電腦自己打，統計 33 特殊＋27 英雄各自的勝率（彩蛋維克爾不用平衡，不入平衡表）。雙方同難度、隨機陣容不撞角、硬幣決定先手，滑動晃動與正式對戰同一套判定。</div>
-    </div>
-    <div class="balCtl">
-      <div class="balGroup"><span class="balLabel">難度</span>
-        <button id="balLevelNormal" type="button" class="on">普通</button>
-        <button id="balLevelNightmare" type="button">惡夢</button>
-      </div>
-      <div class="balGroup"><span class="balLabel">每批場次</span>
-        <button type="button" data-bal-count="100">100 場</button>
-        <button type="button" data-bal-count="200" class="on">200 場</button>
-        <button type="button" data-bal-count="400">400 場</button>
-      </div>
-      <button id="balRun" type="button" class="primary">開始模擬</button>
-      <button id="balReset" type="button">重置統計</button>
-      <button id="balCopy" type="button">複製結果</button>
-    </div>
-    <div class="balProgWrap">
-      <div class="balProg"><i id="balProgFill"></i></div>
-      <div class="balProgText" id="balProgText">尚未模擬</div>
-    </div>
-    <div class="balSummary" id="balSummary"></div>
-    <div class="balFoot" id="balNote"></div>
-   </div>
-   <div class="balMain">
-    <div class="balTabs">
-      <button id="balTabSpecial" type="button" class="on">特殊兵種（33）</button>
-      <button id="balTabHero" type="button">英雄（27）</button>
-      <button id="balTabAll" type="button">全部（60）</button>
-      <button id="balSortRate" type="button" class="on">依勝率</button>
-      <button id="balSortGames" type="button">依出場</button>
-      <input class="balSearch" id="balSearch" type="search" placeholder="搜尋角色名稱…">
-    </div>
-    <div class="balScroll" id="balScroll">
-      <table class="balTable">
-        <thead><tr>
-          <th>名次</th><th>角色</th><th>出場</th><th class="balHide">勝／敗／和</th>
-          <th>勝率</th><th class="balHide">誤差</th><th>判讀</th>
-        </tr></thead>
-        <tbody id="balBody"></tbody>
-      </table>
-      <div class="balCombos" id="balCombos"></div>
-    </div>
-   </div>
-  </section>
 
   <!-- ===== 遊戲 ===== -->
   <section id="game" class="hidden">
@@ -7417,11 +7258,27 @@ applyBoard(BOARD_NORMAL);
    意外者大招的無數雙手橋是技能，照常保留。 */
 var TRAPS=[];
 function $(id){return document.getElementById(id)}
-/* 勝率平衡表模擬開關：SIM 非 null 時是電腦對電腦無畫面快速模擬，
-   所有畫面／音效／特效／彈窗一律跳過，只跑規則本身，分段讓出主執行緒不卡頓。
-   正式對戰 SIM 永遠是 null，行為完全不變。 */
+/* 模擬開關：電腦跑勝率已移除，SIM 永遠是 null，
+   各處 simOn() 守衛照舊、正式對戰行為完全不變。 */
 var SIM=null;
 function simOn(){return !!SIM}
+/* 打滿 60 輪判定（觀戰用）：剩餘核心多者勝，其次核心血量、
+   存活單位血量、存活單位數；全平手判藍方（觀戰不無限打下去） */
+function simAdjudicate(){
+  function score(team){
+    var cores=G.cores.filter(function(c){return c.team===team&&c.alive});
+    var units=G.units.filter(function(u){return u.team===team&&u.alive&&!u.removed});
+    return [cores.length,
+      cores.reduce(function(a,c){return a+Math.max(0,c.hp||0)},0),
+      units.reduce(function(a,u){return a+Math.max(0,u.hp||0)},0),
+      units.length];
+  }
+  var a=score(0),b=score(1);
+  for(var i=0;i<a.length;i++){
+    if(a[i]!==b[i]){G.winner=a[i]>b[i]?0:1;return}
+  }
+  G.winner=0;
+}
 var simYieldChannel=null,simYieldQueue=[];
 function simYield(){
   /* 用 MessageChannel 讓出主執行緒：背景／節流時不像 setTimeout 被拖到 1 秒 */
@@ -23485,6 +23342,8 @@ var SNIPER_FLAME_INTRO_HTML=
    按鈕在選角畫面右欄（#btnChangelog，紅色），對戰畫面沒有這個按鈕。 */
 var CHANGELOG=[
  {date:"2026-12-31",groups:[
+  {title:"聲音開關移到右邊・移除角色勝率平衡表",items:[
+   ["聲音開關移到右邊，不擋角色；移除電腦跑勝率","作者裁示聲音按鈕位子改一下、不要擋到角色，移到右邊；同時移除電腦跑勝率那個。聲音開關（🔊 聲音開／🔇 已靜音）由左下角移到右下角，選角右欄與戰鬥右欄底部都預留一條空間給它，確認、隨機、圖鑑、投降、結束回合都不會被蓋住，左邊角色列表與技能欄完全讓開；手機戰鬥右欄窄，聲音鈕只留喇叭圖標不溢到地圖上擋角色，平板照舊放大好按，直拿旋轉時跟著畫面一起轉。角色勝率平衡表整組移除：選角右欄的「角色勝率平衡表」按鈕、平衡表畫面與電腦對電腦模擬程式都拿掉，選角右欄少一顆按鈕、版面更鬆；雙人、對電腦、訓練場、首領戰與連線照舊，遊戲規則與數值不變，立繪不動。"]]},
   {title:"新增關閉遊戲聲音按鈕",items:[
    ["左下角新增聲音開關：音樂、音效、配音一起關","作者要求新增關閉遊戲聲音的按鈕。畫面左下角常駐一顆小按鈕（🔊 聲音開／🔇 已靜音），選角、戰鬥、圖鑑、教學彈窗裡都按得到，直拿旋轉時跟著畫面一起轉；手機縮小一點不擋技能欄，平板放大好按。按下去音樂、音效與故事配音全部關閉，再按一次開回來、音樂接著播；關閉時音樂排程與音效合成直接停，不吃效能、不卡頓，震動照常。立繪沒有動。"]]},
   {title:"新故事《登天者》第 3 集《王國被圍》動畫",items:[
@@ -30098,7 +29957,7 @@ function batPlacePending(){return false} /* 小蝠落點由開技能放出時在
 function beginTurn(team,initial,opts){
   G.turnPlayer=team;G.mode=null;
   if(G.knightForceEnd&&!knightForceEndActive())G.knightForceEnd=null;
-  /* 觀戰打滿 60 輪判定（同勝率平衡表）：避免兩邊電腦無限打下去 */
+  /* 觀戰打滿 60 輪判定：避免兩邊電腦無限打下去 */
   if(isSpectateMode()&&G.round>60&&
      (G.winner===null||G.winner===undefined)){
     simAdjudicate();
@@ -52796,7 +52655,7 @@ function cpuSleep(ms){
   }
   if(simOn()){
     /* 模擬不等動畫時間；但每約 12ms 真的讓出主執行緒一次，
-       平衡表進度與捲動保持順暢，不會整批模擬卡住畫面 */
+       畫面保持順暢，不會整批卡住 */
     var now=performance.now();
     if(now-(SIM.lastYield||0)>=24){
       SIM.lastYield=now;
@@ -53893,479 +53752,10 @@ function scheduleCpu(){
     cpuToken++; /* 作廢舊流程，避免它醒來後又操作新回合 */
     cpuBusy=false;endTurn(true);
   };
-  if(!simOn())setTimeout(cpuGuard,60000); /* 模擬由平衡表自己的看門狗處理 */
+  if(!simOn())setTimeout(cpuGuard,60000);
 }
 
 
-/* ================= 角色勝率平衡表（電腦對電腦模擬） =================
-   雙方都由同一套電腦 AI 操控（普通／惡夢），無畫面快速跑完整場：
-   規則、滑動物理、蓄力晃動誤差、技能判定與正式對戰完全相同，
-   只是不等動畫時間、每約 12ms 讓出主執行緒，跑的時候畫面不卡。
-   陣容用洗牌袋均勻抽（每隻出場次數接近）、兩邊不撞角、
-   機械天使＋巴列斯同方互斥照舊、硬幣決定先手、惡魔／天使方隨機。
-   最多打 60 輪，未分勝負以剩餘核心／血量／存活單位判定（標記為判定場）。
-   統計只存在這次開啟期間（不存檔），普通與惡夢分開算，可分批加跑累積。 */
-var BAL_MAX_ROUNDS=60;
-var BAL={level:"normal",count:200,tab:"special",sort:"rate",
-  running:false,wantBack:false,autoRan:false,
-  bags:{special:[],hero:[]},statsByLevel:{}};
-function balNewStats(){
-  return {games:0,draws:0,adjudicated:0,errors:0,lastError:null,
-    firstWins:0,teamWins:[0,0],totalRounds:0,chars:{},combos:{}};
-}
-function balStats(){
-  if(!BAL.statsByLevel[BAL.level])BAL.statsByLevel[BAL.level]=balNewStats();
-  return BAL.statsByLevel[BAL.level];
-}
-function balCharStat(st,id){
-  if(!st.chars[id])st.chars[id]={games:0,wins:0,losses:0,draws:0,
-    firstGames:0,firstWins:0,summoned:0};
-  return st.chars[id];
-}
-/* 洗牌袋抽角：整袋抽完才重洗，出場次數均勻；避開指定角色 */
-function balDraw(kind,excludes){
-  excludes=(excludes||[]).filter(Boolean);
-  var bag=BAL.bags[kind];
-  if(!bag.length){
-    bag=(kind==="special"?SPECIALS:HEROES).map(function(c){return c.id});
-    for(var i=bag.length-1;i>0;i--){
-      var j=uniformInt(i+1),t=bag[i];bag[i]=bag[j];bag[j]=t;
-    }
-    BAL.bags[kind]=bag;
-  }
-  var last=bag.length-1;
-  if(excludes.indexOf(bag[last])>=0){
-    var ok=[];
-    for(var k=0;k<last;k++)if(excludes.indexOf(bag[k])<0)ok.push(k);
-    if(!ok.length){BAL.bags[kind]=[];return balDraw(kind,excludes)}
-    var jj=ok[uniformInt(ok.length)],tt=bag[last];bag[last]=bag[jj];bag[jj]=tt;
-  }
-  return bag.pop();
-}
-function balDrawPicks(){
-  var sp0=balDraw("special",[]),sp1=balDraw("special",[sp0]);
-  var hero0=balDraw("hero",[sp0==="tianshi"?"baliesi":null]);
-  var hero1=balDraw("hero",[hero0,sp1==="tianshi"?"baliesi":null]);
-  return [{special:sp0,hero:hero0},{special:sp1,hero:hero1}];
-}
-/* 無畫面開局：與 beginBattle 同一套初始局面，不碰 DOM */
-function simBeginBattle(pair){
-  picks=JSON.parse(JSON.stringify(pair));
-  var toss=decideFirstByCoin();
-  applyBoard(boardById(toss.mapId)); /* 勝率模擬同樣每場隨機地圖 */
-  UID=1;
-  G={mapId:toss.mapId,picks:JSON.parse(JSON.stringify(picks)),units:[],objects:[],log:[],
-     round:1,turn:1,first:toss.first,turnPlayer:toss.first,
-     demonTeam:(typeof toss.demonTeam==="number")?toss.demonTeam:(Math.random()<0.5?0:1),
-     selectedId:null,mode:null,winner:null,pending:[],skipNext:[false,false],knightForceEnd:null,
-     snapshot:null,pencilTrails:[],pushVisual:null,settle:null,shotPath:null,
-     deathFx:[],floatFx:[],burstFx:[],dustFx:[],
-     baseMoveUsed:false,baseMoveUnitId:null,
-     teamState:[{heroSummoned:false,allyDeaths:0,slime:0,predict:null,teamImmuneUntil:0,hemanAllyBonus:false},
-                {heroSummoned:false,allyDeaths:0,slime:0,predict:null,teamImmuneUntil:0,hemanAllyBonus:false}],
-     deathsTotal:0,cores:[]};
-  [0,1].forEach(function(team){
-    var cy=team===0?CORE_Y:H-CORE_Y;
-    LANE_X.forEach(function(cx,i){
-      G.cores.push({team:team,x:cx,y:cy,hp:CORE_HP,alive:true,idx:i})});
-  });
-  [0,1].forEach(function(team){
-    var cy=team===0?CORE_Y:H-CORE_Y,sy=cy+dirY(team)*SPAWN_OFF,sp=picks[team].special;
-    if(sp==="qishi"){
-      spawnUnit(team,"special","knight",LANE_X[1],sy,{name:"騎士",flags:{role:"knight",specialId:"qishi"}});
-      spawnUnit(team,"special","mage",LANE_X[0],sy,{name:"法師",flags:{role:"mage",specialId:"qishi"}});
-    }else if(sp==="shenying"){
-      LANE_X.forEach(function(cx){spawnUnit(team,"special","shenying",cx,sy,{name:"深影"})});
-    }else if(sp==="juren"){
-      spawnUnit(team,"special","giant",LANE_X[1],sy,{name:"恐怖巨人",flags:{role:"giant",specialId:"juren"}});
-      spawnUnit(team,"special","doctor",LANE_X[0],sy,{name:"博士",flags:{role:"doctor",specialId:"juren"}});
-    }else{
-      spawnUnit(team,"special",sp,LANE_X[1],sy);
-      spawnUnit(team,"basic","basic",LANE_X[0],sy);
-      spawnUnit(team,"basic","basic",LANE_X[2],sy);
-    }
-  });
-  [0,1].forEach(function(team){
-    var mi=findChar(team,"mofang");if(!mi)return;
-    var enemySp=picks[1-team].special;
-    if(["shizhen","jingti","yinan","tiewei","shenying"].indexOf(enemySp)>=0){
-      mi.flags.copyPassive=enemySp;
-      if(enemySp==="tiewei"){mi.hp=2;mi.maxHp=2}
-    }
-  });
-  cpuToken++;cpuBusy=false;viewTeam=0;
-  pointers={};pinch=null;pan=null;camAnim=null;
-  push=null;window.__pendingSkill=null;window.__pendingGuard=[];window.__pendingHuanshuReturn=[];
-  if(SIM)SIM.reactions=[];
-  beginTurn(toss.first,true);
-  return toss;
-}
-/* 打滿上限輪數／流程異常時判定：核心數＞核心血量＞存活單位 */
-function simAdjudicate(){
-  if(!G||(G.winner!==null&&G.winner!==undefined))return;
-  G._simAdjudicated=true;
-  var score=[0,1].map(function(team){
-    var cores=coresOf(team);
-    return cores.filter(function(c){return c.alive}).length*100+
-      cores.reduce(function(a,c){return a+(c.alive?c.hp:0)},0)*10+
-      aliveUnits(team).length*3+
-      (heroOf(team)&&heroOf(team).alive?5:0);
-  });
-  G.winner=score[0]===score[1]?-1:(score[0]>score[1]?0:1);
-  G.mode=null;push=null;G.pushVisual=null;
-}
-async function simDrainReactions(){
-  while(simOn()&&SIM.reactions.length){
-    var rs=SIM.reactions.splice(0,SIM.reactions.length);
-    await Promise.all(rs);
-  }
-}
-async function balRunOneGame(pair){
-  var toss;
-  try{toss=simBeginBattle(pair)}
-  catch(e){
-    return {picks:pair,winner:-1,rounds:0,first:0,adjudicated:false,
-      heroSummoned:[false,false],error:"開局："+(e&&e.message?e.message:e)};
-  }
-  var started=performance.now(),lastTurn=G.turn,lastProgress=started;
-  while(true){
-    if(!simOn()||SIM.cancel)return null;
-    if(G.winner!==null&&G.winner!==undefined)break;
-    if(G.round>BAL_MAX_ROUNDS){simAdjudicate();break}
-    if(G.turn!==lastTurn){lastTurn=G.turn;lastProgress=performance.now()}
-    if(performance.now()-lastProgress>15000){
-      if(!SIM.lastError)SIM.lastError="單場流程逾時（第 "+G.round+" 輪）";
-      simAdjudicate();break;
-    }
-    if(performance.now()-started>180000){
-      if(!SIM.lastError)SIM.lastError="單場超過 180 秒";
-      simAdjudicate();break;
-    }
-    await new Promise(function(r){setTimeout(r,40)});
-  }
-  await simDrainReactions();
-  var err=SIM?SIM.lastError:null;
-  if(SIM)SIM.lastError=null;
-  return {picks:pair,winner:G.winner,rounds:G.round,first:toss.first,
-    adjudicated:!!G._simAdjudicated,
-    heroSummoned:[!!G.teamState[0].heroSummoned,!!G.teamState[1].heroSummoned],
-    error:err};
-}
-function balRecord(res){
-  var st=balStats();
-  if(res.error){
-    /* 異常場不計入勝率（避免把程式問題算成角色強弱），但要看得見 */
-    st.errors++;st.lastError=res.error;return;
-  }
-  st.games++;st.totalRounds+=res.rounds;
-  if(res.adjudicated)st.adjudicated++;
-  if(res.winner===-1)st.draws++;
-  else{
-    st.teamWins[res.winner]++;
-    if(res.winner===res.first)st.firstWins++;
-  }
-  [0,1].forEach(function(team){
-    var won=res.winner===team,lost=res.winner===1-team;
-    ["special","hero"].forEach(function(kind){
-      var cs=balCharStat(st,res.picks[team][kind]);
-      cs.games++;
-      if(won)cs.wins++;else if(lost)cs.losses++;else cs.draws++;
-      if(res.first===team){cs.firstGames++;if(won)cs.firstWins++}
-      if(kind==="hero"&&res.heroSummoned[team])cs.summoned++;
-    });
-    var key=res.picks[team].special+"|"+res.picks[team].hero;
-    var combo=st.combos[key]||(st.combos[key]={special:res.picks[team].special,
-      hero:res.picks[team].hero,games:0,wins:0,losses:0,draws:0});
-    combo.games++;
-    if(won)combo.wins++;else if(lost)combo.losses++;else combo.draws++;
-  });
-}
-async function balRunBatch(){
-  if(BAL.running){
-    if(SIM)SIM.cancel=true;
-    balRenderControls();
-    return;
-  }
-  var saved={picks:JSON.parse(JSON.stringify(picks)),gameMode:gameMode,
-    cpuLevel:cpuLevel,G:(typeof G!=="undefined"?G:null),viewTeam:viewTeam};
-  gameMode="cpu";cpuLevel=BAL.level;
-  SIM={cancel:false,lastYield:0,reactions:[],lastError:null};
-  BAL.running=true;BAL.wantBack=false;
-  balRenderControls();
-  var target=BAL.count,done=0;
-  balRenderProgress(0,target);
-  try{
-    while(done<target&&simOn()&&!SIM.cancel){
-      var res=await balRunOneGame(balDrawPicks());
-      if(!res)break; /* 取消 */
-      balRecord(res);done++;
-      balRenderProgress(done,target);
-      if(done%5===0||done===target)balRender();
-    }
-  }catch(e){
-    var st=balStats();st.errors++;
-    st.lastError="模擬批次："+(e&&e.message?e.message:e);
-  }finally{
-    cpuToken++;cpuBusy=false;push=null;window.__pendingSkill=null;window.__pendingGuard=[];window.__pendingHuanshuReturn=[];
-    SIM=null;BAL.running=false;
-    picks=saved.picks;gameMode=saved.gameMode;cpuLevel=saved.cpuLevel;
-    G=saved.G;viewTeam=saved.viewTeam;
-    if(G&&G.bossMode)applyBoard(BOARD_BOSS);
-    else if(G&&G.training)applyBoard(BOARD_TRAINING);
-    else if(G)applyBoard(boardById(G.mapId));
-    else applyBoard(BOARD_NORMAL);
-    hideModal();
-    if(typeof refreshModeUI==="function")refreshModeUI();
-    balRender();
-    if(BAL.wantBack){BAL.wantBack=false;balClose()}
-  }
-}
-function balRate(cs){
-  var n=cs.wins+cs.losses;
-  if(!n)return null;
-  return cs.wins/n;
-}
-function balErr(cs){
-  var n=cs.wins+cs.losses,p=balRate(cs);
-  if(p===null||!n)return null;
-  return 1.96*Math.sqrt(p*(1-p)/n);
-}
-function balPct(p){return p===null?"—":(p*100).toFixed(1)+"%"}
-function balTag(cs){
-  var n=cs.wins+cs.losses,p=balRate(cs),err=balErr(cs);
-  if(!cs.games)return {cls:"few",text:"未出場"};
-  if(n<8)return {cls:"few",text:"樣本少"};
-  if(p-err>0.5)return {cls:"strong",text:"偏強"};
-  if(p+err<0.5)return {cls:"weak",text:"偏弱"};
-  return {cls:"",text:"均衡"};
-}
-function balRows(){
-  var st=balStats();
-  var balHeroes=HEROES.filter(function(c){return c.id!=="weikeer"}); /* 彩蛋不用平衡，不入平衡表 */
-  var list=BAL.tab==="special"?SPECIALS:BAL.tab==="hero"?balHeroes:SPECIALS.concat(balHeroes);
-  var q=($("balSearch").value||"").trim();
-  var rows=list.filter(function(c){return !q||c.name.indexOf(q)>=0})
-    .map(function(c){
-      var cs=st.chars[c.id]||{games:0,wins:0,losses:0,draws:0,firstGames:0,firstWins:0,summoned:0};
-      return {c:c,cs:cs,rate:balRate(cs)};
-    });
-  rows.sort(function(a,b){
-    if(BAL.sort==="games"){
-      return b.cs.games-a.cs.games||((b.rate||0)-(a.rate||0));
-    }
-    var ra=a.rate===null?-1:a.rate,rb=b.rate===null?-1:b.rate;
-    return rb-ra||b.cs.games-a.cs.games||a.c.name.localeCompare(b.c.name,"zh-Hant");
-  });
-  return rows;
-}
-function balRenderTable(){
-  var st=balStats(),body=$("balBody");
-  if(!st.games&&!st.errors){
-    body.innerHTML="<tr><td colspan='7' class='balEmptyCell'><div class='balEmpty'>"+
-      "還沒有統計。按<b>「開始模擬」</b>，電腦會自己打 "+BAL.count+" 場，"+
-      "邊打邊把每隻角色的勝率填進來；跑的時候可以捲動看表，也可以隨時停止。"+
-      "</div></td></tr>";
-    $("balCombos").innerHTML="";
-    return;
-  }
-  var rows=balRows();
-  body.innerHTML=rows.map(function(r,i){
-    var c=r.c,cs=r.cs,p=r.rate,err=balErr(cs),tag=balTag(cs);
-    var meta=(BAL.tab==="all"?(c.kind==="hero"?"英雄":"特殊")+"・":"")+
-      (c.kind==="hero"?("操作難度 "+(c.diff||"—")+
-        (cs.games?"・召喚 "+cs.summoned+"/"+cs.games:""))
-        :(c.evo?("第 "+c.evo+" 輪進化"):"無進化"));
-    var rateCls=p===null?"mid":p>=0.55?"hi":p<=0.45?"lo":"mid";
-    var barColor=p===null?"#475569":p>=0.55?
-      "linear-gradient(90deg,#0369a1,#38bdf8)":p<=0.45?
-      "linear-gradient(90deg,#991b1b,#f87171)":
-      "linear-gradient(90deg,#8a6d1c,#f0d47a)";
-    return "<tr>"+
-      "<td class='balRank"+(i<3&&BAL.sort==="rate"?" top":"")+"'>"+(i+1)+"</td>"+
-      "<td><div class='balWho'>"+
-        (portraitSrc(c.id)?"<img src='"+portraitSrc(c.id)+"' alt='"+esc(c.name)+
-          " 立繪' loading='lazy' onerror='this.remove()'>":"")+
-        "<span><span class='balName'>"+esc(c.name)+"</span>"+
-        "<span class='balMeta'>"+esc(meta)+"</span></span></div></td>"+
-      "<td>"+cs.games+"</td>"+
-      "<td class='balHide'>"+cs.wins+"／"+cs.losses+"／"+cs.draws+"</td>"+
-      "<td class='balBarCell'><span class='balRate "+rateCls+"'>"+balPct(p)+"</span>"+
-        "<div class='balBar'><i style='width:"+((p||0)*100).toFixed(1)+
-        "%;background:"+barColor+"'></i><span class='balMid'></span></div></td>"+
-      "<td class='balHide balErr'>"+(err===null?"—":"±"+(err*100).toFixed(1)+"%")+"</td>"+
-      "<td><span class='balTag "+tag.cls+"'>"+tag.text+"</span></td>"+
-      "</tr>";
-  }).join("")||"<tr><td colspan='7' class='balEmptyCell'><div class='balEmpty'>找不到這個角色。</div></td></tr>";
-  /* 組合：出場夠多的最強／最弱搭配 */
-  var combos=Object.keys(st.combos).map(function(k){return st.combos[k]})
-    .filter(function(cb){return cb.wins+cb.losses>=4});
-  var comboPill=function(cb){
-    var p=cb.wins/(cb.wins+cb.losses);
-    return "<span class='pill'>"+esc(CHAR[cb.special].name)+"＋"+
-      esc(CHAR[cb.hero].name)+" <b>"+balPct(p)+"</b>（"+cb.wins+"勝"+cb.losses+"敗）</span>";
-  };
-  if(combos.length){
-    var byRate=combos.slice().sort(function(a,b){
-      return b.wins/(b.wins+b.losses)-a.wins/(a.wins+a.losses)});
-    $("balCombos").innerHTML="<h3>組合勝率（至少打 4 場）</h3>"+
-      "<div class='balComboRow'>"+
-      byRate.slice(0,6).map(comboPill).join("")+"</div>"+
-      "<h3 style='margin-top:10px'>最弱組合</h3><div class='balComboRow'>"+
-      byRate.slice(-6).reverse().map(comboPill).join("")+"</div>";
-  }else{
-    $("balCombos").innerHTML="<h3>組合勝率</h3><div class='balErr'>"+
-      "同一組特殊＋英雄至少打 4 場才會列出來，多跑幾批就會出現。</div>";
-  }
-}
-function balRenderSummary(){
-  var st=balStats();
-  var decisive=st.games-st.draws;
-  var pill=function(label,val){
-    return "<span class='pill'>"+label+" <b>"+val+"</b></span>"};
-  var html=pill("難度",BAL.level==="nightmare"?"惡夢":"普通")+
-    pill("總場次",st.games+" 場");
-  if(st.games){
-    html+=pill("平均輪數",(st.totalRounds/st.games).toFixed(1)+" 輪")+
-      pill("先手勝率",balPct(decisive?st.firstWins/decisive:null))+
-      pill("○藍方勝率",balPct(decisive?st.teamWins[0]/decisive:null))+
-      pill("△紅方勝率",balPct(decisive?st.teamWins[1]/decisive:null))+
-      pill("判定場",st.adjudicated+" 場")+
-      pill("和局",st.draws+" 場");
-  }
-  if(st.errors)html+=pill("異常場（不計入）",st.errors+" 場");
-  $("balSummary").innerHTML=html;
-  $("balNote").innerHTML=
-    "<b>怎麼看：</b>勝率＝勝÷（勝＋敗），和局不計；白線是 50%。"+
-    "「誤差」是 95% 信賴區間半寬——勝率減誤差還高於 50% 才標「偏強」，"+
-    "加誤差還低於 50% 才標「偏弱」，其餘是「均衡」或「樣本少」。"+
-    "200 場時每隻特殊約出場 12 場、英雄約 15 場，誤差約 ±25%，"+
-    "只能看大方向；想分細一點就多加跑幾批累積（1000 場誤差約 ±11%）。"+
-    "<b>注意：</b>這是電腦打法下的勝率——電腦不會用自犧牲類技能、"+
-    "不會像玩家一樣針對克制，冷門角色可能被低估；英雄出場含還沒召喚就結束的場次（列上有召喚數）。"+
-    "打滿 "+BAL_MAX_ROUNDS+" 輪未分勝負以剩餘核心判定，計入「判定場」。"+
-    "普通與惡夢分開統計，統計只留到關閉遊戲為止。"+
-    (st.lastError?"<b>最近異常：</b>"+esc(st.lastError):"");
-}
-function balRenderProgress(done,target){
-  $("balProgFill").style.transform="scaleX("+(target?done/target:0)+")";
-  $("balProgText").textContent=BAL.running?
-    ("模擬中 "+done+"／"+target+" 場"):(done?"完成 "+done+" 場":"尚未模擬");
-}
-function balRenderControls(){
-  $("balLevelNormal").className=BAL.level==="normal"?"on":"";
-  $("balLevelNightmare").className=BAL.level==="nightmare"?"on":"";
-  Array.prototype.forEach.call(document.querySelectorAll("[data-bal-count]"),
-    function(btn){
-      btn.className=parseInt(btn.getAttribute("data-bal-count"),10)===BAL.count?"on":"";
-      btn.disabled=BAL.running;
-    });
-  $("balLevelNormal").disabled=BAL.running;
-  $("balLevelNightmare").disabled=BAL.running;
-  $("balReset").disabled=BAL.running;
-  $("balRun").textContent=BAL.running?"停止模擬":
-    (balStats().games?"再跑 "+BAL.count+" 場累積":"開始模擬（"+BAL.count+" 場）");
-  $("btnBalanceBack").textContent=BAL.wantBack?"停止中…":"← 返回選角";
-  $("balTabSpecial").className=BAL.tab==="special"?"on":"";
-  $("balTabHero").className=BAL.tab==="hero"?"on":"";
-  $("balTabAll").className=BAL.tab==="all"?"on":"";
-  $("balSortRate").className=BAL.sort==="rate"?"on":"";
-  $("balSortGames").className=BAL.sort==="games"?"on":"";
-}
-function balRender(){
-  balRenderControls();balRenderSummary();balRenderTable();
-  if(!BAL.running){
-    var st=balStats();
-    balRenderProgress(st.games,st.games);
-    if(!st.games)$("balProgText").textContent="尚未模擬";
-  }
-}
-function balCopyText(){
-  var st=balStats();
-  if(!st.games){toast("還沒有統計，先跑一批模擬");return}
-  var lines=["球球英雄・角色勝率平衡表（電腦對電腦・"+
-    (BAL.level==="nightmare"?"惡夢":"普通")+"）",
-    "總場次 "+st.games+"・平均 "+(st.totalRounds/st.games).toFixed(1)+
-    " 輪・先手勝率 "+balPct(st.games-st.draws?st.firstWins/(st.games-st.draws):null)+
-    "・判定場 "+st.adjudicated+"・和局 "+st.draws];
-  [["特殊兵種",SPECIALS],["英雄",HEROES]].forEach(function(pair){
-    lines.push("","【"+pair[0]+"】");
-    pair[1].map(function(c){
-      return {c:c,cs:st.chars[c.id]||{games:0,wins:0,losses:0,draws:0,summoned:0}};
-    }).sort(function(a,b){
-      return (balRate(b.cs)||0)-(balRate(a.cs)||0);
-    }).forEach(function(r,i){
-      lines.push((i+1)+". "+r.c.name+" "+balPct(balRate(r.cs))+
-        "（"+r.cs.wins+"勝"+r.cs.losses+"敗"+(r.cs.draws?"／和"+r.cs.draws:"")+
-        "・出場 "+r.cs.games+
-        (r.c.kind==="hero"?"・召喚 "+r.cs.summoned:"")+"）");
-    });
-  });
-  var text=lines.join("\n");
-  var done=function(){toast("勝率表已複製，可以貼給 Muse 討論平衡")};
-  if(navigator.clipboard&&navigator.clipboard.writeText){
-    navigator.clipboard.writeText(text).then(done,function(){balCopyFallback(text,done)});
-  }else balCopyFallback(text,done);
-}
-function balCopyFallback(text,done){
-  var ta=document.createElement("textarea");
-  ta.value=text;ta.style.position="fixed";ta.style.opacity="0";
-  document.body.appendChild(ta);ta.select();
-  try{document.execCommand("copy");done()}
-  catch(e){toast("複製失敗，請截圖這張表")}
-  ta.remove();
-}
-function balClose(){
-  $("balance").classList.add("hidden");
-  $("setup").classList.remove("hidden");
-  renderSetup();
-}
-$("btnBalance").onclick=function(){
-  $("setup").classList.add("hidden");
-  $("balance").classList.remove("hidden");
-  balRender();
-  if(!BAL.autoRan&&!balStats().games&&!BAL.running){
-    BAL.autoRan=true;
-    balRunBatch(); /* 第一次進來直接開跑，邊打邊填表 */
-  }
-};
-$("btnBalanceBack").onclick=function(){
-  if(BAL.running){
-    BAL.wantBack=true;
-    if(SIM)SIM.cancel=true;
-    balRenderControls();
-    return;
-  }
-  balClose();
-};
-$("balRun").onclick=function(){balRunBatch()};
-$("balReset").onclick=function(){
-  if(BAL.running)return;
-  BAL.statsByLevel[BAL.level]=balNewStats();
-  balRender();
-  toast("已重置"+(BAL.level==="nightmare"?"惡夢":"普通")+"難度統計");
-};
-$("balCopy").onclick=balCopyText;
-$("balLevelNormal").onclick=function(){
-  if(BAL.running)return;BAL.level="normal";balRender()};
-$("balLevelNightmare").onclick=function(){
-  if(BAL.running)return;BAL.level="nightmare";balRender()};
-Array.prototype.forEach.call(document.querySelectorAll("[data-bal-count]"),
-  function(btn){
-    btn.onclick=function(){
-      if(BAL.running)return;
-      BAL.count=parseInt(btn.getAttribute("data-bal-count"),10);
-      balRenderControls();
-    };
-  });
-$("balTabSpecial").onclick=function(){BAL.tab="special";balRender()};
-$("balTabHero").onclick=function(){BAL.tab="hero";balRender()};
-$("balTabAll").onclick=function(){BAL.tab="all";balRender()};
-$("balSortRate").onclick=function(){BAL.sort="rate";balRender()};
-$("balSortGames").onclick=function(){BAL.sort="games";balRender()};
-$("balSearch").addEventListener("input",balRenderTable);
-makeDragScroll($("balScroll"));
-makeDragScroll($("balSide"));
-window.__balance={BAL:BAL,run:balRunBatch,stats:balStats,render:balRender};
 
 /* ================= 輸入：彈弓式拉弓滑動 =================
    每隻單位都由支配者牽引（惡魔方惡鬼牽鐵鍊、天使方天使牽光之線，每場隨機分邊），
