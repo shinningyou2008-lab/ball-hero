@@ -914,6 +914,7 @@ body.waPlaying .codex-detail{clip-path:none}
   color:#a7c4b5;border:0;border-radius:999px;background:transparent;white-space:normal;line-height:1.35}
 .waGroup button.on{color:#0c1a14;background:linear-gradient(180deg,#cfe6d8,#7fae95);
   box-shadow:0 2px 10px rgba(0,0,0,.45)}
+.waTabs.acts{grid-template-columns:repeat(auto-fit,minmax(72px,1fr))}
 .waTabs.acts button{font-size:12.5px;padding:4px 2px;min-height:34px}
 .waJump{display:block;width:fit-content;margin:6px auto 16px;min-height:40px;padding:8px 22px;
   font-size:14px;cursor:pointer;color:#fff3cf;border-radius:999px;clip-path:none;
@@ -20106,10 +20107,10 @@ function applyCharTheme(el,baseClass,c){
   el.style.setProperty("--thMotif","\""+th[3]+"\"");
 }
 var WORLD_STORY=[["序章・河還清澈的時候", "很久很久以前，這片土地上只有一條河。河水清得能看見水底的石頭，兩岸的森林一路連到天邊，萬物在流域裡棲息，彼此不分你我。那時候沒有橋，因為沒有人需要跨過去打誰；也沒有核心，因為沒有什麼東西需要被守護到要拿命去換。\n\n流域有一個守護者。牠活了數百年，步伐慢得像季節本身，背上的殼刻滿了年歲。鳥在牠背上築巢，小獸在牠腳邊喝水，牠記得每一條支流的名字、每一棵老樹的位置、每一個在河邊出生又老去的生命。對牠來說，守護不是戰鬥，而是記得——記得這片流域原本的樣子。\n\n所以後來發生的事，才會那麼痛。因為牠什麼都記得。"], ["第一章・火與鋼鐵", "侵略者來的那一天，先到的是火。火焰吞沒森林，鋼鐵撕裂河流，牠奮戰到最後，殼上添了一道又一道傷，卻還是沒能守住任何東西。流域在牠眼前變成廢墟，牠背負著殘軀離開，從此開始了數百年的流浪。\n\n流浪的路上，牠把祖靈印一枚一枚收好。那是牠僅剩的、與故鄉有關的東西。只是數百年過去，牠記得的越來越少：先忘了支流的名字，再忘了老樹的位置，最後連那些在河邊出生又老去的面孔，也一張一張模糊下去。唯獨憤怒不曾褪去，反而在心底燒得越來越旺。\n\n流域少了一位守護者，多了一個殘虐的傳說。傳說說，牠所到之處，侵略者無一倖免。沒有人問過，牠到底是在復仇，還是在找一條回家的路——而那條路，牠自己也快要想不起來了。"], ["第二章・河變綠的那天", "再後來，戰爭把整個世界都拖下了水。核污水灌進河流，清澈的河變成泛著綠光的毒流，碰到的人非死即變。世界被這條河硬生生切成兩半，兩岸的人、獸、機械與怪物，再也回不到同一邊。\n\n也是在那時，天上落下了核心。一邊是跳動的惡魔心臟，一邊是盛著聖光的天界聖杯，誰也說不清它們是武器、是詛咒，還是某個更高存在隨手丟下的棋子。核心洩漏出的能量改變了所有生靈：為了在這片戰場活下去，每個生命都被包進一顆球殼裡，滑行、碰撞、一次接觸就可能分出生死——大多數人，只剩一滴血的命。\n\n第一個站在這片戰場上的，是一個狙擊手。那時還沒有橋、沒有核心、沒有規則，只有他和一支槍。後來者一個一個被這條河吸引而來：特殊兵種先到，英雄們被封印在更深處，要等到第七輪的鐘聲響起才能登場——因為他們太強了，強到規則必須先給其他人留一條活路。"], ["第三章・橋、核心與第七輪的鐘", "於是戰場的約定成形了：每邊三顆核心，橋是唯一能跨河的路，滑過去、碰到核心，一擊就能讓它破碎。誰的核心先全滅，誰就輸掉這片流域的歸屬。聽起來像遊戲，但每一顆核心碎掉的時候，河水都會抖一下，像有什麼古老的東西在水底翻身。\n\n在這片戰場待得越久，身體就被河的能量改寫得越深——這就是進化。有人進化後能召喚亡者，有人能回溯時間，有人的影子能吞掉技能。日夜也跟著亂了套：日出、正午、黃昏、深夜輪替著來，夜裡總是下雨，雨裡總有眼睛睜開。\n\n而牠——那位流浪了數百年的守護者——也走進了這片戰場。沒有人認出牠，牠也不再認得任何人。牠只是覺得，這條河的味道，和記憶裡某個燒焦的下午，一模一樣。"], ["第四章・河兩岸的眾生", "這條河聚集了全世界最奇怪的住客。深海的私語克拉肯把觸手伸進領地，水面會先安靜下來；與他纏鬥千年的海族鬥士英勇劍盾提著劍盾再戰一次，誰也不肯先睡。深海眷屬帶著不會碎的貝殼上岸，水龍頂著一顆關不緊的水龍頭，走到哪裡就漏出一片危險流域——大家都想湊近看他的頭，除了那一個說不好笑的人。\n\n天上也不安寧：機械天使從未來穿越而來，伸手就能把回合倒轉；黃衣之主披著襤褸黃衣站在湖邊，但那只是無數分身中的一個，真正的祂沉眠在群星與湖底之間。巴列斯向眾神挑戰失敗，變成禁忌的存在，他登場的那一刻，所有技能與召喚物都被抹去，活著的人一個個變成惡魔。至於小魔導，他根本不是來打仗的——這片戰場的生死在他眼裡，不過是一盤還算有趣的棋。\n\n人類那邊，王子衝鋒的時候，鐵衛永遠先到；精銳騎士團只剩兩個人，騎士說兩個人也是團。共享者把自己的命運綁在敵人身上，因為弟弟死後，那是他僅剩的家人。科學家還在研究怎麼淨化這條河，隱士在河變綠那天下了山，掃除默默回收著戰場的殘骸。每個人都有來到這裡的理由，每個理由，說到底都跟這條河有關。"], ["第五章・牠記得的最後一件事", "所以每一場戰鬥，其實都是同一場戰鬥。橋上滑過的身影、核心破碎的聲音、夜雨裡睜開的眼睛——對牠來說，全都是數百年前那場火的回音。牠看著兩岸的人為了核心互相廝殺，就像看著當年的侵略者換了一批又一批，永遠學不會停手。\n\n牠的憤怒因此從不熄滅。只要侵略者敢踏進牠的領地，牠便要他們血債血償。祖靈印在牠懷裡一枚一枚亮起來，像故鄉在很遠的地方，一下一下敲著門。牠想不起門後是什麼了，只知道不能讓任何人再把那扇門燒掉。\n\n也許有一天，核心會全部碎掉，河水會重新變清，森林會從灰燼裡長回來。那一天，牠會慢慢地、一步一步地走回流域中央，趴下來，像數百年前一樣，讓鳥在牠背上築巢。在那之前，牠還在走。步伐很慢，殼很重，記得的越來越少——但只要還走得動，流域就還沒有真正失去它的守護者。"]];
-/* ===== 新故事《登天者》：十二集，每集約 6 分鐘 =====
+/* ===== 新故事《登天者》：十五集，第 1 集 6 分鐘、之後每集 4 分鐘 =====
    巴別塔神話：主角狙擊手（王國守衛隊長，與王子同國），
    維克爾與巴列斯建塔登天惹怒眾神。舊長篇《河的兩岸》已刪除。
-   第 1 集動畫資料在 WA_LONG（36 場戲×10 秒＝6 分鐘）。 */
+   動畫資料在 WA_LONG（第 1 集 36 場、之後每集 24 場，場場 10 秒）。 */
 var NEW_STORY=[
 ["第 1 集・登天者",
 "遠古，大地只有一種語言。人與神同住，河水清澈，王國安寧。\n\n"+
@@ -20123,7 +20124,19 @@ var NEW_STORY=[
 "戰後清點，城牆多了幾道裂痕，人還在，城還在。遠方，塔又高了一截，雲層之上傳來一聲悶雷。巴列斯望著王國的方向，笑了：「一座小城，擋不住登天的人。」\n\n"+
 "王子問：「下一次，他們會來多少人？」狙擊手說：「來多少，守多少。」\n\n"+
 "天穹之上，眾神沉默著。沉默，從來不是寬恕。\n\n"+
-"— 第 1 集・完 —"]
+"— 第 1 集・完 —"],
+["第 2 集・血磚真相",
+"守城戰後第七天，塔又高了三層。紅磚一塊一塊往雲裡疊，登天派像甚麼事都沒發生過。\n\n"+
+"戰後清點，城外留下一塊碎磚。狙擊手撿起來，湊近聞了聞，臉色沉了下來：「這磚，是用血燒的。」王子問：「血？」狙擊手說：「磚的紅，不是泥土的紅。」\n\n"+
+"塔下，工匠排成長龍搬磚，誰敢停下，鞭子就抽下來。磚來自塔下的磚窯，窯火日夜不熄，煙是暗紅色的。被抓來的村民割開手掌，血滴進泥裡，才准吃一口飯——每一塊磚，都要先喝一口人血。\n\n"+
+"巴列斯站在塔下說：「以血為磚，神才看得見登天的人。」王子聽完，站了起來：「今晚，燒了那座磚窯。」\n\n"+
+"夜裡，守衛隊摸出城門，狙擊手走在最前面，一句話也不說。磚窯守衛發現了火光，戰鼓擂響，箭雨先到。狙擊手第一槍射斷窯頂吊繩，整車紅磚轟然砸落；守衛隊衝進磚窯，刀光劍影，工匠丟下紅磚四散奔逃。\n\n"+
+"登天派法師放出火球，點燃整座磚窯，王子衝進火裡把工匠一個一個拉出來。窯爐爆炸，衝擊波掀翻磚牆，紅磚飛上夜空，像下了一場血雨。巨人守衛踏出火海，一拳砸下，大地都在抖——狙擊手第二槍，打瞎他一隻眼。守衛隊長矛如林圍住巨人，巨人跪倒，磚窯在他身後崩塌，燒成一片火海。紅磚在火裡一塊一塊裂開，像血在沸騰。\n\n"+
+"就在這時，塔頂傳來一聲悶雷。沒有雨，天卻裂開一道光。工匠們開口說話，卻聽不懂彼此——同一句話，變成了千百種聲音。登天派軍令亂了，士兵互相推擠，有人喊撤退，有人卻往前衝。王國市集也吵成一團，王子站在高處，用手勢安撫眾人。\n\n"+
+"狙擊手站在城牆上說：「城牆守得住。人心，要用別的方法守。」\n\n"+
+"巴列斯不說話，舉起圖騰旗。工匠看旗做事，塔還是繼續往上建。遠方，更多黑旗正在集結。\n\n"+
+"語言分裂了，戰爭卻沒有停。\n\n"+
+"— 第 2 集・完 —"]
 ];
 function worldStoryHTML(){
   return "<h3>球球英雄世界觀大故事</h3>"+
@@ -20134,7 +20147,7 @@ function worldStoryHTML(){
       "<span id='waHeadNote'>動畫短片・每章約 40 秒・播完自動接下一章</span></div>"+
       "<div class='waTabs waGroup' id='waGroup'>"+
       "<button type='button' data-wa-group='0'>世界觀・六章</button>"+
-      "<button type='button' data-wa-group='1'>新故事・登天者（第 1 集）</button>"+
+      "<button type='button' data-wa-group='1'>新故事・登天者（第 1–2 集）</button>"+
       "</div>"+
       "<div class='waTabs' id='waTabs'></div>"+
       "<div class='waStage'><canvas id='waCanvas' width='640' height='360'></canvas>"+
@@ -20160,14 +20173,18 @@ function worldStoryHTML(){
           return "<p>"+esc(par)+"</p>"}).join("")+"</div></div>";
     }).join("")+
     "<div class='longHead' id='longStoryTop'><h3>新故事・登天者</h3>"+
-    "<div class='worldSub'>十 二 集 ・ 每 集 約 6 分 鐘 ・ 第 1 集</div>"+
+    "<div class='worldSub'>十 五 集 ・ 第 1 集 6 分 鐘 ・ 之 後 每 集 4 分 鐘</div>"+
     "<div class='worldQuote'>磚的顏色，是紅的。<br>"+
     "那塔，不對勁。</div>"+
     "<button class='waJump' type='button' data-wa-jump='6'>"+
-    "▶ 看第 1 集動畫《登天者》（約 6 分鐘・配音・守城戰）</button></div>"+
+    "▶ 看第 1 集動畫《登天者》（約 6 分鐘・配音・守城戰）</button>"+
+    "<button class='waJump' type='button' data-wa-jump='7'>"+
+    "▶ 看第 2 集動畫《血磚真相》（約 4 分鐘・配音・夜襲磚窯）</button></div>"+
     NEW_STORY.map(function(ch,i){
       return "<div class='worldCh longCh' id='longCh"+i+"'><h4>"+
         esc(ch[0])+"</h4>"+
+        "<button class='waJump' type='button' data-wa-jump='"+(6+i)+"'>"+
+        "▶ 看第 "+(i+1)+" 集動畫（約 "+(i===0?6:4)+" 分鐘・配音）</button>"+
         "<div class='story'>"+ch[1].split("\n\n").map(function(par){
           return "<p>"+esc(par)+"</p>"}).join("")+"</div></div>";
     }).join("")+
@@ -20259,9 +20276,9 @@ var WA_CHAPTERS=[
 ];
 var waChapterSel=1; /* 預設第一章（跟之前一樣） */
 /* 章節編號：0–5 世界觀六章（每章 40 秒），6 起為新故事《登天者》
-   （每集 36 場戲×10 秒＝6 分鐘，目前第 1 集）。
+   （第 1 集 36 場戲×10 秒＝6 分鐘，之後每集 24 場＝4 分鐘）。
    WA_LONG 在下方定義；同一播放器、同一時間只跑一支，效能與六章相同。 */
-var WA_TOTAL=7; /* 六章＋新故事第 1 集，之後每加一集 +1 */
+var WA_TOTAL=8; /* 六章＋新故事第 1–2 集，之後每加一集 +1 */
 function waChAt(i){return i<6?WA_CHAPTERS[i]:WA_LONG[i-6]}
 function waChapter(){return waChAt(WA?WA.chapter:waChapterSel)}
 function waDur(){return waChapter().dur||WA_DUR}
@@ -21261,6 +21278,16 @@ function waFigure(g,x,y,s,col,kind,alpha,t){
       g.moveTo(30,-30);g.lineTo(48,-30);g.stroke();
       g.fillStyle="#7ee83a";g.beginPath();
       g.arc(39,-96,3.4,0,Math.PI*2);g.fill();
+    }else if(kind==="worker"){
+      /* 工匠：肩扛紅磚＋頭巾 */
+      g.fillStyle="#a83226";g.fillRect(6,-96,40,20);
+      g.fillStyle="rgba(255,160,120,.35)";g.fillRect(6,-96,40,5);
+      g.strokeStyle=col;g.lineWidth=6;g.lineCap="round";
+      g.beginPath();g.moveTo(8,-52);g.lineTo(24,-76);g.stroke();
+      g.beginPath();g.moveTo(-8,-52);g.lineTo(-20,-26);g.stroke();
+      g.fillStyle="#c9b98a";g.beginPath();
+      g.ellipse(0,-76,14,6,0,Math.PI,0);g.fill();
+      g.fillRect(-14,-78,28,5);
     }else if(kind==="soldier"){
       g.fillStyle="#4a5a3a";g.beginPath();
       g.ellipse(0,-74,16,9,0,Math.PI,0);g.fill();
@@ -21690,7 +21717,7 @@ function waDrawCh5(g,t){
   waMotes(g,t,20,t<25);
   waTitleEnd(g,t);
 }
-/* ===== 新故事《登天者》第 1 集資料：36 場戲×10 秒＝6 分鐘 =====
+/* ===== 新故事《登天者》資料：第 1 集 36 場＝6 分鐘，之後每集 24 場＝4 分鐘 =====
    登天計劃＋狙擊手守王國＋守城戰；英勇劍盾（海之族）短暫穿插，
    埋下他與克拉肯決鬥的伏筆。立繪不動，剪影演出。 */
 var WA_LONG=[
@@ -21827,6 +21854,114 @@ var WA_LONG=[
    waS("他把槍扛上肩，走回城牆。|登天者，還在登天。",
      "wall",[waF("sniper",340,"#141a20","狙擊手",{s:1.3,y:368,drift:240})],
      "sun")]
+ },
+ {short:"第 2 集",title:"第 2 集・血磚真相",end:"— 第 2 集・完 —",
+  sceneDur:10,fire:[0.05,0.55,0.10],
+  sky:[[0,"#1d3a4a","#c9d9a8"],[40,"#2a5a6e","#e8d9a0"],
+       [80,"#3a4a5e","#d9a86a"],[110,"#232038","#6a4a52"],
+       [140,"#141824","#4a3a3a"],[175,"#10141f","#3a3448"],
+       [210,"#2a3d4a","#c9b98a"],[240,"#3a5a6e","#e8d9a0"]],
+  scenes:[
+   waS("守城戰後第七天，塔又高了三層。|紅磚一塊一塊，往雲裡疊。",
+     "tower",[waF("storm",430,"#2c1c44","巴列斯",{s:1.3,ring:100}),
+       waF("worker",250,"#4a3a2c",null,{drift:160}),
+       waF("worker",700,"#4a3a2c",null,{drift:-140,delay:0.8})],"embers"),
+   waS("戰後清點，城外留下一塊碎磚。|狙擊手撿起來，聞到血的味道。",
+     "kingdom",[waF("sniper",420,"#141a20","狙擊手",{s:1.2}),
+       waF("prince",610,"#5a2c3a","王子",{delay:0.8})],"brick",[480,215]),
+   waS("王子問：「血？」|狙擊手說：「這磚，是用血燒的。」",
+     "kingdom",[waF("prince",400,"#5a2c3a","王子"),
+       waF("sniper",580,"#141a20","狙擊手",{delay:0.8,s:1.18})],"motes"),
+   waS("塔下，工匠排成長龍搬磚。|誰敢停下，鞭子就抽下來。",
+     "tower",[waF("worker",220,"#4a3a2c",null,{drift:260}),
+       waF("worker",430,"#4a3a2c",null,{drift:260,delay:0.5}),
+       waF("worker",640,"#4a3a2c",null,{drift:260,delay:1}),
+       waF("soldier",830,"#241418","登天派守衛",{delay:1.4})],"smoke"),
+   waS("磚來自塔下的磚窯。|窯火日夜不熄，煙是暗紅色的。",
+     "kiln",[waF("worker",300,"#4a3a2c","工匠"),
+       waF("worker",560,"#4a3a2c",null,{delay:0.7,drift:120}),
+       waF("soldier",780,"#241418",null,{delay:1.2})],"embers"),
+   waS("被抓來的村民割開手掌，|血滴進泥裡，才准吃一口飯。",
+     "kiln",[waF("worker",380,"#5a4632","被抓的村民",{s:1.18}),
+       waF("worker",600,"#4a3a2c",null,{delay:0.7}),
+       waF("soldier",810,"#241418",null,{delay:1.2})],"brick",[690,220]),
+   waS("巴列斯說：「以血為磚，|神才看得見登天的人。」",
+     "tower",[waF("storm",480,"#2c1c44","巴列斯",{s:1.35,ring:110})],
+     "embers"),
+   waS("王子聽完，站了起來。|「今晚，燒了那座磚窯。」",
+     "kingdom",[waF("prince",420,"#5a2c3a","王子",{s:1.2}),
+       waF("sniper",600,"#141a20","狙擊手",{delay:0.7}),
+       waF("soldier",260,"#2c4a3a",null,{delay:1.2})],"sparks",[480,280]),
+   waS("夜裡，守衛隊摸出城門。|狙擊手走在最前面，一句話也不說。",
+     "gray",[waF("sniper",300,"#10141c","狙擊手",{drift:280}),
+       waF("soldier",180,"#2c4a3a",null,{drift:280,delay:0.5,alpha:0.9}),
+       waF("soldier",470,"#2c4a3a",null,{drift:280,delay:1,alpha:0.9})],
+     "stars"),
+   waS("磚窯守衛發現了火光。|戰鼓擂響，箭雨先到。",
+     "kiln",[waF("sniper",240,"#141a20","狙擊手",{s:1.2}),
+       waF("soldier",640,"#241418","登天派守衛",{delay:0.6}),
+       waF("soldier",810,"#241418",null,{delay:1.1})],"arrows"),
+   waS("狙擊手第一槍，射斷窯頂吊繩。|整車紅磚，轟然砸落。",
+     "kiln",[waF("sniper",320,"#141a20","狙擊手",{s:1.3}),
+       waF("soldier",760,"#241418",null,{delay:0.7,fadeOut:true})],
+     "shots",[740,300]),
+   waS("守衛隊衝進磚窯，刀光劍影。|工匠丟下紅磚，四散奔逃。",
+     "kiln",[waF("soldier",380,"#2c4a3a","守衛隊"),
+       waF("soldier",600,"#241418",null,{delay:0.6}),
+       waF("worker",790,"#4a3a2c",null,{delay:1,drift:-170,fadeOut:true})],
+     "clash",[500,360]),
+   waS("法師放出火球，點燃整座磚窯。|王子衝進火裡，拉出工匠。",
+     "kiln",[waF("mage",780,"#4a1c2c","登天派法師"),
+       waF("prince",360,"#5a2c3a","王子",{delay:0.7}),
+       waF("worker",530,"#4a3a2c",null,{delay:1.2,drift:-140})],"flames"),
+   waS("窯爐爆炸，衝擊波掀翻磚牆。|紅磚飛上夜空，像下了一場血雨。",
+     "kiln",[waF("sniper",300,"#141a20","狙擊手",{s:1.25}),
+       waF("prince",520,"#5a2c3a","王子",{delay:0.6}),
+       waF("soldier",740,"#241418",null,{delay:1.1,fadeOut:true})],
+     "blast",[640,320]),
+   waS("巨人守衛踏出火海，一拳砸下。|狙擊手第二槍，打瞎他一隻眼。",
+     "kiln",[waF("giant",700,"#2c1c20","登天派巨人",{s:1.15,ly:-220}),
+       waF("sniper",300,"#141a20","狙擊手",{s:1.3,delay:0.6})],
+     "shots",[700,250]),
+   waS("守衛隊長矛如林，圍住巨人。|巨人跪倒，磚窯在他身後崩塌。",
+     "kiln",[waF("soldier",340,"#2c4a3a","守衛隊"),
+       waF("soldier",480,"#2c4a3a",null,{delay:0.6}),
+       waF("giant",710,"#2c1c20",null,{s:1.15,ly:-220,delay:1,fadeOut:true})],
+     "clash",[560,360]),
+   waS("磚窯燒成一片火海。|紅磚在火裡裂開，像血在沸騰。",
+     "kiln",[waF("worker",260,"#4a3a2c",null,{drift:300}),
+       waF("worker",450,"#4a3a2c",null,{drift:300,delay:0.6}),
+       waF("prince",660,"#5a2c3a","王子",{delay:1.1})],"flames"),
+   waS("就在這時，塔頂傳來一聲悶雷。|沒有雨，天卻裂開一道光。",
+     "tower",[waF("storm",480,"#2c1c44","巴列斯",{s:1.3,ring:110}),
+       waF("worker",260,"#4a3a2c",null,{alpha:0.85,delay:0.8})],
+     "thunder",[640,150]),
+   waS("工匠們開口，卻聽不懂彼此。|同一句話，變成千百種聲音。",
+     "gray",[waF("worker",300,"#4a3a2c","工匠"),
+       waF("worker",520,"#5a4632",null,{delay:0.6}),
+       waF("worker",720,"#4a3a2c",null,{delay:1.1})],"glyphs",[480,260]),
+   waS("登天派軍令亂了，士兵互相推擠。|有人喊撤退，有人卻往前衝。",
+     "gray",[waF("soldier",300,"#241418","登天派士兵",{drift:180}),
+       waF("soldier",620,"#241418",null,{drift:-180,delay:0.6}),
+       waF("soldier",820,"#241418",null,{delay:1.1})],"glyphs",[480,250]),
+   waS("王國市集也吵成一團。|王子站在高處，用手勢安撫眾人。",
+     "kingdom",[waF("prince",480,"#5a2c3a","王子",{s:1.25,ring:90}),
+       waF("soldier",300,"#2c4a3a",null,{delay:0.6,alpha:0.9}),
+       waF("soldier",660,"#2c4a3a",null,{delay:1.1,alpha:0.9})],
+     "glyphs",[480,240]),
+   waS("狙擊手說：「城牆守得住。」|「人心，要用別的方法守。」",
+     "wall",[waF("sniper",430,"#141a20","狙擊手",{s:1.25,y:368}),
+       waF("prince",610,"#5a2c3a","王子",{y:368,delay:0.8})],"stars"),
+   waS("巴列斯不說話，舉起圖騰旗。|工匠看旗做事，塔繼續往上建。",
+     "tower",[waF("storm",480,"#2c1c44","巴列斯",{s:1.35,ring:110}),
+       waF("worker",260,"#4a3a2c",null,{alpha:0.9,delay:0.7,drift:120}),
+       waF("worker",700,"#4a3a2c",null,{alpha:0.9,delay:1.2,drift:-120})],
+     "rings",[480,230]),
+   waS("遠方，更多黑旗正在集結。|語言分裂了，戰爭卻沒有停。",
+     "gray",[waF("sniper",340,"#141a20","狙擊手",{s:1.25}),
+       waF("soldier",640,"#241418",null,{drift:-200,alpha:0.9,delay:0.7}),
+       waF("soldier",820,"#241418",null,{drift:-200,alpha:0.9,delay:1.2})],
+     "smoke")]
  }
 ];
 /* 由場景資料推出每集長度／字幕窗／鼓點（場景切換時敲一下） */
@@ -21848,7 +21983,7 @@ var WA_LONG=[
   }
 })();
 
-/* ===== 新故事《登天者》動畫（每集 36 場×10 秒＝6 分鐘）=====
+/* ===== 新故事《登天者》動畫（場場 10 秒；第 1 集 6 分鐘、之後 4 分鐘）=====
    資料驅動：場景＝背景預設＋演員清單＋特效＋字幕。
    防卡頓原則與六章相同：30fps 上限、解析度跟顯示大小、看門狗、
    自動降畫質；每幀演員數有上限（≤9）、粒子有上限、不用 shadowBlur、
@@ -21896,7 +22031,8 @@ var WA_BGS={
   wall:{ground:"#1c2a24",river:"clear",burnt:0.1,prop:"wall"},
   siege:{ground:"#241c18",river:"muddy",burnt:0.45,prop:"wall"},
   tower:{ground:"#26202a",river:"muddy",burnt:0.35,prop:"tower"},
-  sea:{ground:"#12242e",river:"clear",burnt:0,prop:"sea"}};
+  sea:{ground:"#12242e",river:"clear",burnt:0,prop:"sea"},
+  kiln:{ground:"#2a1c16",river:"muddy",burnt:0.5,prop:"kiln"}};
 /* 新故事場景佈景：王國城鎮／城牆／登天塔／海岸（剪影＋燈火，
    全部便宜路徑、無 shadowBlur，防卡頓） */
 function waProp(g,prop,t,u){
@@ -21994,6 +22130,49 @@ function waProp(g,prop,t,u){
       g.beginPath();g.ellipse(cx,118+(ci%3)*26,96,20,0,0,Math.PI*2);g.fill();}
     g.fillStyle="rgba(220,228,240,.22)";
     g.beginPath();g.ellipse(tx,196,150,24,0,0,Math.PI*2);g.fill();
+  }else if(prop==="kiln"){
+    /* 磚窯：窯洞火口＋煙囪暗紅煙＋紅磚堆＋運磚車（便宜路徑） */
+    var kilns=[[250,392],[640,384]];
+    for(var ki=0;ki<kilns.length;ki++){var K=kilns[ki];
+      g.fillStyle="rgba(56,36,30,.97)";
+      g.beginPath();g.moveTo(K[0]-130,470);g.lineTo(K[0]-96,K[1]);
+      g.quadraticCurveTo(K[0],K[1]-64,K[0]+96,K[1]);
+      g.lineTo(K[0]+130,470);g.closePath();g.fill();
+      g.strokeStyle="rgba(255,170,110,.4)";g.lineWidth=3;
+      g.beginPath();g.moveTo(K[0]-96,K[1]);
+      g.quadraticCurveTo(K[0],K[1]-64,K[0]+96,K[1]);g.stroke();
+      if((WA.q||0)<2){g.strokeStyle="rgba(190,90,70,.30)";g.lineWidth=2.4;
+        g.beginPath();
+        for(var kbi=0;kbi<4;kbi++){var kby=K[1]+14+kbi*20;
+          g.moveTo(K[0]-104+kbi*4,kby);g.lineTo(K[0]+104-kbi*4,kby);}
+        g.stroke();}
+      waHalo(g,K[0],452,72,"255,130,50",0.85+0.15*Math.sin(t*8+ki*2));
+      g.fillStyle="rgba(10,6,6,.95)";g.beginPath();
+      g.moveTo(K[0]-34,470);g.lineTo(K[0]-34,436);
+      g.quadraticCurveTo(K[0],414,K[0]+34,436);g.lineTo(K[0]+34,470);
+      g.closePath();g.fill();
+      waFlame(g,K[0]-13,468,42,t,ki*3+1);
+      waFlame(g,K[0]+13,468,52,t,ki*3+2);
+      g.fillStyle="rgba(30,20,18,.97)";
+      g.fillRect(K[0]+58,K[1]-118,30,92);
+      g.fillRect(K[0]+52,K[1]-126,42,12);
+      if((WA.q||0)<2)for(var ksi=0;ksi<4;ksi++){
+        var ksu=((t*0.16+ki*0.43+ksi*0.25)%1);
+        g.fillStyle="rgba(120,52,48,"+(0.34*(1-ksu))+")";
+        g.beginPath();g.ellipse(K[0]+73+ksu*66,K[1]-132-ksu*96,
+          15+ksu*38,10+ksu*20,0,0,Math.PI*2);g.fill();}
+    }
+    for(var sti2=0;sti2<3;sti2++){var stx2=96+sti2*330;
+      for(var sri=0;sri<4;sri++)for(var sci=0;sci<4-sri;sci++){
+        g.fillStyle=sri%2?"#7a2018":"#8a2a1e";
+        g.fillRect(stx2+sci*34+sri*16,452-sri*17,31,14);}}
+    g.fillStyle="rgba(24,16,14,.96)";g.fillRect(806,428,118,20);
+    g.fillStyle="#8a2a1e";
+    for(var cri=0;cri<3;cri++)g.fillRect(814+cri*36,410,32,16);
+    g.strokeStyle="rgba(200,170,130,.8)";g.lineWidth=4;
+    g.beginPath();g.arc(834,458,15,0,Math.PI*2);g.stroke();
+    g.beginPath();g.arc(896,458,15,0,Math.PI*2);g.stroke();
+    g.beginPath();g.moveTo(806,438);g.lineTo(766,452);g.stroke();
   }else if(prop==="sea"){
     /* 海岸：海面波光＋礁石 */
     g.fillStyle="rgba(14,52,74,.82)";g.fillRect(430,352,690,190);
@@ -22057,7 +22236,9 @@ function waGrade(g,bg,fx){
   if((WA.q||0)>=3)return;
   var col=null;
   if(bg==="siege")col="rgba(30,44,86,0.16)";
-  else if(fx==="flames"||fx==="embers")col="rgba(150,60,20,0.13)";
+  else if(fx==="flames"||fx==="embers"||fx==="blast")col="rgba(150,60,20,0.13)";
+  else if(fx==="glyphs")col="rgba(90,60,160,0.12)";
+  else if(fx==="brick")col="rgba(120,20,20,0.12)";
   else if(fx==="stars")col="rgba(16,26,70,0.18)";
   else if(fx==="sun"||fx==="birds")col="rgba(255,190,90,0.08)";
   if(!col)return;
@@ -22078,7 +22259,7 @@ function waDrawLong(g,t){
   else if(shot===1){zoom=1.12-0.09*eu;panX=waLerp(-16,16,eu)}
   else if(shot===2){zoom=1.07;panX=waLerp(30,-30,eu);panY=waLerp(6,-4,eu)}
   else{zoom=1.05+0.04*eu;panX=waLerp(-24,24,eu);panY=waLerp(-8,8,eu)}
-  if(sc.fx==="clash"||sc.fx==="arrows"||sc.fx==="flames"){
+  if(sc.fx==="clash"||sc.fx==="arrows"||sc.fx==="flames"||sc.fx==="blast"){
     panX+=Math.sin(t*23)*1.7;panY+=Math.cos(t*19)*1.3;}
   waCam(g,t,zoom,panX,panY);
   waBackdrop(g,t,{ground:bg.ground,riverU:waEase(u),
@@ -22357,6 +22538,83 @@ function waDrawLong(g,t){
     for(var eri=0;eri<20;eri++){
       var erx=120+waRnd(eri*5)*720,ery=470-((t*34+eri*53)%300);
       g.beginPath();g.arc(erx,ery,2.2,0,Math.PI*2);g.fill()}}
+  if(fx==="brick"){
+    /* 血磚特寫：紅磚裂縫滲血、血滴落下 */
+    var bp=0.5+0.5*Math.sin(t*2.4);
+    waHalo(g,at[0],at[1],110,"200,50,40",0.55+0.3*bp);
+    g.save();g.translate(at[0],at[1]);g.rotate(Math.sin(t*0.9)*0.05);
+    g.fillStyle="#5a1712";g.fillRect(-92,-46,184,92);
+    g.fillStyle="#8a241c";g.fillRect(-92,-46,184,34);
+    g.fillStyle="rgba(255,150,110,.28)";g.fillRect(-92,-46,184,8);
+    g.strokeStyle="rgba(30,6,6,.65)";g.lineWidth=3;
+    g.beginPath();g.moveTo(-92,-12);g.lineTo(92,-12);
+    g.moveTo(-92,20);g.lineTo(92,20);
+    g.moveTo(-34,-46);g.lineTo(-34,-12);g.moveTo(28,-12);g.lineTo(28,20);
+    g.moveTo(-58,20);g.lineTo(-58,46);g.moveTo(52,20);g.lineTo(52,46);
+    g.stroke();
+    g.strokeStyle="rgba(20,4,4,.8)";g.lineWidth=2.4;g.beginPath();
+    g.moveTo(-70,-40);g.lineTo(-44,-14);g.lineTo(-58,12);g.lineTo(-30,42);
+    g.moveTo(64,-38);g.lineTo(44,-8);g.lineTo(66,26);g.stroke();
+    g.restore();
+    var nd=(WA.q||0)>=2?2:4;
+    for(var bdi2=0;bdi2<nd;bdi2++){
+      var bdu=((lt*0.45+bdi2/nd)%1);
+      var bdx2=at[0]-58+bdi2*38,bdy2=at[1]+46+bdu*86;
+      g.fillStyle="rgba(190,30,30,"+(0.95-bdu*0.35)+")";
+      g.beginPath();g.ellipse(bdx2,bdy2,4.5,7+bdu*4,0,0,Math.PI*2);g.fill();
+      if(bdu>0.86){g.strokeStyle="rgba(190,40,40,"+((1-bdu)*4)+")";
+        g.lineWidth=2.4;g.beginPath();
+        g.ellipse(bdx2,at[1]+136,(bdu-0.86)*260,(bdu-0.86)*52,
+          0,0,Math.PI*2);g.stroke();}}
+  }
+  if(fx==="blast"){
+    /* 窯爐爆炸：閃光＋衝擊波＋碎磚飛濺（浮誇但便宜，低畫質減量） */
+    for(var bli=0;bli<3;bli++){
+      var blu=((lt*0.34+bli/3)%1);
+      var blx=at[0]+(bli-1)*130,bly=at[1]+((bli%2)*36-18);
+      var bla=1-blu;
+      waHalo(g,blx,bly,60+blu*130,"255,150,60",bla*0.95);
+      g.fillStyle="rgba(255,236,190,"+(bla*0.9)+")";
+      g.beginPath();g.arc(blx,bly,10+blu*26,0,Math.PI*2);g.fill();
+      g.strokeStyle="rgba(255,210,150,"+(bla*0.8)+")";g.lineWidth=4;
+      g.beginPath();g.arc(blx,bly,24+blu*150,0,Math.PI*2);g.stroke();
+      g.strokeStyle="rgba(255,170,90,"+(bla*0.55)+")";g.lineWidth=2.6;
+      g.beginPath();g.ellipse(blx,bly+34,40+blu*190,12+blu*34,
+        0,0,Math.PI*2);g.stroke();
+      var ndb=(WA.q||0)>=2?5:10;
+      g.fillStyle="rgba(150,44,34,"+bla+")";
+      for(var dbi=0;dbi<ndb;dbi++){
+        var dba=waRnd(bli*31+dbi*7.3)*Math.PI*2;
+        var dbd=blu*(90+waRnd(dbi*3.1+bli)*150);
+        var dbx=blx+Math.cos(dba)*dbd;
+        var dby=bly+Math.sin(dba)*dbd*0.62+blu*blu*70;
+        g.save();g.translate(dbx,dby);g.rotate(dba+blu*7);
+        g.fillRect(-8,-5,16,10);g.restore();}
+    }
+    if((WA.q||0)<2)waMotes(g,t,26,true);
+  }
+  if(fx==="glyphs"){
+    /* 語言分裂：文字碎片四散飄升，有些反過來——聽不懂的語言 */
+    var glyphs="言語言話字聽說聲音問答";
+    var gcols=["#f0d47a","#8ce8ff","#ffb0c8","#b8ffb0","#d8c8ff"];
+    var ng=(WA.q||0)>=2?8:15;
+    g.save();g.textAlign="center";g.textBaseline="middle";
+    for(var gli=0;gli<ng;gli++){
+      var glu=((lt*0.13+waRnd(gli*5.7))%1);
+      var glx=at[0]+(waRnd(gli*3.3)-0.5)*640+Math.sin(t*1.7+gli*2.1)*22;
+      var gly=at[1]+120-glu*240;
+      var gla=Math.sin(glu*Math.PI)*0.95;
+      var gls=24+waRnd(gli*9.1)*30;
+      g.save();g.translate(glx,gly);
+      g.rotate(Math.sin(t*1.3+gli)*0.35);
+      if(gli%3===0)g.scale(-1,1);
+      g.globalAlpha=gla;
+      g.font="900 "+gls+"px 'Noto Serif TC',serif";
+      g.fillStyle=gcols[gli%gcols.length];
+      g.fillText(glyphs.charAt(gli%glyphs.length),0,0);
+      g.restore();}
+    g.restore();
+  }
   waGrade(g,sc.bg,fx);
   /* 場景間淡黑轉場（第一場開頭與最後一場結尾交給片頭片尾字卡） */
   var dip=0;
@@ -22763,7 +23021,7 @@ function waSetChapter(i,autoplay){
   var head=$("waHeadTitle");if(head)head.textContent=ch.title;
   var note=$("waHeadNote");
   if(note)note.textContent=i>=6?
-    "新故事《登天者》・每集"+waDurText()+"・十二集連載中":
+    "新故事《登天者》・本集"+waDurText()+"・十五集連載中":
     "動畫短片・每章約 40 秒・播完自動接下一章";
   var pt=$("waPlayTitle");if(pt)pt.textContent=ch.title;
   var ph=$("waPlayHint");
@@ -22897,7 +23155,7 @@ function renderCodex(){
         esc(ch[0])+"</b></button>";
     }).join("")+
     "<button class='card worldCard longCard' data-long='-1'><b>"+
-      "新故事・登天者（十二集・每集約 6 分鐘）</b></button>"+
+      "新故事・登天者（十五集・第 1 集約 6 分鐘・之後每集約 4 分鐘）</b></button>"+
     NEW_STORY.map(function(ch,i){
       return "<button class='card worldCard longCard' data-long='"+i+"'><b>"+
         esc(ch[0])+"</b></button>";
@@ -23030,6 +23288,8 @@ var SNIPER_FLAME_INTRO_HTML=
    按鈕在選角畫面右欄（#btnChangelog，紅色），對戰畫面沒有這個按鈕。 */
 var CHANGELOG=[
  {date:"2026-12-31",groups:[
+  {title:"新故事《登天者》第 2 集《血磚真相》動畫・全劇改十五集",items:[
+   ["第 2 集動畫上線（約 4 分鐘・血磚真相・語言分裂・夜襲磚窯大戰）","作者定案：全劇改為十五集，第 1 集 6 分鐘、之後每集 4 分鐘，先做第二集。第 2 集《血磚真相》24 場戲×10 秒＝4 分鐘：守城戰後狙擊手發現紅磚是用血燒的——被抓的村民割血和泥、巴列斯宣稱「以血為磚，神才看得見登天的人」；王子夜襲磚窯，箭雨、槍聲、法師火球、窯爐爆炸、巨人守衛接連上演，戰鬥場面浮誇震撼（新增爆炸衝擊波＋碎磚飛濺、血磚特寫滴血、磚窯場景：窯洞火口、煙囪暗紅煙、紅磚堆、運磚車，工匠扛磚剪影）；戰後塔頂悶雷、天裂一道光，語言開始分裂——文字碎片四散飄升、有些字反過來，工匠與士兵都聽不懂彼此，巴列斯改用圖騰旗指揮建塔，遠方更多黑旗集結，接到第 3 集王國被圍。配音照舊唸字幕，播完第 1 集自動接第 2 集；圖鑑新增第 2 集文字版與播放按鈕，每集文字上方都有看動畫按鈕，集數按鈕排版改自動填滿。防卡頓不變：24fps 上限、解析度跟顯示大小、自動降畫質（新特效低畫質自動減量）、看門狗；立繪沒有動。"]]},
   {title:"新故事《登天者》第 1 集動畫重做・精緻化・配音・每集 6 分鐘",items:[
    ["第 1 集動畫重新做：畫面更精緻、有配音、每集改 6 分鐘","作者要求動畫精緻一點、重新做第 1 集、不要卡頓、可以有配音、每一集 6 分鐘。第 1 集《登天者》改為 36 場戲×10 秒＝6 分鐘，十二集之後都照 6 分鐘一集。畫面精緻化：天空光色隨劇情走（清晨→黃昏→守城戰深夜→戰後黎明）、雲層與前景草石層次、城牆石紋與火把、城鎮煙囪炊煙、登天塔磚紋與吊臂、海面月光倒影；鏡頭每場換運鏡（推近／拉遠／橫移／升降），戰鬥場面加箭雨軌跡、槍聲曳光與命中火花、交鋒火花與塵煙、火球弧線、悶雷分岔閃電，狙擊手披風、王子披風、英勇劍盾羽飾、士兵長矛也更細。新增配音：旁白會唸出字幕（對白語氣略沉），控制列有配音開關（🎙），暫停／拖進度／換集會自動停聲，配音時背景聲自動放輕；用裝置內建中文語音，不用下載。防卡頓不變：24fps 上限、解析度跟顯示大小、自動降畫質（卡頓時先關掉精緻層次）、看門狗；立繪沒有動。"]]}]},
  {date:"2026-12-30",groups:[
