@@ -22789,6 +22789,8 @@ var SNIPER_FLAME_INTRO_HTML=
    按鈕在選角畫面右欄（#btnChangelog，紅色），對戰畫面沒有這個按鈕。 */
 var CHANGELOG=[
  {date:"2026-12-30",groups:[
+  {title:"iOS 連線不穩定修復・Firestore 長輪詢＋斷線自動恢復",items:[
+   ["ios連線不穩定","修 iOS 連上 Firebase 房間後不穩定、容易斷線的問題，四處一起補：①連線通道改走長輪詢——iOS Safari 與 LINE／IG 內建瀏覽器會掐斷 Firestore 預設的串流連線（表面連著、訊息卻不再進來），長輪詢不會被掐，回合制感覺不到延遲差，雲端存檔也一起穩。②訊息監聽出錯自動重新訂閱——以前 iOS 切背景或換網路讓監聽失效後就再也收不到對方訊息，只能斷線重來；現在會自己接回來，舊訊息靠序號擋掉不重播。③每則訊息送失敗自動重送——以前送失敗就遺失，序號缺口被跳過會卡在準備／開戰或局面不同步；現在同一則會重送到成功。④切到背景／鎖屏不再誤殺對局——斷線判定由 40 秒放寬到 60 秒，自己在背景時不判定，回到前景給 30 秒寬限、立刻送心跳並自動重新同步局面；開房／加入等待也由 10 秒放寬到 20 秒，行動網路慢一點不會太早改走舊方式。兩邊都要重新整理到最新版再連；選角準備、投硬幣、局面同步與首領合作規則全不變，立繪不動。"]]},
   {title:"6 碼連線改走 Firebase・iOS 開不了房修復",items:[
    ["iOS 甚至沒有辦法開房間，更新前後都不行，6碼連線 iOS 跟安卓用不了","iPhone 用舊的點對點媒合（PeerJS）開不了房，補中繼也沒用，所以 6 碼房間與邀請連結改走 Firebase Firestore 當連線通道：開房者在 rooms 集合建房間、加入者進房，雙方訊息經房間即時傳送，不用登入、不用點對點直連，iPhone 跟安卓、不同 WiFi、行動網路都能連，LINE／IG 內建瀏覽器也不再被擋。舊的 PeerJS 方式保留當備援：Firestore 開不起來（規則還沒開通、載不到、逾時）會自動改用舊方式開房／加入，備援 QR 互掃也照舊。作者第一次要用要先開通：到 Firebase 主控台 → Firestore Database → 規則，把下面整段貼上取代後按「發布」（連線面板下方「作者第一次設定」也有同一份可直接複製）：rules_version = '2'; service cloud.firestore { match /databases/{database}/documents { match /saves/{uid} { allow read, write: if request.auth != null && request.auth.uid == uid; } match /rooms/{code} { allow read: if true; allow create: if request.resource.data.keys().hasOnly(['sid','hostToken','guestToken','state','bossCoop','bossId','createdAt','hostAt','guestAt']); allow update: if true; allow delete: if false; match /msgs/{msg} { allow read: if true; allow create: if request.resource.data.keys().hasOnly(['sid','from','seq','body','at']) && request.resource.data.body is string && request.resource.data.body.size() < 20000 && request.resource.data.seq is int; allow update, delete: if false; } } } }（saves 那段是雲端存檔、要留著；連線面板那份有換行、比較好貼）。沒開通前遊戲會跳提醒並自動用舊方式。房間滿了、房間過期、對方斷線都有對應提示；心跳改 10 秒一次省 Firebase 免費額度。選角準備、投硬幣、局面同步與首領合作規則全不變，立繪不動。"]]},
   {title:"6 碼連線修復・iOS 跟安卓連不上",items:[
@@ -56504,7 +56506,9 @@ function netLoadFirestore(){
         if(window.firebase&&window.__qqFirebaseConfig){
           if(!firebase.apps.length)
             firebase.initializeApp(window.__qqFirebaseConfig);
-          return firebase.firestore();
+          var d=firebase.firestore();
+          try{d.settings({experimentalForceLongPolling:true,merge:true})}catch(e){}
+          return d;
         }
       }catch(e){}
       return null;
@@ -56551,6 +56555,7 @@ function netFsCleanup(){
   var fs=NET.fs;if(!fs)return;NET.fs=null;
   fs.closed=true;
   clearInterval(fs.heartbeat);clearTimeout(fs.gapTimer);
+  (fs.timers||[]).forEach(function(t){clearTimeout(t)});fs.timers=[];
   (fs.unsubs||[]).forEach(function(u){try{u()}catch(e){}});
   if(fs.adapter)fs.adapter.readyState="closed";
   if(NET.dc===fs.adapter)NET.dc=null;
@@ -56586,17 +56591,31 @@ function netFsWire(fs){
 }
 function netFsSend(fs,str){
   if(fs.closed)return;
-  var seq=++fs.seq;
-  fs.db.collection("rooms").doc(fs.code).collection("msgs").add({
-    sid:fs.sid,from:fs.role==="host"?"h":"g",seq:seq,body:str,at:Date.now()
-  }).catch(function(err){
+  var seq=++fs.seq,from=fs.role==="host"?"h":"g";
+  /* 文件 id 固定（方向＋本局 sid＋序號）：送失敗自動重送同一則，
+     不會因為序號缺口被跳過而遺失準備／開戰／局面訊息；
+     重送時若其實已送達，規則只准 create 會擋下，當作已送達。 */
+  var ref=fs.db.collection("rooms").doc(fs.code).collection("msgs")
+    .doc(from+"-"+fs.sid+"-"+seq);
+  var attempt=function(n){
     if(fs.closed||NET.fs!==fs)return;
-    if(err&&err.code==="permission-denied"){
-      netFsRulesWarn();
-      if(NET.connected)netOnDrop();
-    }
-    /* 其他錯誤交給 SDK 自己排隊重送，不斷線 */
-  });
+    ref.set({sid:fs.sid,from:from,seq:seq,body:str,at:Date.now()})
+    .catch(function(err){
+      if(fs.closed||NET.fs!==fs)return;
+      if(err&&err.code==="permission-denied"){
+        if(n>0)return; /* 已送達、重送被規則擋下 */
+        netFsRulesWarn();
+        if(NET.connected)netOnDrop();
+        return;
+      }
+      if(n<6){
+        if(!fs.timers)fs.timers=[];
+        fs.timers.push(setTimeout(function(){attempt(n+1)},
+          Math.min(1500*(n+1),6000)));
+      }
+    });
+  };
+  attempt(0);
 }
 function netFsDeliver(fs){
   if(!fs.opened)return;
@@ -56621,6 +56640,7 @@ function netFsListenMsgs(fs){
   var unsub=fs.db.collection("rooms").doc(fs.code).collection("msgs")
     .onSnapshot(function(snap){
       if(fs.closed||NET.fs!==fs)return;
+      fs.msgRetry=0;
       snap.docChanges().forEach(function(ch){
         if(ch.type!=="added")return;
         var d=ch.doc.data();
@@ -56636,8 +56656,41 @@ function netFsListenMsgs(fs){
       if(err&&err.code==="permission-denied"){
         netFsRulesWarn();
         if(NET.connected)netOnDrop();
+        return;
       }
+      /* 監聽出錯就永久失效（iOS 切背景／換網路最常見），
+         不重訂就再也收不到對方訊息：等一下自動重新監聽，
+         重播的舊訊息會被序號擋掉，不會重複處理。 */
+      fs.msgRetry=(fs.msgRetry||0)+1;
+      if(!fs.timers)fs.timers=[];
+      fs.timers.push(setTimeout(function(){
+        if(!fs.closed&&NET.fs===fs)netFsListenMsgs(fs);
+      },Math.min(1500*fs.msgRetry,8000)));
     });
+  fs.unsubs.push(unsub);
+}
+function netFsListenRoom(fs,ref){
+  var unsub=ref.onSnapshot(function(snap){
+    if(fs.closed||NET.fs!==fs)return;
+    fs.roomRetry=0;
+    var d=snap.exists?snap.data():null;
+    if(d&&d.sid===fs.sid&&d.guestToken&&!fs.guestSeen){
+      fs.guestSeen=true;fs.lastPeerAt=Date.now();
+      clearInterval(fs.heartbeat);fs.heartbeat=null;
+      fs.opened=true;
+      netSetPanelState("對方進來了，連線中…","");
+      netOnOpen();netFsDeliver(fs);
+    }
+  },function(err){
+    if(fs.closed||NET.fs!==fs)return;
+    if(err&&err.code==="permission-denied"){netFsRulesWarn();return}
+    /* 同訊息監聽：出錯自動重訂，不然客人進房了也看不到 */
+    fs.roomRetry=(fs.roomRetry||0)+1;
+    if(!fs.timers)fs.timers=[];
+    fs.timers.push(setTimeout(function(){
+      if(!fs.closed&&NET.fs===fs)netFsListenRoom(fs,ref);
+    },Math.min(1500*fs.roomRetry,8000)));
+  });
   fs.unsubs.push(unsub);
 }
 function netFsHostStart(){
@@ -56673,7 +56726,7 @@ function netFsHostAttempt(db,tries){
       ref.update({state:"closed",hostAt:Date.now()}).catch(function(){});
   },function(){});
   var timeout=new Promise(function(resolve,reject){
-    setTimeout(function(){reject({code:"timeout"})},10000);
+    setTimeout(function(){reject({code:"timeout"})},20000);
   });
   return Promise.race([claim,timeout]).then(function(){
     if(fs.closed||NET.fs!==fs||NET.panelStep!=="host")return true;
@@ -56684,21 +56737,7 @@ function netFsHostAttempt(db,tries){
     netSetPanelState("房間好了：複製邀請連結傳給對方，他點開就自動進房；或把 6 碼告訴他輸入。你停在這裡等就好。","ok");
     netFsWire(fs); /* 通道先備好，客人進來才算連上 */
     netFsListenMsgs(fs);
-    var unsub=ref.onSnapshot(function(snap){
-      if(fs.closed||NET.fs!==fs)return;
-      var d=snap.exists?snap.data():null;
-      if(d&&d.sid===fs.sid&&d.guestToken&&!fs.guestSeen){
-        fs.guestSeen=true;fs.lastPeerAt=Date.now();
-        clearInterval(fs.heartbeat);fs.heartbeat=null;
-        fs.opened=true;
-        netSetPanelState("對方進來了，連線中…","");
-        netOnOpen();netFsDeliver(fs);
-      }
-    },function(err){
-      if(fs.closed||NET.fs!==fs)return;
-      if(err&&err.code==="permission-denied")netFsRulesWarn();
-    });
-    fs.unsubs.push(unsub);
+    netFsListenRoom(fs,ref);
     /* 等人時定期心跳，讓加入者知道房間還活著 */
     fs.heartbeat=setInterval(function(){
       if(fs.closed||NET.fs!==fs){clearInterval(fs.heartbeat);return}
@@ -56752,7 +56791,7 @@ function netFsGuestJoin(code,fromInvite){
         }
       },function(){});
       var timeout=new Promise(function(resolve,reject){
-        setTimeout(function(){reject({code:"timeout"})},10000);
+        setTimeout(function(){reject({code:"timeout"})},20000);
       });
       return Promise.race([join,timeout]);
     }).then(function(){
@@ -57960,12 +57999,16 @@ function netOnAck(msg){
 function netStartPing(){
   netStopPing();
   /* Firestore 通道每則訊息都是一次寫入，心跳放慢到 10 秒省額度；
-     對方超過 40 秒沒任何訊息就當斷線（Firestore 沒有斷線通知）。 */
+     對方超過 60 秒沒任何訊息才當斷線（Firestore 沒有斷線通知）。
+     iOS 切到背景／鎖屏時計時器會被凍結、心跳停送，太早判定
+     會把還活著的對局誤殺：自己在背景時不判定，回到前景後
+     給 30 秒寬限等對方心跳（netFsResume）。 */
   var iv=NET.transport==="fs"?10000:4000;
   NET.pingTimer=setInterval(function(){
     if(!NET.connected)return;
     if(NET.transport==="fs"&&NET.fs&&NET.fs.lastPeerAt&&
-       Date.now()-NET.fs.lastPeerAt>40000){netOnDrop();return}
+       !document.hidden&&Date.now()>(NET.fs.graceUntil||0)&&
+       Date.now()-NET.fs.lastPeerAt>60000){netOnDrop();return}
     var hash=(NET.started&&G&&!NET.animating&&!NET.queue.length)?netCurrentHash():null;
     netSend({t:"ping",hash:hash});
   },iv);
@@ -57974,6 +58017,29 @@ function netStopPing(){
   if(NET.pingTimer)clearInterval(NET.pingTimer);
   NET.pingTimer=null;
 }
+/* 回到前景／網路恢復：iOS 會凍結頁面並掐斷連線，回來時主動
+   踢一下 Firestore 網路、給寬限期、立刻送心跳讓對方知道還在，
+   離開比較久就重新同步局面，免得兩邊停在不同畫面。 */
+var NET_HIDDEN_AT=0;
+function netFsResume(){
+  var fs=NET.fs;
+  if(!fs||fs.closed||NET.transport!=="fs")return;
+  fs.graceUntil=Date.now()+30000;
+  try{fs.db.enableNetwork().catch(function(){})}catch(e){}
+  if(!NET.connected)return;
+  netSend({t:"ping",hash:null});
+  if(NET.started&&G&&NET_HIDDEN_AT&&Date.now()-NET_HIDDEN_AT>5000){
+    if(NET.role==="host")netSendState(true);
+    else netSend({t:"resyncReq"});
+  }
+  NET_HIDDEN_AT=0;
+}
+document.addEventListener("visibilitychange",function(){
+  if(document.hidden){NET_HIDDEN_AT=Date.now()}
+  else netFsResume();
+});
+window.addEventListener("pageshow",function(){netFsResume()});
+window.addEventListener("online",function(){netFsResume()});
 function netOnPing(msg){
   if(!NET.started||!G||!msg.hash)return;
   if(NET.animating||NET.queue.length||push)return;
@@ -58352,6 +58418,10 @@ try{
   if(!firebase.apps.length)firebase.initializeApp(firebaseConfig);
   auth=firebase.auth();
   db=firebase.firestore();
+  /* iOS Safari 與 LINE／IG 內建瀏覽器會掐斷 Firestore 預設的串流連線，
+     改走長輪詢（long polling）：連線對戰與雲端存檔都穩很多，
+     回合制遊戲感覺不到延遲差。必須在第一次用 db 之前設定。 */
+  try{db.settings({experimentalForceLongPolling:true,merge:true})}catch(e){}
   window.__qqDb=db;
   auth.onAuthStateChanged(function(u){
     user=u;ready=false;renderAuth();
