@@ -20319,8 +20319,8 @@ var NEW_STORY=[
 "塔頂之上，雲海翻捲。而決戰，要開始了。\n\n"+
 "— 第 21 集・完 —"] ,
 ["第 22 集・雲端塔決戰",
-"雲端塔頂，決戰開始。維克爾拔出巨劍，英勇劍盾旋身迎上，狙擊手退到他身後——沒有警告，沒有招式名，三個人一開場就在整張塔頂地圖上高速滑行交錯。\n\n"+
-"巨劍橫掃過來，英勇劍盾貼地滑向他背後，舉盾硬扛，旋身反擊，大劍連斬追著維克爾打；狙擊手沿外圈換位，一槍打在維克爾的鎧甲上，火花四濺。\n\n"+
+"雲端塔頂，決戰開始。維克爾拔出巨劍，英勇劍盾旋身迎上，狙擊手退到他身後——沒有警告，沒有招式名，三個人在塔頂平台上站定對峙——招式來了才滑開躲，躲完站穩等下一招。\n\n"+
+"巨劍橫掃過來，英勇劍盾貼地滑向他背後，舉盾硬扛，旋身反擊，大劍連斬追著維克爾打；狙擊手退在遠處，一槍打在維克爾的鎧甲上，火花四濺。\n\n"+
 "維克爾俯身衝刺，衝進兩人之間，劍盾一把推開狙擊手，大劍劈下，維克爾巨劍架住，火花四濺。巨劍十字劈開全場，兩人滑進斜角空隙；劍盾躍起劈向王冠，紫火被劈得四散。\n\n"+
 "火焰圓環擴散全場，別停在圓環裡——圓環爆開，劍盾貼身滑進內圈。狙擊手掩護射擊，一槍打裂他的肩甲。維克爾狂暴了，火焰暴漲，斬擊變得更大。\n\n"+
 "前後同時揮斬，背後也不安全，往兩側滑——劍盾擋下一邊，另一邊劈空。劍盾劍網反擊，劍光織成網壓回去。巨劍砸裂地面，每個人腳下都在爆，兩人跳開裂圈。\n\n"+
@@ -20401,7 +20401,7 @@ function worldStoryHTML(){
     "<button class='waJump' type='button' data-wa-jump='20'>"+
      "▶ 看第 21 集動畫《獻祭與決戰》（約 5 分鐘・配音・快切・開頭維克爾身世・巴列斯獻祭成養分・儀式灌體・決戰開始）</button>"+
     "<button class='waJump' type='button' data-wa-jump='21'>"+
-    "▶ 看第 22 集動畫《雲端塔決戰》（約 3 分鐘・配音・快切・全圖速度對戰・英勇劍盾死在絕招下）</button>"+
+    "▶ 看第 22 集動畫《雲端塔決戰》（約 3 分鐘・配音・快切・躲招對戰・英勇劍盾死在絕招下）</button>"+
     "</div>"+
     NEW_STORY.map(function(ch,i){
       return "<div class='worldCh longCh' id='longCh"+i+"'><h4>"+
@@ -25519,10 +25519,12 @@ var WA_LONG=[
       "skyblacken",[480,320])] } ,
   {short:"第 22 集",title:"第 22 集・雲端塔決戰",end:"— 第 22 集・完 —",
    /* 3 分鐘快切：36 鏡×5 秒，每鏡一個專屬場景 t22_01–36，
-      特效每鏡不同、素材不重複。作者裁示要有速度感的全圖
-      對戰、不用招式名稱警告：不亮警告框、字幕不唸招式名，
-      三人整場在整張塔頂地圖高速滑行交錯（衝刺、繞背、貼身、
-      被震退再衝回來），斬擊與巨劍精緻化（月牙劍波多層殘影、
+      特效每鏡不同、素材不重複。作者裁示不用招式名稱警告：
+      不亮警告框、字幕不唸招式名；移動不用那麼頻繁、躲招式
+      時移動就好、修破圖：三人定點站位，只在躲招／被震退／
+      突進那一下滑行換位（繞背、貼身、跳開裂圈、衝進空隙），
+      滑完停住，一鏡只打一下，鏡頭固定整張地圖入鏡不亂晃，
+      斬擊與巨劍精緻化（月牙劍波多層殘影、
       劍身刻紋符文、翼形護手、劍刃火舌）；狂暴、半神覺醒
       王威震退、神性崩壞只剩狂怒。
       作者裁示特效多一點、血條拿掉：不畫首領血條也不畫名牌
@@ -25536,12 +25538,11 @@ var WA_LONG=[
       迎巨劍，連人帶盾被劈成兩半，死在絕招下。
       槍三幕各一發原版槍聲（第 5、14、24 鏡，槍聲對齊畫面）。
       steady 只在命中瞬間短震。立繪不動。
-      作者裁示改平面戰鬥、跟遊戲對戰一樣畫面；之後再裁示
-      不用只在一格內打架、要有速度感的全圖對戰：planar=1
-      俯視平面戰場整張地圖入鏡（圓形塔頂平台＋王座＋王者
-      大道，zoom 約 0.80–0.96 微跟隨、命中瞬間輕推），單位
-      高速滑行全圖＋殘影拖痕＋速度線，頭頂名牌、左上回合數，
-      無血條、無警告框。 */
+      作者裁示改平面戰鬥、跟遊戲對戰一樣畫面：planar=1
+      俯視平面戰場整張地圖固定入鏡（圓形塔頂平台＋王座＋
+      王者大道，zoom 約 0.84、命中瞬間只輕震），單位定點
+      站位、躲招時才滑行（滑行那一下才有弧痕揚塵），頭頂
+      名牌、左上回合數，無血條、無警告框。 */
    sceneDur:5,fire:[0.04,0.85,0.12],epic:1,duel:1,duelMusic:1,musicArc:21,
    steady:1,planarHud:1,planar:1,calm:[30,31,34,35],
    booms:[[47.35,0.7],[97.35,0.75],[102.35,0.8],[127.35,0.85],[142.35,0.9],[167.35,1]],
@@ -27612,65 +27613,73 @@ function waGrade(g,bg,fx){
    王旗、雲海繞邊），警告框平鋪地面在小人下方（照遊戲
    telegraph），單位照遊戲滑行＋名牌（無血條）。全部便宜路徑、
    粒子有上限、低畫質減量，防卡頓；立繪不動。 */
-/* 全圖速度對戰走位（作者裁示：不用只在一格內打架、要有
-   速度感）：每鏡三人沿整張塔頂地圖高速滑行交錯——劍盾與
-   維克爾走互為鏡像的大迴圈（左下↔右上、右下↔左上、菱形、
-   斜穿），一鏡內多次在圖中央／兩端交會，狙擊手沿外圈換位
-   掩護。段內 smoothstep：起步蓄勢、中段最快、到點急停轉向，
-   就是滑行衝刺的速度感。絕招與倒下段落回到定點（壓迫感
-   靠巨劍與全圖衝擊，不靠亂跑）。純算術、無狀態，防卡頓。 */
-function waPlanarRoute(pts,u){
-  var n=pts.length-1,v=waClamp(u,0,0.9999)*n,i=Math.floor(v),
-      f=v-i,e=f*f*(3-2*f);
-  return [waLerp(pts[i][0],pts[i+1][0],e),
-          waLerp(pts[i][1],pts[i+1][1],e)];
-}
+/* 走位（作者裁示：移動不用那麼頻繁、躲招式時移動就好）：
+   定點站位，只在躲招那一下滑行換位，見 WA22_POS。 */
+/* 躲招式時移動就好（作者裁示：移動不用那麼頻繁、修破圖）：
+   平時三人定點站位（照遊戲對戰：維克爾上排、劍盾中排、
+   狙擊手下排，全部收在平台內、名牌不出框），只有躲招／
+   被震退／維克爾突進／劍盾突進劈擊的那一下才滑行換位，
+   滑完就停住等下一招。每鏡站位表 [劍盾x,y,維克爾x,y,
+   狙擊手x,y,移動遮罩]（1劍盾 2維克爾 4狙擊手）：有遮罩
+   者在命中前一小段時間由上一鏡站位滑到本鏡站位，其餘
+   時間完全不動；沒遮罩者站位照表（轉場淡黑蓋住換位）。
+   純查表＋算術，防卡頓；立繪不動。 */
+var WA22_POS=[
+ [450,448,700,338,275,486,0],   /* 0 開打站位 */
+ [775,398,700,338,275,486,1],   /* 1 橫斬前：劍盾滑到背後 */
+ [520,448,700,338,275,486,0],   /* 2 橫斬：舉盾硬扛不動 */
+ [575,430,725,338,275,486,3],   /* 3 旋身反擊：劍盾突進、維克爾退 */
+ [500,448,715,338,270,486,0],   /* 4 狙擊手一槍 */
+ [405,470,745,338,255,430,5],   /* 5 突進前：兩人分開躲線 */
+ [360,486,545,368,205,452,7],   /* 6 維克爾突進、劍盾推開狙擊手 */
+ [500,448,665,345,255,486,0],   /* 7 大劍架住 */
+ [620,492,520,345,300,492,5],   /* 8 十字斬前：滑進斜角 */
+ [620,492,520,345,300,492,0],   /* 9 十字斬爆發：站穩不動 */
+ [585,405,700,338,275,486,1],   /* 10 躍起劈王冠：突進一下 */
+ [405,470,665,350,235,486,0],   /* 11 炎環前站位 */
+ [575,430,665,350,205,500,5],   /* 12 炎環爆：貼身滑進內圈 */
+ [500,448,715,338,265,486,0],   /* 13 掩護射擊 */
+ [360,478,650,345,220,500,5],   /* 14 狂暴：兩人被震退 */
+ [430,462,665,345,300,430,5],   /* 15 雙斬前：往兩側滑 */
+ [500,448,665,345,300,430,1],   /* 16 雙斬：劍盾站到格擋位 */
+ [540,440,720,338,260,486,0],   /* 17 劍網反擊 */
+ [470,455,725,338,275,486,0],   /* 18 裂地前：站在裂圈上 */
+ [360,500,725,338,180,440,5],   /* 19 裂地爆：跳開裂圈 */
+ [330,485,640,345,205,505,5],   /* 20 半神覺醒：王威震退 */
+ [560,478,760,338,255,486,1],   /* 21 三角牢：往邊緣滑 */
+ [655,500,760,338,255,486,1],   /* 22 劈旗衝出牢外 */
+ [470,448,720,338,260,486,0],   /* 23 狙擊手掩護 */
+ [565,455,760,338,265,486,1],   /* 24 天劍前：劍盾衝到劍下 */
+ [565,455,760,338,265,486,0],   /* 25 天劍墜：舉盾硬接不動 */
+ [610,430,725,338,265,486,1],   /* 26 全力一劍：突進一下 */
+ [545,462,760,338,430,492,5],   /* 27 滿天巨劍前：衝進空隙 */
+ [545,462,760,338,430,492,0],   /* 28 巨劍插滿：空隙站穩 */
+ [355,485,645,345,225,500,5]];  /* 29 神性崩壞：被震退 */
 function waPlanarPos(kind,x,idx,u){
   if(u===undefined)u=0.5;
   /* 絕招／倒下／收尾：定點站位（照劇本 x 壓縮到平面） */
   if(idx>=30){
-    var px=480+(x-480)*0.8;
-    var base=kind==="weikeer"?330:(kind==="knight"?452:492);
+    var px=waClamp(480+(x-480)*0.8,205,760);
+    var base=kind==="weikeer"?338:(kind==="knight"?452:492);
     var wob=kind==="weikeer"?((idx*29)%3-1)*8:((idx*37)%3-1)*9;
     if(idx===30&&kind==="knight")px+=waEase(u)*70;
     if(idx===32&&kind==="sniper")px-=waEase(u)*130;
     if(idx===35&&kind==="sniper")px+=waEase(u)*60;
     return [px,base+wob];
   }
-  var pat=idx%4,ph=(idx*0.37)%1,uu=(u+ph)%1;
-  var K,B,S;
-  if(pat===0){
-    K=[[110,530],[430,395],[850,250],[540,480],[110,530]];
-    B=[[850,240],[530,385],[120,525],[425,295],[850,240]];
-    S=[[150,300],[480,565],[820,330],[480,215],[150,300]];
-  }else if(pat===1){
-    K=[[855,505],[525,295],[125,245],[435,530],[855,505]];
-    B=[[115,255],[440,475],[840,520],[555,255],[115,255]];
-    S=[[820,300],[480,215],[145,335],[480,565],[820,300]];
-  }else if(pat===2){
-    K=[[480,565],[135,335],[480,205],[825,335],[480,565]];
-    B=[[480,205],[825,445],[480,565],[135,445],[480,205]];
-    S=[[120,470],[300,230],[660,230],[845,470],[120,470]];
-  }else{
-    K=[[95,355],[365,545],[645,215],[875,435],[95,355]];
-    B=[[875,430],[600,215],[320,545],[95,340],[875,430]];
-    S=[[480,570],[845,270],[480,210],[120,275],[480,570]];
-  }
-  /* 狂暴／覺醒／崩壞：維克爾盤踞圖心偏右爆發，劍盾被震到
-     邊緣再全速衝回來，狙擊手退到對角 */
-  if(idx===14||idx===20||idx===29){
-    if(kind==="weikeer")
-      return [650+Math.sin(u*Math.PI*2)*36,
-              345+Math.cos(u*Math.PI*2)*26];
-    if(kind==="knight")
-      return waPlanarRoute([[150,520],[300,430],[560,375],
-        [300,500],[150,520]],u);
-    return waPlanarRoute([[130,270],[260,520],[150,300],
-      [320,540],[130,270]],u);
-  }
-  if(kind==="knight")return waPlanarRoute(K,uu);
-  if(kind==="weikeer")return waPlanarRoute(B,uu);
-  return waPlanarRoute(S,(uu+0.5)%1);
+  var col=kind==="knight"?0:(kind==="weikeer"?2:4);
+  var bit=kind==="knight"?1:(kind==="weikeer"?2:4);
+  var cur=WA22_POS[idx],prev=WA22_POS[Math.max(0,idx-1)];
+  if(idx===0||!(cur[6]&bit))return [cur[col],cur[col+1]];
+  /* 移動窗口：躲招在命中（u≈0.47）前滑完停住；震退在
+     爆發後才被推開；突進對準命中瞬間。其餘時間不動。 */
+  var w0=0.26,w1=0.45;
+  if(idx===14||idx===20||idx===29){w0=0.38;w1=0.54;}
+  else if(idx===6){w0=0.30;w1=0.48;}
+  else if(idx===3||idx===10||idx===26){w0=0.32;w1=0.47;}
+  var e=waEase(waSeg(u,w0,w1));
+  return [waLerp(prev[col],cur[col],e),
+          waLerp(prev[col+1],cur[col+1],e)];
 }
 function waPlanarArena(g,t,idx,u){
   var q=(WA.q||0)>=2;
@@ -27817,74 +27826,51 @@ function waPlanarArena(g,t,idx,u){
       phase===2?"rgba(90,40,170,.36)":"rgba(170,26,40,.42)");
     g.fillStyle=vg;g.fillRect(-320,-160,1600,860);}
 }
-/* 全圖速度感（作者裁示）：地面速度線沿交戰方向竄過整張圖、
-   兩人腳下衝刺揚塵與滑行弧痕、交會瞬間的衝擊圈。全部合併
-   路徑、數量有上限、低畫質減量；立繪不動。 */
+/* 躲招滑行痕（作者裁示修破圖）：只有移動那一下才有弧痕揚塵。 */
 function waPlanarSpeed(g,t,idx,sc,lt){
-  if(idx>=34)return;
+  /* 只在真的滑行躲招時才畫腳下弧痕＋揚塵（作者裁示修破圖：
+     不再全場速度線竄來竄去）；命中瞬間一圈衝擊環就好。
+     合併路徑、數量有上限、低畫質減量；立繪不動。 */
+  if(idx>=30)return;
   var u=lt/15,q=(WA.q||0)>=2;
   var knight=null,boss=null;
   sc.a.forEach(function(A){
     var pp=waPlanarPos(A.kind,A.x,idx,u);
     if(A.kind==="knight")knight=pp;
-    if(A.kind==="weikeer")boss=pp;});
-  /* 速度線：橫貫全圖的細線快速流動，方向每鏡交替 */
-  var dirn=idx%2?1:-1,lineN=q?10:18;
-  g.save();g.globalCompositeOperation="lighter";g.lineCap="round";
-  g.strokeStyle="rgba(220,235,255,.34)";g.lineWidth=2.6;
-  g.beginPath();
-  for(var li=0;li<lineN;li++){
-    var lu=((t*1.15+li/lineN)%1);
-    var lx=dirn>0?waLerp(-180,1140,lu):waLerp(1140,-180,lu);
-    var ly=150+((li*67)%430);
-    var llen=90+(li%4)*46;
-    g.moveTo(lx,ly);g.lineTo(lx-dirn*llen,ly+dirn*10);}
-  g.stroke();
-  g.strokeStyle="rgba(190,150,255,.30)";g.lineWidth=4.4;
-  g.beginPath();
-  for(var li2=0;li2<(q?5:9);li2++){
-    var lu2=((t*0.9+li2/9+0.4)%1);
-    var lx2=dirn>0?waLerp(1140,-180,lu2):waLerp(-180,1140,lu2);
-    var ly2=190+((li2*89)%360);
-    g.moveTo(lx2,ly2);g.lineTo(lx2+dirn*130,ly2-dirn*14);}
-  g.stroke();g.restore();g.lineCap="butt";
-  if(idx>=30)return;
-  /* 腳下衝刺弧痕＋揚塵（跟著兩人跑） */
-  [knight,boss].forEach(function(pp,pi){
-    if(!pp)return;
-    var prev=waPlanarPos(pi?"weikeer":"knight",480,idx,
-      Math.max(0,u-0.07));
+    if(A.kind==="weikeer")boss=pp;
+    if(A.kind!=="knight"&&A.kind!=="weikeer"&&A.kind!=="sniper")
+      return;
+    var prev=waPlanarPos(A.kind,A.x,idx,Math.max(0,u-0.06));
+    var dist=Math.hypot(pp[0]-prev[0],pp[1]-prev[1]);
+    if(dist<14)return; /* 沒在移動就不畫拖痕 */
     g.save();g.globalCompositeOperation="lighter";g.lineCap="round";
-    g.strokeStyle=pi?"rgba(200,140,255,.5)":"rgba(130,225,255,.5)";
+    g.strokeStyle=A.kind==="weikeer"?"rgba(200,140,255,.5)":
+      (A.kind==="knight"?"rgba(130,225,255,.5)":
+       "rgba(255,220,150,.45)");
     g.lineWidth=6;g.beginPath();
     g.moveTo(prev[0],prev[1]+8);
-    g.quadraticCurveTo((prev[0]+pp[0])/2,(prev[1]+pp[1])/2+20,
+    g.quadraticCurveTo((prev[0]+pp[0])/2,(prev[1]+pp[1])/2+16,
       pp[0],pp[1]+8);g.stroke();g.restore();g.lineCap="butt";
     if(!q){g.fillStyle="rgba(205,190,170,.20)";g.beginPath();
-      for(var di=0;di<4;di++){
-        var du=((t*1.6+di*0.27+pi*0.5)%1);
+      for(var di=0;di<3;di++){
+        var du=((t*1.6+di*0.33)%1);
         var dx=prev[0]+(pp[0]-prev[0])*du,
-            dy=prev[1]+(pp[1]-prev[1])*du+10-du*16;
-        g.moveTo(dx+16+du*22,dy);
-        g.ellipse(dx,dy,16+du*22,6+du*7,0,0,Math.PI*2);}
+            dy=prev[1]+(pp[1]-prev[1])*du+10-du*14;
+        g.moveTo(dx+14+du*18,dy);
+        g.ellipse(dx,dy,14+du*18,5+du*6,0,0,Math.PI*2);}
       g.fill();}});
-  /* 交會衝擊：兩人距離最近的節拍（每鏡約四次）爆一圈 */
+  /* 命中衝擊環：只在命中那一下（u≈0.47 起）擴一圈 */
   if(knight&&boss){
-    var beat=(lt%3.75)/3.75;
-    var dist=Math.hypot(knight[0]-boss[0],knight[1]-boss[1]);
-    if(dist<330&&beat>0.55&&beat<0.95){
-      var bu=(beat-0.55)/0.4;
-      var mx=(knight[0]+boss[0])/2,my=(knight[1]+boss[1])/2-52;
+    var bu=waSeg(u,0.47,0.68);
+    var dist2=Math.hypot(knight[0]-boss[0],knight[1]-boss[1]);
+    if(bu>0&&bu<1&&dist2<420){
+      var mx=(knight[0]+boss[0])/2,my=(knight[1]+boss[1])/2-46;
       g.save();g.globalCompositeOperation="lighter";
-      g.strokeStyle="rgba(255,240,210,"+(0.75*(1-bu))+")";
-      g.lineWidth=4.4;g.beginPath();
-      g.ellipse(mx,my,26+bu*150,(26+bu*150)*0.5,0,0,Math.PI*2);
-      g.stroke();
-      g.strokeStyle="rgba(190,220,255,"+(0.55*(1-bu))+")";
-      g.lineWidth=2.6;g.beginPath();
-      g.ellipse(mx,my,14+bu*96,(14+bu*96)*0.5,0,0,Math.PI*2);
+      g.strokeStyle="rgba(255,240,210,"+(0.7*(1-bu))+")";
+      g.lineWidth=4.2;g.beginPath();
+      g.ellipse(mx,my,24+bu*130,(24+bu*130)*0.5,0,0,Math.PI*2);
       g.stroke();g.restore();
-      waHalo(g,mx,my,90,"255,225,170",0.7*(1-bu));}}
+      waHalo(g,mx,my,80,"255,225,170",0.6*(1-bu));}}
 }
 /* ===== 第 22 集維克爾浮誇首領特效（作者裁示：特效多一點、
    維克爾特效首領戰浮誇、不要卡頓）：巨翼影＋光柱＋符文環＋
@@ -28227,34 +28213,22 @@ function waDrawLong(g,t){
       roll+=Math.sin(t*29)*0.008*shk2;}
   }
   if(ch.planar){
-    /* 全圖對戰鏡頭（作者裁示要有速度感的全圖對戰）：整張
-       塔頂地圖入鏡 zoom 約 0.80，每鏡緩推、命中瞬間輕推到
-       約 0.96，中心只微跟隨交戰點（不把任何人切出圖外），
-       震動只在命中瞬間短震；絕招段推近一點加壓迫感 */
-    var pKnight=null,pBoss=null;
-    sc.a.forEach(function(A){
-      var pp=waPlanarPos(A.kind,A.x,idx,u);
-      if(A.kind==="knight")pKnight=pp;
-      if(A.kind==="weikeer")pBoss=pp;});
+    /* 平面戰鬥鏡頭（作者裁示修破圖、移動不用那麼頻繁）：
+       整張塔頂地圖固定入鏡，不跟隨、不亂晃——三人定點
+       站位全在框內，命中瞬間只輕震一下，絕招段微推。 */
     var calmP=ch.calm&&ch.calm.indexOf(idx)>=0;
-    zoom=0.80+0.07*eu;
-    if(idx>=31&&idx<=33)zoom=0.86+0.08*eu;
-    if(!calmP)zoom+=Math.max(0,1-Math.abs(u-0.47)*9)*0.09;
-    var pCx=pKnight&&pBoss?(pKnight[0]+pBoss[0])/2:480;
-    var pCy=pKnight&&pBoss?(pKnight[1]+pBoss[1])/2:380;
-    panX=waClamp((480-pCx)*0.22,-42,42);
-    panY=-66+waClamp((380-pCy)*0.16,-26,26);
-    roll*=0.25;
+    zoom=(idx>=31&&idx<=33)?0.88:0.84;
+    panX=0;panY=-58;roll=0;
     if(!calmP){
-      var shkP=Math.max(0,1-Math.abs(u-0.47)*5)*0.75;
-      panX+=Math.sin(t*37)*5.4*shkP;
-      panY+=Math.cos(t*33)*4.2*shkP;}
+      var shkP=Math.max(0,1-Math.abs(u-0.47)*7)*0.6;
+      panX+=Math.sin(t*37)*4.6*shkP;
+      panY+=Math.cos(t*33)*3.6*shkP;}
   }
   waCam(g,t,zoom,panX,panY,roll);
   if(ch.planar){
     waPlanarArena(g,t,idx,u);
-    /* 作者裁示不用招式名稱警告：不畫警告框／安全圈，
-       改畫高速滑行的殘影拖痕與地面速度線 */
+    /* 作者裁示不用招式名稱警告：不畫警告框／安全圈；
+       躲招滑行那一下才畫腳下弧痕（修破圖） */
     waPlanarSpeed(g,t,idx,sc,lt);
     waPlanarBossAura(g,t,idx,sc,lt);
   }else{
@@ -28276,8 +28250,9 @@ function waDrawLong(g,t){
           16+smu2*40,11+smu2*22,0,0,Math.PI*2);g.fill();}}}
   var fx=sc.fx,at=sc.fxAt||[480,300];
   if(ch.planar){
-    /* 特效錨點跟著交戰點跑（全圖高速移動，斬擊不能留在原地）：
-       劍盾與維克爾中點偏維克爾，槍戲錨維克爾身上 */
+    /* 特效錨點（修破圖）：維克爾的招錨在他身上、劍盾的招
+       錨在兩人之間、天劍錨在劍盾頭上、槍戲錨維克爾身上，
+       不再飄在空地中間 */
     var atK=null,atB=null;
     sc.a.forEach(function(A){
       var pp3=waPlanarPos(A.kind,A.x,idx,u);
@@ -28285,8 +28260,11 @@ function waDrawLong(g,t){
       if(A.kind==="weikeer")atB=pp3;});
     if(atB&&(fx==="headshot"||fx==="coverfire"||fx==="retreatfire"))
       at=[atB[0],atB[1]-64];
-    else if(atK&&atB)
-      at=[atK[0]*0.42+atB[0]*0.58,atK[1]*0.42+atB[1]*0.58-58];
+    else if(atK&&(fx==="wk_skywarn"||fx==="wk_skyfall"))
+      at=[atK[0],atK[1]+6];
+    else if(atK&&atB&&(fx==="spin"||fx==="clash"||fx==="deflect"||
+        fx==="wk_crown"||fx==="wk_knightstrike"))
+      at=[atK[0]*0.45+atB[0]*0.55,atK[1]*0.45+atB[1]*0.55-58];
     else if(atB)at=[atB[0],atB[1]-58];
     if(idx>=31)at=[508,392];
   }
@@ -28457,14 +28435,14 @@ function waDrawLong(g,t){
     if(ch.big&&A.t!=="b")
       aS=Math.min(aS*ch.big,A.kind==="kraken"?2.15:1.78);
     if(ch.planar&&A.t==="f"){
-      /* 全圖高速走位：位置由 waPlanarPos 路由決定，單位放大
-         到全圖鏡頭下仍看得清；身後拖一條速度殘影線 */
+      /* 定點站位、躲招時移動：位置由 waPlanarPos 站位表
+         決定；只有真的在滑行時身後才拖殘影線（修破圖） */
       var pp2=waPlanarPos(A.kind,A.x,idx,u);
       ax=pp2[0];ay=pp2[1];
       aS*=0.98;
-      if(idx<30&&u>0.02){
-        var ppPrev=waPlanarPos(A.kind,A.x,idx,Math.max(0,u-0.045));
-        var ppPrev2=waPlanarPos(A.kind,A.x,idx,Math.max(0,u-0.09));
+      var ppPrev=waPlanarPos(A.kind,A.x,idx,Math.max(0,u-0.045));
+      var ppPrev2=waPlanarPos(A.kind,A.x,idx,Math.max(0,u-0.09));
+      if(idx<30&&Math.hypot(ax-ppPrev2[0],ay-ppPrev2[1])>20){
         g.save();g.globalCompositeOperation="lighter";
         g.lineCap="round";
         g.strokeStyle=A.kind==="weikeer"?"rgba(190,130,255,.55)":
@@ -28560,7 +28538,8 @@ function waDrawLong(g,t){
     if(A.label){
       var la=waSeg(lt,delay+1.7,delay+3.2)*alpha;
       var ly=ay+(A.ly||(A.t==="b"?-58:-(105*aS+38)));
-      waLabel(g,A.label,ax,ly,la,ch.planar?15:23,A.lcol);}}
+      waLabel(g,A.label,ch.planar?waClamp(ax,76,884):ax,
+        ch.planar?Math.max(ly,64):ly,la,ch.planar?15:23,A.lcol);}}
   /* 前景特效 */
   if(bg.rain||fx==="rain")waRainFall(g,t,36);
   if(fx==="arrows"){
@@ -29377,7 +29356,10 @@ function waDrawLong(g,t){
   if(fx==="spin"||fx==="deflect"){
     /* 旋身連斬／劍網擋水砲：旋轉劍弧＋火花 */
     g.save();g.globalCompositeOperation="lighter";
-    var spinR=ch.planar?168:86,spinStep=ch.planar?52:30;
+    var spinR=ch.planar?92:86,spinStep=ch.planar?30:30;
+    var spinA=ch.planar?Math.sin(waSeg(lt,4.2,10.8)*Math.PI):1;
+    g.globalAlpha=spinA;
+    if(spinA>0.02){
     for(var sni2=0;sni2<3;sni2++){
       var sna=t*9+sni2*2.1;
       g.strokeStyle="rgba(235,248,255,"+(0.9-sni2*0.2)+")";
@@ -29388,9 +29370,9 @@ function waDrawLong(g,t){
       g.beginPath();
       g.arc(at[0],at[1],spinR+sni2*spinStep,sna+0.25,sna+2.0);
       g.stroke();}
-    waHalo(g,at[0],at[1],ch.planar?230:130,"200,240,255",0.75);
+    waHalo(g,at[0],at[1],ch.planar?140:130,"200,240,255",0.75);}
     g.restore();g.lineCap="butt";
-    if(fx==="deflect"){g.fillStyle="rgba(225,252,250,.92)";
+    if(fx==="deflect"&&spinA>0.02){g.fillStyle="rgba(225,252,250,.92)";
       var nDf=(WA.q||0)>=2?7:13;
       for(var dfi=0;dfi<nDf;dfi++){
         var dfu=((lt*0.75+waRnd(dfi*5.9))%1);
@@ -30912,18 +30894,19 @@ function waDrawLong(g,t){
 
   if(ch.planar)waPlanarForeground(g,t,idx,sc,lt);
   if(fx.indexOf("wk_")===0){
-    /* 第 22 集全圖速度對戰：不用招式名稱警告、不亮警告框，
-       一開鏡就高速互打，斬擊／墜劍／爆發跟著交戰點跑。
+    /* 第 22 集躲招對戰：不用招式名稱警告、不亮警告框，
+       一鏡只打一下，斬擊／墜劍／爆發錨在出招者身上。
        全部便宜路徑、粒子有上限、低畫質減量，防卡頓。 */
     var wk=fx.slice(3);
-    /* 不用招式名稱警告：沒有警告期，一開鏡就打；一般斬擊
-       一鏡四次交鋒節拍（與走位交會同步），墜劍／絕招等
-       大場面維持單次命中（lt≈7，與猛推白閃同一刻） */
-    var wkBig=["skyfall","lines","ult","rage","awaken",
-      "collapse","fall"].indexOf(wk)>=0;
-    var wkBeat=(lt%3.75)/3.75;
-    var wkHit=wkBig?waSeg(lt,7,9.6):waSeg(wkBeat,0.52,0.94);
-    var wkWarn=0;
+    /* 不用招式名稱警告（不亮警告框、不唸招式名）；修破圖＋
+       移動不用那麼頻繁：一鏡只打一下——前半蓄勢、兩人躲招
+       滑開，lt≈7 命中一次（與白閃同一刻）就收。warn 鏡
+       只蓄勢不揮出，下一鏡才命中。 */
+    var wkIsWarn=/warn$/.test(wk);
+    var wkHit=wkIsWarn?0:waSeg(lt,7,9.6);
+    var wkWarn=wkIsWarn?waSeg(lt,1.5,6.5):0;
+    if(wkWarn>0.02)waHalo(g,at[0],at[1],120+wkWarn*130,
+      "190,110,255",0.35+wkWarn*0.4);
     var wkN=(WA.q||0)>=2?6:16;
     function wkZone(pathFn){
       return; /* 不用招式名稱警告：不畫任何警告框 */
@@ -30938,6 +30921,7 @@ function waDrawLong(g,t){
       if(wkHit<=0||wkHit>=1)return;
       var sweep=a0+(a1-a0)*(0.18+wkHit*0.82);
       var tail=a0+(a1-a0)*Math.max(0,wkHit*0.82-0.34);
+      if(ch.planar)r*=0.72;
       var cy2=ch.planar?y+34:y,ryK=ch.planar?0.42:1;
       function crescent(rr,a,b,thick,style){
         g.fillStyle=style;g.beginPath();
@@ -30986,8 +30970,9 @@ function waDrawLong(g,t){
       g.beginPath();
       for(var fni=0;fni<fn;fni++){
         var fna=a0+(a1-a0)*(fni/(fn-1))*(0.4+wkHit*0.6);
-        var fnx=x+Math.cos(fna)*r,
-            fny=(ch.planar?y+34:y)+Math.sin(fna)*r*(ch.planar?0.42:1);
+        var fnx=x+Math.cos(fna)*(ch.planar?r*0.72:r),
+            fny=(ch.planar?y+34:y)+Math.sin(fna)*
+              (ch.planar?r*0.72:r)*(ch.planar?0.42:1);
         var fnr=7+6*Math.sin(wkHit*Math.PI)+(fni%3)*2;
         g.moveTo(fnx+fnr,fny);g.arc(fnx,fny,fnr,0,Math.PI*2);}
       g.fill();g.restore();}
@@ -31111,27 +31096,28 @@ function waDrawLong(g,t){
       wkZone(function(){g.beginPath();
         g.rect(70,at[1]-58,700,116);});
       if(wk==="dash"){
-        var wkDu=waSeg(wkBeat,0.3,0.72);
+        var wkDu=waSeg(lt,4.5,7.2);
         g.save();g.globalCompositeOperation="lighter";g.lineCap="round";
         for(var wdi=0;wdi<wkN;wdi++){
           var wdy=at[1]-70+wdi*(140/Math.max(1,wkN-1));
           g.strokeStyle="rgba(190,130,255,.75)";g.lineWidth=4;
-          g.beginPath();g.moveTo(760-wkDu*260,wdy);
-          g.lineTo(900-wkDu*260,wdy);g.stroke();}
+          g.beginPath();g.moveTo(at[0]+215-wkDu*215,wdy);
+          g.lineTo(at[0]+355-wkDu*215,wdy);g.stroke();}
         g.restore();g.lineCap="butt";
-        waHalo(g,560,at[1]-30,150,"190,110,255",0.7*wkDu);
+        waHalo(g,at[0],at[1]-30,150,"190,110,255",0.7*wkDu);
         /* 突進殘影＋地面焦痕 */
         g.save();g.globalCompositeOperation="lighter";
         for(var dai=0;dai<3;dai++){
           g.fillStyle="rgba(170,110,255,"+(0.20-dai*0.05)+")";
           g.beginPath();
-          g.ellipse(760-wkDu*260+dai*86,at[1]+18,54,66,0,0,
+          g.ellipse(at[0]+215-wkDu*215+dai*72,at[1]+76,46,58,0,0,
             Math.PI*2);g.fill();}
         g.strokeStyle="rgba(255,150,70,.75)";g.lineWidth=7;
         g.lineCap="round";g.beginPath();
-        g.moveTo(860,at[1]+52);g.lineTo(860-wkDu*430,at[1]+52);
+        g.moveTo(at[0]+300,at[1]+110);
+        g.lineTo(at[0]+300-wkDu*300,at[1]+110);
         g.stroke();g.restore();g.lineCap="butt";}
-      wkSparks(430,at[1]-40);
+      wkSparks(at[0]-60,at[1]+20);
     }else if(wk==="crosswarn"||wk==="cross"){
       wkZone(function(){g.beginPath();
         g.rect(at[0]-430,at[1]-52,860,104);
@@ -31162,8 +31148,9 @@ function waDrawLong(g,t){
       if(wkHit>0&&wkHit<1){
         for(var wri=0;wri<wkN+4;wri++){
           var wra=wri/(wkN+4)*Math.PI*2;
-          waFlame(g,at[0]+Math.cos(wra)*(ch.planar?318:300),
-            (ch.planar?360:at[1])+Math.sin(wra)*(ch.planar?140:104)+26,
+          waFlame(g,at[0]+Math.cos(wra)*(ch.planar?252:300),
+            (ch.planar?at[1]+58:at[1])+
+            Math.sin(wra)*(ch.planar?82:104)+26,
             74,t,wri+3);}
         waHalo(g,at[0],at[1]-30,260,"255,130,60",0.7*(1-wkHit));}
     }else if(wk==="crackwarn"||wk==="crack"){
@@ -31404,7 +31391,7 @@ function waDrawLong(g,t){
     if(wk!=="fall"&&wk!=="final"){
       var wkPhaseCol=idx>=29?"255,90,70":
         (idx>=20?"200,140,255":(idx>=14?"255,150,80":"190,140,255"));
-      if(lt>0.6){
+      if(lt>0.6&&!ch.planar){
         var chN=(WA.q||0)>=2?8:14;
         g.save();g.globalCompositeOperation="lighter";
         g.lineCap="round";
@@ -33082,6 +33069,7 @@ var SNIPER_FLAME_INTRO_HTML=
 var CHANGELOG=[
  {date:"2026-12-31",groups:[
   {title:"第 22 集《雲端塔決戰》動畫上線・3 分鐘・維克爾首領戰互打・英勇劍盾死在絕招下",items:[
+   ["第 22 集修破圖・躲招式時移動就好","作者裁示在改一下有破圖、移動不用那麼頻繁、躲招式時移動就好，立繪不動不要卡頓。走位全改：三人平時定點站位（維克爾上排、英勇劍盾中排、狙擊手下排，全部收在塔頂平台內、名牌不出框），只有躲招那一下才滑行換位——橫斬滑到背後、突進前分開躲線、十字斬滑進斜角、炎環貼身滑進內圈、雙斬往兩側滑、裂地跳開裂圈、三角牢劈旗衝出、滿天巨劍衝進空隙；狂暴／半神覺醒／神性崩壞是被震退那一下，劍盾突進劈擊也只動一下，滑完停住等下一招，不再整場繞圈亂跑。破圖一併修：鏡頭固定整張地圖入鏡不跟隨亂晃（命中只輕震一下）、拿掉全場速度線與常駐拖痕（只有滑行那一下有腳下弧痕揚塵）、一鏡只打一下（前半蓄勢躲招、命中一次就收，不再一鏡重複揮四次）、斬擊縮小並錨在維克爾身上（天劍錨在劍盾頭上）不再飄在空地切出畫面、旋身劍弧縮小只在劈擊時出現、突進殘影與炎環火焰對準維克爾站位。絕招壓迫感、盾與自身劈成兩半、無血條無招式名稱警告都不變，立繪沒有動。"],
    ["第 22 集改全圖速度對戰・斬擊巨劍精緻化・不用招式名稱警告・絕招壓迫感・盾與自身劈成兩半","作者裁示要有速度感的全圖對戰、不用只在一格內打架，斬擊與巨劍特效精緻一點，不用招式名稱警告，絕招要有壓迫感，劍盾的盾碎劈成兩半、自身也劈成兩半，立繪不動不要卡頓。整集改成整張塔頂地圖入鏡（zoom 約 0.80–0.96 微跟隨交戰點，不再拉近只拍一格）：英勇劍盾與維克爾沿整張圖高速滑行交錯（左下衝右上、右下衝左上、菱形繞場、斜穿全圖，一鏡多次在圖中央與兩端交會），狙擊手沿外圈換位掩護，單位身後拖速度殘影、地面速度線橫貫全圖、腳下衝刺弧痕與揚塵、交會瞬間衝擊圈；特效錨點跟著交戰點跑，斬擊不再留在原地。警告全拿掉：不亮紅色警告框、不畫安全綠圈、字幕與配音不唸招式名，一開鏡就打，一般斬擊一鏡四次交鋒節拍。斬擊精緻化：月牙劍波本體（外弧鋒刃＋漸薄月牙）加三層殘影月牙、白熱鋒線、沿刃刻點與刃尖星芒；巨劍精緻化：分面劍身（暗面／亮面／中脊高光）、血槽刻紋與符文刻點、刃口鋸齒微光、翼形護手三層羽、紅心核、纏繩劍柄與柄頭寶石，墜落拖尾三層加兩側碎光，墜劍與滿天巨劍同步放大。絕招壓迫感拉滿：天色壓暗只剩劍光、巨劍放大遮天懸空緩壓輕震、壓力環一圈圈向劍盾收縮、地面裂光竄向全圖邊緣、碎石被吸得逆升，命中全圖衝擊。英勇劍盾舉盾迎劍，盾沿中線被劈成左右兩半向外飛開旋轉下沉、斷口透海光，英勇劍盾自身也沿中線裂成兩半（光裂分開、向外倒開下沉，不畫血腥細節），倒下鏡兩半繼續分開淡出——海之族最勇的戰士站到了最後。劇情、音樂、音效與三槍原版槍聲不變；全部便宜路徑、合併描繪、粒子有上限、低畫質自動減量，不用 shadowBlur，立繪沒有動，防卡頓不變。"],
    ["第 22 集動畫上線（約 3 分鐘・快切・素材不重複）","作者裁示第 22 集可以直接類似遊戲中與維克爾的首領戰，讓他們互打，英勇劍盾要死在維克爾的絕招下，先做做看，照標準快切、無重複、角色小人、特效聲音音樂、畫面配音相符、不要一直抖、槍一幕一發原版槍聲、立繪不動、不要卡頓。整集照首領戰打：維克爾九招輪流先亮紅色警告框（炎王橫斬扇形繞背舉盾→隕神突進直線衝進兩人之間、劍盾推開狙擊手→王者十字斬躲斜角→炎環審判貼身內圈→斷冠雙斬前後扇形往兩側躲→裂地重斬腳下開圈跳開→王旗三角牢劈旗衝出→天劍墜落劍圈舉盾硬接→王劍墜世十二條劍線站進中心綠圈），警告框就是判定範圍、下一鏡結算，英勇劍盾旋身連斬／劍網反擊／躍起劈王冠／全力一劍劈開胸口紅光，狙擊手退遠三幕各一發原版槍聲掩護（打鎧甲、打裂肩甲、逼偏頭，槍聲對齊畫面）。頭頂加首領血條照階段下降：血量七成狂暴、六成半神覺醒王威震退雷電纏身、低血神性崩壞只剩狂怒炎獄雷雨。最後終極・王劍神墜蓄力，巨劍懸空、六道王旗障礙立起、綠色遮蔽區標明安全處，英勇劍盾說「退後。這一招，我來擋」，把狙擊手推向障礙後、自己舉盾迎向巨劍，巨劍與劍線一起墜落全圖衝擊，盾碎了——英勇劍盾倒在雲端塔頂，海之族最勇的戰士站到了最後，狙擊手重新舉起槍，決戰還沒結束。照標準：36 鏡×5 秒＝3 分鐘，每鏡一個專屬場景（t22 塔頂雲海／王座／魔法陣／裂谷／王旗…四階段色調）、特效每鏡不同、素材不重複；角色照遊戲小人（維克爾、英勇劍盾、狙擊手都是遊戲本體小人）；畫面只在命中瞬間短震一下、其餘穩住；配音招式名壓沉、狂暴覺醒崩壞放沉、劍盾倒下與站到了最後放慢放沉，音樂開打緊繃→九招互打推進→狂暴覺醒銅管高潮→終極銅管→劍盾倒下哀歌收尾，每鏡都有專屬音效。播完第 21 集自動接第 22 集，圖鑑新增第 22 集文字版與播放按鈕，全劇顯示改第 1–22 集；英勇劍盾、維克爾、狙擊手的故事同步補上劇情段落（原文保留）。防卡頓不變：24fps 上限、解析度跟顯示大小、自動降畫質、看門狗；立繪沒有動。"],
    ["第 22 集改平面戰鬥・跟遊戲對戰一樣畫面・場景拉近","作者裁示直接像遊戲裡的戰鬥一樣改成平面戰鬥、跟遊戲對戰一樣畫面、場景要拉近才有張力。整集換成俯視平面戰場：圓形塔頂平台填滿畫面（等高線、黑焰裂縫透藍光、王者大道、燃燒王座、王旗夾道、雲海繞邊，照維克爾首領地圖），維克爾站上排、英勇劍盾中排、狙擊手下排，單位照遊戲滑行帶拖痕、腳下陣營圈、名牌下小血條，左上加回合數、頭頂首領血條照舊；九招警告框平鋪地面在小人下方（扇形／直線／十字／圓環／雙扇形／裂圈／三角牢／劍圈／劍線全照平面形狀，綠圈與綠色遮蔽區標安全處），斬擊壓成平面弧。鏡頭拉近跟隨交戰點（zoom 約 1.45–2.0、每鏡緩推、命中瞬間猛推、只在命中瞬間短震），不再是側面電影鏡頭。劇情、字幕、配音、音樂、音效全不變：英勇劍盾照樣把狙擊手推向王旗障礙後、自己舉盾迎巨劍，死在終極・王劍神墜下；立繪沒有動，防卡頓不變。"],
