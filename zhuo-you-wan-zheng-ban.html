@@ -2488,7 +2488,7 @@ var HEROES=[
 {id:"huangyi",name:"黃衣之主",diff:"1",desc:"特性：任一位置召喚觸手（3回合一次、場上至多1隻，召喚當回合不可拍擊）。觸手拍擊1.5格外敵人1傷害後損壞；1.5格內敵人恐懼移動-1.6格。觸手0.1血。\n絕：只剩自身時可用，免疫特殊效果；所有敵方移動永久-1.2格，自身移動+0.4格（最遠5.7）。"},
 {id:"cangkong",name:"蒼空獵手",diff:"3",desc:"特性：移動不造成傷害，永遠飛行（不受傷害與技能效果），每回合移動2次，第二次-0.7格。移動痕跡圍成的獵場內目標受其移動傷害；自身在獵場內可受傷害與效果。不可傷核心。\n絕：擊退周圍2格內敵人2格。"},
 {id:"xupuer",name:"宇宙鐵官・蓄普爾星人",diff:"2",desc:"特性：每回合丟正極或負極磁鐵，2.1格內目標變為同極性，自身極性同上一顆磁鐵。同極2.3格內互相排斥各退2.1格；異極2.3格內互相吸引至重疊。觸發者下回合前不可用技能與造成傷害，極性消失。"},
-{id:"fubai",name:"腐敗海怪",diff:"1.5",desc:"特性：移動前射吐息（射程+0.2格），命中+2層腐蝕，痕跡末端產生腐敗團可再射出留痕（腐敗團射程+0.1格；2回合一次）。移動也留痕；痕跡圍成的腐敗區內目標+1層腐蝕。2層腐蝕受2傷害並清空；擁有腐蝕的敵方移動距離減少0.3格，自身免疫。\n絕：選1處腐敗區，中心放2×2紫色強酸猛毒流域（場上不標字），接觸直接死亡（停留或滑過都算，雙方都死，自身免疫；限一次）。"},
+{id:"fubai",name:"腐敗海怪",diff:"1.5",desc:"特性：移動前射吐息（射程+0.2格），命中+2層腐蝕，痕跡末端產生腐敗團可再射出留痕（腐敗團射程+0.1格；2回合一次）。移動也留痕；痕跡圍成的腐敗區內目標+1層腐蝕。2層腐蝕受2傷害並清空；擁有腐蝕的敵方移動距離減少0.3格，自身免疫。\n絕：選1處腐敗區，中心放2×2紫色強酸猛毒流域（場上不標字；中心2×2內有敵人時該處不能放，不能直接罩住敵人），接觸直接死亡（停留或滑過都算，雙方都死，自身免疫；限一次）。"},
 {id:"liuguai",name:"瘤怪",diff:"1",desc:"特性：自身處放1×1圖騰，或射碎片於末端放2×2圖騰（命中者下回合前不可用技能），兩種可同回合各用一次（各自冷卻2回合）。敵方穿越圖騰時結束敵方回合，自身傳送至圖騰處並破壞圖騰；停在圖騰內則破壞圖騰。自身死亡圖騰消失。我方普通兵死亡後變為1×1圖騰。\n絕：觸發圖騰1次後，於我方領地再召喚1名瘤怪（不可用絕技）。"},
 {id:"nailuo",name:"奈落狙擊手",diff:"1.5",desc:"特性：射子彈（射程+1.8格）命中+1層出血；出血者每次移動或用技能+1層，3層受99傷害；整回合無動作-1層（3回合一次）。\n絕：擊殺1名友軍並傳送至該處，出血敵方再+1層。"},
 {id:"jisuwanzi",name:"疾速丸子",diff:"3",desc:"特性：放2根竹籤（中心距≥4格，第一根橫、第二根直，長2格），放完第一根可先移動再放第二根。移動終點停在籤身0.8格內自動移至中心並追加移動（1回合1次）；未停在籤上，場上竹籤全損壞。竹籤存在1回合（冷卻3回合，皆未停上改2回合）。\n絕：死亡下回合2格內爆熱汁2傷害。"},
@@ -35005,6 +35005,8 @@ var SNIPER_FLAME_INTRO_HTML=
    按鈕在選角畫面右欄（#btnChangelog，紅色），對戰畫面沒有這個按鈕。 */
 var CHANGELOG=[
  {date:"2026-12-31",groups:[
+  {title:"腐敗海怪大招・不能直接放在有敵人的位置（立繪不動）",items:[
+   ["腐敗海怪的大招不能直接在有敵人的時候放置","作者裁示腐敗海怪的大招不能直接在有敵人的時候放置。以前選一處腐敗區，2×2 猛毒流域放下當下站在裡面的目標立刻死亡，等於可以直接罩在敵人頭上秒殺；現在所選腐敗區中心 2×2 框內有敵人（以單位中心在框內判定，跟流域接觸判定同一框）時，該處不能放：點下去會跳提示「這處腐敗區中心 2×2 內有敵人，不能直接放置猛毒流域」，不消耗限一次的大招，可以改選其他腐敗區；所有腐敗區中心都被敵人占住時，技能按鈕直接顯示原因、等敵人離開才能放。敵人在腐敗區裡但不在中心 2×2 框內仍可放，放下不會直接罩到他，之後他停留或滑過流域才接觸死亡。友軍照舊雙方都死（放下當下友軍站在裡面仍立刻死亡）、腐敗海怪自身免疫、常駐場上、保命與免疫規則全不變。電腦腐敗海怪也不再罩著敵人放，改選敵人附近的位置當陷阱並避開罩到友軍。選角／圖鑑敘述、技能按鈕說明與選點提示同步，玩家、電腦、訓練場、模仿者複製與連線同一套，立繪不動。"]]},
   {title:"魔蟹大招不能觸發・修好（立繪不動）",items:[
    ["魔蟹大招不能觸發","作者回報魔蟹大招不能觸發。查出原因：舊版要先在自己回合按「大招保命：武裝」開關，沒先武裝、受致命傷害就直接倒下，看起來像沒這招；電腦也從不武裝，電腦魔蟹的大招永遠不會觸發；滑行停在核污水／海裡、踩刺陷阱、接觸猛毒流域這類地形致死也繞過大招直接死亡。現在改同鐵衛承擔：不用先武裝，受致命傷害的那一刻跳「魔蟹大招・選損壞塔」，自己選損壞左塔還是右塔（只損壞 1 座、另一座保留照常射雷射與無人機），或按「不要，魔蟹自己受傷」；選完才結算損壞 1 座塔＋1 顆核心、免疫這一下並傳送回核心。地形致死也會跳選塔；只剩最後 1 顆核心時彈窗會警告損壞會直接輸，電腦魔蟹這時不開大招、其他時候自動開（保留敵人比較靠近的那座塔）。武裝開關保留（先武裝、只剩 1 座塔時直接損壞那座不跳窗），連線由魔蟹那方在自己手機上選塔或按不要，訓練場照樣跳窗。選角／圖鑑敘述與技能按鈕說明同步，立繪不動。"]]},
   {title:"魔蟹增強・大招只損壞一座塔・自己選損壞塔（立繪不動）",items:[
@@ -45263,7 +45265,12 @@ function corruptBallChain(u,balls,dir){
    腐敗區）。比照落水 99 傷害的保命規則：盾形態擋下扣 1 次、
    騎士致命無效、意外者犧牲友軍可保命，保住後在離開流域前
    不重複觸發；飛行（蒼空／小蝠）、捲球、巴列斯免疫。判定
-   以單位中心進入 2×2 範圍為準，核心不受影響。 */
+   以單位中心進入 2×2 範圍為準，核心不受影響。
+   作者裁示：大招不能直接在有敵人的時候放置——所選腐敗區
+   中心 2×2 框內有敵人（單位中心在框內）時，該處不能放，
+   不能放下就直接罩死敵人；敵人在腐敗區內但不在中心 2×2
+   框內仍可放（放下不直接罩到他，之後接觸才算）。友軍照舊
+   雙方都死、自身免疫，不在此限。 */
 function inPoisonZone(o,x,y){
   return Math.abs(x-o.x)<=1&&Math.abs(y-o.y)<=1;
 }
@@ -45317,6 +45324,43 @@ function checkPoisonZones(){
     applyPoisonDeath(u,zone);
   });
 }
+/* 大招選區與「中心 2×2 有敵人不能放」共用判定：技能按鈕
+   （can）、點選（pointCan）、實際施放（exec）與電腦選點
+   （cpuPlanSkill）都走這裡，玩家／電腦／訓練場／模仿者
+   複製／連線同一套，不會一邊擋、一邊放。 */
+function fubaiUltZones(u){
+  if(!G||!G.objects||!u)return [];
+  return G.objects.filter(function(o){
+    return o.type==="corruptZone"&&o.team===u.team});
+}
+function fubaiUltEnemiesIn(u,zone){
+  if(!G||!G.units||!u||!zone)return [];
+  return G.units.filter(function(e){
+    return e.alive&&!e.removed&&e.team!==u.team&&
+      inPoisonZone(zone,e.x,e.y)});
+}
+function fubaiUltZoneReason(u,zone){
+  var foes=fubaiUltEnemiesIn(u,zone);
+  if(!foes.length)return null;
+  return "這處腐敗區中心 2×2 內有敵人（"+
+    foes.map(function(e){return e.name}).join("、")+
+    "），不能直接放置猛毒流域";
+}
+function pickFubaiUltZone(u,p){
+  var zones=fubaiUltZones(u);
+  var inside=zones.filter(function(o){
+    return pointInCorruptZone(o,p.x,p.y)});
+  var near=zones.filter(function(o){
+      return inside.indexOf(o)<0&&
+        Math.hypot(o.x-p.x,o.y-p.y)<=1.8+1e-9})
+    .sort(function(a,b){return dist(a,p)-dist(b,p)});
+  var cands=inside.concat(near);
+  if(!cands.length)return null;
+  /* 重疊的腐敗區有一處中心被敵人占住、另一處能放時，
+     選能放的那處，不被占住的那處卡死 */
+  return cands.filter(function(o){
+    return !fubaiUltZoneReason(u,o)})[0]||cands[0];
+}
 SKILLS.fubai=[
  S("breath","射出吐息・腐敗團","shot",function(u,end){
    var dx=end.x-u.x,dy=end.y-u.y,L=Math.hypot(dx,dy)||1;
@@ -45349,26 +45393,33 @@ SKILLS.fubai=[
      return u.movedThisTurn?"只可於移動前使用":true},
    sub:"移動前射，射程+0.2格：命中+2層腐蝕，末端腐敗團再射留痕（射程+0.1格）；痕跡圍成腐敗區（冷卻2回合）；有腐蝕的敵方移動-0.3格"}),
  S("ult","大招・猛毒流域","point",function(u,p){
-   var zones=G.objects.filter(function(o){
-     return o.type==="corruptZone"&&o.team===u.team});
-   var zone=zones.filter(function(o){return pointInCorruptZone(o,p.x,p.y)})[0]||
-     zones.sort(function(a,b){return dist(a,p)-dist(b,p)})[0];
+   var zone=pickFubaiUltZone(u,p);
    if(!zone)return false;
+   /* 不能直接在有敵人的時候放置：中心 2×2 內有敵人就擋下，
+      不消耗限一次（pointCan 已先擋，這裡是電腦／連線／複製
+      直接施放時的最後守門） */
+   var blocked=fubaiUltZoneReason(u,zone);
+   if(blocked){toast(blocked);return false}
    /* 在所選腐敗區的中心點放置 2×2 猛毒流域，常駐場上 */
    var poison={type:"poisonZone",team:u.team,ownerId:u.id,
      x:zone.x,y:zone.y,w:2,h:2,placedTurn:G.turn};
    G.objects.push(poison);
    spawnCorruptFx("zone",{x:zone.x,y:zone.y,points:zone.points});
    log("腐敗海怪大招：在腐敗區中心放置 2×2 猛毒流域，接觸的目標直接死亡（停留或滑過都算，自身免疫）",u.team);
-   checkPoisonZones(); /* 放下當下站在裡面的目標立刻死亡 */
+   checkPoisonZones(); /* 敵人已被擋下不能直接罩；放下當下站在裡面的友軍照舊立刻死亡 */
  },{range:0,uses:1,sfx:"acidZone",can:function(u){
-     if(!G.objects.some(function(o){return o.type==="corruptZone"&&o.team===u.team}))
+     var zones=fubaiUltZones(u);
+     if(!zones.length)
        return "還沒有腐敗區（痕跡圍起來才有）";
+     if(zones.every(function(o){return fubaiUltZoneReason(u,o)}))
+       return "腐敗區中心 2×2 內有敵人，不能直接放置猛毒流域（等敵人離開）";
      return true},
    pointCan:function(u,p){
-     return G.objects.some(function(o){return o.type==="corruptZone"&&o.team===u.team&&
-       (pointInCorruptZone(o,p.x,p.y)||Math.hypot(o.x-p.x,o.y-p.y)<=1.8)})?true:"點選一處腐敗區"},
-   sub:"選一處腐敗區，中心放 2×2 紫色強酸猛毒流域（不標字）：接觸直接死亡，停留或滑過都算（雙方都死，自身免疫；限一次）"})
+     var zone=pickFubaiUltZone(u,p);
+     if(!zone)return "點選一處腐敗區";
+     return fubaiUltZoneReason(u,zone)||true},
+   pointHint:"點選一處腐敗區放猛毒流域（中心 2×2 內有敵人時該處不能放，可改選其他腐敗區）",
+   sub:"選一處腐敗區，中心放 2×2 紫色強酸猛毒流域（不標字；中心 2×2 內有敵人時不能放）：接觸直接死亡，停留或滑過都算（雙方都死，自身免疫；限一次）"})
 ];
 /* 瘤怪加強（作者裁示）：一次可使用兩種技能——自身 1×1 圖騰與
    碎片 2×2 圖騰不再共用冷卻，各自冷卻 2 回合（cd 以技能 id 分開計），
@@ -65035,14 +65086,20 @@ function cpuPlanSkill(u,d){
       /* 範圍型落點避開友軍（傷害本身只打敵方，但不往自己人頭上放） */
       alliesOf(u).forEach(function(a){
         if(dist(a,p)<=2)sc+=summonLike?9:(hurtLike?-16:2)});
-      /* 腐敗海怪大招猛毒流域：2×2 接觸即死且雙方都死，
-         罩到敵人價值高、罩到友軍重扣（腐敗區中心才是合法落點） */
-      if(u.charId==="fubai"&&d.id==="ult"){
+      /* 腐敗海怪大招猛毒流域：中心 2×2 內有敵人不能放
+         （pointCan 已擋，電腦不能直接罩死敵人）；改照實際
+         放置中心計分——放在敵人附近當陷阱加分，罩到友軍
+         （雙方都死）重扣。模仿者複製此招同樣適用。 */
+      if((u.charId==="fubai"&&d.id==="ult")||
+         label.indexOf("猛毒流域")>=0){
+        var fz=pickFubaiUltZone(u,p),fc=fz||p;
         foesPt.forEach(function(e){
-          if(Math.abs(e.x-p.x)<=1&&Math.abs(e.y-p.y)<=1)
-            sc+=34+cpuUnitValue(e)*0.6});
+          if(Math.abs(e.x-fc.x)<=1&&Math.abs(e.y-fc.y)<=1)
+            sc-=60; /* 不該發生（pointCan 已擋），保險重扣 */
+          else if(dist(e,fc)<=2.8)
+            sc+=12+cpuUnitValue(e)*0.25});
         alliesOf(u).forEach(function(a){
-          if(Math.abs(a.x-p.x)<=1&&Math.abs(a.y-p.y)<=1)
+          if(Math.abs(a.x-fc.x)<=1&&Math.abs(a.y-fc.y)<=1)
             sc-=44+cpuUnitValue(a)*0.6});
       }
       if(hurtLike&&dist(u,p)<=2)sc-=16;
