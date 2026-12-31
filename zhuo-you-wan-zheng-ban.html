@@ -947,6 +947,10 @@ body.waPlaying .codex-detail{clip-path:none}
 .waBar button:disabled{opacity:.32;cursor:default}
 .waBar #waToggle{min-width:92px;font-weight:900;color:#fff3cf;
   background:linear-gradient(180deg,#8a6d1c,#5c470e);border-color:#f0d47a}
+.waBar #waSpeed{min-width:54px;font-weight:900;color:#cfe6d8;
+  font-variant-numeric:tabular-nums}
+.waBar #waSpeed.on{color:#fff3cf;border-color:#f0d47a;
+  background:linear-gradient(180deg,#8a6d1c,#5c470e)}
 .waBar input[type=range]{flex:1;min-width:52px;accent-color:#f0a832;height:38px;cursor:pointer;
   touch-action:none}
 .waTime{flex:none;color:#cfe6d8;font-size:13px;font-variant-numeric:tabular-nums;white-space:nowrap}
@@ -955,9 +959,13 @@ body.waPlaying .codex-detail{clip-path:none}
   .worldAnim .waHead span{font-size:11px;letter-spacing:.06em}
   .waTabs{gap:4px}
   .waTabs button{font-size:11.5px;padding:4px 1px;min-height:34px}
-  .waBar{gap:5px;padding:6px 8px}
+  .waBar{gap:5px;padding:6px 8px;flex-wrap:wrap;border-radius:18px}
   .waBar button{padding:5px 8px;font-size:12.5px}
   .waBar #waToggle{min-width:74px}
+  .waBar #waSpeed{min-width:48px}
+  /* 手機控制列兩列：上列按鈕、下列進度條＋時間，不擠壓不橫捲 */
+  .waBar input[type=range]{order:9;flex:1 1 150px}
+  .waBar .waTime{order:10}
   .waTime{font-size:11.5px}
   .waPlay .waTri{width:64px;height:64px;font-size:25px}}
 @media(prefers-reduced-motion:reduce){.waSub{transition:none}}
@@ -20375,6 +20383,8 @@ function worldStoryHTML(){
       "<button id='waNext' type='button' aria-label='下一集' title='下一集'>⏭</button>"+
       "<input id='waSeek' type='range' min='0' max='141' step='0.1' value='0' aria-label='動畫進度'>"+
       "<span class='waTime' id='waTime'>0:00 / 2:21</span>"+
+      "<button id='waSpeed' type='button' aria-label='播放倍速 1×，點一下切換' "+
+      "title='播放倍速：1×→1.2×→1.5×→2×'>1×</button>"+
       "<button id='waSound' type='button' aria-label='聲音開關'>🔊</button>"+
       "<button id='waVoice' type='button' aria-label='配音開關' "+
       "title='配音開關'>🎙</button>"+
@@ -20452,6 +20462,30 @@ var waChapterSel=0; /* 預設第 1 集 */
 /* 章節編號：0 起為新故事《登天者》第 1 集（每集 36 鏡×5 秒＝3 分鐘快切）。
    WA_LONG 在下方定義；同一播放器、同一時間只跑一支。 */
 var WA_TOTAL=24; /* 新故事第 1–24 集終章，全劇完結 */
+/* 播放倍速（作者裁示增加倍速、最小 1.2）：1× 原速→1.2×→1.5×→2×
+   循環，最小加速 1.2×。跨集、自動接下一集、重開圖鑑都保留
+   （同一次開啟內）；畫面時間軸、字幕、配音語速、鼓點／音效／
+   音樂排程全部照倍速走，立繪不動。 */
+var WA_SPEEDS=[1,1.2,1.5,2];
+var waSpeed=1;
+function waSpeedText(){return waSpeed+"×"}
+function waSyncSpeedBtn(){
+  var b=$("waSpeed");if(!b)return;
+  b.textContent=waSpeedText();
+  b.classList.toggle("on",waSpeed!==1);
+  b.setAttribute("aria-label",
+    "播放倍速 "+waSpeedText()+"，點一下切換");
+  b.title="播放倍速：1×→1.2×→1.5×→2×（目前 "+waSpeedText()+"）";
+}
+function waCycleSpeed(){
+  var i=WA_SPEEDS.indexOf(waSpeed);
+  waSpeed=WA_SPEEDS[(i+1)%WA_SPEEDS.length];
+  waSyncSpeedBtn();
+  /* 播放中切換：目前這句配音立刻用新語速重唸，不拖到下一句；
+     畫面時間軸下一幀就照新倍速走，不用暫停。 */
+  if(WA&&WA.playing){
+    waVoiceStop();WA.voiceSub=null;WA.uiSub=null;waSyncUI();}
+}
 function waChAt(i){return WA_LONG[i]}
 function waChapter(){return waChAt(WA?WA.chapter:waChapterSel)}
 function waDur(){return waChapter().dur||WA_DUR}
@@ -33038,6 +33072,8 @@ function waVoiceSpeak(text){
     else if(text.indexOf("「")>=0)u.pitch=0.82; /* 對白沉一點 */
     else if(text.indexOf("！")>=0)u.pitch=1.02;
     else u.pitch=0.95;
+    /* 倍速：配音語速跟著播放倍速走（上限 4.2，再快聽不清） */
+    u.rate=Math.min(4.2,u.rate*waSpeed);
     u.volume=1;
     WA.voiceUtt=u; /* 留引用，避免被回收唸到一半斷掉 */
     u.onstart=function(){
@@ -34280,7 +34316,9 @@ function waFrame(ts){
     if(!WA.lastTs)WA.lastTs=ts;
     var rawDt=(ts-WA.lastTs)/1000;WA.lastTs=ts;
     var dt=rawDt>1?0.04:Math.min(0.25,Math.max(0,rawDt));
-    var prev=WA.t;WA.t+=dt;
+    /* 倍速：時間軸照倍速推進；字幕／鼓點／音效／音樂排程都以
+       WA.t 為準，自動跟著加速、保持同步。 */
+    var prev=WA.t;WA.t+=dt*waSpeed;
     var beats=waChapter().beats||[];
     for(var i=0;i<beats.length;i++)
       if(prev<beats[i]&&WA.t>=beats[i])
@@ -34597,6 +34635,8 @@ function initWorldAnim(){
       if(!waVoiceOn)waVoiceStop();
       else if(WA.playing){WA.voiceSub=null;WA.uiSub=null;waSyncUI();}};}
   $("waFull").onclick=waToggleFull;waSyncFullBtn();
+  var waSpeedBtn=$("waSpeed");
+  if(waSpeedBtn){waSpeedBtn.onclick=waCycleSpeed;waSyncSpeedBtn();}
   var waSeekApply=function(){
     WA.t=parseFloat(WA.seek.value)||0;
     waVoiceStop();WA.uiSub=null;
@@ -34776,6 +34816,8 @@ var SNIPER_FLAME_INTRO_HTML=
    按鈕在選角畫面右欄（#btnChangelog，紅色），對戰畫面沒有這個按鈕。 */
 var CHANGELOG=[
  {date:"2026-12-31",groups:[
+  {title:"動畫倍速・最小 1.2×（立繪不動）",items:[
+   ["《登天者》播放器新增倍速：1×→1.2×→1.5×→2×","作者裁示增加一個倍速的、動畫倍速、最小 1.2、立繪不動。圖鑑《登天者》播放器控制列新增倍速鈕，點一下循環切換 1× 原速→1.2×（最小加速）→1.5×→2×，加速中按鈕亮金色。畫面、字幕、配音語速、鼓點、音效與音樂排程全部照倍速同步加速；播放中切換不用暫停，目前這句配音立刻用新語速重唸。倍速跨集保留：自動接下一集、切集、重開圖鑑都維持同一個倍速。手機控制列改兩列（上列按鈕、下列進度條＋時間），倍速鈕不擠壓進度條。劇情、字幕內容、場景、站位、特效與每集原長全不變，立繪沒有動。"]]},
   {title:"第 1–19 集戰鬥場景縮短・節奏加快（最後 5 集不動・立繪不動）",items:[
    ["戰鬥鏡 5 秒→3.5 秒、前面快、最後 5 集別動","作者裁示戰鬥的場景可以縮短時間、除維克爾戰、其他戰鬥縮短、節奏快、最後 5 集別動、前面快。第 1–19 集的戰鬥鏡（非平靜鏡）每鏡由 5 秒縮短為 3.5 秒，第 17 集《塔下血戰》本已 2.5 秒快切、戰鬥鏡再縮為 1.9 秒；文戲與平靜鏡維持原長，前面節奏明顯變快、戰鬥不再拖。第 20–24 集最後 5 集完全不動，含第 22 集維克爾雲端塔決戰照舊 5 秒一鏡。各集新長度：第 1 集約 2 分 21 秒、第 2／3／7 集約 2 分 15 秒、第 4 集約 2 分 29 秒、第 5／6／10 集約 2 分 17 秒、第 8 集約 2 分 12 秒、第 9 集約 2 分 14 秒、第 11 集約 2 分 23 秒、第 12／13 集約 2 分 20 秒、第 14 集約 1 分 32 秒、第 15 集約 2 分 53 秒、第 16／19 集約 2 分 18 秒、第 17 集約 1 分 11 秒、第 18 集約 1 分 56 秒，圖鑑按鈕與播放器時長同步。劇情、字幕、場景、站位、特效與鏡頭全不變，只是戰鬥鏡播得更快；每鏡音效、爆炸、槍聲、唱詩班、音樂情緒起伏、天空光色與火聲全部照新節奏重新對齊，配音在戰鬥鏡自動加快不被下一句切斷，立繪沒有動。"]]},
   {title:"動畫全集不要那麼晃・只晃一點（立繪不動）",items:[
