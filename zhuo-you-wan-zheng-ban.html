@@ -2432,8 +2432,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
 var SPECIALS=[
 {id:"lieying",name:"獵影",evo:6,desc:"特性：可移動3次，第2、3次不造成傷害（限一次）\n進化：敵方核心已破壞時自身死亡，召喚1隻普通兵至我方領地。"},
 {id:"dalishi",name:"大力士",evo:9,desc:"特性：擊退4格內所有敵方4.1格（限二次）\n進化：被擊退者下回合前不可移動。"},
-{id:"tianyan",name:"天眼",evo:9,desc:"特性：選1名敵方，下回合前不可移動（限一次）\n進化：死亡時可再發動一次。"},
-{id:"wangling",name:"亡靈",evo:8,desc:"特性：自身擊殺的目標復活為我方普通兵。\n進化：死亡下回合於原處或我方領地復活為「復活亡靈」（限一次，外觀改變）。"},
+{id:"tianyan",name:"天眼",evo:8,desc:"特性：選1名敵方，下回合前不可移動（限一次）\n進化：死亡時可再發動一次。"},
+{id:"wangling",name:"亡靈",evo:8,desc:"特性：自身擊殺的目標復活為我方普通兵。\n進化：死亡下回合於原處復活為「復活亡靈」（限一次，外觀改變）。"},
 {id:"huanshu",name:"幻術師",evo:0,desc:"特性：自身在任一橋上且該橋上沒有敵人時可發動（限一次）：移至該橋中心，另兩座橋中心各召喚1個分身，自身也變為分身。分身不可移動。\n3個分身在場：所有敵方不可用技能、移動-1.1格。2個分身：敵方移動-0.7格。剩1個分身：傳至我方任一核心並變回幻術師。（無進化效果）"},
 {id:"nengliang",name:"能量",evo:9,desc:"特性：本回合我方全部單位可移動，但不可用技能（限三次）\n進化：犧牲自身，令1名友軍追加移動1次。"},
 {id:"kexuejia",name:"科學家",evo:6,desc:"特性：我方領地與自身位置各放1座傳送門（限一組，不損壞）\n進化：傳送門每回合把2格內目標吸近1格，可關閉。"},
@@ -2441,7 +2441,7 @@ var SPECIALS=[
 {id:"quzhu",name:"驅逐",evo:8,desc:"特性：射出炸彈，下回合炸彈周圍3格內敵方受1傷害（限一次）\n進化：可追加使用1次。"},
 {id:"yiduan",name:"異端",evo:6,desc:"特性：丟出食物，2格內單位不分敵我吃掉，下次移動+2.3格（限一次）。沒被吃掉會一直留在場上，單位移動經過或停進2格內也會吃掉。\n進化：死亡時原處留下食物（同上）。"},
 {id:"shizhen",name:"是真",evo:7,desc:"特性：幹！不揪？？？周圍2.3格領域內，移動與技能無法傷害是真。\n進化：領域內敵方不可用技能。"},
-{id:"chuxing",name:"處刑者",evo:8,desc:"特性：射出鉤子（射程+1格），命中第1名敵方下回合前移動-3格（限一次）\n進化：可追加使用1次。"},
+{id:"chuxing",name:"處刑者",evo:7,desc:"特性：射出鉤子（射程+1.6格），命中第1名敵方下回合前移動-3格（限一次）\n進化：可追加使用1次。"},
 {id:"caice",name:"猜測者",evo:7,desc:"特性：預測敵方下回合行動單位，猜中者該回合不可行動（限一次）\n進化：可追加使用1次。"},
 {id:"duoming",name:"奪命",evo:7,desc:"特性：移動永久+0.2格（最遠5.5）。擊殺後可再次移動。\n進化：累積3個目標死亡後移動次數+1，擊殺2個目標後失效。"},
 {id:"shenhai",name:"深海眷屬",evo:8,desc:"特性：射出貝殼（至多4個、1回合2個），貝殼不損壞、不受核污水影響。有3個貝殼時可衝刺依序經過每顆貝殼、停在最遠處，路徑上敵方受1傷害（限一次）。\n進化：可再衝刺一次（共2次）。"},
@@ -34711,6 +34711,10 @@ var SNIPER_FLAME_INTRO_HTML=
    按鈕在選角畫面右欄（#btnChangelog，紅色），對戰畫面沒有這個按鈕。 */
 var CHANGELOG=[
  {date:"2026-12-31",groups:[
+  {title:"天眼進化改第 8 輪・亡靈原處復活・處刑者鉤子射程 +1.6 格・進化改第 7 輪",items:[
+   ["天眼 8 輪進化（立繪不動）","作者裁示天眼 8 輪進化、立繪不動。天眼進化由第 9 輪提早到第 8 輪：進化後死亡時可再發動一次定身（定住最近的敵方、下回合前不可移動）的效果不變，只是提早一輪解鎖。選角、圖鑑與局內說明同步顯示第 8 輪進化，玩家、電腦、訓練場與連線同一套，立繪沒有動。"],
+   ["亡靈原處復活","作者裁示亡靈原處復活。進化亡靈死亡後，下回合就在死亡的原處（墓碑處）復活為「復活亡靈」，不再寫原處或我方領地、不回領地；限一次、復活外觀與改名、擊殺轉化普通兵全不變。選角／圖鑑敘述、技能說明、戰況紀錄與播報同步寫明原處復活，玩家、電腦、訓練場與連線同一套，立繪不動。"],
+   ["處刑者鉤 +1.6、進化 -1","作者裁示處刑者鉤 +1.6、進化 -1。鉤子射程由滑動距離 +1 格改為 +1.6 格、最遠可射到 6.9 格（原本 6.3 格）；進化由第 8 輪提早到第 7 輪（進化 -1 輪），進化可追加使用 1 次不變。命中第 1 名敵方下回合前移動 -3 格、限一次（進化追加 1 次）全不變。選角／圖鑑敘述與技能按鈕說明同步，玩家、電腦、訓練場、模仿者複製與連線同一套，立繪不動。"]]},
   {title:"全部動畫搖晃減少・白光柱改周圍光暈・不糊臉（立繪不動）",items:[
    ["所有動畫搖晃幅度減少＋白光柱改周圍光暈","作者裁示所有動畫搖晃幅度減少、看了會暈、白光柱改掉改其他特效、周圍光暈、糊臉、立繪不動。搖晃：第 1–24 集鏡頭手持震動幅度收至約三分之一、頻率放慢（崩塌／決戰／平面戰鬥／躍下落地重震全收小，命中猛推與白閃也收輕，鏡頭傾斜收至 45%）；對戰畫面震屏（擊殺、狙擊後座、大劍地震、哥吉拉落腳、原子吐息、深淵拍擊、惡獸飛劍、黑魔法、滑行撞擊、巴列斯降臨）幅度收至 35%。白光柱全拿掉改周圍光暈：使者降臨／離去、劍氣、巨大能量、資源晶體、能量源、黎明永生、黎明榮光、神怒、水下、維克爾覺醒崩壞與階段爆發、十字四端，原本壓在角色身上臉上的垂直白柱改成身後／周圍的柔和光暈、擴散光環、兩側月牙劍弧與環繞光點，臉不再被特效蓋住。劇情、字幕、配音、音樂、音效、判定與數值全不變，立繪沒有動。"]]},
   {title:"全部動畫品質升級・第 1–24 集畫面／特效不糊團／音樂表現力（內容不變・立繪不動）",items:[
@@ -40176,8 +40180,10 @@ function kill(u,src,opts){
          x1:u.x,y1:u.y,x2:near.x,y2:near.y})}
   }
   if(u.charId==="wangling"&&u.evolved&&!u.flags.revived){
+    /* 作者裁示：原處復活——下回合就在死亡的原處（墓碑處）
+       復活為復活亡靈，不回我方領地 */
     G.pending.push({type:"revive",team:u.team,charId:"wangling",x:u.x,y:u.y,atTurn:G.turn+2,unitId:u.id});
-    log("亡靈進化：下回合復活",u.team);triggerAnnounce(u,"亡靈進化・下回合復活");
+    log("亡靈進化：下回合於原處復活",u.team);triggerAnnounce(u,"亡靈進化・下回合原處復活");
   }
   if(u.charId==="lieying"&&u.evolved&&coresOf(1-u.team).some(function(c){return !c.alive})){
     var core=coresOf(u.team).filter(function(c){return c.alive})[0];
@@ -41574,7 +41580,7 @@ function beginTurn(team,initial,opts){
       var u=unitById(p.unitId);
       if(u&&!u.alive){u.alive=true;u.hp=1;u.x=p.x;u.y=p.y;u.flags.revived=true;u.movesLeft=0;
         u.name="復活亡靈"; /* 作者裁示：復活後改名＋改外觀（幽青魂火形態） */
-        log("亡靈復活為復活亡靈！",p.team);
+        log("亡靈於原處復活為復活亡靈！",p.team);
         charFxTrigger(u,"復活亡靈！",null,true,true,
           {charId:"wangling",mode:"revive",
            x1:p.x,y1:p.y,x2:p.x,y2:p.y})}
@@ -43159,7 +43165,7 @@ tianyan:[S("freeze","定身","enemy",function(u,t){
   addFx(t,"noMove",3,u);log("天眼令 "+t.name+" 下回合前不可移動",u.team);
   charFxCast(u,"tianyan","starPin",u.x,u.y,t.x,t.y);
 },{uses:1,sub:"選 1 敵人下回合前不可移動，限一次"})],
-wangling:[S("info","被動：亡靈轉化","self",function(u){toast("擊殺目標會復活成我方普通兵"+(u.flags.revived?"；已復活為復活亡靈":u.evolved?"；進化：死亡後下回合復活為復活亡靈一次，外觀改變":""))},{ignoreBlock:true,sub:"擊殺目標復活成我方普通兵；進化死亡後復活為復活亡靈（限一次）"})],
+wangling:[S("info","被動：亡靈轉化","self",function(u){toast("擊殺目標會復活成我方普通兵"+(u.flags.revived?"；已復活為復活亡靈":u.evolved?"；進化：死亡後下回合於原處復活為復活亡靈一次，外觀改變":""))},{ignoreBlock:true,sub:"擊殺目標復活成我方普通兵；進化死亡後下回合於原處復活為復活亡靈（限一次）"})],
 huanshu:[
  S("bridgeClones","三橋分身（限一次）","self",function(u){
    return huanshuActivate(u);
@@ -43244,7 +43250,7 @@ chuxing:[S("hook","射出鉤子","shot",function(u,end){
     spawnFloat(t.x,t.y+1.25,"鉤住！移動 -3 格","#fca5a5",true);
     log("處刑者鉤住 "+t.name+"，下回合前移動 -3 格",u.team)}
   else log("鉤子沒有命中",u.team);
-},{range:MAX_SLIDE+1,uses:function(u){return u.evolved?2:1},sub:"射得更遠 +1 格，限一次（進化追加 1 次）"})],
+},{range:MAX_SLIDE+1.6,uses:function(u){return u.evolved?2:1},sub:"射得更遠 +1.6 格，限一次（進化追加 1 次）"})],
 caice:[S("predict","預測敵方行動","enemy",function(u,t){
   var caiceSalt=Math.random().toString(36).slice(2)+
     Math.random().toString(36).slice(2);
