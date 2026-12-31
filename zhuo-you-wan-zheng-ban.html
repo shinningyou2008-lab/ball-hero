@@ -2476,7 +2476,7 @@ var HEROES=[
 {id:"heman",name:"赫曼",diff:"1.5",desc:"能力：2血，移動不造成傷害。登場+1祖靈印，每回合+1，首次接近河流1格內+2，隊友全滅+2。\n祖靈呼喚（開局擁有）：≥4印時傳送至任一核心，消耗全部印。\n殘骸龜殼（7印）：血量恢復至3。\n殘虐復仇（6印）：移動終點1.5格內敵方1傷害。\n絕（擁有對應道具後，三大招共用1次）：祖靈呼喚改犧牲1名友軍傳送；殘骸龜殼擊退7格內所有敵軍；殘虐復仇射出2格寬崩岩波，把命中敵軍聚到波尾中心。"},
 {id:"juji",name:"狙擊手",diff:"2",desc:"特性：移動後回到移動前位置並可再移動（2回合一次）\n絕：發射子彈，命中2傷害。"},
 {id:"xiaotiqin",name:"小提琴家",diff:"3",desc:"特性：依序射2顆音符，終點連線上的敵方+1層標記且下回合前移動-2.7格；2層者受2傷害並清空（2回合一次）\n絕：連線傷害範圍加寬至1.1格。技能擊殺刷新絕技；技能與絕技同回合不可並用。"},
-{id:"nengxing",name:"能量星人",diff:"1.5",desc:"特性：移動前使用，本回合移動-1格，下回合開始把6.3格內最近敵方拉近2格，命中+1能量（至多3能量，每1能量自身移動+0.3格，3回合一次）\n絕：橋上放能量殘渣，破壞者追加移動1次。"},
+{id:"nengxing",name:"能量星人",diff:"1.5",desc:"特性：移動前使用，本回合移動-1格，下回合開始把6.3格內最近敵方拉近2格，命中+1能量（至多3能量，每1能量自身移動+0.5格，3回合一次）\n絕：橋上放能量殘渣，破壞者追加移動1次。"},
 {id:"moxie",name:"魔蟹",diff:"2",desc:"特性：出場於左右橋前架2座守望塔（無限血，自身死亡時損壞）。每座塔每回合可射1次雷射，命中+1層標記，3層受1傷害並清空。回合結束無人機連線路徑上敵方1傷害。\n絕：受致命傷害時損壞所有塔與1顆核心免疫該傷害，傳送回核心恢復1血。"},
 {id:"feihong",name:"猩紅",diff:"1",desc:"特性：猩紅是本體，可移動。開技能在自身1格內放出小蝠（0.1血，移動距離-0.3格），小蝠每回合移動2次不耗移動機會。纏住敵人附身侵蝕，每回合+50%；滿100%宿主該回合不可行動並朝猩紅移動5格，附身結束小蝠死亡。小蝠免疫陷阱與效果。死亡或附身結束2回合後於猩紅處重生；收回下回合重生。猩紅死亡小蝠一同死亡。\n絕：小蝠受傷害時免疫該傷害。"},
 {id:"kelaken",name:"私語克拉肯",diff:"2.5",desc:"特性：每回合召喚至多3隻觸手至我方領地（場上至多3隻），下回合伸出；觸手射水球後損壞，命中者下回合前移動-1格，自身+1標記。3標記在觸手處召喚手下（1血、不可移動，被水球命中追加移動）。\n絕：累計召喚3名手下後，觸手可召至敵方領地，2標記即可召手下。"},
@@ -35005,6 +35005,8 @@ var SNIPER_FLAME_INTRO_HTML=
    按鈕在選角畫面右欄（#btnChangelog，紅色），對戰畫面沒有這個按鈕。 */
 var CHANGELOG=[
  {date:"2026-12-31",groups:[
+  {title:"能量星人加強・每1能量自身移動 +0.5 格（立繪不動）",items:[
+   ["能量星人每擁有一能量加的距離變0.5","作者加強能量星人：每擁有 1 能量自身移動距離由 +0.3 格改為 +0.5 格，至多 3 能量最多 +1.5 格、最遠 5.3→6.8 格（1 能量 +0.5、2 能量 +1.0、3 能量 +1.5）；開啟能量場該回合 -1 格照舊，與其他加速／減速照常疊加。拉人範圍 6.3 格、拉近 2 格、命中 +1 能量、3 回合一次、大招橋上放能量殘渣與星體宇宙特效全不變。選角／圖鑑敘述、技能按鈕說明、面板標籤、場上跳字與戰況紀錄同步，玩家、電腦、訓練場、模仿者複製與連線同一套，立繪不動。"]]},
   {title:"小魔導加強・一技能減速改 1.7 格・蓄普爾磁鐵改 2.1 格（立繪不動）",items:[
    ["蓄普爾磁鐵變 2.1","作者加強蓄普爾星人：磁鐵落點範圍由 1.6 格內目標變為同極性改為 2.1 格內（不分敵我、自身除外），範圍圈特效同步放大到 2.1 格，一顆磁鐵更容易同時罩住多名目標。每回合丟正／負磁鐵一顆、自身極性與丟出的磁鐵相同、同極／異極判定統一 2.3 格（同極各退 2.1 格、異極吸引至重疊）、觸發後極性消失且自身以外的觸發者下回合前不可用技能與造成傷害，全不變。選角／圖鑑敘述、技能按鈕說明與戰況紀錄同步，玩家、電腦、訓練場、模仿者複製與連線同一套，立繪不動。"],
    ["小魔導一技能減速變 1.7","作者加強小魔導：一技能（效果 1 全敵減速）由所有敵方下回合前移動 -1.4 格改為 -1.7 格，敵方最遠移動由 3.9 格降到 3.6 格，與其他加速／減速照常疊加。選 2 種效果（4 回合一次、不可重複、同回合選完）、效果（2）自身與最近友軍此回合移動 +0.6 格、效果（3）法球終點 3.3 格內推開 2 格、效果（4）法球終點 1.3 格內拉近 1 格與大招復活全不變。選角／圖鑑敘述、技能按鈕說明、場上跳字與戰況紀錄同步，玩家、電腦、訓練場、模仿者複製與連線同一套，立繪不動。"]]},
@@ -37770,7 +37772,7 @@ function moveLimit(u){
   if(immobile(u)||hasFx(u,"noMove")||hasFx(u,"caiceLock"))return 0;
   var base=MAX_SLIDE;
   /* 能量星人：開啟技能的該回合 -1 格；每擁有 1 能量自身移動
-     +0.3 格（至多 3 能量、最多 +0.9 格，作者修正：每顆總共 +0.3） */
+     +0.5 格（至多 3 能量、最多 +1.5 格，作者裁示：每顆總共 +0.5） */
   if(u.charId==="nengxing"&&u.flags.energyArmedTurn===G.turn)base=MAX_SLIDE-1;
   if(u.charId==="jiandun"&&u.flags.form!=="sword")base=MAX_SLIDE-3.2;
   if(u.charId==="scarlet")base=MAX_SLIDE-0.3; /* 小蝠削弱：移動距離固定 -0.3 格（最遠 5.0，作者裁示） */ /* 英勇劍盾削弱（作者裁示）：盾形態移動 -2.6→-3.2 格（最遠 2.7→2.1 格），與其他加減速照常疊加；維克爾沒有盾，移動不打折 */
@@ -37806,8 +37808,8 @@ function moveLimit(u){
   if(u.charId==="yiwai")bonus+=0.2;
   /* 奪命：自身移動距離永久 +0.2 格（5.3→5.5，作者裁示） */
   if(u.charId==="duoming")bonus+=0.2;
-  /* 能量星人：每 1 能量自身移動 +0.3 格，至多算 3 能量（+0.9 格） */
-  if(u.charId==="nengxing")bonus+=Math.min(u.marks.energy||0,3)*0.3;
+  /* 能量星人：每 1 能量自身移動 +0.5 格，至多算 3 能量（+1.5 格） */
+  if(u.charId==="nengxing")bonus+=Math.min(u.marks.energy||0,3)*0.5;
   /* 惡獸飛劍（飛刀）：身上每一把移動距離 -0.1 格（作者裁示）。
      1 把 -0.1、2 把 -0.2；累計第 3 把觸發 2 傷害並清空，
      清空後減速一併解除。與其他加減速照常疊加。 */
@@ -42037,8 +42039,8 @@ function beginTurn(team,initial,opts){
         spawnNengxingFx("nengxingPull",near.x,near.y,u.x,u.y);
         pushUnit(near,dx/L*2,dy/L*2);
         u.marks.energy=Math.min(3,(u.marks.energy||0)+1);
-        spawnFloat(u.x,u.y+1.35,"能量 +1（共 "+u.marks.energy+"／3・移動 +"+(u.marks.energy*0.3).toFixed(1)+" 格）","#fde047",true);
-        log("能量星人把 "+near.name+" 拉向自身 2 格，命中獲得 1 能量（共 "+u.marks.energy+"／3，自身移動 +"+(u.marks.energy*0.3).toFixed(1)+" 格）",team);triggerAnnounce(u,"能量星人拉人","能量星人能量場：把 "+near.name+" 拉向自身 2 格")}
+        spawnFloat(u.x,u.y+1.35,"能量 +1（共 "+u.marks.energy+"／3・移動 +"+(u.marks.energy*0.5).toFixed(1)+" 格）","#fde047",true);
+        log("能量星人把 "+near.name+" 拉向自身 2 格，命中獲得 1 能量（共 "+u.marks.energy+"／3，自身移動 +"+(u.marks.energy*0.5).toFixed(1)+" 格）",team);triggerAnnounce(u,"能量星人拉人","能量星人能量場：把 "+near.name+" 拉向自身 2 格")}
       else{spawnNengxingFx("nengxingField",u.x,u.y,undefined,undefined,true);
         log("能量星人能量場觸發，但 6.3 格內沒有敵人，未命中",team);triggerAnnounce(u,"能量場未命中")}
     }
@@ -44068,7 +44070,7 @@ SKILLS.nengxing=[
    if(G.baseMoveUsed&&G.baseMoveUnitId!==u.id&&usableExtra(u)<=0)
      return "這回合的移動已用在別人身上，無法在移動前開啟";
    return true},
-   sub:"移動前開：本回合移動 -1 格，下回合拉人命中 +1 能量（至多3，每1能量自身移動 +0.3 格），3 回合一次"}),
+   sub:"移動前開：本回合移動 -1 格，下回合拉人命中 +1 能量（至多3，每1能量自身移動 +0.5 格），3 回合一次"}),
  S("ult","大招・能量殘留","point",function(u,p){
    G.objects.push({type:"residue",team:u.team,x:p.x,y:p.y});
    spawnNengxingFx("nengxingResidue",p.x,p.y,u.x,u.y);
@@ -64234,7 +64236,7 @@ function updatePanel(){
       "<span class='tag good'>犧牲友軍免疫可用・致命時跳確認</span>");
   if(u.charId==="nengxing"&&(u.marks.energy||0)>0)
     tags.push("<span class='tag good'>能量 "+Math.min(u.marks.energy,3)+
-      "／3・自身移動 +"+(Math.min(u.marks.energy,3)*0.3).toFixed(1)+" 格</span>");
+      "／3・自身移動 +"+(Math.min(u.marks.energy,3)*0.5).toFixed(1)+" 格</span>");
   if(u.charId==="nengxing"&&u.flags.energyPullTurn&&u.flags.energyPullTurn>G.turn)
     tags.push("<span class='tag good'>能量場開啟中：下回合拉 6.3 格內最近敵人</span>");
   Object.keys(u.cd).forEach(function(k){if(u.cd[k]>0){
