@@ -880,7 +880,7 @@ label.netfile{display:inline-flex;align-items:center;justify-content:center;flex
 .card.worldCard.longCard{border-color:rgba(167,196,181,.65)}
 .card.worldCard.longCard b{color:#cfe6d8}
 .card.worldCard{justify-content:center;text-align:center}
-/* ===== 世界觀動畫（新故事《登天者》第 1–13 集，圖鑑內播放） ===== */
+/* ===== 世界觀動畫（新故事《登天者》第 1–14 集，圖鑑內播放） ===== */
 /* 不用 clip-path：畫布每幀重畫時 clip-path 會逼整區重新裁切合成，手機上會卡 */
 /* 電影院式排版：雙層框、置中片名、集數列、字幕底襯。
    全部靜態樣式（無動畫、無 backdrop-filter、無 clip-path），
@@ -20023,10 +20023,11 @@ function applyCharTheme(el,baseClass,c){
   el.style.setProperty("--thGlow",themeRgba(th[1],THEME_LEGEND[c.id]?0.75:0.55));
   el.style.setProperty("--thMotif","\""+th[3]+"\"");
 }
-/* ===== 新故事《登天者》：十八集，每集 3 分鐘快切（36 鏡×5 秒） =====
+/* ===== 新故事《登天者》：十八集快切（第 1–13 集每集 36 鏡×5 秒
+   ＝3 分鐘，第 14 集 24 鏡×5 秒＝2 分鐘） =====
    巴別塔神話：主角狙擊手（王國守衛隊長，與王子同國），
    維克爾與巴列斯建塔登天惹怒眾神。舊長篇《河的兩岸》已刪除。
-   動畫資料在 WA_LONG（每集 36 鏡×5 秒＝3 分鐘）。 */
+   動畫資料在 WA_LONG。 */
 var NEW_STORY=[
 ["第 1 集・登天者",
 "遠古，大地只有一種語言。人與神同住，河水清澈，王國安寧。\n\n"+
@@ -20215,11 +20216,23 @@ var NEW_STORY=[
 "血雨落在灰燼上，落在那頂尖帽上。深淵派跟著祂轉身離去，門在他們身後緩緩合上，像從來沒有打開過。黃衣之主消失得無影無蹤，彷彿不曾到來過一樣。\n\n"+
 "天上，神忙著清理纏滿殿堂的觸手，再也無暇看向人間。\n\n"+
 "這就是，舊日支配者的力量。\n\n"+
-"— 第 13 集・完 —"]
+"— 第 13 集・完 —"],
+["第 14 集・拔地再起",
+"血雨之後，大地還沒喘過氣。海岸上，海之族最勇猛的戰士英勇劍盾望著變綠的海——海死了，毒卻還在往上游流。他握緊劍，決定跟著污染的源頭走：污染從哪裡來，他就走到哪裡。\n\n"+
+"他沿著綠河一步一步往上。越往上游，河越綠，草木枯死，魚翻著肚皮。手臂上那道黑色的詛咒印記隱隱作痛，像在提醒他，這條路的盡頭，有他必須面對的東西。\n\n"+
+"另一條路上，赫曼也在走。流域毀了之後他背負殘軀流浪，祖靈印一枚一枚亮起——他聞到了燒焦流域的味道，污染的源頭，也在呼喚他。\n\n"+
+"兩條路在河岸交會了。英勇劍盾遇見了赫曼，一個從海來，一個從流域來，跟著同一條變綠的河，找到了同一個地方——王國。\n\n"+
+"城牆上，狙擊手握緊了槍。王子看著城下的一人一龜，說：「開城門。」海之族的戰士與流域的守護者，第一次走進王國。\n\n"+
+"眾人聚在一起，商討資源。王子攤開地圖：「糧只夠一個月，乾淨的水更少。」劍盾說：「海已經死了，我們沒有退路。」赫曼低吼，祖靈印在殼上燃燒——流域毀了，他什麼也沒守住。狙擊手擦著槍：「各陣營都在搶，搶我們還剩下的。」糧、水、鐵、能量晶體，每一樣都不夠分。王子說：「先活下去，再談怎麼分。」\n\n"+
+"就在這時，一聲巨響傳了過來。\n\n"+
+"地面在抖，城牆在響，桌上的地圖跳了起來。眾人衝上城牆——遠方，塔的廢墟裂開了。紅磚一塊一塊升起，拼回塔身，一層一層，塔越升越高，刺穿雲層，大地轟鳴，塵煙遮天。\n\n"+
+"王子望著那座塔：「那是……塔？」狙擊手握緊了槍，說：「那塔，不對勁。」\n\n"+
+"原本已經被神罰摧毀的塔，竟突然拔地再起。\n\n"+
+"— 第 14 集・完 —"]
 ];
 function worldStoryHTML(){
   return "<h3>球球英雄世界觀大故事</h3>"+
-    "<div class='worldSub'>新 故 事 ・ 登 天 者（第 1–13 集）</div>"+
+    "<div class='worldSub'>新 故 事 ・ 登 天 者（第 1–14 集）</div>"+
     "<div class='worldQuote'>磚的顏色，是紅的。<br>"+
     "那塔，不對勁。</div>"+
     "<div class='worldAnim' id='worldAnim'>"+
@@ -20243,7 +20256,7 @@ function worldStoryHTML(){
       "<button id='waFull' type='button' aria-label='放大螢幕（全螢幕）' title='放大螢幕'>⛶</button>"+
       "</div></div>"+
     "<div class='longHead' id='longStoryTop'><h3>新故事・登天者</h3>"+
-    "<div class='worldSub'>十 八 集 ・ 每 集 3 分 鐘 快 切</div>"+
+    "<div class='worldSub'>十 八 集 ・ 快 切（第 14 集 約 2 分 鐘）</div>"+
     "<button class='waJump' type='button' data-wa-jump='0'>"+
     "▶ 看第 1 集動畫《登天者》（約 3 分鐘・配音・快切・守城戰）</button>"+
     "<button class='waJump' type='button' data-wa-jump='1'>"+
@@ -20270,12 +20283,15 @@ function worldStoryHTML(){
     "▶ 看第 12 集動畫《夜咒祭品》（約 3 分鐘・配音・快切・深淵屠村・魔女獻祭・黃衣之主降臨）</button>"+
     "<button class='waJump' type='button' data-wa-jump='12'>"+
     "▶ 看第 13 集動畫《血雨吞天》（約 3 分鐘・配音・快切・天使惡魔再次出征・觸手撕裂・血雨）</button>"+
+    "<button class='waJump' type='button' data-wa-jump='13'>"+
+    "▶ 看第 14 集動畫《拔地再起》（約 2 分鐘・配音・快切・跟隨污染源頭・商討資源・巨響・塔拔地再起）</button>"+
     "</div>"+
     NEW_STORY.map(function(ch,i){
       return "<div class='worldCh longCh' id='longCh"+i+"'><h4>"+
         esc(ch[0])+"</h4>"+
         "<button class='waJump' type='button' data-wa-jump='"+i+"'>"+
-        "▶ 看第 "+(i+1)+" 集動畫（約 3 分鐘・配音・快切）</button>"+
+        "▶ 看第 "+(i+1)+" 集動畫（約 "+(i===13?2:3)+
+        " 分鐘・配音・快切）</button>"+
         "<div class='story'>"+ch[1].split("\n\n").map(function(par){
           return "<p>"+esc(par)+"</p>"}).join("")+"</div></div>";
     }).join("")+
@@ -20283,13 +20299,13 @@ function worldStoryHTML(){
 }
 
 /* ================= 世界觀動畫播放器 =================
-   只播新故事《登天者》第 1–13 集（資料在 WA_LONG）；舊的六章
+   只播新故事《登天者》第 1–14 集（資料在 WA_LONG）；舊的六章
    （序章＋第一至五章）已移除。點播放才開始，聲音由該次點擊啟動。 */
 var WA_DUR=40; /* 備用長度（WA_LONG 每集自帶 dur） */
 var waChapterSel=0; /* 預設第 1 集 */
 /* 章節編號：0 起為新故事《登天者》第 1 集（每集 36 鏡×5 秒＝3 分鐘快切）。
    WA_LONG 在下方定義；同一播放器、同一時間只跑一支。 */
-var WA_TOTAL=13; /* 新故事第 1–13 集，之後每加一集 +1 */
+var WA_TOTAL=14; /* 新故事第 1–14 集，之後每加一集 +1 */
 function waChAt(i){return WA_LONG[i]}
 function waChapter(){return waChAt(WA?WA.chapter:waChapterSel)}
 function waDur(){return waChapter().dur||WA_DUR}
@@ -21627,7 +21643,7 @@ function waTitleEnd(g,t){
     g.fillStyle=WA.vgGrad;g.fillRect(0,0,960,540);}
   g.fillStyle="#000";g.fillRect(0,0,960,34);g.fillRect(0,506,960,34);
 }
-/* ===== 新故事《登天者》資料：每集 36 鏡×5 秒＝3 分鐘快切 =====
+/* ===== 新故事《登天者》資料：快切（第 14 集 24 鏡×5 秒＝2 分鐘） =====
    登天計劃＋狙擊手守王國＋守城戰；英勇劍盾（海之族）短暫穿插，
    埋下他與克拉肯決鬥的伏筆。立繪不動，剪影演出。 */
 var WA_LONG=[
@@ -23934,7 +23950,140 @@ var WA_LONG=[
      "godcleanup",[480,280]),
    waS("這就是，舊日支配者的力量。",
      "ruins",[waF("sniper",480,"#2c3a4a","狙擊手",{s:1.55,ring:135})],
-     "embers",[480,320])] }
+     "embers",[480,320])] },
+ {short:"第 14 集",title:"第 14 集・拔地再起",end:"— 第 14 集・完 —",
+  /* 2 分鐘快切照現在標準：24 鏡×5 秒，每鏡場景／特效／站位／
+     運鏡全不同、零重複畫面。英勇劍盾跟隨污染源頭找到王國，
+     赫曼也是→聚在一起商討資源→巨響傳來→原本被神罰摧毀的塔
+     竟突然拔地再起（誰讓塔再起不說，伏筆）。
+     角色照遊戲小人：英勇劍盾、王子、狙擊手、鐵衛本體，
+     赫曼守護者剪影不變。 */
+  sceneDur:5,fire:[0.04,0.85,0.12],epic:1,duel:1,duelMusic:1,musicArc:13,
+  calm:[0,10,16,22,23],
+  booms:[[87.3,1],[92.3,0.9],[97.3,0.95],[102.3,1],[107.3,0.95],
+    [112.3,0.8]],
+  sfx:[[1,"conch"],[6,"wave"],[11,"splash"],[16,"whisper"],
+    [21,"stomp"],[26,"sealfx"],[31,"sword"],[36,"horn"],
+    [41,"march"],[46,"clang"],[51,"whisper"],[56,"clang"],
+    [61,"wave"],[66,"hemanroar"],[71,"march"],[76,"energyblast"],
+    [81,"sealfx"],[86,"towerrumble"],[91,"stomp"],[96,"tearfx"],
+    [101,"towerrumble"],[106,"towerrumble"],[111,"godbell"],
+    [116,"darkbell"]],
+  sky:[[0,"#1d3a44","#c9d9a8"],[25,"#24402e","#a8d97a"],
+    [50,"#2a3448","#d9b86a"],[75,"#241c20","#8a6a4a"],
+    [90,"#1c1418","#8a4a34"],[105,"#20121a","#a85a3c"],
+    [120,"#1a1a20","#9a7a62"]],
+  scenes:[
+   waS("血雨之後，大地還沒喘過氣。|英勇劍盾，望著變綠的海。",
+     "dawnshore",[waF("knight",440,"#1c3a4a","英勇劍盾",{s:1.6,y:408,ring:150})],
+     "waves",[620,380]),
+   waS("海死了，毒還在往上游流。|他決定——跟著污染走。",
+     "shorewar",[waF("knight",340,"#1c3a4a","英勇劍盾",{s:1.5,y:412,drift:220})],
+     "toxic",[600,360]),
+   waS("污染的源頭，在河的上游。|劍盾沿著綠河，一步一步往上。",
+     "greenNB",[waF("knight",300,"#1c3a4a",null,{s:1.5,drift:260}),
+       waF("soldier",720,"#2c4a3a",null,{delay:0.7,s:1.2,alpha:0.85})],
+     "pollutionflow",[560,400]),
+   waS("越往上游，河越綠。|草木枯死，魚翻著肚皮。",
+     "splitbg",[waF("knight",520,"#1c3a4a","英勇劍盾",{s:1.45,drift:140})],
+     "ashfall",[480,340]),
+   waS("另一條路上，赫曼也在走。|他聞到了，燒焦流域的味道。",
+     "ashen",[waG(380,{s:1.45,cracks:1,ember:0.85,eye:0.95,drift:170,
+        label:"赫曼",ly:-212})],
+     "embers",[560,330]),
+   waS("祖靈印一枚一枚亮起。|污染的源頭，也在呼喚他。",
+     "green",[waG(480,{s:1.55,cracks:1,ember:1,eye:1,walk:false,ly:-220})],
+     "seals",[480,320]),
+   waS("兩條路，在河岸交會了。|英勇劍盾，遇見了赫曼。",
+     "expedition",[waF("knight",330,"#1c3a4a","英勇劍盾",{s:1.55,drift:90}),
+       waG(640,{s:1.4,cracks:1,ember:0.9,eye:1,flip:true,delay:0.5,
+        walk:false,label:"赫曼",ly:-208})],
+     "aura",[485,330]),
+   waS("跟著污染的源頭——|他們，找到了王國。",
+     "kingdom",[waF("knight",300,"#1c3a4a","英勇劍盾",{s:1.5,drift:120}),
+       waG(560,{s:1.35,cracks:1,ember:0.85,eye:0.95,delay:0.5,drift:100,
+        label:"赫曼",ly:-202}),
+       waF("soldier",800,"#2c4a3a",null,{delay:0.9,s:1.25})],
+     "banners",[560,300]),
+   waS("城牆上，狙擊手握緊了槍。|王子說：「開城門。」",
+     "wall",[waF("sniper",400,"#141a20","狙擊手",{s:1.45,y:368}),
+       waF("prince",610,"#5a2c3a","王子",{delay:0.6,s:1.4,y:368})],
+     "finalstare",[520,300]),
+   waS("海之族的戰士，流域的守護者。|第一次，走進王國。",
+     "citywar",[waF("knight",320,"#1c3a4a","英勇劍盾",{s:1.55,drift:150}),
+       waG(590,{s:1.35,cracks:1,ember:0.85,eye:0.95,delay:0.5,drift:130,
+        label:"赫曼",ly:-202}),
+       waF("guard",810,"#3a3a44","鐵衛",{delay:0.9,s:1.35})],
+     "glory",[480,290]),
+   waS("眾人聚在一起。|商討的，是資源。",
+     "council",[waF("prince",470,"#5a2c3a","王子",{s:1.42,y:420,ring:125}),
+       waF("sniper",245,"#141a20","狙擊手",{delay:0.4,s:1.32,y:420}),
+       waF("knight",680,"#1c3a4a","英勇劍盾",{delay:0.7,s:1.38,y:420}),
+       waG(798,{s:0.85,y:434,cracks:1,ember:0.8,eye:0.9,flip:true,delay:1,
+        walk:false,ly:-150})],
+     "resourcemap",[480,360]),
+   waS("王子攤開地圖。|「糧只夠一個月，乾淨的水更少。」",
+     "council",[waF("prince",400,"#5a2c3a","王子",{s:1.5,y:420}),
+       waF("guard",640,"#3a3a44","鐵衛",{delay:0.6,s:1.38,y:420})],
+     "harvest",[500,350]),
+   waS("劍盾：「海已經死了。」|「我們，沒有退路。」",
+     "council",[waF("knight",460,"#1c3a4a","英勇劍盾",{s:1.55,y:420,ring:140}),
+       waF("prince",710,"#5a2c3a",null,{delay:0.6,s:1.3,y:420})],
+     "stare",[520,310]),
+   waS("赫曼低吼，祖靈印燃燒。|流域毀了，他什麼也沒守住。",
+     "council",[waG(430,{s:1.35,y:432,cracks:1,ember:1,eye:1,walk:false,
+        label:"赫曼",ly:-218}),
+       waF("knight",720,"#1c3a4a",null,{delay:0.6,s:1.35,y:420})],
+     "shellwall",[480,370]),
+   waS("狙擊手：「各陣營都在搶。」|「搶我們，還剩下的。」",
+     "council",[waF("sniper",420,"#141a20","狙擊手",{s:1.5,y:420}),
+       waF("guard",660,"#3a3a44","鐵衛",{delay:0.6,s:1.35,y:420})],
+     "chess",[430,330]),
+   waS("糧、水、鐵、能量晶體——|每一樣，都不夠分。",
+     "council",[waF("prince",300,"#5a2c3a","王子",{s:1.35,y:420}),
+       waF("knight",520,"#1c3a4a","英勇劍盾",{delay:0.4,s:1.38,y:420}),
+       waF("sniper",730,"#141a20","狙擊手",{delay:0.8,s:1.35,y:420})],
+     "glyphs",[480,320]),
+   waS("王子：「先活下去。」|「再談，怎麼分。」",
+     "council",[waF("prince",480,"#5a2c3a","王子",{s:1.55,y:420,ring:135}),
+       waF("sniper",250,"#141a20",null,{delay:0.5,s:1.3,y:420}),
+       waF("knight",710,"#1c3a4a",null,{delay:0.8,s:1.35,y:420})],
+     "motes",[480,300]),
+   waS("就在這時——|一聲巨響，傳了過來！",
+     "council",[waF("prince",380,"#5a2c3a","王子",{s:1.42,y:420}),
+       waF("sniper",580,"#141a20","狙擊手",{delay:0.3,s:1.42,y:420}),
+       waF("knight",770,"#1c3a4a","英勇劍盾",{delay:0.6,s:1.38,y:420})],
+     "giantsound",[840,240]),
+   waS("地面在抖，城牆在響！|眾人衝上城牆——",
+     "citywar",[waF("sniper",280,"#141a20","狙擊手",{s:1.5,drift:240}),
+       waF("knight",480,"#1c3a4a","英勇劍盾",{delay:0.3,s:1.55,drift:230}),
+       waG(720,{s:1.3,cracks:1,ember:0.9,eye:1,delay:0.6,drift:180,
+        label:"赫曼",ly:-198})],
+     "quake",[560,430]),
+   waS("遠方，塔的廢墟裂開了。|紅磚，一塊一塊升起！",
+     "ruins",[waF("sniper",240,"#141a20","狙擊手",{s:1.4}),
+       waF("knight",420,"#1c3a4a","英勇劍盾",{delay:0.4,s:1.45})],
+     "brickrise",[630,340]),
+   waS("廢墟深處，有什麼在升起。|紅磚拼回塔身，一層一層！",
+     "towerrise1",[waF("prince",220,"#5a2c3a","王子",{s:1.35}),
+       waF("sniper",380,"#141a20",null,{delay:0.4,s:1.35})],
+     "towerrisefx",[620,400]),
+   waS("塔越升越高，刺穿雲層！|巨響還沒停，大地還在抖！",
+     "towerrise2",[waF("knight",205,"#1c3a4a","英勇劍盾",{s:1.4,y:428}),
+       waG(370,{s:1.05,y:438,cracks:1,ember:0.95,eye:1,delay:0.4,
+        walk:false,label:"赫曼",ly:-172})],
+     "cloudpierce",[640,150]),
+   waS("王子：「那是……塔？」|狙擊手：「那塔，不對勁。」",
+     "towerrise3",[waF("prince",250,"#5a2c3a","王子",{s:1.5}),
+       waF("sniper",430,"#141a20","狙擊手",{delay:0.5,s:1.5})],
+     "thunder",[620,180]),
+   waS("原本已經被神罰摧毀的塔——|竟突然，拔地再起。",
+     "towerrise3",[waF("sniper",165,"#141a20","狙擊手",{s:1.32,y:430}),
+       waF("prince",295,"#5a2c3a","王子",{delay:0.4,s:1.32,y:430}),
+       waF("knight",425,"#1c3a4a","英勇劍盾",{delay:0.7,s:1.38,y:430}),
+       waG(565,{s:0.98,y:440,cracks:1,ember:0.9,eye:0.95,delay:1,
+        walk:false,label:"赫曼",ly:-162})],
+     "stars",[620,200])] }
 ];
 /* 由場景資料推出每集長度／字幕窗／鼓點（場景切換時敲一下） */
 (function(){
@@ -23956,7 +24105,7 @@ var WA_LONG=[
   }
 })();
 
-/* ===== 新故事《登天者》動畫（每集 36 鏡×5 秒＝3 分鐘快切）=====
+/* ===== 新故事《登天者》動畫（快切：第 14 集 24 鏡×5 秒＝2 分鐘）=====
    資料驅動：場景＝背景預設＋演員清單＋特效＋字幕。
    防卡頓原則：30fps 上限、解析度跟顯示大小、看門狗、
    自動降畫質；每幀演員數有上限（≤9）、粒子有上限、不用 shadowBlur、
@@ -24051,7 +24200,15 @@ var WA_BGS={
   heavenwar:{ground:"#241c2c",river:"darkgreen",burnt:0.45,
     prop:"heaven"},
   voidfield:{ground:"#0c0814",river:"darkgreen",burnt:0.8,
-    prop:"abyssgate"}};
+    prop:"abyssgate"},
+  /* 第 14 集拔地再起：王國議事廳／塔自廢墟升起三階段 */
+  council:{ground:"#1e1a16",river:"muddy",burnt:0.3,prop:"council"},
+  towerrise1:{ground:"#1c1714",river:"green",burnt:0.85,
+    prop:"towerrise1"},
+  towerrise2:{ground:"#1a1512",river:"green",burnt:0.85,
+    prop:"towerrise2"},
+  towerrise3:{ground:"#181216",river:"green",burnt:0.8,
+    prop:"towerrise3"}};
 /* 新故事場景佈景：王國城鎮／城牆／登天塔／海岸（剪影＋燈火，
    全部便宜路徑、無 shadowBlur，防卡頓） */
 function waProp(g,prop,t,u){
@@ -24779,6 +24936,105 @@ function waProp(g,prop,t,u){
         waHalo(g,330+sri3*75,138,28,"255,70,60",
           0.4+0.6*Math.max(0,Math.sin(t*3.6+sri3*1.8)));
     }
+  }else if(prop==="council"){
+    /* 王國議事廳：石柱＋王旗＋長桌地圖＋火把（便宜路徑） */
+    g.fillStyle="rgba(22,18,24,.97)";g.fillRect(-160,40,1280,430);
+    for(var cpi2=0;cpi2<5;cpi2++){var cpx2=40+cpi2*220;
+      g.fillStyle="rgba(38,32,42,.98)";g.fillRect(cpx2,70,54,400);
+      g.fillStyle="rgba(240,212,122,.28)";g.fillRect(cpx2,70,54,10);
+      g.fillRect(cpx2-6,448,66,14);}
+    for(var cbi2=0;cbi2<3;cbi2++){var cbx2=210+cbi2*270;
+      var cbw=Math.sin(t*2.2+cbi2*1.8)*7;
+      g.fillStyle=cbi2===1?"#5a2c3a":"#24344a";g.beginPath();
+      g.moveTo(cbx2,84);g.lineTo(cbx2+74,84);
+      g.lineTo(cbx2+74+cbw,238);g.lineTo(cbx2+37+cbw,208);
+      g.lineTo(cbx2+cbw,238);g.closePath();g.fill();
+      g.strokeStyle="rgba(240,212,122,.65)";g.lineWidth=2.6;g.stroke();
+      g.fillStyle="rgba(255,238,196,.92)";g.textAlign="center";
+      g.font="900 34px 'Noto Serif TC',serif";
+      g.fillText("王",cbx2+37+cbw*0.4,158);}
+    /* 長桌＋攤開的地圖（演員站在桌前） */
+    g.fillStyle="rgba(46,32,22,.98)";g.fillRect(150,402,660,58);
+    g.fillStyle="rgba(120,86,52,.95)";g.fillRect(150,402,660,12);
+    g.fillStyle="rgba(216,196,152,.94)";g.beginPath();
+    g.moveTo(300,398);g.lineTo(660,392);g.lineTo(700,424);
+    g.lineTo(340,430);g.closePath();g.fill();
+    g.strokeStyle="rgba(90,64,40,.75)";g.lineWidth=2.2;g.beginPath();
+    g.moveTo(340,414);g.quadraticCurveTo(480,398,640,410);
+    g.moveTo(420,400);g.lineTo(460,426);g.moveTo(560,398);
+    g.lineTo(590,424);g.stroke();
+    g.strokeStyle="rgba(122,220,90,.85)";g.lineWidth=3.4;g.beginPath();
+    g.moveTo(330,424);g.quadraticCurveTo(500,404,680,398);g.stroke();
+    if((WA.q||0)<2){waFlame(g,196,404,54,t,3);waFlame(g,764,404,54,t,7);
+      waHalo(g,196,372,64,"255,170,80",0.55);
+      waHalo(g,764,372,64,"255,170,80",0.55);}
+  }else if(prop==="towerrise1"||prop==="towerrise2"||
+      prop==="towerrise3"){
+    /* 塔拔地再起：紅磚塔身自廢墟升起（階段越高、雲層越低），
+       無鷹架無吊臂——沒人知道是誰讓它再起。便宜路徑。 */
+    var trStage=prop==="towerrise1"?1:(prop==="towerrise2"?2:3);
+    var trH=[0,190+u*110,310+u*105,438+u*16][trStage];
+    var trX=640,trTop=472-trH;
+    var trWb=118,trWt=trStage===3?46:62;
+    /* 塔基裂縫透出紅光＋綠色污染光 */
+    g.save();g.globalCompositeOperation="lighter";
+    waHalo(g,trX,462,240,"255,110,60",0.5+0.2*Math.sin(t*3.2));
+    waHalo(g,trX,466,170,"120,255,90",0.32);
+    g.restore();
+    g.fillStyle="rgba(42,26,30,.97)";g.beginPath();
+    g.moveTo(trX-trWb,472);g.lineTo(trX-trWt,trTop+26);
+    g.lineTo(trX-trWt*0.4,trTop);g.lineTo(trX+trWt*0.5,trTop+14);
+    g.lineTo(trX+trWt,trTop+34);g.lineTo(trX+trWb,472);
+    g.closePath();g.fill();
+    /* 紅磚橫紋（像乾掉的血）＋磚縫 */
+    g.fillStyle="rgba(150,52,40,.6)";
+    for(var tri3=0;tri3<12;tri3++){var try3=452-tri3*36;
+      if(try3<trTop+16)continue;
+      var trw3=trWb-(472-try3)/Math.max(1,trH)*(trWb-trWt);
+      g.fillRect(trX-trw3,try3,trw3*2,9);}
+    if((WA.q||0)<2){
+      g.fillStyle="rgba(255,120,80,.24)";
+      for(var tbk=0;tbk<10;tbk++){var tbky=trTop+40+tbk*38;
+        if(tbky>458)continue;
+        g.fillRect(trX-60+waRnd(tbk*3.3)*96,tbky,28,4);}
+      /* 塔身裂紋透光 */
+      g.strokeStyle="rgba(255,160,90,.55)";g.lineWidth=2.6;
+      g.beginPath();
+      g.moveTo(trX-30,462);g.lineTo(trX-8,462-trH*0.34);
+      g.lineTo(trX-34,462-trH*0.62);g.lineTo(trX-12,462-trH*0.86);
+      g.moveTo(trX+42,466);g.lineTo(trX+20,466-trH*0.4);
+      g.lineTo(trX+44,466-trH*0.7);g.stroke();
+      /* 窗口一盞一盞亮起（第三階段） */
+      if(trStage===3){g.fillStyle="rgba(255,190,100,.92)";
+        for(var twi=0;twi<14;twi++){
+          var twy=110+waRnd(twi*9.1)*320;
+          if(Math.sin(t*1.7+twi*2.3)>-0.75)
+            g.fillRect(trX-52+waRnd(twi*3.7)*104,twy,6,9);}}
+    }
+    /* 廢墟瓦礫＋塵煙 */
+    for(var trm=0;trm<3;trm++){var trmx=330+trm*300;
+      g.fillStyle="rgba(24,18,18,.97)";g.beginPath();
+      g.moveTo(trmx-130,472);g.lineTo(trmx-34,424);
+      g.lineTo(trmx+48,440);g.lineTo(trmx+136,472);
+      g.closePath();g.fill();
+      g.fillStyle="#7a2018";
+      for(var trk=0;trk<6;trk++)
+        g.fillRect(trmx-88+waRnd(trm*9+trk*3.1)*156,
+          444+waRnd(trk*7.3+trm)*18,26,11);}
+    if((WA.q||0)<2)for(var trs=0;trs<5;trs++){
+      var trsu=((t*0.16+trs*0.21)%1);
+      g.fillStyle="rgba(96,82,78,"+(0.34*(1-trsu))+")";
+      g.beginPath();
+      g.ellipse(trX-130+trs*66+trsu*40,452-trsu*150,
+        24+trsu*52,13+trsu*26,0,0,Math.PI*2);g.fill();}
+    /* 雲層（塔身穿過） */
+    g.fillStyle="rgba(220,228,240,.30)";
+    for(var trc=0;trc<7;trc++){
+      var trcx=90+trc*135+Math.sin(t*0.24+trc)*16;
+      g.beginPath();g.ellipse(trcx,112+(trc%3)*26,96,20,0,
+        0,Math.PI*2);g.fill();}
+    if(trStage>=2){g.fillStyle="rgba(220,228,240,.24)";
+      g.beginPath();g.ellipse(trX,196,156,25,0,0,Math.PI*2);g.fill();}
   }else if(prop==="sea"){
     /* 海岸：海面波光＋礁石 */
     g.fillStyle="rgba(14,52,74,.82)";g.fillRect(430,352,690,190);
@@ -24903,6 +25159,11 @@ function waGrade(g,bg,fx){
     col="rgba(60,30,110,0.18)";
   else if(fx==="bloodrain"||fx==="tearshards"||fx==="shardburst")
     col="rgba(150,26,30,0.16)";
+  else if(fx==="pollutionflow")col="rgba(60,200,60,0.15)";
+  else if(fx==="resourcemap")col="rgba(255,200,110,0.10)";
+  else if(fx==="giantsound"||fx==="towerrisefx"||fx==="brickrise"||
+    fx==="cloudpierce")
+    col="rgba(170,70,30,0.17)";
   if(!col)return;
   g.save();g.setTransform(WA.scale||1,0,0,WA.scale||1,0,0);
   g.fillStyle=col;g.fillRect(0,0,960,540);g.restore();
@@ -27326,6 +27587,116 @@ function waDrawLong(g,t){
       waAbyssTentacle(g,gcTipX,262+gcFall*196,
         gcTipX+30+Math.sin(t*3+gci)*16,352+gcFall*196,13,
         gci*2.6,t,false,0.9*(1-gcFall));}}
+  /* ===== 第 14 集拔地再起專屬特效（每鏡一種，零重複；
+     粒子有上限、低畫質自動減量，不用 shadowBlur） ===== */
+  if(fx==="pollutionflow"){
+    /* 污染逆流：綠色光流沿河往上游竄＋毒泡＋方向箭紋 */
+    var nPf=(WA.q||0)>=2?10:18;
+    g.save();g.globalCompositeOperation="lighter";
+    for(var pfi=0;pfi<nPf;pfi++){
+      var pfu=((lt*0.3+waRnd(pfi*3.7))%1);
+      var pfx=waLerp(120,900,pfu);
+      var pfy=452-pfu*86+Math.sin(t*3+pfi*1.9)*13;
+      waHalo(g,pfx,pfy,34,"130,255,80",0.75*Math.sin(pfu*Math.PI));
+      g.fillStyle="rgba(190,255,150,.92)";g.beginPath();
+      g.arc(pfx,pfy,3.2,0,Math.PI*2);g.fill();}
+    g.strokeStyle="rgba(150,255,110,.65)";g.lineWidth=3.4;
+    g.setLineDash([18,12]);g.lineDashOffset=-t*90;
+    g.beginPath();g.moveTo(90,462);
+    g.quadraticCurveTo(480,398,910,362);g.stroke();
+    g.setLineDash([]);g.restore();}
+  if(fx==="resourcemap"){
+    /* 商討資源：地圖上糧／水／鐵／晶體四個光點輪流亮起 */
+    var rmCols=["255,210,110","120,220,255","200,215,230","150,255,170"];
+    var rmNames=["糧","水","鐵","晶"];
+    for(var rmi2=0;rmi2<4;rmi2++){
+      var rmx2=[300,405,545,650][rmi2],rmy2=424+((rmi2%2)?8:-4);
+      var rmA=0.45+0.55*Math.max(0,Math.sin(lt*1.9-rmi2*1.57));
+      waHalo(g,rmx2,rmy2,52,rmCols[rmi2],rmA);
+      g.strokeStyle="rgba("+rmCols[rmi2]+","+(0.85*rmA)+")";
+      g.lineWidth=2.6;g.beginPath();
+      g.ellipse(rmx2,rmy2,30,13,0,0,Math.PI*2);g.stroke();
+      waLabel(g,rmNames[rmi2],rmx2,rmy2-26,rmA,22,"#fff3cf");}}
+  if(fx==="giantsound"){
+    /* 巨響：衝擊波環自遠方擴散＋塵牆＋畫面邊緣震波 */
+    var gsA2=waSeg(lt,0.2,2.2);
+    for(var gsi=0;gsi<4;gsi++){
+      var gsu=((lt*0.55+gsi/4)%1);
+      g.strokeStyle="rgba(255,220,170,"+(0.75*(1-gsu)*gsA2)+")";
+      g.lineWidth=5-gsi;g.beginPath();
+      g.ellipse(at[0],at[1],40+gsu*560,(40+gsu*560)*0.42,0,
+        0,Math.PI*2);g.stroke();}
+    waHalo(g,at[0],at[1],220,"255,180,100",0.7*gsA2);
+    var nGs=(WA.q||0)>=2?8:14;
+    for(var gsj=0;gsj<nGs;gsj++){
+      var gsju=((lt*0.4+waRnd(gsj*4.1))%1);
+      g.fillStyle="rgba(150,128,110,"+(0.4*(1-gsju)*gsA2)+")";
+      g.beginPath();
+      g.ellipse(80+gsj*64+gsju*60,452-gsju*90,26+gsju*44,
+        13+gsju*22,0,0,Math.PI*2);g.fill();}}
+  if(fx==="brickrise"){
+    /* 紅磚升起：磚塊自廢墟浮起、旋轉著往塔身拼回去 */
+    var nBk=(WA.q||0)>=2?10:18;
+    for(var bki2=0;bki2<nBk;bki2++){
+      var bku=((lt*0.24+waRnd(bki2*3.9))%1);
+      var bkX0=200+waRnd(bki2*7.7)*640;
+      var bkX=waLerp(bkX0,at[0]+(waRnd(bki2*5.3)-0.5)*130,
+        waEase(bku));
+      var bkY=waLerp(458,at[1]-120-waRnd(bki2*6.1)*150,waEase(bku));
+      g.save();g.translate(bkX,bkY);
+      g.rotate(Math.sin(t*2.4+bki2*1.7)*(1-bku)*0.9);
+      g.globalAlpha=0.35+0.65*Math.sin(bku*Math.PI);
+      g.fillStyle=bki2%3?"#8a2c22":"#a83a2a";
+      g.fillRect(-17,-8,34,16);
+      g.fillStyle="rgba(255,170,130,.5)";g.fillRect(-17,-8,34,4);
+      g.restore();}
+    waHalo(g,at[0],430,200,"255,120,70",0.5);}
+  if(fx==="towerrisefx"){
+    /* 塔身升起：兩側塵牆翻捲＋碎石墜落＋塔基裂光 */
+    var nTw=(WA.q||0)>=2?8:14;
+    for(var twi2=0;twi2<nTw;twi2++){
+      var twu=((lt*0.34+waRnd(twi2*4.7))%1);
+      var twSide=twi2%2?1:-1;
+      g.fillStyle="rgba(120,100,88,"+(0.42*(1-twu))+")";
+      g.beginPath();
+      g.ellipse(at[0]+twSide*(90+twu*190),452-twu*210,
+        30+twu*62,16+twu*32,0,0,Math.PI*2);g.fill();}
+    g.fillStyle="rgba(90,74,66,.95)";
+    for(var twj=0;twj<((WA.q||0)>=2?6:11);twj++){
+      var twju=((lt*0.5+waRnd(twj*6.3))%1);
+      var twjx=at[0]+(waRnd(twj*8.9)-0.5)*300;
+      var twjy=140+twju*320;
+      g.save();g.translate(twjx,twjy);g.rotate(t*3+twj);
+      g.fillRect(-7,-5,14,10);g.restore();}
+    g.strokeStyle="rgba(255,150,80,.8)";g.lineWidth=3.2;
+    g.beginPath();
+    for(var twk=0;twk<5;twk++){
+      var twkx=at[0]-170+twk*84;
+      g.moveTo(twkx,470);g.lineTo(twkx+22,446);
+      g.lineTo(twkx+8,428);}
+    g.stroke();
+    waHalo(g,at[0],452,240,"255,120,60",0.55);}
+  if(fx==="cloudpierce"){
+    /* 塔刺穿雲層：雲環被塔頂推開、兩側翻捲＋薄光束 */
+    var cpA=waEase(waSeg(lt,0.3,3.4));
+    for(var cpi3=0;cpi3<8;cpi3++){
+      var cpSide=cpi3%2?1:-1;
+      var cpx3=at[0]+cpSide*(60+cpA*150+((cpi3*37)%70));
+      var cpy3=at[1]+((cpi3*29)%64)-18+Math.sin(t*1.6+cpi3)*7;
+      g.fillStyle="rgba(226,234,246,"+(0.34*cpA)+")";
+      g.beginPath();g.ellipse(cpx3,cpy3,86,21,0,0,Math.PI*2);g.fill();
+      g.fillStyle="rgba(226,234,246,"+(0.22*cpA)+")";
+      g.beginPath();g.ellipse(cpx3+cpSide*44,cpy3+16,58,15,0,0,
+        Math.PI*2);g.fill();}
+    g.save();g.globalCompositeOperation="lighter";
+    for(var cpj=0;cpj<3;cpj++){
+      var cpjx=at[0]+(cpj-1)*120+Math.sin(t*0.8+cpj)*12;
+      g.fillStyle="rgba(255,220,160,"+(0.10*cpA)+")";g.beginPath();
+      g.moveTo(cpjx-14,at[1]-70);g.lineTo(cpjx+14,at[1]-70);
+      g.lineTo(cpjx+52,470);g.lineTo(cpjx-52,470);
+      g.closePath();g.fill();}
+    g.restore();
+    waHalo(g,at[0],at[1],130,"255,200,140",0.45*cpA);}
     var gunClean=(fx==="bulletclash"||fx==="bulletrain"||
       fx==="twinsnipers"||fx==="coverfire"||fx==="retreatfire"||
       fx==="headshot"||fx==="bloodbullet"||fx==="voidswallow"||
@@ -27349,7 +27720,9 @@ function waDrawLong(g,t){
        fx==="tearshards"||fx==="shardburst"||fx==="voiddrag"||
        fx==="endlessclones"||fx==="glance"||fx==="tentaclesky"||
        fx==="skyblacken"||fx==="bloodrain"||fx==="vanish"||
-       fx==="godcleanup");
+       fx==="godcleanup"||fx==="pollutionflow"||fx==="resourcemap"||
+       fx==="giantsound"||fx==="brickrise"||fx==="towerrisefx"||
+       fx==="cloudpierce");
     var nRay=gunClean?0:((WA.q||0)>=2?3:6);
     for(var ryi=0;ryi<nRay;ryi++){
       var ryx=90+ryi*160+Math.sin(t*0.5+ryi*1.9)*30;
@@ -27444,7 +27817,12 @@ function waVoiceSpeak(text){
     /* 第 7 集快切（5 秒一鏡）：配音加快跟上畫面，不被下一句切斷 */
     if((waChapter().sceneDur||14)<10)
       u.rate=Math.max(1.1,Math.min(1.5,nCh/10.5));
-    if(/舊日支配者/.test(text)){u.rate*=0.8;u.pitch=0.4}
+    if(/拔地再起|被神罰摧毀/.test(text)){u.rate*=0.82;u.pitch=0.55}
+    else if(/巨響|地面在抖|城牆在響/.test(text)){u.rate*=0.9;u.pitch=0.6}
+    else if(/污染的源頭|跟著污染/.test(text)){u.rate*=0.92;u.pitch=0.68}
+    else if(/商討|不夠分|能量晶體/.test(text)){u.rate*=0.94;u.pitch=0.8}
+    else if(/先活下去|再談|開城門|糧只夠/.test(text)){u.rate*=0.98;u.pitch=1.08}
+    else if(/舊日支配者/.test(text)){u.rate*=0.8;u.pitch=0.4}
     else if(/消失得無影無蹤|不曾到來/.test(text)){u.rate*=0.82;u.pitch=0.58}
     else if(/只是看了一眼|那一眼/.test(text)){u.rate*=0.85;u.pitch=0.5}
     else if(/撕裂成無數碎塊|拖向虛無/.test(text)){u.rate*=0.95;u.pitch=0.55}
@@ -28179,6 +28557,36 @@ function waStorySfx(type){
       vog.gain.exponentialRampToValueAtTime(0.001,t0+2.1);
       vo.connect(vog);vog.connect(WA.master);
       vo.start(t0);vo.stop(t0+2.2);
+    }else if(type==="towerrumble"&&WA.noiseBuf){
+      /* 塔拔地再起：大地低鳴滾動＋磚塊摩擦脆響＋次低頻 */
+      var trs2=ac.createBufferSource();trs2.buffer=WA.noiseBuf;
+      trs2.loop=true;trs2.playbackRate.value=0.42;
+      var trf=ac.createBiquadFilter();trf.type="lowpass";
+      trf.frequency.setValueAtTime(320,t0);
+      trf.frequency.exponentialRampToValueAtTime(70,t0+2.8);
+      var trg=ac.createGain();
+      trg.gain.setValueAtTime(0.0001,t0);
+      trg.gain.exponentialRampToValueAtTime(0.95,t0+0.35);
+      trg.gain.exponentialRampToValueAtTime(0.001,t0+3.1);
+      trs2.connect(trf);trf.connect(trg);trg.connect(WA.master);
+      trs2.start(t0);trs2.stop(t0+3.2);
+      var trc2=ac.createBufferSource();trc2.buffer=WA.noiseBuf;
+      trc2.loop=true;trc2.playbackRate.value=1.9;
+      var trcf=ac.createBiquadFilter();trcf.type="bandpass";
+      trcf.frequency.value=1500;trcf.Q.value=0.8;
+      var trcg=ac.createGain();
+      trcg.gain.setValueAtTime(0.0001,t0+0.15);
+      trcg.gain.exponentialRampToValueAtTime(0.3,t0+0.6);
+      trcg.gain.exponentialRampToValueAtTime(0.001,t0+2.4);
+      trc2.connect(trcf);trcf.connect(trcg);trcg.connect(WA.master);
+      trc2.start(t0+0.15);trc2.stop(t0+2.5);
+      var tro=ac.createOscillator(),trog=ac.createGain();
+      tro.type="sine";tro.frequency.setValueAtTime(64,t0);
+      tro.frequency.exponentialRampToValueAtTime(29,t0+2.6);
+      trog.gain.setValueAtTime(0.8,t0);
+      trog.gain.exponentialRampToValueAtTime(0.001,t0+2.8);
+      tro.connect(trog);trog.connect(WA.master);
+      tro.start(t0);tro.stop(t0+2.9);
     }else if(type==="whisper"&&WA.noiseBuf){
       var ns=ac.createBufferSource();ns.buffer=WA.noiseBuf;ns.loop=true;
       ns.playbackRate.value=0.62;
@@ -28267,7 +28675,10 @@ function waDuelChord(step,tNow){
       9:[[30,1],[70,2],[130,3],[160,2],[181,5]],
       10:[[25,5],[55,0],[85,2],[130,3],[160,5],[181,4]],
       11:[[35,0],[75,1],[110,3],[140,2],[165,5],[181,4]],
-      12:[[25,5],[55,1],[120,3],[150,2],[181,4]]};
+      12:[[25,5],[55,1],[120,3],[150,2],[181,4]],
+      /* 第 14 集（2 分鐘）：沿河稀疏→進王國推進→商討緊繃→
+         巨響塔起銅管高潮→拔地再起哀歌收尾 */
+      13:[[30,0],[55,1],[85,2],[110,3],[121,4]]};
     /* 第 9 集：開場對打驅動→回憶授槍稀疏→遠征戰爭→動搖哀歌
        （85–110 秒）→低語抉擇漸強→現在決戰銅管→深淵收尾 */
     /* 第 10 集：清晨稀疏→深影入侵推進→奈落現身驅動→掩體
@@ -28584,7 +28995,7 @@ document.addEventListener("keydown",function(e){
   var box=$("worldAnim");
   if(box&&box.classList.contains("waZoom"))waExitFull();
 });
-/* 章節列重畫：第 1–13 集按鈕（折行顯示，不橫捲） */
+/* 章節列重畫：第 1–14 集按鈕（折行顯示，不橫捲） */
 function waRenderTabs(){
   var tabs=$("waTabs");if(!tabs||!WA)return;
   tabs.className="waTabs acts";
@@ -28751,7 +29162,7 @@ function renderCodex(){
   if(codexTab==="world"){
     $("codexGrid").innerHTML=
     "<button class='card worldCard longCard' data-long='-1'><b>"+
-      "新故事・登天者（十八集・每集約 3 分鐘快切）</b></button>"+
+      "新故事・登天者（十八集・快切・第 14 集約 2 分鐘）</b></button>"+
     NEW_STORY.map(function(ch,i){
       return "<button class='card worldCard longCard' data-long='"+i+"'><b>"+
         esc(ch[0])+"</b></button>";
@@ -28880,6 +29291,8 @@ var SNIPER_FLAME_INTRO_HTML=
    按鈕在選角畫面右欄（#btnChangelog，紅色），對戰畫面沒有這個按鈕。 */
 var CHANGELOG=[
  {date:"2026-12-31",groups:[
+  {title:"新故事《登天者》第 14 集《拔地再起》動畫・2 分鐘快切・跟隨污染源頭・商討資源・巨響・塔拔地再起",items:[
+   ["第 14 集動畫上線（約 2 分鐘・英勇劍盾跟隨污染源頭找到王國・赫曼也是・聚在一起商討資源・巨響傳來・塔拔地再起）","作者口述第 14 集劇情並裁示這集 2 分鐘就好、可以做了：英勇劍盾跟隨著污染的源頭找到了王國，而赫曼也是；就在他們聚在一起商討資源時，巨響傳來——原本已經被神罰摧毀的塔，竟突然拔地再起。照現在標準：24 鏡×5 秒＝2 分鐘快切，每鏡場景／特效／站位／運鏡全不同、零重複畫面，決戰運鏡 12 種輪換＋命中猛推白閃強震，開場／商討／結尾五鏡放慢。劇情：血雨之後劍盾望著變綠的海，決定跟著污染走，沿綠河逆流而上（污染光流逆流特效）；另一條路上赫曼聞到燒焦流域的味道，祖靈印亮起，污染的源頭也在呼喚他；兩條路在河岸交會，劍盾遇見赫曼，跟著同一條變綠的河找到王國，王子下令開城門，海之族的戰士與流域的守護者第一次走進王國。眾人聚在議事廳商討資源——王子攤開地圖「糧只夠一個月，乾淨的水更少」、劍盾「海已經死了，我們沒有退路」、赫曼低吼祖靈印燃燒、狙擊手「各陣營都在搶，搶我們還剩下的」，糧水鐵能量晶體每一樣都不夠分，王子「先活下去，再談怎麼分」。就在這時巨響傳來（衝擊波環＋塵牆），地面在抖、城牆在響，眾人衝上城牆，遠方塔的廢墟裂開、紅磚一塊一塊升起拼回塔身，塔越升越高刺穿雲層、窗口一盞一盞亮起；王子「那是……塔？」狙擊手「那塔，不對勁。」結尾只留作者的話：原本已經被神罰摧毀的塔——竟突然，拔地再起。誰讓塔再起不說，伏筆保留。角色照遊戲小人：英勇劍盾、王子、狙擊手、鐵衛都是遊戲本體小人，赫曼守護者剪影不變；新增王國議事廳（石柱王旗長桌地圖火把）與塔自廢墟升起三階段場景（無鷹架無吊臂、塔基裂光、塵煙瓦礫），新增六種特效：污染逆流、地圖資源光點、巨響衝擊波、紅磚升起拼塔、塔身升起塵牆碎石、塔刺穿雲層雲環推開。角色聲音音樂情緒：拔地再起一句放慢放沉、巨響壓低、商討資源沉穩、王子年輕，配新增塔升起大地低鳴＋磚塊摩擦聲與原版海螺／海浪／祖靈印鈴音／赫曼怒吼／神之鐘，每鏡都有聲；音樂沿河稀疏→進王國推進→商討緊繃→巨響塔起銅管高潮→哀歌收尾。播完第 13 集自動接第 14 集，圖鑑新增第 14 集文字版與播放按鈕（約 2 分鐘）。防卡頓不變：24fps 上限、解析度跟顯示大小、自動降畫質（新特效粒子低畫質自動減量）、看門狗；立繪沒有動。"]]},
   {title:"前 9 集照現在要求重新優化・內容不變・全劇每集 3 分鐘快切",items:[
    ["前 9 集重新優化（內容不變・3 分鐘快切・槍一幕一發原版聲）","作者裁示前 9 集照現在的要求重新優化、內容不變。第 1 集由 6 分鐘改為 36 鏡×5 秒＝3 分鐘快切；第 2–6 集由 4 分鐘（24 場×10 秒）改為 3 分鐘——每集挑 12 場拆成兩鏡湊滿 36 鏡，第二鏡換場景／站位／特效，字幕與劇情一字不改（逐句比對過）；第 7、8 集已是現行標準不動，第 9 集槍聲換原版。第 1–6 集全面套用第 7 集標準：決戰運鏡 12 種輪換＋命中猛推白閃強震（對白／降臨／結尾鏡放慢不震）、遊戲小人放大到決戰比例（狙擊手／王子／巴列斯／鐵衛／精銳騎士團／英勇劍盾／克拉肯等都是遊戲本體小人，工匠與使者保留剪影坐圓球）、每鏡都有專屬音效（箭雨／刀劍／盾擋／海螺／觸手拍擊／雷射／深淵低語／神之鐘）＋命中爆炸聲對齊畫面、音樂隨情緒起伏（每集各自的稀疏→驅動→銅管高潮→哀歌，第 4 集保留神聖唱詩）。槍戲一幕一發：舊的三槍曳光全拿掉，每鏡只射一發、開槍時刻對齊畫面、命中衝擊環＋白閃，槍聲全是原版狙擊手開槍聲（第 9 集奈落疊原版黑彈層），第 4 集子彈停在光裡改扭曲空間吞彈。配音加角色情緒：巴列斯低沉、王子年輕、劍盾豪邁、鐵衛沉穩、工匠村民弱、登天派壓迫。光影調色擴充磚窯暖橙／機械藍／深淵紫／海戰冷青／槍鏡金光。圖鑑播放按鈕與時長顯示同步改每集約 3 分鐘。防卡頓不變：24fps 上限、解析度跟顯示大小、自動降畫質、看門狗；立繪沒有動。"]]},
   {title:"舊故事六章移除・第 13 集深淵觸手優化・結尾最後一句移除",items:[
