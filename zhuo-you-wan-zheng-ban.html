@@ -20646,7 +20646,7 @@ function waCam(g,t,zoom,panX,panY,roll){
   var S=WA.scale||1;
   g.setTransform(S,0,0,S,0,0);g.clearRect(0,0,960,540);
   g.translate(480,270);g.scale(zoom,zoom);
-  if(roll)g.rotate(roll);
+  if(roll)g.rotate(roll*0.45); /* 傾斜搖晃收至 45%，看了不暈 */
   g.translate(-480+panX,-264+(panY||0));
 }
 function waBackdrop(g,t,o){
@@ -26725,11 +26725,13 @@ function waT24Bg(g,t,v,u){
       g.quadraticCurveTo(x+24,366,x+48,392);g.lineTo(x+48,452);
       g.closePath();g.fill();}
     flagRow(4,452,1.05,13);
-  }else if(v===14){ /* 永生：黎明光柱＋不老城牆 */
+  }else if(v===14){ /* 永生：黎明周圍光暈＋不老城牆（不用白光柱） */
     waHalo(g,480,210,320,"255,220,150",0.95);
-    g.fillStyle="rgba(255,226,170,.14)";g.beginPath();
-    g.moveTo(430,60);g.lineTo(530,60);g.lineTo(640,452);
-    g.lineTo(320,452);g.closePath();g.fill();
+    waHalo(g,480,300,230,"255,205,130",0.55);
+    for(i=0;i<3;i++){g.strokeStyle="rgba(255,226,170,"+(0.34-i*0.09)+")";
+      g.lineWidth=3-i*0.6;g.beginPath();
+      g.ellipse(480,452,150+i*120,(150+i*120)*0.16,0,Math.PI,Math.PI*2);
+      g.stroke();}
     wallCity(130,3,14);
   }else if(v===15){ /* 赫曼離去：焦土與遠塔廢墟 */
     g.fillStyle="rgba(22,18,16,.96)";
@@ -27141,11 +27143,15 @@ function waProp(g,prop,t,u){
       g.ellipse(bx+22,356,13,7,0,0,Math.PI*2);g.fill();
       g.fillStyle="rgba(216,178,60,.92)";});
     }else if(prop==="energysource"){
-      /* 巨大能量源：晶體柱＋光柱＋碎石 */
-      waHalo(g,480,330,300,"255,220,130",0.85);
-      g.fillStyle="rgba(255,240,200,.20)";
-      g.beginPath();g.moveTo(452,330);g.lineTo(472,60);g.lineTo(492,60);
-      g.lineTo(510,330);g.closePath();g.fill();
+      /* 巨大能量源：晶體＋周圍光暈環＋碎石（不用白光柱） */
+      waHalo(g,480,300,300,"255,220,130",0.85);
+      waHalo(g,480,300,170,"255,235,180",0.5);
+      for(var eri2=0;eri2<3;eri2++){
+        var eru2=((t*0.22+eri2/3)%1);
+        g.strokeStyle="rgba(255,230,160,"+(0.55*(1-eru2))+")";
+        g.lineWidth=3;g.beginPath();
+        g.ellipse(480,392,60+eru2*330,(60+eru2*330)*0.18,0,0,Math.PI*2);
+        g.stroke();}
       var cry=[[480,300,54,190],[408,352,34,120],[556,352,38,132],
         [350,386,24,76],[616,386,26,84]];
       for(var cri=0;cri<cry.length;cri++){var C=cry[cri];
@@ -28843,16 +28849,19 @@ function waPlanarBossAura(g,t,idx,sc,lt){
     (phase===1?"255,130,60":"170,110,255"));
   var bx=boss[0],by=boss[1],cy=by-54;
   var pulse=0.82+0.18*Math.sin(t*4.2);
-  /* 覺醒／崩壞光柱：天上壓下來的半神之光 */
+  /* 覺醒／崩壞：周圍光暈＋身後雙環（不用白光柱、不糊臉） */
   if(phase>=2){
     g.save();g.globalCompositeOperation="lighter";
-    g.fillStyle="rgba("+col+","+(0.10+0.04*Math.sin(t*3.1))+")";
-    g.beginPath();
-    g.moveTo(bx-46,-190);g.lineTo(bx+46,-190);
-    g.lineTo(bx+128,by+16);g.lineTo(bx-128,by+16);
-    g.closePath();g.fill();
-    g.fillStyle="rgba(255,246,230,.10)";
-    g.fillRect(bx-9,-190,18,by+206);
+    waHalo(g,bx,cy,215+phase*18,col,0.62);
+    waHalo(g,bx,cy,138,col,0.45);
+    g.strokeStyle="rgba("+col+",.55)";g.lineWidth=3.2;
+    g.setLineDash([26,18]);g.lineDashOffset=t*34;g.beginPath();
+    g.ellipse(bx,cy,168+phase*14,(168+phase*14)*0.82,0,0,Math.PI*2);
+    g.stroke();
+    g.strokeStyle="rgba(255,226,180,.4)";g.lineWidth=2.2;
+    g.setLineDash([12,20]);g.lineDashOffset=-t*46;g.beginPath();
+    g.ellipse(bx,cy,196+phase*14,(196+phase*14)*0.82,0,0,Math.PI*2);
+    g.stroke();g.setLineDash([]);
     g.restore();}
   /* 巨翼影：兩片黑翼在背後緩拍，紫邊描光，壓迫感拉滿 */
   var flap=Math.sin(t*2.1)*12,ws=1+phase*0.13;
@@ -29129,17 +29138,17 @@ function waDrawLong(g,t){
       /* steady（第 15、16 集）：可以抖但不要一直抖——
          只在命中瞬間（u≈0.47）前後短震一下，其餘時間畫面穩住 */
       if(ch.steady)shk*=Math.max(0,1-Math.abs(u-0.47)*6)*0.7;
-      panX+=Math.sin(t*31)*4.2*shk;panY+=Math.cos(t*27)*3.4*shk;
-      roll+=Math.sin(t*24)*0.006*shk;}
+      panX+=Math.sin(t*17)*1.4*shk;panY+=Math.cos(t*15)*1.1*shk;
+      roll+=Math.sin(t*13)*0.002*shk;}
     else if(sc.fx==="judgement"||sc.fx==="toxic"||sc.fx==="sacrifice"){
-      panX+=Math.sin(t*23)*2.2;panY+=Math.cos(t*19)*1.7;}
+      panX+=Math.sin(t*13)*0.7;panY+=Math.cos(t*11)*0.55;}
   }else{
     if(shot===0){zoom=1.02+0.09*eu;panX=waLerp(14,-14,eu)}
     else if(shot===1){zoom=1.12-0.09*eu;panX=waLerp(-16,16,eu)}
     else if(shot===2){zoom=1.07;panX=waLerp(30,-30,eu);panY=waLerp(6,-4,eu)}
     else{zoom=1.05+0.04*eu;panX=waLerp(-24,24,eu);panY=waLerp(-8,8,eu)}
     if(sc.fx==="clash"||sc.fx==="arrows"||sc.fx==="flames"||sc.fx==="blast"){
-      panX+=Math.sin(t*23)*1.7;panY+=Math.cos(t*19)*1.3;}
+      panX+=Math.sin(t*13)*0.55;panY+=Math.cos(t*11)*0.45;}
   }
   if(ch.duel){
     /* 第 7 集決戰運鏡：12 種鏡頭輪換（快切不重複）＋命中瞬間
@@ -29171,11 +29180,11 @@ function waDrawLong(g,t){
       (idx===0||idx===2||idx===13||idx===14||idx===25||idx===35);
     if(!calm){
       var punch=Math.max(0,1-Math.abs(u-0.47)*9);
-      zoom+=punch*0.13;
+      zoom+=punch*0.045;
       var shk2=0.55+0.45*Math.sin(u*Math.PI);
       if(ch.steady)shk2*=Math.max(0,1-Math.abs(u-0.47)*5)*0.75;
-      panX+=Math.sin(t*37)*5.4*shk2;panY+=Math.cos(t*33)*4.2*shk2;
-      roll+=Math.sin(t*29)*0.008*shk2;}
+      panX+=Math.sin(t*19)*1.7*shk2;panY+=Math.cos(t*17)*1.3*shk2;
+      roll+=Math.sin(t*15)*0.0025*shk2;}
   }
   if(ch.planar){
     /* 平面戰鬥鏡頭（作者裁示修破圖、移動不用那麼頻繁）：
@@ -29186,8 +29195,8 @@ function waDrawLong(g,t){
     panX=0;panY=-58;roll=0;
     if(!calmP){
       var shkP=Math.max(0,1-Math.abs(u-0.47)*7)*0.6;
-      panX+=Math.sin(t*37)*4.6*shkP;
-      panY+=Math.cos(t*33)*3.6*shkP;}
+      panX+=Math.sin(t*19)*1.5*shkP;
+      panY+=Math.cos(t*17)*1.15*shkP;}
   }
   if(sc.bg&&sc.bg.indexOf("t23_")===0){
     var v23c=parseInt(sc.bg.slice(4),10);
@@ -29199,21 +29208,21 @@ function waDrawLong(g,t){
         panX=waLerp(36,-42,eu);panY=waLerp(14,-20,eu);
         roll=waLerp(0.008,-0.01,eu);}
       else if(v23c===29){zoom=waLerp(1.0,1.2,u*u);
-        panX=Math.sin(t*43)*2.4*u*u;panY=waLerp(18,-24,u*u);
-        roll=Math.sin(t*2.1)*0.006*u;}
+        panX=Math.sin(t*21)*0.8*u*u;panY=waLerp(18,-24,u*u);
+        roll=Math.sin(t*2.1)*0.003*u;}
       else if(v23c===30){zoom=waLerp(0.9,1.1,u*u);panX=0;
         panY=waLerp(20,-12,u*u);roll=0;}
       else if(v23c===31){
         var dec31=u>0.06?Math.exp(-(u-0.06)*6.5):0;
         zoom=waLerp(1.24,0.93,waEase(waSeg(u,0.06,0.42)));
-        panX=Math.sin(t*61)*13*dec31;
-        panY=Math.cos(t*53)*10*dec31;
-        roll=Math.sin(t*47)*0.014*dec31;}
+        panX=Math.sin(t*29)*4.2*dec31;
+        panY=Math.cos(t*25)*3.2*dec31;
+        roll=Math.sin(t*23)*0.004*dec31;}
       else{var dec32=Math.exp(-u*4.5);
         zoom=waLerp(0.95,1.05,eu);
-        panX=Math.sin(t*49)*5*dec32;
-        panY=waLerp(-6,2,eu)+Math.cos(t*41)*4*dec32;
-        roll=Math.sin(t*37)*0.006*dec32;}
+        panX=Math.sin(t*23)*1.6*dec32;
+        panY=waLerp(-6,2,eu)+Math.cos(t*19)*1.25*dec32;
+        roll=Math.sin(t*17)*0.002*dec32;}
     }
   }
   waCam(g,t,zoom,panX,panY,roll);
@@ -29363,19 +29372,23 @@ function waDrawLong(g,t){
         g.moveTo(cbx,cy0+((cbi%2)?14:-16));
         g.lineTo(cbx+((cbi%2)?-38:44),cy0+((cbi%2)?64:-58));}
       g.stroke();
-      /* 神聖光柱（降臨／離去才有） */
+      /* 神聖周圍光暈（降臨／離去才有；不用白光柱、不糊臉） */
       if(fx!=="skycrack"){
-        var nP=(WA.q||0)>=2?3:5;
-        for(var pli=0;pli<nP;pli++){
-          var plx=cx0+(pli-(nP-1)/2)*150+Math.sin(t*0.7+pli)*10;
-          var plw=44+22*Math.sin(t*1.8+pli*1.7);
-          var pla=crA*(0.16+0.08*Math.sin(t*2.4+pli*2.1));
-          g.fillStyle="rgba(255,226,160,"+pla+")";g.beginPath();
-          g.moveTo(plx-plw*0.4,cy0);g.lineTo(plx+plw*0.4,cy0);
-          g.lineTo(plx+plw,480);g.lineTo(plx-plw,480);
-          g.closePath();g.fill();
-          g.fillStyle="rgba(255,246,215,"+(pla*0.9)+")";
-          g.fillRect(plx-3,cy0,6,480-cy0);}
+        waHalo(g,cx0,cy0+130,330,"255,224,160",0.6*crA);
+        waHalo(g,cx0,cy0+130,205,"255,238,195",0.45*crA);
+        for(var pli=0;pli<3;pli++){
+          var plu3=((lt*0.18+pli/3)%1);
+          g.strokeStyle="rgba(255,232,170,"+(0.5*(1-plu3)*crA)+")";
+          g.lineWidth=3;g.beginPath();
+          g.ellipse(cx0,cy0+130,90+plu3*360,(90+plu3*360)*0.62,
+            0,0,Math.PI*2);g.stroke();}
+        var nP=(WA.q||0)>=2?6:10;
+        g.fillStyle="rgba(255,240,205,"+(0.85*crA)+")";
+        for(var pli2=0;pli2<nP;pli2++){
+          var pla2=pli2/nP*Math.PI*2+t*0.35;
+          g.beginPath();
+          g.arc(cx0+Math.cos(pla2)*265,cy0+130+Math.sin(pla2)*165,
+            3.2,0,Math.PI*2);g.fill();}
         /* 光環擴散 */
         for(var rgi=0;rgi<3;rgi++){
           var rgu=((lt*0.16+rgi/3)%1);
@@ -30205,15 +30218,16 @@ function waDrawLong(g,t){
         60+tmu*80,16+tmu*26,0,0,Math.PI*2);g.fill();}
   }
   if(fx==="harvest"){
-    /* 資源爭奪：能量晶體光柱＋糧鐵光點升起（寶物在發光） */
+    /* 資源爭奪：能量晶體周圍光暈＋糧鐵光點升起（不用光柱） */
     var nH=(WA.q||0)>=2?3:5;
     g.save();g.globalCompositeOperation="lighter";
     for(var hli=0;hli<nH;hli++){
       var hlx=130+hli*(700/Math.max(1,nH-1))+Math.sin(t*0.8+hli*2)*14;
       var hla=0.35+0.3*Math.sin(t*2.2+hli*1.8);
-      g.fillStyle="rgba(255,214,120,"+(hla*0.4)+")";g.beginPath();
-      g.moveTo(hlx-9,470);g.lineTo(hlx+9,470);
-      g.lineTo(hlx+30,150);g.lineTo(hlx-30,150);g.closePath();g.fill();
+      waHalo(g,hlx,420,96,"255,214,120",hla*0.85);
+      g.strokeStyle="rgba(255,224,150,"+(hla*0.8)+")";g.lineWidth=2.6;
+      g.beginPath();g.ellipse(hlx,452,58,15,0,0,Math.PI*2);g.stroke();
+      g.beginPath();g.ellipse(hlx,452,92,23,0,0,Math.PI*2);g.stroke();
       waHalo(g,hlx,442,54,"255,205,100",hla);}
     g.restore();
     g.fillStyle="rgba(255,230,160,.9)";
@@ -30734,12 +30748,12 @@ function waDrawLong(g,t){
       g.arc(bnx+30,320+bnw*0.5,8,Math.PI,0);g.fill();}
     if(fx==="glory"){g.save();g.globalCompositeOperation="lighter";
       waHalo(g,480,190,340,"255,220,150",0.9);
-      for(var gli2=0;gli2<5;gli2++){var glx2=120+gli2*180+
-        Math.sin(t*0.7+gli2)*18;
-        g.fillStyle="rgba(255,226,160,0.09)";g.beginPath();
-        g.moveTo(glx2,-40);g.lineTo(glx2+72,-40);
-        g.lineTo(glx2-150,540);g.lineTo(glx2-260,540);
-        g.closePath();g.fill();}
+      waHalo(g,480,260,250,"255,230,175",0.5);
+      for(var gli2=0;gli2<3;gli2++){
+        g.strokeStyle="rgba(255,230,175,"+(0.36-gli2*0.1)+")";
+        g.lineWidth=3;g.beginPath();
+        g.ellipse(480,300,190+gli2*130,(190+gli2*130)*0.55,0,
+          Math.PI,Math.PI*2);g.stroke();}
       g.restore();}
   }
   if(fx==="conchfx"){
@@ -30756,9 +30770,7 @@ function waDrawLong(g,t){
     g.fillStyle="rgba(6,60,86,.42)";g.fillRect(-160,-80,1280,700);
     g.save();g.globalCompositeOperation="lighter";
     for(var uwi=0;uwi<4;uwi++){var uwx=110+uwi*240+Math.sin(t*0.8+uwi)*22;
-      g.fillStyle="rgba(160,240,230,0.08)";g.beginPath();
-      g.moveTo(uwx,-40);g.lineTo(uwx+60,-40);
-      g.lineTo(uwx-90,540);g.lineTo(uwx-190,540);g.closePath();g.fill();}
+      waHalo(g,uwx,150+(uwi%2)*190,150,"140,235,225",0.34);}
     g.restore();
     var nUb=(WA.q||0)>=2?10:19;
     g.strokeStyle="rgba(210,255,248,.85)";g.lineWidth=2.2;
@@ -30856,16 +30868,21 @@ function waDrawLong(g,t){
     g.moveTo(352,318-30);g.lineTo(352,318+30);g.stroke();
   }
   if(fx==="aura"){
-    /* 劍氣沖天：光柱＋上升粒子＋地面衝擊圈 */
+    /* 劍氣：周圍光暈＋兩側月牙劍弧＋上升粒子＋地面衝擊圈
+       （不用白光柱、不糊臉） */
     var auA=waEase(waSeg(lt,0.3,3));
     g.save();g.globalCompositeOperation="lighter";
-    g.fillStyle="rgba(170,230,255,"+(0.34*auA)+")";g.beginPath();
-    g.moveTo(at[0]-30,470);g.lineTo(at[0]+30,470);
-    g.lineTo(at[0]+9,-60);g.lineTo(at[0]-9,-60);g.closePath();g.fill();
-    g.fillStyle="rgba(255,252,235,"+(0.75*auA)+")";
-    g.fillRect(at[0]-4,-60,8,530);
-    waHalo(g,at[0],330,170,"190,240,255",0.9*auA);
-    g.restore();
+    waHalo(g,at[0],330,215,"170,230,255",0.75*auA);
+    waHalo(g,at[0],330,140,"210,245,255",0.6*auA);
+    g.lineCap="round";
+    [-1,1].forEach(function(sgn2){
+      for(var aci2=0;aci2<3;aci2++){
+        g.strokeStyle="rgba(190,240,255,"+((0.75-aci2*0.2)*auA)+")";
+        g.lineWidth=7-aci2*2;g.beginPath();
+        g.ellipse(at[0],350,86+aci2*42,(86+aci2*42)*1.35,0,
+          sgn2>0?-1.25:Math.PI-1.25,sgn2>0?1.25:Math.PI+1.25);
+        g.stroke();}});
+    g.restore();g.lineCap="butt";
     var nAu=(WA.q||0)>=2?9:17;
     g.fillStyle="rgba(220,248,255,.92)";
     for(var aui=0;aui<nAu;aui++){
@@ -31543,12 +31560,14 @@ function waDrawLong(g,t){
     g.save();g.globalCompositeOperation="lighter";
     /* 第 9 集槍戲不疊斜射光束：畫面乾淨，那一發才有衝擊力 */
   if(fx==="energysurge"||fx==="energywave"){
-    /* 巨大能量：光柱＋擴散波紋＋光點上升 */
+    /* 巨大能量：周圍光暈＋擴散波紋＋光點上升（不用白光柱） */
     var esA=waSeg(lt,0.3,2.4);
-    waHalo(g,at[0],at[1],260,"255,220,130",0.85*esA);
-    g.fillStyle="rgba(255,242,205,"+(0.30*esA)+")";
-    g.beginPath();g.moveTo(at[0]-26,at[1]+130);g.lineTo(at[0]-9,40);
-    g.lineTo(at[0]+9,40);g.lineTo(at[0]+26,at[1]+130);g.closePath();g.fill();
+    waHalo(g,at[0],at[1],290,"255,220,130",0.85*esA);
+    waHalo(g,at[0],at[1],175,"255,238,190",0.55*esA);
+    g.strokeStyle="rgba(255,232,170,"+(0.55*esA)+")";g.lineWidth=3;
+    g.setLineDash([20,16]);g.lineDashOffset=-t*40;g.beginPath();
+    g.ellipse(at[0],at[1],205,205*0.66,0,0,Math.PI*2);g.stroke();
+    g.setLineDash([]);
     var nRing=fx==="energywave"?4:3;
     for(var eri=0;eri<nRing;eri++){
       var eru=((lt*0.34+eri/nRing)%1);
@@ -31699,12 +31718,11 @@ function waDrawLong(g,t){
       g.ellipse(at[0],at[1],40+gwu*430,(40+gwu*430)*0.4,0,
         0,Math.PI*2);g.stroke();}
     g.save();g.globalCompositeOperation="lighter";
-    var nGb=(WA.q||0)>=2?3:6;
+    var nGb=(WA.q||0)>=2?4:7;
     for(var gbi=0;gbi<nGb;gbi++){
-      var gbx=140+gbi*140+Math.sin(t*0.9+gbi*2)*16;
-      g.fillStyle="rgba(255,232,180,"+(0.13*gwA)+")";g.beginPath();
-      g.moveTo(gbx-16,40);g.lineTo(gbx+16,40);
-      g.lineTo(gbx+52,470);g.lineTo(gbx-52,470);g.closePath();g.fill();}
+      var gba=gbi/nGb*Math.PI*2+t*0.3;
+      waHalo(g,at[0]+Math.cos(gba)*300,at[1]+Math.sin(gba)*150,
+        105,"255,232,180",0.5*gwA);}
     g.restore();
     var gwBlink=Math.sin(t*1.6)>-0.85?1:0.15;
     g.save();g.globalAlpha=gwA*gwBlink;
@@ -32445,15 +32463,15 @@ function waDrawLong(g,t){
         wkSlash(at[0],at[1],210,-2.6,-0.5);
         wkSlash(at[0],at[1],210,0.5,2.6);
         wkFireArc(at[0],at[1],210,-2.6,-0.5);
-        /* 十字四端沖天光柱 */
+        /* 十字四端周圍光暈爆環（不用光柱） */
         g.save();g.globalCompositeOperation="lighter";
-        g.fillStyle="rgba(200,140,255,"+(0.30*(1-wkHit))+")";
         [[-300,0],[300,0],[0,-150],[0,120]].forEach(function(cp2){
-          g.beginPath();
-          g.moveTo(at[0]+cp2[0]-20,at[1]+cp2[1]+40);
-          g.lineTo(at[0]+cp2[0],at[1]+cp2[1]-190);
-          g.lineTo(at[0]+cp2[0]+20,at[1]+cp2[1]+40);
-          g.closePath();g.fill();});
+          waHalo(g,at[0]+cp2[0],at[1]+cp2[1],105,"200,140,255",
+            0.75*(1-wkHit));
+          g.strokeStyle="rgba(220,180,255,"+(0.8*(1-wkHit))+")";
+          g.lineWidth=3.4;g.beginPath();
+          g.ellipse(at[0]+cp2[0],at[1]+cp2[1],34+wkHit*95,
+            (34+wkHit*95)*0.55,0,0,Math.PI*2);g.stroke();});
         g.restore();wkSparks(at[0],at[1]-20);}
     }else if(wk==="ringwarn"||wk==="ring"){
       if(wkWarn>0.02&&!ch.planar){g.save();g.globalAlpha=wkWarn;
@@ -32633,13 +32651,13 @@ function waDrawLong(g,t){
     }else if(wk==="rage"||wk==="awaken"||wk==="collapse"){
       var wkRu=waSeg(lt,1,4);
       waHalo(g,at[0],at[1],330,"190,100,255",0.9*wkRu);
-      /* 階段爆發沖天光柱＋放射線 */
+      /* 階段爆發周圍光暈＋放射線（不用光柱、不糊臉） */
       g.save();g.globalCompositeOperation="lighter";
-      g.fillStyle="rgba(190,110,255,"+(0.22*wkRu)+")";
-      g.beginPath();
-      g.moveTo(at[0]-54,452);g.lineTo(at[0]-26,-160);
-      g.lineTo(at[0]+26,-160);g.lineTo(at[0]+54,452);
-      g.closePath();g.fill();
+      waHalo(g,at[0],at[1],260,"190,110,255",0.65*wkRu);
+      g.strokeStyle="rgba(215,170,255,"+(0.55*wkRu)+")";g.lineWidth=3.2;
+      g.setLineDash([24,18]);g.lineDashOffset=t*38;g.beginPath();
+      g.ellipse(at[0],at[1],215,215*0.72,0,0,Math.PI*2);g.stroke();
+      g.setLineDash([]);
       g.strokeStyle="rgba(255,220,170,"+(0.5*wkRu)+")";
       g.lineWidth=3.4;g.lineCap="round";g.beginPath();
       var rayN=(WA.q||0)>=2?8:14;
@@ -32788,7 +32806,7 @@ function waDrawLong(g,t){
       (idx===0||idx===2||idx===13||idx===14||idx===25||idx===35))){
     var imp=Math.max(0,1-Math.abs(u-0.47)*16);
     if(imp>0.02){var S2=WA.scale||1;g.setTransform(S2,0,0,S2,0,0);
-      g.fillStyle="rgba(255,252,240,"+(imp*0.26)+")";
+      g.fillStyle="rgba(255,252,240,"+(imp*0.10)+")"; /* 白閃收輕不糊臉 */
       g.fillRect(0,0,960,540);}}
   /* 場景間淡黑轉場（第一場開頭與最後一場結尾交給片頭片尾字卡） */
   var dip=0;
@@ -34693,6 +34711,8 @@ var SNIPER_FLAME_INTRO_HTML=
    按鈕在選角畫面右欄（#btnChangelog，紅色），對戰畫面沒有這個按鈕。 */
 var CHANGELOG=[
  {date:"2026-12-31",groups:[
+  {title:"全部動畫搖晃減少・白光柱改周圍光暈・不糊臉（立繪不動）",items:[
+   ["所有動畫搖晃幅度減少＋白光柱改周圍光暈","作者裁示所有動畫搖晃幅度減少、看了會暈、白光柱改掉改其他特效、周圍光暈、糊臉、立繪不動。搖晃：第 1–24 集鏡頭手持震動幅度收至約三分之一、頻率放慢（崩塌／決戰／平面戰鬥／躍下落地重震全收小，命中猛推與白閃也收輕，鏡頭傾斜收至 45%）；對戰畫面震屏（擊殺、狙擊後座、大劍地震、哥吉拉落腳、原子吐息、深淵拍擊、惡獸飛劍、黑魔法、滑行撞擊、巴列斯降臨）幅度收至 35%。白光柱全拿掉改周圍光暈：使者降臨／離去、劍氣、巨大能量、資源晶體、能量源、黎明永生、黎明榮光、神怒、水下、維克爾覺醒崩壞與階段爆發、十字四端，原本壓在角色身上臉上的垂直白柱改成身後／周圍的柔和光暈、擴散光環、兩側月牙劍弧與環繞光點，臉不再被特效蓋住。劇情、字幕、配音、音樂、音效、判定與數值全不變，立繪沒有動。"]]},
   {title:"全部動畫品質升級・第 1–24 集畫面／特效不糊團／音樂表現力（內容不變・立繪不動）",items:[
    ["第 1–24 集全部動畫品質升級（內容不變、立繪不動、不要卡頓）","作者裁示再把全部動畫的品質升級一下、內容不變、立繪不動、不要卡頓，並加音樂表現力升級、特效不要糊團。畫面：舊版手機畫布只有顯示寬的 0.85 倍（約 320px 拉滿整個舞台，線條與特效邊緣全糊），改跟著裝置像素比走（觸控上限 1.65 倍／1088px、桌機 2 倍／1600px、最低 1.3 倍超取樣抗鋸齒），幀率 24 升 30fps（畫質階 1 為 25、低階 20），推鏡滑行特效都更順；自動降畫質四階與看門狗不變，量到卡頓先降階保流暢，檢查也加快（每 16 幀）。特效不糊團：光暈由三層半透明圓（邊緣一圈圈色階、外圍糊散、疊多整團糊掉）改預先渲染放射漸層 sprite（中心亮而集中、外圍快速收掉不洗畫面，大光暈加一圈細鋒邊，太陽／衝擊／爆發有輪廓）；場景色罩整片色霧收至 55% 不洗邊緣；暗角收小變淡；雲加雲頂亮芯、光束收窄；遠山加山稜高光線與近山第二層景深、河面加亮芯反光線；火焰加白熱火芯與外緣描邊；名牌改描邊字；命中白閃減弱不糊臉；電影黑邊內緣加細金線。省效能換品質：光暈 sprite 用 GPU drawImage、圓球漸層依顏色快取（舊版每位演員每幀建一次），省下的成本換解析度與幀率。音樂表現力：新增共用殘響（弦樂墊／主旋律／銅管／唱詩班／鐘聲都送一點，聲音有空間深度不乾扁）；音樂總線依情緒階段自動起伏（稀疏收、驅動推、緊繃再推、高潮最滿、哀歌悲痛沉下去），整集有呼吸；弦樂聲部立體聲左右展開＋濾波呼吸掃頻；主旋律滑音連奏、顫音延遲進來像真弦樂，驅動／緊繃／高潮段加對位副旋律，哀歌段加高八度微光泛音；稀疏／哀歌段加色彩音和聲；銅管改三聲部左右展開＋濾波開合；低音緊繃段加次低頻墊底；打擊層加弱拍敲擊與十六分沙鈴往前推，太鼓加鼓皮敲擊瞬態；低鳴與火聲加緩慢呼吸起伏。音樂節點改整批回收（舊版每組和弦幾十個節點播完還掛著累積、一集幾千個越播越重，現在只留最近兩組），長時間播放不卡。劇情、字幕、配音、場景、站位、時長與每集音樂情緒時間軸全不變，立繪沒有動。"]]},
   {title:"第 24 集《終章》動畫上線・2 分鐘・崇武擴張・永生・赫曼流浪・殘火高塔・全劇終",items:[
@@ -53616,25 +53636,25 @@ function draw(){
   drawToxicAround(L,drawT0); /* 河戰場外圍核污水：漂移毒沫毒泡＋戰場邊酸沫（其他地圖自動跳過） */
   ctx.save();
   var stormShake=baliesiStormShake(performance.now());
-  if(stormShake)ctx.translate(stormShake.x,stormShake.y); /* 巴列斯降臨震屏 */
+  if(stormShake)ctx.translate(stormShake.x*0.35,stormShake.y*0.35); /* 震屏幅度收至 35% */ /* 巴列斯降臨震屏 */
   var kShake=killShakeOffset(performance.now());
-  if(kShake)ctx.translate(kShake.x,kShake.y); /* 擊殺小震屏 */
+  if(kShake)ctx.translate(kShake.x*0.35,kShake.y*0.35); /* 震屏幅度收至 35% */ /* 擊殺小震屏 */
   var bShake=bossStepShakeOffset(performance.now());
-  if(bShake)ctx.translate(bShake.x,bShake.y); /* 哥吉拉落腳震屏 */
+  if(bShake)ctx.translate(bShake.x*0.35,bShake.y*0.35); /* 震屏幅度收至 35% */ /* 哥吉拉落腳震屏 */
   var snShake=sniperShakeOffset(performance.now());
-  if(snShake)ctx.translate(snShake.x,snShake.y); /* 狙擊手大招後座震屏 */
+  if(snShake)ctx.translate(snShake.x*0.35,snShake.y*0.35); /* 震屏幅度收至 35% */ /* 狙擊手大招後座震屏 */
   var brShake=bossBreathShakeOffset(performance.now());
-  if(brShake)ctx.translate(brShake.x,brShake.y); /* 原子吐息持續震屏 */
+  if(brShake)ctx.translate(brShake.x*0.35,brShake.y*0.35); /* 震屏幅度收至 35% */ /* 原子吐息持續震屏 */
   var abShake=abyssShakeOffset(performance.now());
-  if(abShake)ctx.translate(abShake.x,abShake.y); /* 深淵拍擊落地震屏 */
+  if(abShake)ctx.translate(abShake.x*0.35,abShake.y*0.35); /* 震屏幅度收至 35% */ /* 深淵拍擊落地震屏 */
   var esShake=eshouShakeOffset(performance.now());
-  if(esShake)ctx.translate(esShake.x,esShake.y); /* 惡獸飛劍命中震屏 */
+  if(esShake)ctx.translate(esShake.x*0.35,esShake.y*0.35); /* 震屏幅度收至 35% */ /* 惡獸飛劍命中震屏 */
   var gsShake=greatswordShakeOffset(performance.now());
-  if(gsShake)ctx.translate(gsShake.x,gsShake.y); /* 大劍插地地震震屏 */
+  if(gsShake)ctx.translate(gsShake.x*0.35,gsShake.y*0.35); /* 震屏幅度收至 35% */ /* 大劍插地地震震屏 */
   var mdShake=modaoShakeOffset(performance.now());
-  if(mdShake)ctx.translate(mdShake.x,mdShake.y); /* 小魔導黑魔法爆開震屏 */
+  if(mdShake)ctx.translate(mdShake.x*0.35,mdShake.y*0.35); /* 震屏幅度收至 35% */ /* 小魔導黑魔法爆開震屏 */
   var slShake=slideShakeOffset(performance.now());
-  if(slShake)ctx.translate(slShake.x,slShake.y); /* 滑行彈出／撞擊震屏 */
+  if(slShake)ctx.translate(slShake.x*0.35,slShake.y*0.35); /* 震屏幅度收至 35% */ /* 滑行彈出／撞擊震屏 */
   ctx.translate(view.tx,view.ty);ctx.scale(view.scale,view.scale);
   if(!terrainDecor)terrainDecor=buildTerrainDecor();
   var TD=terrainDecor,flowT=performance.now()/700;
