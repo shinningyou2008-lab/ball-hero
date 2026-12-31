@@ -35005,6 +35005,9 @@ var SNIPER_FLAME_INTRO_HTML=
    按鈕在選角畫面右欄（#btnChangelog，紅色），對戰畫面沒有這個按鈕。 */
 var CHANGELOG=[
  {date:"2026-12-31",groups:[
+  {title:"蒼空獵手領域判定修好・圍住就有領域＋蓄普爾磁鐵靠近觸發（立繪不動）",items:[
+   ["蒼空獵手的領域判定有問題、圍住沒領域","作者回報蒼空獵手痕跡圍住了卻沒有領域。查出三個原因：一、封口寬容只有 0.25 格，滑行有晃動，落點差半格看起來已經圍住卻不算圍成；二、一次滑行自己繞一圈回起點附近不算接合（舊版只認別條痕跡）；三、圍區邊界離核心 0.75 格內整片作廢，貼著核心圍好的領域也整片消失。現在封口寬容放寬到 0.8 格（落點離舊痕跡 0.8 格內視為接上圍起來，差超過 0.8 格仍是開口、不形成領域），自己繞圈回起點附近照樣圍成，核心只有本體在圍區裡（或邊界切過核心中心）才不生效、貼著核心旁邊圍照樣有領域（蒼空照舊不能傷害核心）。封口的那一下滑行領域當下就成立：滑行途中接觸到剛被圍進領域的敵人（與晶體水晶）當下就受移動傷害，不用等下一次移動。飛行免疫（領域外不受傷害與效果、自身在領域內可受傷害）、每回合移動 2 次（第二次 -0.7 格）、大招振翅擊退周圍 2 格內敵人 2 格全不變；腐敗海怪腐敗區的封口寬容照舊 0.25 格。玩家、電腦、訓練場、模仿者複製與連線同一套，立繪不動。"],
+   ["蓄普爾磁鐵","順手修蓄普爾磁鐵判定：舊版同極／異極只在丟出磁鐵的當下判定，帶極性的單位之後移動、被推或傳送靠近到 2.3 格內完全沒反應，要等下一顆磁鐵丟出才可能觸發。現在帶極性的單位只要靠近到 2.3 格內就立刻觸發：同極互相排斥各退 2.1 格、異極互相吸引至重疊，觸發後極性消失，蓄普爾星人以外的觸發者下回合前不可用技能與造成傷害（他已倒下就沒有豁免）。每回合丟正／負磁鐵一顆、落點 2.1 格內目標變同極性、自身極性同上一顆磁鐵全不變。玩家、電腦、訓練場、模仿者複製與連線同一套，立繪不動。"]]},
   {title:"腐敗海怪大招・不能直接放在有敵人的位置（立繪不動）",items:[
    ["腐敗海怪的大招不能直接在有敵人的時候放置","作者裁示腐敗海怪的大招不能直接在有敵人的時候放置。以前選一處腐敗區，2×2 猛毒流域放下當下站在裡面的目標立刻死亡，等於可以直接罩在敵人頭上秒殺；現在所選腐敗區中心 2×2 框內有敵人（以單位中心在框內判定，跟流域接觸判定同一框）時，該處不能放：點下去會跳提示「這處腐敗區中心 2×2 內有敵人，不能直接放置猛毒流域」，不消耗限一次的大招，可以改選其他腐敗區；所有腐敗區中心都被敵人占住時，技能按鈕直接顯示原因、等敵人離開才能放。敵人在腐敗區裡但不在中心 2×2 框內仍可放，放下不會直接罩到他，之後他停留或滑過流域才接觸死亡。友軍照舊雙方都死（放下當下友軍站在裡面仍立刻死亡）、腐敗海怪自身免疫、常駐場上、保命與免疫規則全不變。電腦腐敗海怪也不再罩著敵人放，改選敵人附近的位置當陷阱並避開罩到友軍。選角／圖鑑敘述、技能按鈕說明與選點提示同步，玩家、電腦、訓練場、模仿者複製與連線同一套，立繪不動。"]]},
   {title:"魔蟹大招不能觸發・修好（立繪不動）",items:[
@@ -37866,6 +37869,9 @@ function checkFieldFoods(){
   /* 猛毒流域停留判定跟著同一批時機掃：移動／技能／回合開始後，
      被傳送、召喚、位移進流域或站在裡面的目標直接死亡 */
   checkPoisonZones();
+  /* 蓄普爾磁鐵極性跟著同一批時機掃：帶極性的單位之後移動／
+     被推／傳送靠近到 2.3 格內照樣相斥相吸，不只丟出當下 */
+  checkPolarity();
 }
 /* 移動機會模型：全隊共用 1 次基礎移動（G.baseMoveUsed）。
    猩紅是本體、存於場上、可以移動（用基礎移動機會），
@@ -41111,6 +41117,18 @@ function doMove(u,tx,ty,opts){
      移動途中才接觸傳染到的，減速還沒扣過這次移動，不可同一次
      移動就解除，要等他之後移動才一起結束。 */
   var hadMudAtMoveStart=!!u.flags.mud;
+  /* 蒼空這一下滑行若正好把獵場封口，領域當下就成立：
+     接觸傷害照「含這條痕跡」的圍區判定，不用等下一次移動。
+     先暫放痕跡算圍區再拿掉，正式痕跡照舊在移動本體後寫入
+     （快取簽名相同，算好的圍區直接沿用）。 */
+  var huntFacesNow=null;
+  if(u.charId==="cangkong"){
+    var huntTmp={type:"hunting",team:u.team,x1:sx,y1:sy,
+      x2:end.x,y2:end.y,points:effPath};
+    G.objects.push(huntTmp);
+    huntFacesNow=huntingGroundFaces(u.team);
+    G.objects=G.objects.filter(function(o){return o!==huntTmp});
+  }
   /* 接觸敵人 */
   var contacted=pathContactEnemies(u,sx,sy,end.x,end.y,0.62,effPath);
   var bionicDone=false;
@@ -41167,7 +41185,8 @@ function doMove(u,tx,ty,opts){
       /* 原文：蒼空獵手移動不造成傷害，痕跡圍成封閉區域形成
          狩獵場，只有位於圍起來的裡面（含邊界）的目標才可受到
          他的移動傷害；只站在沒圍起來的痕跡旁邊不算 */
-      var inHunt=pointInHuntingGround(e.x,e.y,u.team);
+      var inHunt=huntFacesNow?pointInFaces(huntFacesNow,e.x,e.y)
+        :pointInHuntingGround(e.x,e.y,u.team);
       if(!opts.noContact&&inHunt){
         damage(e,1,u,{type:"move"});
         log("蒼空獵手獵場內移動傷害 "+e.name,u.team);
@@ -41284,7 +41303,8 @@ function doMove(u,tx,ty,opts){
       /* 水晶 2 血：滑行接觸照移動傷害扣（本來就不造成移動傷害
          的單位滑過去不扣；蒼空只在獵場內扣，照他打單位的規則） */
       if(u.charId==="cangkong"){
-        if(pointInHuntingGround(o.x,o.y,u.team))damageCrystal(o,1,u);
+        if(huntFacesNow?pointInFaces(huntFacesNow,o.x,o.y)
+           :pointInHuntingGround(o.x,o.y,u.team))damageCrystal(o,1,u);
       }else if(!moveNoDamage(u))damageCrystal(o,opts.dmg||1,u);
     }
     if(o.type==="marker"&&o.team!==u.team&&!skewerNoDmg&&d<=0.27+HIT_RADIUS){
@@ -44847,7 +44867,7 @@ SKILLS.tentacle_h=[S("slap","射出拍擊","shot",function(u,end){
    sub:"拍擊1.5格外第1名敵人1傷害，拍完損壞"}),
  tentacleDismantleSkill("主動拆除這隻觸手，騰出場上名額再召新的（召喚冷卻照舊）；剛召喚／休眠中或不能使用技能時不能拆除")];
 SKILLS.cangkong=[
- S("info","被動：飛行獵場","self",function(u){toast("飛行免疫、移動 2 次（第二次距離 -1.1 格）、痕跡圍起來的裡面是狩獵場；不能傷害核心")},{ignoreBlock:true}),
+ S("info","被動：飛行獵場","self",function(u){toast("飛行免疫、移動 2 次（第二次距離 -0.7 格）、痕跡圍起來的裡面是狩獵場；不能傷害核心")},{ignoreBlock:true}),
  S("ult","大招・振翅","self",function(u){
    /* 振翅專屬演出（不加字）：膜翼猛拍、風壓擴到 2 格；
       擊退本身照舊，label 給空字串就不跳浮字 */
@@ -44885,7 +44905,36 @@ function magnetThrow(u,end,pol){
       " 全部變為"+(pol>0?"正":"負")+"極":"沒有目標"),u.team);
   resolvePolarity(u);
 }
+var polarityResolving=false;
+function checkPolarity(){
+  if(polarityResolving||!G||!G.units)return;
+  var units=G.units.filter(function(a){
+    return a.alive&&!a.removed&&a.flags.polarity});
+  if(units.length<2)return;
+  var near=false;
+  for(var i=0;i<units.length&&!near;i++)
+    for(var j=i+1;j<units.length;j++)
+      if(dist(units[i],units[j])<=2.3+1e-9){near=true;break}
+  if(!near)return;
+  /* 來源＝丟磁鐵的蓄普爾（他自己觸發不被封技能／傷害）；
+     他已倒下就沒有豁免者，雙方照常被封 */
+  var srcTeam=null;
+  units.forEach(function(a){
+    var s=a.debuffSrc&&a.debuffSrc.polarity;
+    if(srcTeam===null&&s&&s.team!==null&&s.team!==undefined)
+      srcTeam=s.team;});
+  var src=(srcTeam!==null&&findChar(srcTeam,"xupuer"))||
+    G.units.filter(function(a){
+      return a.alive&&a.charId==="xupuer"})[0]||
+    {team:srcTeam===null?units[0].team:srcTeam};
+  resolvePolarity(src);
+}
 function resolvePolarity(src){
+  if(polarityResolving)return;
+  polarityResolving=true;
+  try{resolvePolarityInner(src)}finally{polarityResolving=false}
+}
+function resolvePolarityInner(src){
   var done={};
   for(var guard=0;guard<12;guard++){
     var units=G.units.filter(function(a){
@@ -44976,26 +45025,32 @@ function corruptSimplify(pts,eps){
 /* 腐敗區＝痕跡圍起來的裡面：把同隊所有痕跡當平面圖，線段在交點切開，
    走出每個封閉面（face），面內部才是腐敗區；沒圍成封閉形狀就沒有區。
    痕跡端點離另一條痕跡 0.25 格內視為接上（滑動落點本來就抓不準到小數點）。 */
-function corruptFaces(team,objType){
+function corruptFaces(team,objType,joinTol){
+  joinTol=joinTol||0.25;
   var traces=G.objects.filter(function(o){
       return o.type===(objType||"corruptTrace")&&o.team===team})
     .map(function(o){return corruptSimplify(linePoints(o),0.07)
       .map(function(pt){return {x:pt.x,y:pt.y}})})
     .filter(function(pts){return pts.length>1});
-  /* 端點吸附：端點靠近別條痕跡就接到那條痕跡上，差一點點也算圍起來 */
+  /* 端點吸附：端點靠近痕跡就接到那條痕跡上，差一點點也算圍起來。
+     蒼空獵場 joinTol 放寬（滑行晃動落點抓不準，圍住卻差一截沒領域）；
+     自己這條痕跡也算（一次滑行繞一圈回起點附近照樣圍成），
+     只跳過貼著端點的那一段，免得吸到自己身上。 */
   traces.forEach(function(pts,ti){
     [0,pts.length-1].forEach(function(ei){
-      var e=pts[ei],best=null,bd=0.25;
+      var e=pts[ei],best=null,bd=joinTol,already=false;
       traces.forEach(function(other,oi){
-        if(oi===ti)return;
         for(var i=1;i<other.length;i++){
+          if(oi===ti&&((ei===0&&i===1)||
+             (ei===pts.length-1&&i===other.length-1)))continue;
           var a=other[i-1],b=other[i],dx=b.x-a.x,dy=b.y-a.y,L=dx*dx+dy*dy;
           var t=L?clamp(((e.x-a.x)*dx+(e.y-a.y)*dy)/L,0,1):0;
           var px=a.x+dx*t,py=a.y+dy*t,d=Math.hypot(e.x-px,e.y-py);
-          if(d>0.02&&d<bd){bd=d;best={x:px,y:py}}
+          if(d<=0.02)already=true; /* 已貼在痕跡上，不再吸去別段 */
+          else if(d<bd){bd=d;best={x:px,y:py}}
         }
       });
-      if(best){e.x=best.x;e.y=best.y}
+      if(best&&!already){e.x=best.x;e.y=best.y}
     });
   });
   var segs=[];
@@ -45040,12 +45095,22 @@ function corruptFaces(team,objType){
   /* 建圖：節點合併（0.02 格內同點），鄰居依角度排序供走面 */
   var nodes=[],nodeByKey={};
   function nodeId(p){
-    var key=Math.round(p.x*50)+","+Math.round(p.y*50);
-    if(nodeByKey[key]===undefined){
-      nodeByKey[key]=nodes.length;
-      nodes.push({x:p.x,y:p.y,nb:{}});
+    /* 0.035 格內算同一個節點：舊版只看四捨五入格子，
+       差 0.01 卻跨格的兩點被拆成兩個節點，圍好的圈走不通 */
+    var gx=Math.round(p.x*25),gy=Math.round(p.y*25);
+    for(var ax=gx-1;ax<=gx+1;ax++)for(var ay=gy-1;ay<=gy+1;ay++){
+      var bucket=nodeByKey[ax+","+ay];if(!bucket)continue;
+      for(var bi=0;bi<bucket.length;bi++){
+        var nd=nodes[bucket[bi]];
+        if(Math.hypot(nd.x-p.x,nd.y-p.y)<=0.035)return bucket[bi];
+      }
     }
-    return nodeByKey[key];
+    var id=nodes.length;
+    nodes.push({x:p.x,y:p.y,nb:{}});
+    var key=gx+","+gy;
+    if(!nodeByKey[key])nodeByKey[key]=[];
+    nodeByKey[key].push(id);
+    return id;
   }
   segs.forEach(function(s){
     s.splits.sort(function(a,b){return a.t-b.t});
@@ -45136,18 +45201,21 @@ function huntingGroundFaces(team){
     return o.type==="hunting"&&o.team===team});
   if(!traces.length)return [];
   var sig=traces.length+"|"+traces.map(function(o){
-    var pts=linePoints(o),a=pts[0],b=pts[pts.length-1];
-    return Math.round(a.x*20)+","+Math.round(a.y*20)+">"+
-      Math.round(b.x*20)+","+Math.round(b.y*20)+":"+pts.length;
+    return linePoints(o).map(function(pt){
+      return Math.round(pt.x*20)+","+Math.round(pt.y*20)}).join(">");
   }).join(";")+"|"+(G.cores||[]).map(function(c){
     return c.alive?Math.round(c.x*20)+","+Math.round(c.y*20):"x";
   }).join(",");
   var cached=huntingFaceCache[team];
   if(cached&&cached.sig===sig)return cached.faces;
-  var faces=corruptFaces(team,"hunting").filter(function(f){
+  /* 封口寬容 0.8 格：蒼空滑行有晃動，落點差半格多看起來已經圍住，
+     舊版只容忍 0.25 格，圍住沒領域。與核心重疊不生效只看核心
+     本體在圍區裡（或邊界切過核心中心 0.3 格內）；舊版邊界離核心
+     0.75 格內整片作廢，貼著核心圍好的領域也整片消失。 */
+  var faces=corruptFaces(team,"hunting",0.8).filter(function(f){
     return !(G.cores||[]).some(function(c){
       return c.alive&&(pointInPolygon(f.points,c.x,c.y)||
-        polyEdgeDist(f.points,c.x,c.y)<=0.75)});
+        polyEdgeDist(f.points,c.x,c.y)<=0.3)});
   });
   faces.forEach(function(f){
     /* 區內雲絮位置一次算好（上限 30 團），逐幀只畫不算 */
@@ -45174,6 +45242,11 @@ function huntingGroundFaces(team){
 /* 站在圍起來的裡面（含邊界痕跡上）才算在狩獵場；痕跡外不算 */
 function pointInHuntingGround(x,y,team){
   return huntingGroundFaces(team).some(function(f){
+    return polyEdgeDist(f.points,x,y)<=0.3||
+      pointInPolygon(f.points,x,y)});
+}
+function pointInFaces(faces,x,y){
+  return (faces||[]).some(function(f){
     return polyEdgeDist(f.points,x,y)<=0.3||
       pointInPolygon(f.points,x,y)});
 }
