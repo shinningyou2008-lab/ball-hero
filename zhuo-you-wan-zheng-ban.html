@@ -2477,7 +2477,7 @@ var HEROES=[
 {id:"juji",name:"狙擊手",diff:"2",desc:"特性：移動後回到移動前位置並可再移動（2回合一次）\n絕：發射子彈，命中2傷害。"},
 {id:"xiaotiqin",name:"小提琴家",diff:"3",desc:"特性：依序射2顆音符，終點連線上的敵方+1層標記且下回合前移動-2.7格；2層者受2傷害並清空（2回合一次）\n絕：連線傷害範圍加寬至1.1格。技能擊殺刷新絕技；技能與絕技同回合不可並用。"},
 {id:"nengxing",name:"能量星人",diff:"1.5",desc:"特性：移動前使用，本回合移動-1格，下回合開始把6.3格內最近敵方拉近2格，命中+1能量（至多3能量，每1能量自身移動+0.5格，3回合一次）\n絕：橋上放能量殘渣，破壞者追加移動1次。"},
-{id:"moxie",name:"魔蟹",diff:"2",desc:"特性：出場於左右橋前架2座守望塔（無限血，自身死亡時損壞）。每座塔每回合可射1次雷射，命中+1層標記，3層受1傷害並清空。回合結束無人機連線路徑上敵方1傷害。\n絕：受致命傷害時損壞所有塔與1顆核心免疫該傷害，傳送回核心恢復1血。"},
+{id:"moxie",name:"魔蟹",diff:"2",desc:"特性：出場於左右橋前架2座守望塔（無限血，自身死亡時損壞）。每座塔每回合可射1次雷射，命中+1層標記，3層受1傷害並清空。回合結束無人機連線路徑上敵方1傷害。\n絕：受致命傷害時選1座守望塔損壞（另一座保留）與1顆核心，免疫該傷害，傳送回核心恢復1血。"},
 {id:"feihong",name:"猩紅",diff:"1",desc:"特性：猩紅是本體，可移動。開技能在自身1格內放出小蝠（0.1血，移動距離-0.3格），小蝠每回合移動2次不耗移動機會。纏住敵人附身侵蝕，每回合+50%；滿100%宿主該回合不可行動並朝猩紅移動5格，附身結束小蝠死亡。小蝠免疫陷阱與效果。死亡或附身結束2回合後於猩紅處重生；收回下回合重生。猩紅死亡小蝠一同死亡。\n絕：小蝠受傷害時免疫該傷害。"},
 {id:"kelaken",name:"私語克拉肯",diff:"2.5",desc:"特性：每回合召喚至多3隻觸手至我方領地（場上至多3隻），下回合伸出；觸手射水球後損壞，命中者下回合前移動-1格，自身+1標記。3標記在觸手處召喚手下（1血、不可移動，被水球命中追加移動）。\n絕：累計召喚3名手下後，觸手可召至敵方領地，2標記即可召手下。"},
 {id:"jiandun",name:"英勇劍盾",diff:"2",desc:"特性：初始劍形態，移動後可換形態。劍：周圍1.6格內敵方1傷害。盾：抵擋任意傷害2次（整場不刷新），移動-3.2格。\n絕：全圖選2×2區域，下回合落大劍99傷害（不傷核心）；碰到大劍收回並追加移動，劍形態以大劍為中心周圍3.1格99傷害。"},
@@ -35005,6 +35005,8 @@ var SNIPER_FLAME_INTRO_HTML=
    按鈕在選角畫面右欄（#btnChangelog，紅色），對戰畫面沒有這個按鈕。 */
 var CHANGELOG=[
  {date:"2026-12-31",groups:[
+  {title:"魔蟹增強・大招只損壞一座塔・自己選損壞塔（立繪不動）",items:[
+   ["魔蟹大招損壞所有塔變損壞一座、選損壞塔","作者增強魔蟹：大招開啟（武裝）後受致命傷害，原本兩座守望塔全部損壞，改為只損壞一座（2 變 1），另一座保留、照常每回合射雷射與回合結束無人機連線；而且損壞哪一座由玩家自己選——致命那一刻跳出「魔蟹大招・選損壞塔」，按損壞左塔（保留右塔）或損壞右塔（保留左塔），選完才結算，彈窗開著回合倒數暫停、點旁邊不能關掉。只剩一座塔時直接損壞那座不跳窗；電腦魔蟹自動選（保留敵人比較靠近的那座）；連線由魔蟹那方在自己手機上選，對方畫面等他選完。損壞 1 顆核心、免疫致命傷害、傳送回核心恢復 1 血、武裝／解除開關、每座塔雷射與無人機數值全不變。選角／圖鑑敘述、技能按鈕說明與戰況紀錄同步，玩家、電腦、訓練場與連線同一套，立繪不動。"]]},
   {title:"古代之印記錄移動可造成傷害・最遠 3.9 格（立繪不動）",items:[
    ["古代之印記錄的移動可以造成傷害、最遠 3.9","作者裁示古代之印記錄的移動可以造成傷害、最遠 3.9 格、立繪不動。套用有移動的回憶時，被套用者照記錄方位強制移動由一律 4.1 格改為最遠 3.9 格（舊回憶也照 3.9 格封頂），而且這段移動照一般移動判定：移動途中接觸被套用者自己的敵方造成 1 傷害，接觸敵方核心／晶體水晶也照一般移動扣 1；原本移動就不造成傷害的單位（赫曼、嘲弄之眼、水龍、意外者、蒼空獵手等）被套用時照舊不造成接觸傷害，巨人／殘塊／駕駛核心照舊只傷核心。套到友軍或自身可以藉這段移動撞敵人，套到敵人則要小心他移動途中撞傷我方；電腦古代之印會先算這段移動會撞到誰，套友軍能撞敵人就優先，套敵人會撞傷自己人就先不套。未移動回憶的自由移動、記錄下回合移動（可記錄自身、至多 2 份、冷卻 3 回合）、套用 1 回合至多 2 次／雙方回合／移動前／下回合前不可用技能、回憶移動不進河流陷阱，全不變。選角／圖鑑敘述、回憶標籤、技能按鈕說明與戰況紀錄同步，玩家、電腦、訓練場、模仿者複製與連線同一套，立繪不動。"]]},
   {title:"古代之印移除大招（立繪不動）",items:[
@@ -40058,6 +40060,71 @@ function applyGuardBear(guard,u,amt,src,opts){
   triggerAnnounce(guard,"鐵衛承擔傷害",(guard.team===0?"○ 藍方 ":"△ 紅方 ")+"鐵衛替 "+u.name+" 承擔傷害");
   return damage(guard,amt,src,{type:opts.type,noGuard:true});
 }
+/* 魔蟹大招增強（作者裁示：損壞所有塔改損壞一座、2 變 1、選損壞塔）——
+   原本武裝後受致命傷害兩座守望塔全損壞；現在只損壞 1 座，另一座
+   保留照常射雷射／無人機，而且由魔蟹那方自己選損壞左塔還是右塔：
+   致命那一刻跳選塔彈窗（同鐵衛承擔排隊，彈窗開著倒數暫停、點旁邊
+   不能關掉），選完才結算損壞 1 座塔＋1 顆核心、免疫並傳送回核心。
+   只剩 1 座塔就直接損壞那座不跳窗；電腦／觀戰／模擬自動選（保留
+   敵人比較靠近、比較有用的那座）；連線由魔蟹那方在自己手機上選
+   （guardAsk/guardAnswer 通道，kind:"moxie"，choice 帶 left/right）。 */
+function moxieTowers(u){
+  return G.objects.filter(function(o){
+    return o.type==="tower"&&o.team===u.team})
+    .sort(function(a,b){return a.x-b.x});
+}
+function moxieTowerSide(tw){return tw.x<W/2?"left":"right"}
+function moxieTowerName(tw){return tw.x<W/2?"左塔":"右塔"}
+function applyMoxieUlt(u,side){
+  u.flags.ultArmed=false;u.flags.moxieUltPending=false;
+  var towers=moxieTowers(u);
+  var chosen=towers.filter(function(tw){
+    return moxieTowerSide(tw)===side})[0]||towers[0]||null;
+  if(chosen){
+    G.objects=G.objects.filter(function(o){return o!==chosen});
+    spawnBurst(chosen.x,chosen.y,"#a3b18a","rgba(251,146,60,.9)",true);
+    spawnFloat(chosen.x,chosen.y+1.25,
+      "損壞"+moxieTowerName(chosen)+"！","#fdba74",true);
+  }
+  var kept=moxieTowers(u)[0]||null;
+  var ownCore=coresOf(u.team).filter(function(c){return c.alive})[0];
+  if(ownCore){ownCore.alive=false;ownCore.hp=0;
+    u.x=ownCore.x;u.y=ownCore.y+dirY(u.team)*SPAWN_OFF}
+  u.hp=Math.max(u.hp,1);
+  log("魔蟹大招：選損壞"+(chosen?moxieTowerName(chosen):"守望塔")+
+    (kept?"（"+moxieTowerName(kept)+"保留）":"")+
+    "和 1 顆核心，免疫致命傷害並傳送回核心！",u.team);
+  triggerAnnounce(u,"魔蟹大招・免疫致命！",null,true);
+  checkWin();return 0;
+}
+function moxieCpuPickSide(u){
+  var towers=moxieTowers(u);
+  if(towers.length<2)return towers.length?moxieTowerSide(towers[0]):"left";
+  var foes=enemiesOf(u);
+  var score=function(tw){var v=0;
+    foes.forEach(function(e){
+      v+=Math.max(0,7-Math.hypot(e.x-tw.x,e.y-tw.y))});return v};
+  /* 保留敵人比較靠近的那座（雷射／無人機比較打得到），損壞另一座 */
+  return moxieTowerSide(score(towers[0])<=score(towers[1])?
+    towers[0]:towers[1]);
+}
+function moxieUltAsk(u,amt,src,opts){
+  if(u.flags.moxieUltPending)return true; /* 已在選塔，後續致命也先擋下 */
+  if(!coresOf(u.team).some(function(c){return c.alive}))return false;
+  var towers=moxieTowers(u);
+  if(towers.length<2||cpuControlsTeam(u.team)){
+    applyMoxieUlt(u,moxieCpuPickSide(u));return true}
+  u.flags.moxieUltPending=true;
+  guardQueue().push({kind:"moxie",guardId:u.id,unitId:u.id,
+    srcId:src?src.id:null,amt:amt,presented:false,sent:false,
+    remote:isOnlineMode()&&!myUnitOnline(u),
+    opts:{type:opts.type,friendly:opts.friendly,
+      ignoreImmune:opts.ignoreImmune,noTransfer:opts.noTransfer,
+      guardAsked:(opts.guardAsked||[]).slice()}});
+  presentGuardAsk();
+  return true;
+}
+function moxieDecide(side){guardDecide(true,side)}
 function presentGuardAsk(){
   var q=guardQueue();
   while(q.length){
@@ -40070,6 +40137,29 @@ function presentGuardAsk(){
       var o=p.opts;o.guardAsked=(o.guardAsked||[]).concat([p.guardId]);
       damage(u,p.amt,p.srcId?unitById(p.srcId):null,o);
       continue;
+    }
+    if(p.kind==="moxie"){
+      var mTowers=moxieTowers(u);
+      if(mTowers.length<2){q.shift();
+        applyMoxieUlt(u,moxieCpuPickSide(u));continue}
+      p.presented=true;
+      var mInfo="<p>"+teamName(u.team)+" 的魔蟹要受到致命傷害（"+
+        p.amt+" 傷害，剩 "+Math.max(0,u.hp)+" 血），大招保命已武裝。</p>"+
+        "<p>選 1 座守望塔損壞，另一座保留（照常射雷射、無人機照常）；"+
+        "同時損壞 1 顆核心，魔蟹免疫這一下並傳送回核心。</p>";
+      if(p.remote){
+        if(!p.sent){p.sent=true;
+          netSend({t:"guardAsk",kind:"moxie",unitName:u.name,
+            amt:p.amt,unitHp:Math.max(0,u.hp)})}
+        showModal("<h2>等待對方魔蟹選損壞塔…</h2>"+mInfo+
+          "<p>對方在他的手機上選損壞左塔還是右塔。</p>");
+      }else{
+        showModal("<h2>魔蟹大招・選損壞塔</h2>"+mInfo+
+          "<div class='row'>"+
+          "<button class='primary' onclick=\"moxieDecide('left')\">損壞左塔（保留右塔）</button>"+
+          "<button class='primary' onclick=\"moxieDecide('right')\">損壞右塔（保留左塔）</button></div>");
+      }
+      return;
     }
     if(p.kind==="yiwai"){
       var yAllies=alliesOf(u);
@@ -40123,12 +40213,19 @@ function presentGuardAsk(){
     return;
   }
 }
-function guardDecide(doIt){
+function guardDecide(doIt,choice){
   var q=guardQueue(),p=q.shift();
   hideModal();
   if(!p)return;
   var guard=unitById(p.guardId),u=unitById(p.unitId);
   var src=p.srcId?unitById(p.srcId):null;
+  if(p.kind==="moxie"){
+    if(u&&u.alive&&!u.removed)
+      applyMoxieUlt(u,choice==="right"?"right":"left");
+    checkWin();draw();updatePanel();netSyncSoon();
+    presentGuardAsk();
+    return;
+  }
   if(p.kind==="yiwai"){
     if(u&&u.alive&&!u.removed){
       if(doIt&&!u.flags.sacrificeUsed&&alliesOf(u).length)
@@ -40303,13 +40400,8 @@ function damage(u,amt,src,opts){
   /* 致命保命 */
   if(amt>=u.hp&&!opts.ignoreImmune){
     if(u.charId==="knight"&&knightFatalBlock(u,src))return 0;
-    if(u.charId==="moxie"&&u.flags.ultArmed){
-      u.flags.ultArmed=false;
-      G.objects=G.objects.filter(function(o){return !(o.type==="tower"&&o.team===u.team)});
-      var ownCore=coresOf(u.team).filter(function(c){return c.alive})[0];
-      if(ownCore){ownCore.alive=false;ownCore.hp=0;u.x=ownCore.x;u.y=ownCore.y+dirY(u.team)*SPAWN_OFF;
-        log("魔蟹大招：破壞所有塔和 1 顆核心，免疫致命傷害並傳送回核心！",u.team);triggerAnnounce(u,"魔蟹大招・免疫致命！",null,true);checkWin();return 0}
-    }
+    if(u.charId==="moxie"&&u.flags.ultArmed&&
+       moxieUltAsk(u,amt,src,opts))return 0;
     /* 意外者：致命當下跳確認犧牲所有友軍（不用先武裝） */
     if(yiwaiSacrificeAsk(u,amt,src,opts))return 0;
   }
@@ -44081,8 +44173,8 @@ SKILLS.nengxing=[
 SKILLS.moxie=[
  S("ultArm","大招保命：武裝／解除","self",function(u){
    u.flags.ultArmed=!u.flags.ultArmed;
-   toast("魔蟹大招保命目前："+(u.flags.ultArmed?"武裝（致命時破壞塔和 1 核心）":"解除"));
- },{ignoreBlock:true,sub:"受致命傷害時破壞所有塔和 1 核心免疫並傳送回核心"})
+   toast("魔蟹大招保命目前："+(u.flags.ultArmed?"武裝（致命時選損壞 1 座塔＋1 核心，另一座塔保留）":"解除"));
+ },{ignoreBlock:true,sub:"受致命傷害時選 1 座守望塔損壞（另一座保留）＋1 核心，免疫並傳送回核心"})
 ];
 SKILLS.feihong=[
  S("releaseBat","技能・召出小蝠","point",function(u,p){
@@ -69070,6 +69162,17 @@ function netOnMessage(msg){
       hideModal();toast("對方取消了技能");
       break;
     case "guardAsk":
+      if(msg.kind==="moxie"){
+        showModal("<h2>魔蟹大招・選損壞塔</h2><p>你的魔蟹要受到致命傷害（"+
+          (msg.amt||1)+" 傷害，剩 "+(msg.unitHp||0)+
+          " 血），大招保命已武裝。</p>"+
+          "<p>選 1 座守望塔損壞，另一座保留（照常射雷射、無人機照常）；"+
+          "同時損壞 1 顆核心，魔蟹免疫這一下並傳送回核心。</p>"+
+          "<div class='row'>"+
+          "<button class='primary' onclick=\"netGuardAnswer(true,'left')\">損壞左塔（保留右塔）</button>"+
+          "<button class='primary' onclick=\"netGuardAnswer(true,'right')\">損壞右塔（保留左塔）</button></div>");
+        break;
+      }
       if(msg.kind==="yiwai"){
         showModal("<h2>意外者犧牲所有友軍？</h2><p>你的意外者要受到致命傷害（"+
           ((msg.amt||1)>=99?"99 傷害":(msg.amt||1)+" 傷害")+"，剩 "+
@@ -69093,7 +69196,7 @@ function netOnMessage(msg){
         "<button onclick='netGuardAnswer(false)'>不要，友軍自己受傷</button></div>");
       break;
     case "guardAnswer":
-      if(guardPending())guardDecide(!!msg.doIt);
+      if(guardPending())guardDecide(!!msg.doIt,msg.choice);
       break;
     case "huanshuAsk":{
       var hsCores=(msg.cores||[]).filter(function(i){
@@ -69119,9 +69222,9 @@ function netMimicAnswer(doIt){
   hideModal();
   netSend({t:"mimicAnswer",doIt:!!doIt});
 }
-function netGuardAnswer(doIt){
+function netGuardAnswer(doIt,choice){
   hideModal();
-  netSend({t:"guardAnswer",doIt:!!doIt});
+  netSend({t:"guardAnswer",doIt:!!doIt,choice:choice||null});
 }
 function netMimicCancel(){
   window.__pendingSkill=null;hideModal();
