@@ -20425,7 +20425,7 @@ function worldStoryHTML(){
     "<button class='waJump' type='button' data-wa-jump='15'>"+
     "▶ 第 16 集・叛軍起義（約 2 分 18 秒）</button>"+
     "<button class='waJump' type='button' data-wa-jump='16'>"+
-    "▶ 第 17 集・塔下血戰（約 1 分 11 秒）</button>"+
+    "▶ 第 17 集・塔下血戰（約 1 分 22 秒）</button>"+
     "<button class='waJump' type='button' data-wa-jump='17'>"+
     "▶ 第 18 集・塔中惡獸（約 1 分 56 秒）</button>"+
     "<button class='waJump' type='button' data-wa-jump='18'>"+
@@ -20446,7 +20446,7 @@ function worldStoryHTML(){
         esc(ch[0])+"</h4>"+
         "<button class='waJump' type='button' data-wa-jump='"+i+"'>"+
         "▶ "+esc(ch[0])+"（約 "+
-        ["2 分 9 秒","2 分 4 秒","2 分 4 秒","2 分 16 秒","2 分 5 秒","2 分 5 秒","2 分 15 秒","2 分 12 秒","2 分 14 秒","2 分 17 秒","2 分 23 秒","2 分 20 秒","2 分 20 秒","1 分 32 秒","2 分 53 秒","2 分 18 秒","1 分 11 秒","1 分 56 秒","2 分 18 秒","3 分鐘","5 分鐘","3 分鐘","3 分鐘","2 分鐘"][i]+
+        ["2 分 9 秒","2 分 4 秒","2 分 4 秒","2 分 16 秒","2 分 5 秒","2 分 5 秒","2 分 15 秒","2 分 12 秒","2 分 14 秒","2 分 17 秒","2 分 23 秒","2 分 20 秒","2 分 20 秒","1 分 32 秒","2 分 53 秒","2 分 18 秒","1 分 22 秒","1 分 56 秒","2 分 18 秒","3 分鐘","5 分鐘","3 分鐘","3 分鐘","2 分鐘"][i]+
         "）</button>"+
         "<div class='story'>"+ch[1].split("\n\n").map(function(par){
           return "<p>"+esc(par)+"</p>"}).join("")+"</div></div>";
@@ -25759,6 +25759,11 @@ var WA_LONG=[
       名牌、左上回合數，無血條、無警告框。 */
    sceneDur:5,fire:[0.04,0.85,0.12],epic:1,duel:1,duelMusic:1,musicArc:21,
    steady:1,planarHud:1,planar:1,calm:[30,31,34,35],
+   /* 神性音樂（作者裁示）：維克爾神性尚在時全程神聖唱詩＋
+      管風琴地基＋高音光暈（waChoirChord 神性層）；第 30 鏡
+      神性崩壞（145 秒）起崩壞變調：合唱走調降半音＋小二度
+      殘響、決戰音樂整體降調，只剩狂怒。 */
+   choir:[[0,180]],
    booms:[[47.35,0.7],[97.35,0.75],[102.35,0.8],[127.35,0.85],[142.35,0.9],[167.35,1]],
    sfx:[[1,"horn"],[6,"sword"],[11,"clang"],[16,"slash"],[21.83,"origshot"],[26,"whoosh"],[31,"stomp"],[36,"clang"],[41,"electric"],[46,"slash"],[51,"sword"],[56,"sealfx"],[61,"flamesfx"],[66.83,"origshot"],[71,"roar"],[76,"sword"],[81,"slash"],[86,"clang"],[91,"towerrumble"],[96,"stomp"],[101,"electric"],[106,"chainfx"],[111,"slash"],[116.83,"origshot"],[121,"godbell"],[126,"electric"],[131,"sword"],[136,"darkbell"],[141,"clang"],[146,"roar"],[151,"whisper"],[156,"godbell"],[161,"whoosh"],[166,"electric"],[171,"darkbell"],[176,"whisper"]],
    sky:[[0,"#1a121e","#8a5aa8"],[70,"#241426","#c97a4a"],
@@ -26184,7 +26189,9 @@ var WA_LONG=[
    作者裁示戰鬥的場景縮短時間、節奏快、前面快、最後 5 集別動：
    第 20–24 集（最後 5 集，含第 22 集維克爾雲端塔決戰）每鏡照舊；
    第 1–19 集的戰鬥鏡（非 calm 鏡）5 秒→3.5 秒（第 17 集本已
-   2.5 秒快切→1.9 秒），文戲／平靜鏡維持原長；作者再裁示前面
+   2.5 秒快切、戰鬥鏡曾縮到 1.9 秒，作者裁示第 17 集慢一點：
+   戰鬥鏡放回 2.2 秒、平靜鏡 2.8 秒，約 1 分 22 秒），
+   文戲／平靜鏡維持原長；作者再裁示前面
    幾集再快一點點：第 1–6 集每鏡再收一點（戰鬥鏡 3.5→3.2 秒、
    平靜鏡 5→4.6 秒），第 7–19 集照舊、最後 5 集別動。劇情、字幕、場景、
    站位、特效全不變，立繪不動。音效／爆炸／唱詩班的舊時間軸照
@@ -26198,7 +26205,7 @@ var WA_LONG=[
     var acc=0;
     for(var j=0;j<n;j++){
       var battle=i<19&&calm.indexOf(j)<0;
-      var d=i<6?(battle?3.2:4.6):(battle?(sd<5?1.9:3.5):sd);
+      var d=i===16?(battle?2.2:2.8):i<6?(battle?3.2:4.6):(battle?(sd<5?1.9:3.5):sd);
       ch.starts.push(acc);ch.durs.push(d);acc+=d;
     }
     ch.dur=acc;
@@ -34108,16 +34115,23 @@ function waChoirChord(step){
     WA._cGen2=WA._cGen1||null;WA._cGen1=genC;
     function regC(n){genC.push(n);return n;}
     var chord=WA_CHOIR_CHORDS[step%WA_CHOIR_CHORDS.length];
+    /* 崩壞變調：第 22 集 145 秒神性崩壞後，合唱整體降半音
+       走調、音量收小，神性層（管風琴／高音光暈）退場，
+       改小二度殘響——合唱還在，但已經不是神的合唱。 */
+    var waCollapsed=WA.chapter===21&&WA.t>=145;
     for(var i=0;i<chord.length;i++){
       for(var d=0;d<2;d++){
         var o=regC(ac.createOscillator());o.type=d?"triangle":"sine";
-        o.frequency.value=chord[i];o.detune.value=d?6:-6;
+        o.frequency.value=chord[i];
+        o.detune.value=(d?6:-6)+(waCollapsed?-100:0);
         var fl=regC(ac.createBiquadFilter());fl.type="lowpass";
         fl.frequency.value=1400;
         var gn=regC(ac.createGain());
         gn.gain.setValueAtTime(0.0001,t0);
-        gn.gain.exponentialRampToValueAtTime(i<2?0.055:0.042,t0+0.9);
-        gn.gain.setValueAtTime(i<2?0.055:0.042,t0+1.7);
+        gn.gain.exponentialRampToValueAtTime(
+          (i<2?0.055:0.042)*(waCollapsed?0.55:1),t0+0.9);
+        gn.gain.setValueAtTime(
+          (i<2?0.055:0.042)*(waCollapsed?0.55:1),t0+1.7);
         gn.gain.exponentialRampToValueAtTime(0.0001,t0+3.1);
         var destC=WA.master;
         if(ac.createStereoPanner){var pnC=regC(ac.createStereoPanner());
@@ -34128,10 +34142,61 @@ function waChoirChord(step){
         if(verbC){var sgC=regC(ac.createGain());sgC.gain.value=0.22;
           gn.connect(sgC);sgC.connect(verbC);}
         o.start(t0);o.stop(t0+3.2);}}
+    /* 第 22 集神性層：管風琴根音＋五度地基、高八度合唱光暈，
+       維克爾的神性壓在決戰音樂之上；神性崩壞後排程停掉。 */
+    if(WA.chapter===21&&!waCollapsed){
+      [chord[0]/2,chord[1]/2].forEach(function(f,fi){
+        var oo=regC(ac.createOscillator());oo.type="sawtooth";
+        oo.frequency.value=f;
+        var ofl=regC(ac.createBiquadFilter());ofl.type="lowpass";
+        ofl.frequency.value=520;
+        var og=regC(ac.createGain());
+        og.gain.setValueAtTime(0.0001,t0);
+        og.gain.exponentialRampToValueAtTime(fi?0.026:0.04,t0+0.8);
+        og.gain.setValueAtTime(fi?0.026:0.04,t0+1.8);
+        og.gain.exponentialRampToValueAtTime(0.0001,t0+3.1);
+        oo.connect(ofl);ofl.connect(og);og.connect(WA.master);
+        if(verbC){var osg=regC(ac.createGain());osg.gain.value=0.2;
+          og.connect(osg);osg.connect(verbC);}
+        oo.start(t0);oo.stop(t0+3.2);});
+      [chord[2]*2,chord[3]*2].forEach(function(f,fi){
+        var ho2=regC(ac.createOscillator());ho2.type="sine";
+        ho2.frequency.value=f;ho2.detune.value=fi?5:-5;
+        var hg2=regC(ac.createGain());
+        hg2.gain.setValueAtTime(0.0001,t0);
+        hg2.gain.exponentialRampToValueAtTime(0.02,t0+1.0);
+        hg2.gain.setValueAtTime(0.02,t0+1.8);
+        hg2.gain.exponentialRampToValueAtTime(0.0001,t0+3.1);
+        var hDest2=WA.master;
+        if(ac.createStereoPanner){var hpn2=regC(ac.createStereoPanner());
+          hpn2.pan.value=fi?0.3:-0.3;hpn2.connect(WA.master);
+          hDest2=hpn2;}
+        ho2.connect(hg2);hg2.connect(hDest2);
+        hg2.connect(WA.choirEcho);
+        if(verbC){var hsg=regC(ac.createGain());hsg.gain.value=0.3;
+          hg2.connect(hsg);hsg.connect(verbC);}
+        ho2.start(t0);ho2.stop(t0+3.2);});}
+    if(waCollapsed){
+      /* 崩壞殘響：根音上方小二度走調長鳴，越崩越不協調 */
+      [chord[0]*2*Math.pow(2,1/12),chord[0]*2*Math.pow(2,-1/12)]
+      .forEach(function(f,fi){
+        var xo=regC(ac.createOscillator());xo.type="sine";
+        xo.frequency.value=f;xo.detune.value=fi?-35:25;
+        var xg=regC(ac.createGain());
+        xg.gain.setValueAtTime(0.0001,t0);
+        xg.gain.exponentialRampToValueAtTime(0.018,t0+0.7);
+        xg.gain.setValueAtTime(0.018,t0+1.6);
+        xg.gain.exponentialRampToValueAtTime(0.0001,t0+3.0);
+        xo.connect(xg);xg.connect(WA.master);
+        xg.connect(WA.choirEcho);
+        if(verbC){var xsg=regC(ac.createGain());xsg.gain.value=0.3;
+          xg.connect(xsg);xsg.connect(verbC);}
+        xo.start(t0);xo.stop(t0+3.1);});}
     /* 鐘聲琶音：和弦音高八度輕敲 */
     for(var b=0;b<3;b++){
       var bo=regC(ac.createOscillator());bo.type="sine";
-      bo.frequency.value=chord[(step+b)%chord.length]*4;
+      bo.frequency.value=chord[(step+b)%chord.length]*4*
+        (waCollapsed?Math.pow(2,-1/12):1);
       var bg2=regC(ac.createGain()),bt=t0+0.3+b*0.55;
       bg2.gain.setValueAtTime(0.0001,bt);
       bg2.gain.exponentialRampToValueAtTime(0.045,bt+0.02);
@@ -34232,6 +34297,14 @@ function waDuelChord(step,tNow){
     if(WA_ARC_TABLE[arc]){var arcTab=WA_ARC_TABLE[arc];phase=4;
       for(var ati=0;ati<arcTab.length;ati++)
         if(tNow<arcTab[ati][0]){phase=arcTab[ati][1];break}}
+    /* 崩壞變調：第 22 集神性崩壞（145 秒）起決戰音樂整體
+       降半音，160 秒終極段再降半音——調子一步步垮下去，
+       弦樂、低音、主旋律、銅管一起變調，只剩狂怒。 */
+    if(arc===21&&tNow>=145){
+      var waPf=Math.pow(2,(tNow>=160?-2:-1)/12);
+      chord=chord.map(function(f){return f*waPf});
+      WA._waPf=waPf;
+    }else WA._waPf=1;
     var padGain=[0.026,0.034,0.042,0.052,0.02,0.016][phase];
     /* 節點回收：每組和弦建幾十個節點，舊版播完還掛在總線上
        累積（一集幾千個，越播越重）。保留最近兩組、更早的
@@ -34315,8 +34388,8 @@ function waDuelChord(step,tNow){
         ts2.start(t0+off2);ts2.stop(t0+off2+0.12);});}
     /* 主旋律：小提琴式長音（三角波＋顫音），哀歌段獨奏 */
     if(phase>=1){
-      var mf=WA_DUEL_MELODY[step%WA_DUEL_MELODY.length];
-      if(phase===4)mf=[587.33,523.25,466.16,440,392,440][Math.min(5,step%6)];
+      var mf=WA_DUEL_MELODY[step%WA_DUEL_MELODY.length]*(WA._waPf||1);
+      if(phase===4)mf=[587.33,523.25,466.16,440,392,440][Math.min(5,step%6)]*(WA._waPf||1);
       var mo=reg(ac.createOscillator()),mg=reg(ac.createGain());
       mo.type="triangle";
       /* 滑音連接上一音：旋律像弓弦連奏，不是一顆顆跳 */
@@ -34932,6 +35005,9 @@ var SNIPER_FLAME_INTRO_HTML=
    按鈕在選角畫面右欄（#btnChangelog，紅色），對戰畫面沒有這個按鈕。 */
 var CHANGELOG=[
  {date:"2026-12-31",groups:[
+  {title:"第 17 集慢一點・第 22 集神性音樂（立繪不動）",items:[
+   ["第 17 集《塔下血戰》慢一點","作者裁示第 17 集慢一點、立繪不動。第 17 集戰鬥鏡由 1.9 秒放回 2.2 秒、平靜鏡由 2.5 秒放寬到 2.8 秒，全集由約 1 分 11 秒變約 1 分 22 秒，塔下血戰不再趕；其他集數節奏照舊，最後 5 集不動。字幕、配音語速、槍聲、音效、音樂情緒與天空光色照新節奏對齊，劇情、場景、站位與特效不變，立繪沒有動。"],
+   ["第 22 集《雲端塔決戰》神性音樂・崩壞變調","作者裁示第 22 集神性音樂、崩壞變調、立繪不動。維克爾神性尚在的整段決戰（開打到王劍墜世）疊上神聖唱詩：合成合唱和聲墊＋鐘聲琶音，再加管風琴根音與五度的神性地基、高八度合唱光暈，壓在原本的決戰音樂之上，半神的威壓感拉滿；第 30 鏡神性崩壞那一刻崩壞變調：合唱整體降半音走調、管風琴與高音光暈退場、只剩小二度殘響，決戰音樂（弦樂、低音、主旋律、銅管）整體降半音、終極段再降半音，調子一步步垮下去，只剩狂怒與炎獄雷雨，劍盾倒下哀歌也帶著變調收尾。時長仍約 3 分鐘，劇情、字幕、配音、音效與畫面不變，立繪沒有動。"]]},
   {title:"前面幾集再快一點點・語言分裂只詛咒登天派・天使惡魔形象與拉動角色（立繪不動）",items:[
    ["第 1–6 集再快一點點","作者裁示前面幾集再快一點點、立繪不動。第 1–6 集每鏡再收一點：戰鬥鏡 3.5→3.2 秒、平靜鏡 5→4.6 秒，節奏再快一截；第 7–19 集照舊，最後 5 集（第 20–24 集）完全不動。新長度：第 1 集約 2 分 9 秒、第 2／3 集約 2 分 4 秒、第 4 集約 2 分 16 秒、第 5／6 集約 2 分 5 秒，圖鑑按鈕、播放器時長與進度條同步；字幕、配音語速、音效、音樂與天空光色照新節奏對齊，不被切斷。"],
    ["語言分裂只詛咒登天派","作者裁示語言分裂改一下、只有登天派的受到這個詛咒、角色不要重複套用、立繪不動。第 2 集詛咒落下時改為只有登天派士兵／法師聽不懂彼此、軍令大亂，王國市集照常、王子親口下令，王國的語言一句都沒變；狙擊手改說「登天派的人心，已經先亂了」，巴列斯舉圖騰旗是登天派看旗傳令。第 3 集哨兵改為喘著氣正常報告圍城，王子改為親口號令全城（登天派靠圖騰旗，王國聽得清清楚楚），不再用旗語；王子圖鑑劇情段、第 20 集回憶鏡與文字版同步改為詛咒只落在登天派身上（第 20 集時長不動）。改過的每一鏡具名角色只出現一次、不重複套用同一角色。"],
