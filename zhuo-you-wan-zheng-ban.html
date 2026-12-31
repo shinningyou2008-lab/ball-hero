@@ -21782,7 +21782,9 @@ function waTitleEnd(g,t){
       vg.addColorStop(0,"rgba(0,0,0,0)");vg.addColorStop(1,"rgba(0,0,0,.52)");
       WA.vgGrad=vg;}
     g.fillStyle=WA.vgGrad;g.fillRect(0,0,960,540);}
-  g.fillStyle="#000";g.fillRect(0,0,960,34);g.fillRect(0,506,960,34);
+  /* 平面戰鬥照遊戲對戰全畫面，不加電影黑邊（血條／回合數不被蓋） */
+  if(!ch.planar){g.fillStyle="#000";
+    g.fillRect(0,0,960,34);g.fillRect(0,506,960,34);}
 }
 /* ===== 新故事《登天者》資料：快切（第 14 集 24 鏡×5 秒＝2 分鐘；第 15 集 42 鏡×5 秒＝3 分 30 秒、第 16–17 集 36 鏡×5 秒＝3 分鐘） =====
    登天計劃＋狙擊手守王國＋守城戰；英勇劍盾（海之族）短暫穿插，
@@ -25525,9 +25527,14 @@ var WA_LONG=[
       頭頂首領血條照階段下降。最後終極・王劍神墜蓄力，劍盾
       把狙擊手推向王旗障礙後、自己舉盾迎巨劍，死在絕招下。
       槍三幕各一發原版槍聲（第 5、14、24 鏡，槍聲對齊畫面）。
-      steady 只在命中瞬間短震。立繪不動。 */
+      steady 只在命中瞬間短震。立繪不動。
+      作者裁示改平面戰鬥、跟遊戲對戰一樣畫面、場景拉近才有張力：
+      planar=1 整集改俯視平面戰場（圓形塔頂平台＋王座＋王者大道，
+      警告框平鋪地面在小人下方、單位照遊戲滑行、頭頂名牌血條、
+      左上回合數），鏡頭拉近跟隨交戰點（zoom 約 1.45–2.0、
+      命中瞬間再猛推），不再是側面電影鏡頭。 */
    sceneDur:5,fire:[0.04,0.85,0.12],epic:1,duel:1,duelMusic:1,musicArc:21,
-   steady:1,bossBar:1,calm:[30,31,34,35],
+   steady:1,bossBar:1,planar:1,calm:[30,31,34,35],
    booms:[[47.35,0.7],[97.35,0.75],[102.35,0.8],[127.35,0.85],[142.35,0.9],[167.35,1]],
    sfx:[[1,"horn"],[6,"sword"],[11,"clang"],[16,"slash"],[21.83,"origshot"],[26,"whoosh"],[31,"stomp"],[36,"clang"],[41,"electric"],[46,"slash"],[51,"sword"],[56,"sealfx"],[61,"flamesfx"],[66.83,"origshot"],[71,"roar"],[76,"sword"],[81,"slash"],[86,"clang"],[91,"towerrumble"],[96,"stomp"],[101,"electric"],[106,"chainfx"],[111,"slash"],[116.83,"origshot"],[121,"godbell"],[126,"electric"],[131,"sword"],[136,"darkbell"],[141,"clang"],[146,"roar"],[151,"whisper"],[156,"godbell"],[161,"whoosh"],[166,"electric"],[171,"darkbell"],[176,"whisper"]],
    sky:[[0,"#1a121e","#8a5aa8"],[70,"#241426","#c97a4a"],
@@ -25588,7 +25595,7 @@ var WA_LONG=[
       "t22_11",[waF("knight",520,"#1c3a4a","英勇劍盾",{s:1.75,drift:80}),
         waF("weikeer",730,"#241b33","維克爾",{s:1.9}),
         waF("sniper",250,"#141a20","狙擊手",{s:1.55})],
-      "greatsword",[660,300]),
+      "wk_crown",[660,300]),
     waS("炎環審判，火焰圓環警告。|別停在圓環裡。",
       "t22_12",[waF("knight",430,"#1c3a4a","英勇劍盾",{s:1.65}),
         waF("sniper",210,"#141a20","狙擊手",{s:1.55}),
@@ -27589,6 +27596,258 @@ function waGrade(g,bg,fx){
   g.save();g.setTransform(WA.scale||1,0,0,WA.scale||1,0,0);
   g.fillStyle=col;g.fillRect(0,0,960,540);g.restore();
 }
+
+/* ===== 第 22 集平面戰鬥（作者裁示：跟遊戲對戰一樣畫面、
+   場景拉近才有張力）：俯視圓形塔頂平台（照維克爾首領地圖
+   神之山圓錐平台：等高線、黑焰裂縫透藍光、王者大道、王座、
+   王旗、雲海繞邊），警告框平鋪地面在小人下方（照遊戲
+   telegraph），單位照遊戲滑行＋名牌血條。全部便宜路徑、
+   粒子有上限、低畫質減量，防卡頓；立繪不動。 */
+function waPlanarPos(kind,x,idx){
+  var px=480+(x-480)*0.8;
+  var base=kind==="weikeer"?360:(kind==="knight"?460:494);
+  var wob=kind==="weikeer"?((idx*29)%3-1)*10:((idx*37)%3-1)*12;
+  return [px,base+wob];
+}
+function waPlanarArena(g,t,idx,u){
+  var q=(WA.q||0)>=2;
+  var phase=idx>=29?3:(idx>=20?2:(idx>=14?1:0));
+  /* 圓外深淵夜空＋遠山雪尖（只露在平台邊緣外） */
+  var sky=g.createLinearGradient(0,-120,0,660);
+  sky.addColorStop(0,phase>=2?"#150a2e":"#1b2340");
+  sky.addColorStop(0.55,phase>=3?"#1e0f2d":"#232c4d");
+  sky.addColorStop(1,"#0a0518");
+  g.fillStyle=sky;g.fillRect(-320,-160,1600,860);
+  if(!q){g.fillStyle="rgba(226,232,255,.7)";
+    for(var sti=0;sti<36;sti++){
+      var stx=waRnd(sti*3.9+idx*0)*1240-140,
+          sty=waRnd(sti*8.1)*150-60;
+      g.beginPath();g.arc(stx,sty,1.4,0,Math.PI*2);g.fill();}}
+  g.fillStyle="rgba(28,36,58,.95)";
+  [[-60,150,210],[1060,140,230],[120,96,150],[880,88,160]].forEach(
+    function(m){
+      g.beginPath();g.moveTo(m[0]-m[2],m[1]+130);
+      g.lineTo(m[0],m[1]-70);g.lineTo(m[0]+m[2],m[1]+130);
+      g.closePath();g.fill();
+      g.fillStyle="rgba(241,245,249,.9)";g.beginPath();
+      g.moveTo(m[0]-34,m[1]-38);g.lineTo(m[0],m[1]-70);
+      g.lineTo(m[0]+34,m[1]-38);g.lineTo(m[0]+12,m[1]-28);
+      g.lineTo(m[0]-14,m[1]-34);g.closePath();g.fill();
+      g.fillStyle="rgba(28,36,58,.95)";});
+  /* 圓形塔頂平台（平面戰場本體，填滿畫面） */
+  var cx=480,cy=392,rx=640,ry=272;
+  var cone=g.createRadialGradient(cx,215,30,cx,cy,rx);
+  cone.addColorStop(0,phase>=3?"#33254e":"#4a3d57");
+  cone.addColorStop(0.35,phase>=3?"#241a3d":"#3a2f47");
+  cone.addColorStop(0.72,phase>=3?"#18102c":"#2b2138");
+  cone.addColorStop(1,"#100a20");
+  g.fillStyle=cone;g.beginPath();
+  g.ellipse(cx,cy,rx,ry,0,0,Math.PI*2);g.fill();
+  /* 放射稜面明暗＋等高線（平面地圖的格感） */
+  g.save();g.beginPath();g.ellipse(cx,cy,rx,ry,0,0,Math.PI*2);g.clip();
+  for(var wi=0;wi<24;wi++){
+    var wa0=wi/24*Math.PI*2,wa1=(wi+1)/24*Math.PI*2;
+    g.fillStyle=wi%2?"rgba(255,255,255,.035)":"rgba(0,0,0,.08)";
+    g.beginPath();g.moveTo(cx,215);
+    g.lineTo(cx+Math.cos(wa0)*rx,215+Math.sin(wa0)*ry*1.5);
+    g.lineTo(cx+Math.cos(wa1)*rx,215+Math.sin(wa1)*ry*1.5);
+    g.closePath();g.fill();}
+  for(var eri=1;eri<=7;eri++){
+    g.strokeStyle=eri%2?"rgba(241,245,249,.15)":"rgba(5,4,12,.45)";
+    g.lineWidth=eri%2?1.6:2.6;g.beginPath();
+    g.ellipse(cx,cy,rx*eri/7.4,ry*eri/7.4,0,0,Math.PI*2);g.stroke();}
+  /* 黑焰裂縫透藍光（崩壞後更亮更多） */
+  var crackN=q?16:(phase>=3?44:30);
+  g.lineCap="round";
+  for(var ci=0;ci<crackN;ci++){
+    var ca=waRnd(ci*3.7+3800)*Math.PI*2,
+        cd=0.25+waRnd(ci*5.9+3800)*0.7;
+    var ccx=cx+Math.cos(ca)*rx*cd,ccy=cy+Math.sin(ca)*ry*cd;
+    var cl=22+waRnd(ci*7.3)*44,cdir=waRnd(ci*9.1)*Math.PI*2;
+    g.strokeStyle="rgba(5,3,12,.92)";g.lineWidth=4.4;g.beginPath();
+    g.moveTo(ccx,ccy);
+    g.lineTo(ccx+Math.cos(cdir)*cl*0.55,ccy+Math.sin(cdir)*cl*0.3);
+    g.lineTo(ccx+Math.cos(cdir+0.55)*cl,ccy+Math.sin(cdir+0.55)*cl*0.55);
+    g.stroke();
+    g.strokeStyle=phase>=3?"rgba(125,211,252,.95)":
+      "rgba(56,189,248,.85)";g.lineWidth=1.4;g.stroke();}
+  /* 殘雪斑駁 */
+  if(!q){for(var si=0;si<42;si++){
+    var sa2=waRnd(si*4.3+3700)*Math.PI*2,
+        sd2=0.15+waRnd(si*9.2+3700)*0.82;
+    g.fillStyle="rgba(248,250,252,"+(0.05+waRnd(si*1.7)*0.1)+")";
+    g.beginPath();
+    g.ellipse(cx+Math.cos(sa2)*rx*sd2,cy+Math.sin(sa2)*ry*sd2,
+      16+waRnd(si*2.2)*42,6+waRnd(si*3.9)*13,waRnd(si)*3,0,
+      Math.PI*2);g.fill();}}
+  /* 王者大道：黑毯藍邊直通王座＋弧形階紋 */
+  g.fillStyle="rgba(24,16,44,.88)";g.beginPath();
+  g.moveTo(392,660);g.lineTo(568,660);g.lineTo(528,238);
+  g.lineTo(432,238);g.closePath();g.fill();
+  g.strokeStyle="rgba(56,189,248,.65)";g.lineWidth=2.6;g.beginPath();
+  g.moveTo(392,660);g.lineTo(432,238);
+  g.moveTo(568,660);g.lineTo(528,238);g.stroke();
+  g.strokeStyle="rgba(125,211,252,.4)";g.lineWidth=2;g.beginPath();
+  for(var ri2=0;ri2<7;ri2++){
+    var ry2=600-ri2*52,rw2=82-ri2*5;
+    g.moveTo(480-rw2,ry2);
+    g.quadraticCurveTo(480,ry2+16,480+rw2,ry2);}
+  g.stroke();
+  /* 藍色符文環（戰場中心圈，照遊戲地圖） */
+  g.strokeStyle="rgba(56,189,248,.55)";g.lineWidth=2.4;
+  g.setLineDash([16,12]);g.lineDashOffset=-t*14;g.beginPath();
+  g.ellipse(cx,cy+8,430,178,0,0,Math.PI*2);g.stroke();
+  g.setLineDash([]);
+  g.restore();
+  /* 平台崖唇雪線＋雲海繞邊翻騰 */
+  g.strokeStyle="rgba(5,4,14,.65)";g.lineWidth=10;g.beginPath();
+  g.ellipse(cx,cy+7,rx,ry,0,0,Math.PI*2);g.stroke();
+  g.strokeStyle=phase>=3?"rgba(125,211,252,.55)":
+    "rgba(248,250,252,.72)";g.lineWidth=2.6;g.beginPath();
+  g.ellipse(cx,cy,rx,ry,0,0,Math.PI*2);g.stroke();
+  var cloudN=q?10:20;
+  for(var cci=0;cci<cloudN;cci++){
+    var cang=cci/cloudN*Math.PI*2+t*0.016;
+    var cpx=cx+Math.cos(cang)*rx*1.0,
+        cpy=cy+Math.sin(cang)*ry*1.02;
+    if(cpy<cy-ry*0.72)continue;
+    g.fillStyle="rgba(226,232,255,"+(0.16+0.1*Math.sin(t+cci))+")";
+    g.beginPath();
+    g.ellipse(cpx,cpy,86,24,0,0,Math.PI*2);g.fill();
+    g.beginPath();
+    g.ellipse(cpx+44,cpy+10,58,17,0,0,Math.PI*2);g.fill();}
+  /* 王座平台＋燃燒王座（畫面正上方，首領戰地標） */
+  var plat=g.createRadialGradient(480,222,6,480,222,200);
+  plat.addColorStop(0,"#5d4f6e");plat.addColorStop(0.7,"#463a55");
+  plat.addColorStop(1,"#322842");
+  g.fillStyle=plat;g.beginPath();
+  g.ellipse(480,228,205,64,0,0,Math.PI*2);g.fill();
+  g.strokeStyle="rgba(248,250,252,.55)";g.lineWidth=2.4;g.beginPath();
+  g.ellipse(480,228,205,64,0,0,Math.PI*2);g.stroke();
+  g.strokeStyle="rgba(56,189,248,.75)";g.lineWidth=2;g.beginPath();
+  g.ellipse(480,228,172,52,0,0,Math.PI*2);g.stroke();
+  waHalo(g,480,150,150,"150,110,255",0.55+0.15*Math.sin(t*3));
+  g.fillStyle="rgba(18,12,28,.98)";
+  g.fillRect(428,86,104,142);g.fillRect(398,196,164,40);
+  g.beginPath();g.moveTo(428,86);g.lineTo(480,34);g.lineTo(532,86);
+  g.closePath();g.fill();
+  g.fillStyle="rgba(240,200,110,.9)";g.beginPath();
+  g.arc(480,74,14,0,Math.PI*2);g.fill();
+  g.strokeStyle="rgba(190,150,255,.8)";g.lineWidth=3;g.beginPath();
+  g.ellipse(480,52,44,11,0,Math.PI*1.08,Math.PI*1.72);g.stroke();
+  if(!q){waFlame(g,438,196,64,t,31);waFlame(g,522,196,64,t,32);}
+  /* 王旗夾道（大道兩側，照遊戲地圖） */
+  [[352,300],[608,300],[330,452],[630,452]].forEach(function(bp,bi){
+    g.strokeStyle="rgba(210,190,150,.9)";g.lineWidth=4;g.beginPath();
+    g.moveTo(bp[0],bp[1]);g.lineTo(bp[0],bp[1]-104);g.stroke();
+    g.fillStyle="rgba(30,20,50,.97)";g.beginPath();
+    g.moveTo(bp[0],bp[1]-104);
+    g.lineTo(bp[0]+(bi%2?-62:62),bp[1]-82+Math.sin(t*3+bi)*5);
+    g.lineTo(bp[0],bp[1]-56);g.closePath();g.fill();
+    g.fillStyle="rgba(125,211,252,.9)";g.beginPath();
+    g.arc(bp[0]+(bi%2?-20:20),bp[1]-80,6,0,Math.PI*2);g.fill();});
+  /* 階段色壓：狂暴暖、覺醒紫、崩壞紅（只壓邊緣不遮單位） */
+  if(phase>0){
+    var vg=g.createRadialGradient(480,330,300,480,330,720);
+    vg.addColorStop(0,"rgba(0,0,0,0)");
+    vg.addColorStop(1,phase===1?"rgba(160,60,20,.34)":
+      phase===2?"rgba(90,40,170,.36)":"rgba(170,26,40,.42)");
+    g.fillStyle=vg;g.fillRect(-320,-160,1600,860);}
+}
+/* 平面警告框（照遊戲 telegraph：平鋪地面、單位下方、
+   紅框＝判定、綠圈＝安全；命中瞬間淡出交給爆發特效） */
+function waPlanarWarn(g,t,idx,sc,lt){
+  var fx=sc.fx;
+  if(fx.indexOf("wk_")!==0)return;
+  var wk=fx.slice(3);
+  var hit=waSeg(lt,7,9.6);
+  var warn=lt<7?waSeg(lt,0.6,2.4)*(0.78+0.22*Math.sin(t*6))
+    :Math.max(0,1-hit);
+  if(warn<=0.02&&wk!=="lines"&&wk!=="ultwarn"&&wk!=="push"&&
+     wk!=="ult")return;
+  var pos={};
+  sc.a.forEach(function(A){
+    pos[A.kind]=waPlanarPos(A.kind,A.x+(A.drift||0)*0.5,idx);});
+  var boss=pos.weikeer||[680,360],knight=pos.knight||[430,470],
+      sniper=pos.sniper||[320,510];
+  function zone(pathFn){
+    g.save();g.globalAlpha=Math.max(warn,0.001);
+    g.fillStyle="rgba(220,40,40,.30)";
+    g.strokeStyle="rgba(255,90,70,.95)";g.lineWidth=3.4;
+    pathFn();g.fill();g.stroke();g.restore();}
+  function sector(c,rx,ry,ang,half){
+    zone(function(){g.beginPath();g.moveTo(c[0],c[1]);
+      g.ellipse(c[0],c[1],rx,ry,0,ang-half,ang+half);
+      g.closePath();});}
+  function band(x0,y0,x1,y1,w){
+    var dx=x1-x0,dy=y1-y0,L=Math.hypot(dx,dy)||1;
+    var nx=-dy/L*w/2,ny=dx/L*w/2;
+    zone(function(){g.beginPath();
+      g.moveTo(x0+nx,y0+ny);g.lineTo(x1+nx,y1+ny);
+      g.lineTo(x1-nx,y1-ny);g.lineTo(x0-nx,y0-ny);
+      g.closePath();});}
+  var toKnight=Math.atan2((knight[1]-boss[1])*2.2,knight[0]-boss[0]);
+  if(wk==="fanwarn"||wk==="fan"){
+    sector(boss,380,168,toKnight,0.62);
+  }else if(wk==="twinwarn"||wk==="twin"){
+    sector(boss,360,160,toKnight,0.58);
+    sector(boss,360,160,toKnight+Math.PI,0.58);
+  }else if(wk==="dashwarn"||wk==="dash"){
+    var mid=[(knight[0]+sniper[0])/2-90,(knight[1]+sniper[1])/2+6];
+    band(boss[0]+60,boss[1]-8,mid[0],mid[1],118);
+    g.save();g.globalAlpha=warn;g.fillStyle="rgba(255,200,120,.95)";
+    g.beginPath();
+    g.moveTo(mid[0]-34,mid[1]);
+    g.lineTo(mid[0]+16,mid[1]-26);g.lineTo(mid[0]+16,mid[1]+26);
+    g.closePath();g.fill();g.restore();
+  }else if(wk==="crosswarn"||wk==="cross"){
+    band(boss[0]-560,boss[1],boss[0]+560,boss[1],92);
+    band(boss[0],boss[1]-300,boss[0],boss[1]+300,92);
+  }else if(wk==="ringwarn"||wk==="ring"){
+    g.save();g.globalAlpha=warn;
+    g.strokeStyle="rgba(255,80,50,.85)";g.lineWidth=58;
+    g.beginPath();g.ellipse(boss[0],boss[1],318,140,0,0,Math.PI*2);
+    g.stroke();
+    g.strokeStyle="rgba(255,150,90,.95)";g.lineWidth=3.4;
+    g.beginPath();g.ellipse(boss[0],boss[1],347,158,0,0,Math.PI*2);
+    g.stroke();g.beginPath();
+    g.ellipse(boss[0],boss[1],289,122,0,0,Math.PI*2);g.stroke();
+    g.restore();
+  }else if(wk==="crackwarn"||wk==="crack"){
+    [sniper,knight,boss].forEach(function(cp){
+      zone(function(){g.beginPath();
+        g.ellipse(cp[0],cp[1]+6,104,42,0,0,Math.PI*2);});});
+  }else if(wk==="triwarn"||wk==="tri"){
+    zone(function(){g.beginPath();
+      g.moveTo(480,308);g.lineTo(228,512);g.lineTo(732,512);
+      g.closePath();});
+  }else if(wk==="skywarn"||wk==="skyfall"){
+    zone(function(){g.beginPath();
+      g.ellipse(knight[0],knight[1]+6,132,52,0,0,Math.PI*2);});
+  }else if(wk==="lineswarn"||wk==="lines"){
+    if(warn>0.02){g.save();g.globalAlpha=warn*0.9;
+      g.strokeStyle="rgba(220,40,40,.42)";g.lineWidth=46;
+      g.lineCap="round";
+      [[-80,330,1040,330],[-80,478,1040,478],[210,60,560,620],
+       [770,60,420,620],[-80,150,650,620],[1040,150,330,620]]
+      .forEach(function(L){g.beginPath();g.moveTo(L[0],L[1]);
+        g.lineTo(L[2],L[3]);g.stroke();});
+      g.restore();g.lineCap="butt";}
+    g.fillStyle="rgba(90,255,140,.16)";g.beginPath();
+    g.ellipse(480,452,128,56,0,0,Math.PI*2);g.fill();
+    g.strokeStyle="rgba(90,255,140,.95)";g.lineWidth=4;g.beginPath();
+    g.ellipse(480,452,128,56,0,0,Math.PI*2);g.stroke();
+  }else if(wk==="ultwarn"||wk==="push"||wk==="ult"){
+    /* 終極全圖衝擊：整片平台泛紅、只有障礙後綠色遮蔽區安全 */
+    g.save();g.globalAlpha=0.35+0.3*warn;
+    g.fillStyle="rgba(190,26,40,.34)";g.beginPath();
+    g.ellipse(480,392,640,272,0,0,Math.PI*2);g.fill();g.restore();
+    g.fillStyle="rgba(90,255,140,.18)";g.beginPath();
+    g.ellipse(252,478,152,62,0,0,Math.PI*2);g.fill();
+    g.strokeStyle="rgba(90,255,140,.95)";g.lineWidth=4;g.beginPath();
+    g.ellipse(252,478,152,62,0,0,Math.PI*2);g.stroke();
+  }
+}
 function waDrawLong(g,t){
   var ch=waChapter(),scenes=ch.scenes,sd=ch.sceneDur||14;
   var idx=Math.min(scenes.length-1,Math.floor(t/sd));
@@ -27668,7 +27927,35 @@ function waDrawLong(g,t){
       panX+=Math.sin(t*37)*5.4*shk2;panY+=Math.cos(t*33)*4.2*shk2;
       roll+=Math.sin(t*29)*0.008*shk2;}
   }
+  if(ch.planar){
+    /* 平面戰鬥鏡頭：拉近跟隨交戰點（作者裁示場景拉近才有張力）
+       ——依三人平面站位算中心與跨度，zoom 約 1.45–2.0，
+       每鏡緩推近、命中瞬間猛推，震動只在命中瞬間短震 */
+    var pMin=1e9,pMax=-1e9,pSumY=0,pN=0;
+    sc.a.forEach(function(A){
+      var pp=waPlanarPos(A.kind,A.x+(A.drift||0)*0.5,idx);
+      pMin=Math.min(pMin,pp[0]);pMax=Math.max(pMax,pp[0]);
+      pSumY+=pp[1];pN++;});
+    var pSpread=Math.max(160,pMax-pMin);
+    zoom=Math.max(1.42,Math.min(1.85,940/(pSpread+250)));
+    zoom*=1+0.1*eu;
+    var calmP=ch.calm&&ch.calm.indexOf(idx)>=0;
+    if(!calmP)zoom+=Math.max(0,1-Math.abs(u-0.47)*9)*0.16;
+    panX=480-(pMin+pMax)/2;
+    panX=Math.max(-170,Math.min(170,panX));
+    panY=264-(pN?pSumY/pN:400)+92;
+    panY=Math.max(-88,Math.min(-16,panY));
+    roll*=0.35;
+    if(!calmP){
+      var shkP=Math.max(0,1-Math.abs(u-0.47)*5)*0.75;
+      panX+=Math.sin(t*37)*5.4*shkP;
+      panY+=Math.cos(t*33)*4.2*shkP;}
+  }
   waCam(g,t,zoom,panX,panY,roll);
+  if(ch.planar){
+    waPlanarArena(g,t,idx,u);
+    waPlanarWarn(g,t,idx,sc,lt);
+  }else{
   waBackdrop(g,t,{ground:bg.ground,riverU:waEase(u),
     riverFrom:rv.from,riverTo:rv.to,riverLine:rv.line,
     riverGlow:rv.glow,burnt:bg.burnt,
@@ -27676,6 +27963,7 @@ function waDrawLong(g,t){
   if(bg.bridge)waBridge(g,384,576,400);
   if(bg.prop)waProp(g,bg.prop,t,u);
   waAtmo(g,t,idx,sc.bg,sc.fx,u);
+  }
   /* 圍城煙柱：城牆後三道煙緩升（戰爭場景氛圍） */
   if(sc.bg==="siege"&&(WA.q||0)<2){
     for(var smi2=0;smi2<3;smi2++){
@@ -27685,6 +27973,7 @@ function waDrawLong(g,t){
         g.beginPath();g.ellipse(210+smi2*270+smu2*54,352-smu2*190,
           16+smu2*40,11+smu2*22,0,0,Math.PI*2);g.fill();}}}
   var fx=sc.fx,at=sc.fxAt||[480,300];
+  if(ch.planar)at=[480+(at[0]-480)*0.8,285+(at[1]-300)*0.6];
   /* 背景特效 */
   if(fx==="sun"||fx==="moon"||fx==="daycycle"){
     var su=fx==="daycycle"?u:(fx==="sun"?waSeg(u,0,0.7):1);
@@ -27823,8 +28112,12 @@ function waDrawLong(g,t){
         g.restore();}
     }
   }
-  /* 演員 */
-  for(var ai=0;ai<sc.a.length;ai++){var A=sc.a[ai];
+  /* 演員（平面戰鬥照地面列排序：越靠下越前面，照遊戲單位層次） */
+  var actorList=sc.a;
+  if(ch.planar)actorList=sc.a.slice().sort(function(a,b){
+    return waPlanarPos(a.kind,a.x,idx)[1]-
+      waPlanarPos(b.kind,b.x,idx)[1];});
+  for(var ai=0;ai<actorList.length;ai++){var A=actorList[ai];
     var delay=A.delay||0;
     var e=waEase(waSeg(lt,delay,delay+2.8));
     if(e<=0)continue;
@@ -27847,6 +28140,28 @@ function waDrawLong(g,t){
     var aS=A.s||1.12;
     if(ch.big&&A.t!=="b")
       aS=Math.min(aS*ch.big,A.kind==="kraken"?2.15:1.78);
+    if(ch.planar&&A.t==="f"){
+      /* 平面站位：壓縮橫距、照列站（維克爾上、劍盾中、狙擊手下），
+         滑行 drift 照平面方向滑；單位縮小配合拉近鏡頭 */
+      var pp2=waPlanarPos(A.kind,A.x,idx);
+      ax=pp2[0]+(A.drift||0)*0.8*waEase(u);
+      ay=pp2[1]+Math.sin(u*Math.PI)*((A.drift||0)?10:0);
+      aS*=0.58;
+      /* 滑行拖痕＋單位腳下陣營圈（照遊戲對戰畫面） */
+      if(A.drift&&u>0.04&&u<0.96){
+        g.save();g.globalAlpha=alpha*0.4*(1-u*0.5);
+        g.strokeStyle=A.kind==="weikeer"?"rgba(190,130,255,.9)":
+          "rgba(150,220,255,.9)";g.lineWidth=7;g.lineCap="round";
+        g.beginPath();
+        g.moveTo(ax-(A.drift||0)*0.42,ay+4);g.lineTo(ax,ay+4);
+        g.stroke();g.restore();g.lineCap="butt";}
+      g.save();g.globalAlpha=alpha*0.95;
+      g.strokeStyle=A.kind==="weikeer"?"rgba(255,80,90,.95)":
+        "rgba(90,200,255,.95)";g.lineWidth=3.2;g.beginPath();
+      g.ellipse(ax,ay+5,(A.kind==="weikeer"?52:42)*aS/1.1,
+        (A.kind==="weikeer"?17:14)*aS/1.1,0,0,Math.PI*2);
+      g.stroke();g.restore();
+    }
     if(A.t==="g"){
       g.save();g.globalAlpha=alpha;
       g.fillStyle="rgba(0,0,0,.45)";g.beginPath();
@@ -27883,7 +28198,16 @@ function waDrawLong(g,t){
     if(A.label){
       var la=waSeg(lt,delay+1.7,delay+3.2)*alpha;
       var ly=ay+(A.ly||(A.t==="b"?-58:-(105*aS+38)));
-      waLabel(g,A.label,ax,ly,la,23,A.lcol)}}
+      waLabel(g,A.label,ax,ly,la,ch.planar?15:23,A.lcol);
+      if(ch.planar&&A.t==="f"&&A.kind!=="weikeer"){
+        /* 名牌下小血條（照遊戲單位名牌）：劍盾血量照鏡下降，
+           終極命中後歸零 */
+        var hpF=A.kind==="knight"?
+          Math.max(0,1-idx/33.5):1;
+        g.save();g.globalAlpha=la;
+        g.fillStyle="rgba(8,6,14,.8)";g.fillRect(ax-28,ly+8,56,7);
+        g.fillStyle=hpF<=0?"#3a3f4a":(hpF<0.35?"#e03a4a":"#4ade80");
+        g.fillRect(ax-26,ly+9.5,52*hpF,4);g.restore();}}}
   /* 前景特效 */
   if(bg.rain||fx==="rain")waRainFall(g,t,36);
   if(fx==="arrows"){
@@ -29177,6 +29501,8 @@ function waDrawLong(g,t){
     /* 出發點＝射手槍口方向，落點＝at（場景已標好命中處） */
     var sx9=darkShot?700:320,sy9=330;
     if(sc.fxFrom){sx9=sc.fxFrom[0];sy9=sc.fxFrom[1]}
+    if(ch.planar&&sc.fxFrom){
+      sx9=480+(sc.fxFrom[0]-480)*0.8+34;sy9=408;}
     if(fx==="bloodbullet"){sx9=at[0]-30;sy9=at[1]}
     if(fx==="bleedmark"){sx9=660;sy9=320}
     var tx9=at[0],ty9=at[1];
@@ -30237,6 +30563,7 @@ function waDrawLong(g,t){
       :Math.max(0,1-wkHit);
     var wkN=(WA.q||0)>=2?5:10;
     function wkZone(pathFn){
+      if(ch.planar)return; /* 平面版警告框已由 waPlanarWarn 畫在單位下方 */
       if(wkWarn<=0.02)return;
       g.save();g.globalAlpha=wkWarn;
       g.fillStyle="rgba(220,40,40,.30)";g.strokeStyle="rgba(255,90,70,.95)";
@@ -30245,11 +30572,19 @@ function waDrawLong(g,t){
       if(wkHit<=0||wkHit>=1)return;
       g.save();g.globalCompositeOperation="lighter";g.lineCap="round";
       g.strokeStyle=col||"rgba(200,140,255,.92)";g.lineWidth=13*(1-wkHit)+3;
-      g.beginPath();g.arc(x,y,r,a0+(a1-a0)*wkHit*0.55,
-        a0+(a1-a0)*(0.35+wkHit*0.65));g.stroke();
+      g.beginPath();
+      if(ch.planar)g.ellipse(x,y+34,r,r*0.42,0,
+        a0+(a1-a0)*wkHit*0.55,a0+(a1-a0)*(0.35+wkHit*0.65));
+      else g.arc(x,y,r,a0+(a1-a0)*wkHit*0.55,
+        a0+(a1-a0)*(0.35+wkHit*0.65));
+      g.stroke();
       g.strokeStyle="rgba(255,246,230,.95)";g.lineWidth=4;
-      g.beginPath();g.arc(x,y,r,a0+(a1-a0)*wkHit*0.55,
-        a0+(a1-a0)*(0.35+wkHit*0.65));g.stroke();g.restore();g.lineCap="butt";
+      g.beginPath();
+      if(ch.planar)g.ellipse(x,y+34,r,r*0.42,0,
+        a0+(a1-a0)*wkHit*0.55,a0+(a1-a0)*(0.35+wkHit*0.65));
+      else g.arc(x,y,r,a0+(a1-a0)*wkHit*0.55,
+        a0+(a1-a0)*(0.35+wkHit*0.65));
+      g.stroke();g.restore();g.lineCap="butt";
       waHalo(g,x,y,r*0.55,"190,110,255",0.7*(1-wkHit));}
     function wkSparks(x,y){
       if(wkHit<=0||wkHit>=1)return;
@@ -30316,7 +30651,7 @@ function waDrawLong(g,t){
         wkSlash(at[0],at[1],210,-2.6,-0.5);
         wkSlash(at[0],at[1],210,0.5,2.6);}
     }else if(wk==="ringwarn"||wk==="ring"){
-      if(wkWarn>0.02){g.save();g.globalAlpha=wkWarn;
+      if(wkWarn>0.02&&!ch.planar){g.save();g.globalAlpha=wkWarn;
         g.strokeStyle="rgba(255,80,50,.85)";g.lineWidth=64;
         g.beginPath();g.ellipse(at[0],at[1],300,104,0,0,Math.PI*2);
         g.stroke();g.strokeStyle="rgba(255,150,90,.95)";g.lineWidth=3.4;
@@ -30326,7 +30661,8 @@ function waDrawLong(g,t){
       if(wkHit>0&&wkHit<1){
         for(var wri=0;wri<wkN+4;wri++){
           var wra=wri/(wkN+4)*Math.PI*2;
-          waFlame(g,at[0]+Math.cos(wra)*300,at[1]+Math.sin(wra)*104+26,
+          waFlame(g,at[0]+Math.cos(wra)*(ch.planar?318:300),
+            (ch.planar?360:at[1])+Math.sin(wra)*(ch.planar?140:104)+26,
             74,t,wri+3);}
         waHalo(g,at[0],at[1]-30,260,"255,130,60",0.7*(1-wkHit));}
     }else if(wk==="crackwarn"||wk==="crack"){
@@ -30343,7 +30679,8 @@ function waDrawLong(g,t){
         waHalo(g,at[0],440,240,"255,140,70",0.65*(1-wkHit*0.6));
         wkSparks(470,430);}
     }else if(wk==="triwarn"||wk==="tri"){
-      var wkTri=[[480,180],[250,452],[710,452]];
+      var wkTri=ch.planar?[[480,308],[228,512],[732,512]]:
+        [[480,180],[250,452],[710,452]];
       wkZone(function(){g.beginPath();g.moveTo(wkTri[0][0],wkTri[0][1]);
         g.lineTo(wkTri[1][0],wkTri[1][1]);g.lineTo(wkTri[2][0],wkTri[2][1]);
         g.closePath();});
@@ -30369,7 +30706,7 @@ function waDrawLong(g,t){
       var wkLines=[[-40,300,1000,300],[-40,452,1000,452],
         [180,-40,560,540],[800,-40,420,540],
         [-40,120,700,540],[1000,120,260,540]];
-      if(wkWarn>0.02){g.save();g.globalAlpha=wkWarn*0.9;
+      if(wkWarn>0.02&&!ch.planar){g.save();g.globalAlpha=wkWarn*0.9;
         g.strokeStyle="rgba(220,40,40,.42)";g.lineWidth=44;g.lineCap="round";
         wkLines.forEach(function(L){g.beginPath();g.moveTo(L[0],L[1]);
           g.lineTo(L[2],L[3]);g.stroke();});
@@ -30377,27 +30714,30 @@ function waDrawLong(g,t){
         wkLines.forEach(function(L){g.beginPath();g.moveTo(L[0],L[1]);
           g.lineTo(L[2],L[3]);g.stroke();});
         g.restore();g.lineCap="butt";}
-      /* 中心綠圈安全空隙 */
+      /* 中心綠圈安全空隙（平面版已畫在單位下方） */
+      if(!ch.planar){
       g.strokeStyle="rgba(90,255,140,.95)";g.lineWidth=4;
       g.beginPath();g.ellipse(480,400,120,52,0,0,Math.PI*2);g.stroke();
       g.fillStyle="rgba(90,255,140,.14)";g.beginPath();
-      g.ellipse(480,400,120,52,0,0,Math.PI*2);g.fill();
+      g.ellipse(480,400,120,52,0,0,Math.PI*2);g.fill();}
       if(wk==="lines"&&lt>=5.6){
         var wkLu=waEase(waSeg(lt,5.6,7.1));
         for(var wli=0;wli<wkN+2;wli++){
           var wlx=90+wli*(780/(wkN+1));
           if(wlx>350&&wlx<610)continue;
-          wkSword(wlx,waLerp(90,392,wkLu),0.62,wkLu>0);}
+          wkSword(wlx,waLerp(90,ch.planar?438:392,wkLu),0.62,wkLu>0);}
         if(wkHit>0)waHalo(g,480,380,300,"190,130,255",0.6*(1-wkHit));}
     }else if(wk==="ultwarn"||wk==="push"||wk==="ult"){
       /* 六道王旗障礙＋綠色遮蔽區（狙擊手躲的那邊） */
+      if(!ch.planar){
       g.fillStyle="rgba(90,255,140,.16)";
       g.beginPath();g.ellipse(215,420,150,58,0,0,Math.PI*2);g.fill();
       g.strokeStyle="rgba(90,255,140,.95)";g.lineWidth=4;
-      g.beginPath();g.ellipse(215,420,150,58,0,0,Math.PI*2);g.stroke();
+      g.beginPath();g.ellipse(215,420,150,58,0,0,Math.PI*2);g.stroke();}
       for(var wui=0;wui<6;wui++){
         var wua=Math.PI*(0.15+wui*0.14);
-        var wux=560+Math.cos(wua)*330,wuy=452-Math.sin(wua)*120;
+        var wux=(ch.planar?520:560)+Math.cos(wua)*(ch.planar?300:330),
+            wuy=(ch.planar?478:452)-Math.sin(wua)*(ch.planar?128:120);
         g.strokeStyle="rgba(210,190,150,.92)";g.lineWidth=5;
         g.beginPath();g.moveTo(wux,wuy);g.lineTo(wux,wuy-128);g.stroke();
         g.fillStyle="rgba(30,20,50,.97)";g.beginPath();
@@ -30406,25 +30746,30 @@ function waDrawLong(g,t){
         g.lineTo(wux,wuy-74);g.closePath();g.fill();
         waFlame(g,wux,wuy-58,46,t,wui+15);}
       var wkUlt=wk==="ult"?waEase(waSeg(lt,5.4,7.1)):0;
-      wkSword(560,waLerp(170,392,wkUlt),1.9,wkUlt>0||wk==="ultwarn");
+      wkSword(ch.planar?508:560,
+        waLerp(170,ch.planar?362:392,wkUlt),1.9,
+        wkUlt>0||wk==="ultwarn");
       if(wk==="ult"&&lt>=5.6){
         var wkUu=waEase(waSeg(lt,5.6,7.1));
         for(var wuj=0;wuj<wkN+2;wuj++){
           var wux2=70+wuj*(820/(wkN+1));
           if(wux2<370)continue;
-          wkSword(wux2,waLerp(80,400,wkUu),0.66,wkUu>0);}}
+          wkSword(wux2,waLerp(80,ch.planar?442:400,wkUu),0.66,wkUu>0);}}
       if(wkHit>0&&wkHit<1){
         waHalo(g,540,400,340,"200,130,255",0.9*(1-wkHit));
         g.strokeStyle="rgba(255,220,190,"+(0.85*(1-wkHit))+")";
         g.lineWidth=5;g.beginPath();
-        g.ellipse(540,452,90+wkHit*430,(90+wkHit*430)*0.24,0,0,Math.PI*2);
-        g.stroke();wkSparks(500,410);}
+        g.ellipse(ch.planar?508:540,ch.planar?478:452,
+          90+wkHit*430,(90+wkHit*430)*0.24,0,0,Math.PI*2);
+        g.stroke();wkSparks(ch.planar?496:500,ch.planar?440:410);}
     }else if(wk==="rage"||wk==="awaken"||wk==="collapse"){
       var wkRu=waSeg(lt,1,4);
       waHalo(g,at[0],at[1],300,"190,100,255",0.75*wkRu);
       for(var wfi=0;wfi<wkN;wfi++){
         var wfa=wfi/wkN*Math.PI*2;
-        waFlame(g,at[0]+Math.cos(wfa)*190,452,86+((wfi*37)%44),t,wfi+21);}
+        waFlame(g,at[0]+Math.cos(wfa)*190,
+          ch.planar?392+Math.sin(wfa)*52:452,
+          86+((wfi*37)%44),t,wfi+21);}
       if(wk!=="rage"){
         g.strokeStyle="rgba(210,225,255,.95)";g.lineWidth=3.4;
         for(var wli2=0;wli2<3;wli2++){
@@ -30436,7 +30781,8 @@ function waDrawLong(g,t){
       if(wkHit>0&&wkHit<1){
         g.strokeStyle="rgba(220,180,255,"+(0.8*(1-wkHit))+")";
         g.lineWidth=5;g.beginPath();
-        g.ellipse(at[0],452,80+wkHit*380,(80+wkHit*380)*0.22,0,0,Math.PI*2);
+        g.ellipse(at[0],ch.planar?372:452,80+wkHit*380,
+          (80+wkHit*380)*0.22,0,0,Math.PI*2);
         g.stroke();}
     }else if(wk==="open"||wk==="roar"||wk==="final"){
       waHalo(g,at[0],at[1],260,"190,130,255",0.6);
@@ -30446,6 +30792,12 @@ function waDrawLong(g,t){
         g.lineWidth=5;g.beginPath();
         g.arc(at[0]+60,at[1],60+wkHit*260,Math.PI-0.8,Math.PI+0.8);
         g.stroke();}
+    }else if(wk==="crown"){
+      /* 躍起劈王冠：劍光劈在王冠、紫火四散 */
+      wkSlash(at[0],at[1]-30,190,-2.6,-0.5,"rgba(190,230,255,.95)");
+      if(wkHit>0&&wkHit<1){
+        waHalo(g,at[0]+30,at[1]-40,170,"190,130,255",0.9*(1-wkHit));
+        wkSparks(at[0]+30,at[1]-50);}
     }else if(wk==="knightstrike"){
       wkSlash(at[0],at[1],200,-2.5,-0.6,"rgba(190,230,255,.95)");
       if(wkHit>0&&wkHit<1){
@@ -30454,7 +30806,7 @@ function waDrawLong(g,t){
     }else if(wk==="fall"){
       /* 大劍插地＋海光漸熄 */
       var wkFu=waSeg(lt,1,6);
-      g.save();g.translate(at[0]+120,452);g.rotate(0.32);
+      g.save();g.translate(at[0]+120,ch.planar?478:452);g.rotate(0.32);
       g.fillStyle="rgba(200,225,240,.95)";g.beginPath();
       g.moveTo(-11,-190);g.lineTo(11,-190);g.lineTo(6,-30);
       g.lineTo(0,0);g.lineTo(-6,-30);g.closePath();g.fill();
@@ -30487,6 +30839,14 @@ function waDrawLong(g,t){
     g.fillStyle="#f2e6ff";g.font="bold 23px sans-serif";
     g.textAlign="center";g.textBaseline="middle";
     g.fillText(wkPhase,480,25);
+    if(ch.planar){
+      /* 左上回合數（照遊戲對戰 HUD） */
+      g.fillStyle="rgba(8,6,14,.78)";g.fillRect(14,10,118,46);
+      g.strokeStyle="rgba(240,212,122,.9)";g.lineWidth=2.4;
+      g.strokeRect(14,10,118,46);
+      g.fillStyle="#f0d47a";g.font="bold 22px sans-serif";
+      g.fillText("回合 "+(idx+1),73,34);
+    }
   }
   if(ch.duel&&!(ch.calm?ch.calm.indexOf(idx)>=0:
       (idx===0||idx===2||idx===13||idx===14||idx===25||idx===35))){
@@ -32091,7 +32451,8 @@ var SNIPER_FLAME_INTRO_HTML=
 var CHANGELOG=[
  {date:"2026-12-31",groups:[
   {title:"第 22 集《雲端塔決戰》動畫上線・3 分鐘・維克爾首領戰互打・英勇劍盾死在絕招下",items:[
-   ["第 22 集動畫上線（約 3 分鐘・快切・素材不重複）","作者裁示第 22 集可以直接類似遊戲中與維克爾的首領戰，讓他們互打，英勇劍盾要死在維克爾的絕招下，先做做看，照標準快切、無重複、角色小人、特效聲音音樂、畫面配音相符、不要一直抖、槍一幕一發原版槍聲、立繪不動、不要卡頓。整集照首領戰打：維克爾九招輪流先亮紅色警告框（炎王橫斬扇形繞背舉盾→隕神突進直線衝進兩人之間、劍盾推開狙擊手→王者十字斬躲斜角→炎環審判貼身內圈→斷冠雙斬前後扇形往兩側躲→裂地重斬腳下開圈跳開→王旗三角牢劈旗衝出→天劍墜落劍圈舉盾硬接→王劍墜世十二條劍線站進中心綠圈），警告框就是判定範圍、下一鏡結算，英勇劍盾旋身連斬／劍網反擊／躍起劈王冠／全力一劍劈開胸口紅光，狙擊手退遠三幕各一發原版槍聲掩護（打鎧甲、打裂肩甲、逼偏頭，槍聲對齊畫面）。頭頂加首領血條照階段下降：血量七成狂暴、六成半神覺醒王威震退雷電纏身、低血神性崩壞只剩狂怒炎獄雷雨。最後終極・王劍神墜蓄力，巨劍懸空、六道王旗障礙立起、綠色遮蔽區標明安全處，英勇劍盾說「退後。這一招，我來擋」，把狙擊手推向障礙後、自己舉盾迎向巨劍，巨劍與劍線一起墜落全圖衝擊，盾碎了——英勇劍盾倒在雲端塔頂，海之族最勇的戰士站到了最後，狙擊手重新舉起槍，決戰還沒結束。照標準：36 鏡×5 秒＝3 分鐘，每鏡一個專屬場景（t22 塔頂雲海／王座／魔法陣／裂谷／王旗…四階段色調）、特效每鏡不同、素材不重複；角色照遊戲小人（維克爾、英勇劍盾、狙擊手都是遊戲本體小人）；畫面只在命中瞬間短震一下、其餘穩住；配音招式名壓沉、狂暴覺醒崩壞放沉、劍盾倒下與站到了最後放慢放沉，音樂開打緊繃→九招互打推進→狂暴覺醒銅管高潮→終極銅管→劍盾倒下哀歌收尾，每鏡都有專屬音效。播完第 21 集自動接第 22 集，圖鑑新增第 22 集文字版與播放按鈕，全劇顯示改第 1–22 集；英勇劍盾、維克爾、狙擊手的故事同步補上劇情段落（原文保留）。防卡頓不變：24fps 上限、解析度跟顯示大小、自動降畫質、看門狗；立繪沒有動。"]]},
+   ["第 22 集動畫上線（約 3 分鐘・快切・素材不重複）","作者裁示第 22 集可以直接類似遊戲中與維克爾的首領戰，讓他們互打，英勇劍盾要死在維克爾的絕招下，先做做看，照標準快切、無重複、角色小人、特效聲音音樂、畫面配音相符、不要一直抖、槍一幕一發原版槍聲、立繪不動、不要卡頓。整集照首領戰打：維克爾九招輪流先亮紅色警告框（炎王橫斬扇形繞背舉盾→隕神突進直線衝進兩人之間、劍盾推開狙擊手→王者十字斬躲斜角→炎環審判貼身內圈→斷冠雙斬前後扇形往兩側躲→裂地重斬腳下開圈跳開→王旗三角牢劈旗衝出→天劍墜落劍圈舉盾硬接→王劍墜世十二條劍線站進中心綠圈），警告框就是判定範圍、下一鏡結算，英勇劍盾旋身連斬／劍網反擊／躍起劈王冠／全力一劍劈開胸口紅光，狙擊手退遠三幕各一發原版槍聲掩護（打鎧甲、打裂肩甲、逼偏頭，槍聲對齊畫面）。頭頂加首領血條照階段下降：血量七成狂暴、六成半神覺醒王威震退雷電纏身、低血神性崩壞只剩狂怒炎獄雷雨。最後終極・王劍神墜蓄力，巨劍懸空、六道王旗障礙立起、綠色遮蔽區標明安全處，英勇劍盾說「退後。這一招，我來擋」，把狙擊手推向障礙後、自己舉盾迎向巨劍，巨劍與劍線一起墜落全圖衝擊，盾碎了——英勇劍盾倒在雲端塔頂，海之族最勇的戰士站到了最後，狙擊手重新舉起槍，決戰還沒結束。照標準：36 鏡×5 秒＝3 分鐘，每鏡一個專屬場景（t22 塔頂雲海／王座／魔法陣／裂谷／王旗…四階段色調）、特效每鏡不同、素材不重複；角色照遊戲小人（維克爾、英勇劍盾、狙擊手都是遊戲本體小人）；畫面只在命中瞬間短震一下、其餘穩住；配音招式名壓沉、狂暴覺醒崩壞放沉、劍盾倒下與站到了最後放慢放沉，音樂開打緊繃→九招互打推進→狂暴覺醒銅管高潮→終極銅管→劍盾倒下哀歌收尾，每鏡都有專屬音效。播完第 21 集自動接第 22 集，圖鑑新增第 22 集文字版與播放按鈕，全劇顯示改第 1–22 集；英勇劍盾、維克爾、狙擊手的故事同步補上劇情段落（原文保留）。防卡頓不變：24fps 上限、解析度跟顯示大小、自動降畫質、看門狗；立繪沒有動。"],
+   ["第 22 集改平面戰鬥・跟遊戲對戰一樣畫面・場景拉近","作者裁示直接像遊戲裡的戰鬥一樣改成平面戰鬥、跟遊戲對戰一樣畫面、場景要拉近才有張力。整集換成俯視平面戰場：圓形塔頂平台填滿畫面（等高線、黑焰裂縫透藍光、王者大道、燃燒王座、王旗夾道、雲海繞邊，照維克爾首領地圖），維克爾站上排、英勇劍盾中排、狙擊手下排，單位照遊戲滑行帶拖痕、腳下陣營圈、名牌下小血條，左上加回合數、頭頂首領血條照舊；九招警告框平鋪地面在小人下方（扇形／直線／十字／圓環／雙扇形／裂圈／三角牢／劍圈／劍線全照平面形狀，綠圈與綠色遮蔽區標安全處），斬擊壓成平面弧。鏡頭拉近跟隨交戰點（zoom 約 1.45–2.0、每鏡緩推、命中瞬間猛推、只在命中瞬間短震），不再是側面電影鏡頭。劇情、字幕、配音、音樂、音效全不變：英勇劍盾照樣把狙擊手推向王旗障礙後、自己舉盾迎巨劍，死在終極・王劍神墜下；立繪沒有動，防卡頓不變。"]]},
   {title:"第 21 集《獻祭與決戰》動畫上線・5 分鐘＋第 19 集巴列斯人類身世修正",items:[
    ["第 21 集動畫上線（約 5 分鐘・快切・素材不重複）","作者口述並裁示做第 21 集、這集 5 分鐘、開頭先講維克爾的身世，照標準快切、無重複、角色小人、特效聲音音樂、畫面配音相符、不要一直抖、槍一幕一發原版槍聲、立繪不動、不要卡頓。開頭維克爾身世：出生在神的殿堂的半神、血統不正被放逐到人間、數千年征戰身體破敗不堪、王冠熔化光環斷裂、建塔登天被神判塔倒大陸裂、守著殘塔等機會；回到塔頂，巴列斯最後道出為何要獻祭自身——為了讓維克爾有能活命的力量：維克爾作為半神本就血統不正，數千年的征戰讓他的身體破敗不堪；塔之所以拔地而起，是因為深淵派那群傢伙把深淵伸向了神堂，神忙著清理觸手無暇看向人間，維克爾才有機會使用力量重建塔樓；而現在維克爾已然燃盡，巴列斯將成為他的養分。剎那間狙擊手意識到不妙、立刻向巴列斯開槍（全集只此一幕一發原版槍聲、槍聲對齊畫面），但晚了，子彈被儀式擋下；儀式開始，巴列斯逐漸幻化為一團巨大的能量，灌進維克爾體內，胸口紅光亮起、破敗身體修復、王冠重新燃起紫火，維克爾睜眼站起拔出巨劍，英勇劍盾旋身迎上舉盾硬扛第一斬——而決戰，要開始了（劍盾未死，留待下一集）。照標準：60 鏡×5 秒＝5 分鐘，每鏡一個專屬場景（t21 神堂／王座／鎖鏈／裂谷／塔頂門／雲海／魔法陣／神堂觸手／儀式…）、特效每鏡不同、素材不重複；角色照遊戲小人（維克爾、巴列斯、狙擊手、英勇劍盾、天使、深淵者都是遊戲本體小人）；畫面只在命中瞬間短震一下、其餘穩住；配音獻祭養分燃盡、半神血統不正破敗不堪、深淵伸向神堂、決戰要開始了都放慢放沉，音樂身世稀疏→破敗哀歌→對峙緊繃→真相悲痛稀疏→開槍儀式緊繃→灌體甦醒銅管高潮，每鏡都有專屬音效。播完第 20 集自動接第 21 集，圖鑑新增第 21 集文字版與播放按鈕，全劇顯示改第 1–21 集；維克爾、巴列斯、狙擊手、英勇劍盾的故事同步補上劇情段落（原文保留）。防卡頓不變：24fps 上限、解析度跟顯示大小、自動降畫質、看門狗；立繪沒有動。"],
    ["第 19 集修正・巴列斯以前是人類・接觸黑魔法後變羊型惡魔","作者裁示第 19 集改一下：巴列斯以前是人類，是在接觸黑魔法後才變為羊型惡魔。原版第 1–15 鏡他從年輕時就用羊型惡魔的本體小人，畫面與身世對不上；整集改成接觸黑魔法之前全程是無角的人類小人（黑髮、紫袍金邊、手捧書，坐在同款圓球上），第 1 鏡字幕改唸「巴列斯以前，是人類」，第 15 鏡接觸黑魔法翻開典籍、影子長出羊角，第 16 鏡字幕改唸「人類巴列斯，變成羊型惡魔」，從此才換回遊戲本體的羊型惡魔小人，之後臣服建塔等劇情不變。文字版與巴列斯圖鑑劇情段同步改為以前是人類、接觸黑魔法後變羊型惡魔，圖鑑按鈕說明同步更新。時長仍約 3 分鐘，場景、特效、音效與音樂不變，立繪沒有動。"]]},
