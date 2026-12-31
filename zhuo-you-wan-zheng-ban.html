@@ -20879,7 +20879,20 @@ function waBallBase(g,col){
   g.arc(-BALL_LOCAL_R*0.42,-BALL_LOCAL_R*0.5,0.85,0,Math.PI*2);
   g.fill();
 }
-function waGameFigure(g,x,y,s,col,kind,alpha,t,label){
+function waGameFigure(g,x,y,s,col,kind,alpha,t,label,opts){
+  /* 第 23 集殘火變身：opts.flameMix 0＝原本狙擊手、1＝殘火狙擊手
+     （照遊戲殘火小人：破損高冠、黑銀鎧甲、紫披風、紅心核、
+     紫晶槍＋微微黑炎）；接觸瞬間短暫交疊變身，不加白閃糊臉。
+     殘火小人較高，整體略縮才不頂出畫面（照頭像比例）。 */
+  var flameMix=(kind==="sniper"&&opts&&opts.flameMix)?
+    Math.max(0,Math.min(1,opts.flameMix)):0;
+  /* 維克爾之死（作者裁示：死時要更有神性、特效不要糊臉、
+     要像消散一樣一點一點消失在風中）：opts.dissolve 0→1，
+     身體自下而上一點一點化掉（鋸齒消散前緣），臉最後才散，
+     過程不加任何蓋臉的特效；化掉的部分在演員層變成光點
+     被風吹走。 */
+  var dissolve=(opts&&opts.dissolve)?
+    Math.max(0,Math.min(1,opts.dissolve)):0;
   var id=WA_KIND_CHAR[kind];
   if(!id)return false;
   if(label){
@@ -20892,23 +20905,47 @@ function waGameFigure(g,x,y,s,col,kind,alpha,t,label){
     else if(kind==="robe"&&/深淵/.test(label))return false;
     else if(kind==="demon"&&/使者/.test(label))return false;
   }
-  var k=(WA_KIND_SCALE[kind]||1.9)*s;
+  var k=(WA_KIND_SCALE[kind]||1.9)*s*(1-0.12*flameMix);
   var bob=Math.sin((t||0)*2+x*0.05)*2*s;
   g.save();if(alpha!==undefined)g.globalAlpha=alpha;
+  if(dissolve>0)g.globalAlpha=(alpha===undefined?1:alpha)*
+    (1-dissolve*0.85);
   g.fillStyle="rgba(0,0,0,.4)";g.beginPath();
   g.ellipse(x,y+4,27*s,6.5*s,0,0,Math.PI*2);g.fill();
+  if(alpha!==undefined)g.globalAlpha=alpha;
   g.translate(x,y+bob);g.scale(k,k);
-  g.save();g.translate(0,-BALL_LOCAL_R);waBallBase(g,col);
+  if(dissolve>0){
+    var dFront=4-dissolve*66;
+    g.beginPath();g.moveTo(-84,-84);g.lineTo(84,-84);
+    for(var dxi=84;dxi>=-84;dxi-=12){
+      g.lineTo(dxi,dFront+Math.sin(dxi*1.7+dissolve*22)*2.6+
+        ((dxi/12)%2?1.8:-1.8));}
+    g.closePath();g.clip();
+  }
+  g.save();g.translate(0,-BALL_LOCAL_R);
+  waBallBase(g,flameMix>=1?"#241b33":col);
+  if(flameMix>0&&flameMix<1){g.globalAlpha=(alpha===undefined?1:alpha)*flameMix;
+    waBallBase(g,"#241b33");}
   g.restore();
   g.translate(0,-BALL_LOCAL_R-6.7);
-  drawSprite(g,id,{time:(t||0)*1000});
+  if(flameMix<=0){
+    drawSprite(g,id,{time:(t||0)*1000});
+  }else if(flameMix>=1){
+    drawSprite(g,id,{time:(t||0)*1000,flameForm:true});
+  }else{
+    var baseA=(alpha===undefined?1:alpha);
+    g.save();g.globalAlpha=baseA*(1-flameMix);
+    drawSprite(g,id,{time:(t||0)*1000});g.restore();
+    g.save();g.globalAlpha=baseA*flameMix;
+    drawSprite(g,id,{time:(t||0)*1000,flameForm:true});g.restore();
+  }
   g.restore();
   return true;
 }
 /* 通用人物剪影（工匠／深淵者／使者）：坐在同款圓球上 */
-function waFigure(g,x,y,s,col,kind,alpha,t,label){
+function waFigure(g,x,y,s,col,kind,alpha,t,label,opts){
   if(alpha!==undefined&&alpha<=0.01)return;
-  if(waGameFigure(g,x,y,s,col,kind,alpha,t,label))return;
+  if(waGameFigure(g,x,y,s,col,kind,alpha,t,label,opts))return;
   if(kind==="worker"||kind==="cultist"||kind==="angel"||
      kind==="robe"||kind==="demon"||kind==="balhuman"){
     g.save();if(alpha!==undefined)g.globalAlpha=alpha;
@@ -25759,7 +25796,16 @@ var WA_LONG=[
       而狙擊手獲得了能夠實現他執念的力量。
       steady 只在命中瞬間短震，屏氣／消散／殘火段 calm 不抖。
       角色照遊戲小人（狙擊手、維克爾、英勇劍盾、士兵、赫曼
-      守護者剪影），立繪不動。 */
+      守護者剪影），立繪不動。作者裁示：狙擊手伸手觸碰殘火
+      後外觀要變殘火狙擊手——第 18 鏡手碰到殘火那一刻起
+      變身（照遊戲殘火小人：破損高冠、黑銀鎧甲、紫披風、
+      紅心核、紫晶槍＋微微黑炎），第 19–36 鏡全程殘火
+      造型、名牌改「殘火狙擊手」；特效不糊臉（殘火停在
+      伸出的手邊、灌體與碎片特效錨在身側、變身不加白閃
+      蓋臉）。維克爾之死照作者裁示更有神性：拿掉蓋在臉上
+      的巨眼特效，遺言時腳下披風先化、接著身體自下而上
+      一點一點消散（臉最後才散），化掉的部分變金白淡藍
+      光點被風吹散進雲海，身後一圈神性光環，臉全程乾淨。 */
    sceneDur:5,fire:[0.04,0.8,0.12],epic:1,duel:1,duelMusic:1,musicArc:22,
    steady:1,calm:[0,3,4,11,12,13,14,16,22,32,33,34,35],
    booms:[[92.35,0.9],[122.35,0.85],[157.35,1]],
@@ -25794,7 +25840,7 @@ var WA_LONG=[
       "finalshot",[720,322],[380,332]),
     waS("子彈貫穿維克爾的心臟。|胸口的紅光，裂開了。",
       "t23_09",[waF("weikeer",640,"#241b33","維克爾",{s:2.0}),waF("sniper",280,"#141a20","狙擊手",{s:1.55})],
-      "bleedburst",[632,322]),
+      "bleedburst",[640,400]),
     waS("維克爾低下頭。|看著自己胸口的洞。",
       "t23_10",[waF("weikeer",600,"#241b33","維克爾",{s:1.95,alpha:0.9})],
       "hesitation",[600,330]),
@@ -25802,14 +25848,14 @@ var WA_LONG=[
       "t23_11",[waF("weikeer",620,"#241b33","維克爾",{s:1.9,alpha:0.88}),waF("sniper",300,"#141a20","狙擊手",{s:1.55})],
       "greatsword",[560,380]),
     waS("維克爾：「我終究要回到……」|「那個……家啊……」",
-      "t23_12",[waF("weikeer",580,"#241b33","維克爾",{s:1.95,alpha:0.82})],
-      "glance",[580,320]),
+      "t23_12",[waF("weikeer",580,"#241b33","維克爾",{s:1.95,dissolveFrom:0,dissolveTo:0.16})],
+      "motes",[580,330]),
     waS("話還沒說完。|他的身體，開始消散。",
-      "t23_13",[waF("weikeer",580,"#241b33","維克爾",{s:1.95,alpha:0.7,fadeOut:true}),waF("sniper",290,"#141a20","狙擊手",{s:1.55})],
-      "clonefade",[580,330]),
+      "t23_13",[waF("weikeer",580,"#241b33","維克爾",{s:1.95,dissolveFrom:0.16,dissolveTo:0.74}),waF("sniper",290,"#141a20","狙擊手",{s:1.55})],
+      "motes",[580,330]),
     waS("半神隕落。|光點，散進雲海。",
-      "t23_14",[waF("sniper",360,"#141a20","狙擊手",{s:1.6})],
-      "featherfall",[600,300]),
+      "t23_14",[waF("weikeer",580,"#241b33",null,{s:1.95,dissolveFrom:0.74,dissolveTo:1}),waF("sniper",360,"#141a20","狙擊手",{s:1.6})],
+      "motes",[600,300]),
     waS("王座上，只剩下殘火。|未達成的遺願，燒成了火。",
       "t23_15",[waF("sniper",270,"#141a20","狙擊手",{s:1.55})],
       "aura",[640,300]),
@@ -25820,61 +25866,61 @@ var WA_LONG=[
       "t23_17",[waF("sniper",430,"#141a20","狙擊手",{s:1.6})],
       "rings",[640,300]),
     waS("狙擊手上前。|伸手，觸碰殘火。",
-      "t23_18",[waF("sniper",500,"#141a20","狙擊手",{s:1.65,drift:60})],
-      "energypull",[640,310]),
+      "t23_18",[waF("sniper",500,"#141a20","狙擊手",{s:1.65,drift:60,flameAt:0.52,reach:[632,318]})],
+      "rings",[632,318]),
     waS("瞬間！|一股巨大的能量，灌進他的體內！",
-      "t23_19",[waF("sniper",560,"#141a20","狙擊手",{s:1.75,ring:180})],
-      "powerinfuse",[560,320]),
+      "t23_19",[waF("sniper",560,"#141a20","狙擊手",{s:1.75,ring:180,flame:1})],
+      "powerinfuse",[712,330]),
     waS("黑焰順著手臂爬上來。|槍身，開始燃燒。",
-      "t23_20",[waF("sniper",520,"#141a20","狙擊手",{s:1.7})],
+      "t23_20",[waF("sniper",520,"#141a20","狙擊手",{s:1.7,flame:1})],
       "flames",[520,340]),
     waS("迷彩燒成黑銀鎧甲。|軍帽，燒成破損的高冠。",
-      "t23_21",[waF("sniper",520,"#141a20","狙擊手",{s:1.75,ring:150})],
-      "shardburst",[520,320]),
+      "t23_21",[waF("sniper",520,"#141a20","狙擊手",{s:1.75,ring:150,flame:1})],
+      "shardburst",[692,362]),
     waS("胸口裂開一道紅光。|一下，又一下地燒。",
-      "t23_22",[waF("sniper",520,"#141a20","狙擊手",{s:1.8})],
+      "t23_22",[waF("sniper",520,"#141a20","狙擊手",{s:1.8,flame:1})],
       "seals",[520,330]),
     waS("他終究，成了殘火。|背著隕落半神的最後一點火。",
-      "t23_23",[waF("sniper",500,"#141a20","狙擊手",{s:1.8,ring:170})],
+      "t23_23",[waF("sniper",500,"#141a20","狙擊手",{s:1.8,ring:170,flame:1})],
       "glory",[500,320]),
     waS("就在此時，塔傳來巨響！|整座塔，都在震。",
-      "t23_24",[waF("sniper",460,"#141a20","狙擊手",{s:1.65})],
+      "t23_24",[waF("sniper",460,"#141a20","狙擊手",{s:1.65,flame:1})],
       "quake",[480,360]),
     waS("塔身裂開一道縫。|紅磚，一塊一塊往下掉。",
-      "t23_25",[waF("sniper",380,"#141a20","狙擊手",{s:1.6})],
+      "t23_25",[waF("sniper",380,"#141a20","狙擊手",{s:1.6,flame:1})],
       "split",[560,380]),
     waS("雲端塔，即將倒塌。|雲海在腳下翻捲。",
-      "t23_26",[waF("sniper",420,"#141a20","狙擊手",{s:1.65})],
+      "t23_26",[waF("sniper",420,"#141a20","狙擊手",{s:1.65,flame:1})],
       "skyblacken",[480,320]),
     waS("狙擊手轉身。|看了一眼倒塌的塔。",
-      "t23_27",[waF("sniper",460,"#141a20","狙擊手",{s:1.7})],
+      "t23_27",[waF("sniper",460,"#141a20","狙擊手",{s:1.7,flame:1})],
       "namefade",[480,320]),
     waS("他直接從塔頂躍下！|高聳的塔，在身後崩塌。",
-      "t23_28",[waF("sniper",400,"#141a20","狙擊手",{s:1.65,y:210,drift:150})],
+      "t23_28",[waF("sniper",400,"#141a20","狙擊手",{s:1.65,y:210,drift:150,flame:1})],
       "dive",[480,300]),
     waS("他從雲端墜落。|風，撕扯著披風。",
-      "t23_29",[waF("sniper",480,"#141a20","狙擊手",{s:1.7,y:250,drift:60})],
+      "t23_29",[waF("sniper",480,"#141a20","狙擊手",{s:1.7,y:250,drift:60,flame:1})],
       "featherstorm",[480,300]),
     waS("地面，越來越近。|塔下的人，抬起頭。",
-      "t23_30",[waF("sniper",480,"#141a20","狙擊手",{s:1.7,y:190}),waF("soldier",300,"#2c4a3a","王國士兵",{s:1.35}),waF("soldier",660,"#2c4a3a",null,{s:1.35,delay:0.4})],
+      "t23_30",[waF("sniper",480,"#141a20","狙擊手",{s:1.7,y:190,flame:1}),waF("soldier",300,"#2c4a3a","王國士兵",{s:1.35}),waF("soldier",660,"#2c4a3a",null,{s:1.35,delay:0.4})],
       "giantsound",[480,340]),
     waS("衝擊波，像大爆炸一樣！|塵土，沖天而起。",
-      "t23_31",[waF("sniper",480,"#141a20","狙擊手",{s:1.7})],
+      "t23_31",[waF("sniper",480,"#141a20","狙擊手",{s:1.7,flame:1})],
       "blast",[480,420]),
     waS("大地裂開。|碎石，飛向四面八方。",
-      "t23_32",[waF("sniper",480,"#141a20","狙擊手",{s:1.65})],
+      "t23_32",[waF("sniper",480,"#141a20","狙擊手",{s:1.65,flame:1})],
       "collapse",[480,420]),
     waS("煙塵散去。|他卻毫髮無傷。",
-      "t23_33",[waF("sniper",480,"#141a20","狙擊手",{s:1.7,ring:130})],
+      "t23_33",[waF("sniper",480,"#141a20","狙擊手",{s:1.7,ring:130,flame:1})],
       "smoke",[480,330]),
     waS("塔下，只剩殘餘的王國士兵。|還有滿身是傷的赫曼。",
-      "t23_34",[waF("soldier",220,"#2c4a3a","王國士兵",{s:1.35}),waF("soldier",340,"#2c4a3a",null,{s:1.3,delay:0.4,alpha:0.85}),waG(680,{s:1.05,y:440,cracks:0.95,ember:0.7,eye:0.9,flip:true,walk:false,label:"赫曼",ly:-175}),waF("sniper",480,"#141a20","狙擊手",{s:1.6})],
+      "t23_34",[waF("soldier",220,"#2c4a3a","王國士兵",{s:1.35}),waF("soldier",340,"#2c4a3a",null,{s:1.3,delay:0.4,alpha:0.85}),waG(680,{s:1.05,y:440,cracks:0.95,ember:0.7,eye:0.9,flip:true,walk:false,label:"赫曼",ly:-175}),waF("sniper",480,"#141a20","狙擊手",{s:1.6,flame:1})],
       "banners",[480,340]),
     waS("士兵們看著他。|沒有人，敢先開口。",
-      "t23_35",[waF("soldier",280,"#2c4a3a","王國士兵",{s:1.4}),waF("soldier",400,"#2c4a3a",null,{s:1.35,delay:0.4}),waF("sniper",640,"#141a20","狙擊手",{s:1.65})],
+      "t23_35",[waF("soldier",280,"#2c4a3a","王國士兵",{s:1.4}),waF("soldier",400,"#2c4a3a",null,{s:1.35,delay:0.4}),waF("sniper",640,"#141a20","狙擊手",{s:1.65,flame:1})],
       "mem",[480,330]),
     waS("狙擊手獲得了力量。|能夠實現他執念的力量。",
-      "t23_36",[waF("sniper",480,"#141a20","狙擊手",{s:1.8,ring:180})],
+      "t23_36",[waF("sniper",480,"#141a20","狙擊手",{s:1.8,ring:180,flame:1})],
       "sun",[480,320])] }
 ];
 /* 由場景資料推出每集長度／字幕窗／鼓點（場景切換時敲一下） */
@@ -28674,8 +28720,131 @@ function waDrawLong(g,t){
             g.lineTo(sdx-5,sdy+5);g.closePath();}
           g.fill();g.restore();g.lineCap="butt";
         }
-      }else
-      waFigure(g,ax,ay,aS,A.col,A.kind,alpha,t+(A.ph||0),A.label);
+      }else{
+      /* 第 23 集：伸手觸碰殘火後變殘火狙擊手。flameAt＝接觸
+         的鏡內進度（手碰到殘火那一刻起短暫交疊變身），
+         flame＝已是殘火造型。特效不糊臉：殘火停在伸出的
+         手邊（臉的右側外），變身不加白閃、不蓋臉。 */
+      var flameMix=A.flame?1:(A.flameAt!==undefined?
+        waSeg(u,A.flameAt,A.flameAt+0.16):0);
+      var dissolve=(A.dissolveFrom!==undefined)?
+        waLerp(A.dissolveFrom,A.dissolveTo,u):0;
+      if(dissolve>0.02){
+        /* 神性光環在身後：只描一圈金環＋兩側光暈，臉在環內
+           保持乾淨，不糊臉 */
+        var haloY=ay-172*aS/1.95,haloR=62*aS/1.95;
+        g.save();g.globalCompositeOperation="lighter";
+        waHalo(g,ax,haloY,haloR*2.5,"255,226,165",
+          0.5*alpha*Math.min(1,dissolve*2.2));
+        g.strokeStyle="rgba(255,232,180,"+
+          (0.75*alpha*Math.min(1,dissolve*2.2))+")";
+        g.lineWidth=3;g.beginPath();
+        g.arc(ax,haloY,haloR,0,Math.PI*2);g.stroke();
+        g.strokeStyle="rgba(190,220,255,"+
+          (0.45*alpha*Math.min(1,dissolve*2.2))+")";
+        g.lineWidth=1.8;g.beginPath();
+        g.arc(ax,haloY,haloR*1.18,Math.PI*0.15,Math.PI*0.85);
+        g.stroke();g.restore();
+      }
+      if(A.reach){
+        var reachU=waEase(waSeg(u,0.16,A.flameAt||0.52));
+        var orbX=A.reach[0],orbY=A.reach[1];
+        var orbR=(17+Math.sin(t*5.2)*2.4)*(1-flameMix*0.82);
+        if(orbR>2.5){
+          waHalo(g,orbX,orbY,64*(1-flameMix*0.6),"150,80,255",
+            0.85*alpha);
+          waHalo(g,orbX,orbY,34*(1-flameMix*0.6),"90,190,255",
+            0.8*alpha);
+          /* 黑焰外層＋藍火芯＋紅心核，像一顆還沒死的心臟 */
+          for(var ofi=0;ofi<5;ofi++){
+            var ofa=-Math.PI/2+(ofi-2)*0.52+
+              Math.sin(t*6+ofi*1.9)*0.12;
+            var ofl=orbR*(1.5+0.35*Math.sin(t*7+ofi*2.3));
+            g.fillStyle=ofi%2?"rgba(46,16,101,.92)":
+              "rgba(23,16,42,.95)";
+            g.beginPath();
+            g.moveTo(orbX+Math.cos(ofa+1.57)*orbR*0.42,
+              orbY+Math.sin(ofa+1.57)*orbR*0.42);
+            g.quadraticCurveTo(orbX+Math.cos(ofa)*ofl*0.72,
+              orbY+Math.sin(ofa)*ofl*0.72,
+              orbX+Math.cos(ofa)*ofl,orbY+Math.sin(ofa)*ofl);
+            g.quadraticCurveTo(orbX+Math.cos(ofa)*ofl*0.72,
+              orbY+Math.sin(ofa)*ofl*0.72,
+              orbX-Math.cos(ofa+1.57)*orbR*0.42,
+              orbY-Math.sin(ofa+1.57)*orbR*0.42);
+            g.closePath();g.fill();}
+          g.fillStyle="rgba(56,189,248,.92)";g.beginPath();
+          g.arc(orbX,orbY,orbR*0.52,0,Math.PI*2);g.fill();
+          g.fillStyle="#f87171";g.beginPath();
+          g.arc(orbX,orbY,orbR*0.26+Math.sin(t*5.2)*1.2,0,
+            Math.PI*2);g.fill();
+        }
+      }
+      waFigure(g,ax,ay,aS,A.col,A.kind,alpha,t+(A.ph||0),A.label,
+        (flameMix||dissolve)?{flameMix:flameMix,
+          dissolve:dissolve}:null);
+      if(dissolve>0.02){
+        /* 一點一點消失在風中：化掉的部分變成金／白／淡藍
+           光點，自身體兩側與下半身升起、被風往右吹散；
+           起點避開臉部範圍，特效不糊臉 */
+        var nMote=(WA.q||0)>=2?16:30;
+        g.save();g.globalCompositeOperation="lighter";
+        for(var dmi=0;dmi<nMote;dmi++){
+          var dmPh=(t*0.11+waRnd(dmi*3.7))%1;
+          var dmSide=waRnd(dmi*7.1)-0.5;
+          var dmY0=ay-26-waRnd(dmi*5.3)*168*aS/1.95;
+          var dmX0=ax+dmSide*118*aS/1.95;
+          if(dmY0<ay-142*aS/1.95)
+            dmX0=ax+(dmSide<0?-1:1)*(52+Math.abs(dmSide)*56)*aS/1.95;
+          var dmX=dmX0+dmPh*230+Math.sin(t*1.8+dmi*2.1)*14*dmPh;
+          var dmY=dmY0-dmPh*86+Math.sin(t*2.3+dmi*1.7)*9*dmPh;
+          var dmA=Math.sin(dmPh*Math.PI)*alpha*
+            Math.min(1,dissolve*2.4)*(1-dissolve*0.25);
+          if(dmA<=0.02)continue;
+          g.fillStyle=dmi%3===0?"rgba(255,232,180,"+dmA+")":
+            (dmi%3===1?"rgba(255,250,238,"+dmA+")":
+             "rgba(190,220,255,"+dmA+")");
+          g.beginPath();
+          g.arc(dmX,dmY,(1.4+waRnd(dmi*9.7)*2.4)*(1-dmPh*0.45),
+            0,Math.PI*2);g.fill();
+        }
+        g.restore();
+      }
+      if(A.reach){
+        /* 伸出的手：肩→肘→手，碰到殘火前伸直、接觸後停在
+           殘火旁；手與殘火都在臉的右側，不糊臉 */
+        var shX=ax+15*aS/1.65,shY=ay-96*aS/1.65;
+        var handX=waLerp(shX+26,orbX-14,reachU);
+        var handY=waLerp(shY+30,orbY+4,reachU);
+        var elbX=(shX+handX)/2,elbY=(shY+handY)/2+20*(1-reachU*0.6);
+        g.save();g.globalAlpha=alpha;g.lineCap="round";
+        g.strokeStyle=flameMix>0.5?"#241b33":"#2c3a2a";
+        g.lineWidth=13*aS/1.65;g.beginPath();
+        g.moveTo(shX,shY);g.lineTo(elbX,elbY);
+        g.lineTo(handX,handY);g.stroke();
+        g.strokeStyle=flameMix>0.5?"rgba(192,132,252,.85)":
+          "rgba(163,230,53,.5)";
+        g.lineWidth=3;g.beginPath();
+        g.moveTo(shX,shY-4);g.lineTo(elbX,elbY-4);
+        g.lineTo(handX,handY-3);g.stroke();
+        g.fillStyle=flameMix>0.5?"#171221":"#d9b48c";
+        g.beginPath();g.arc(handX,handY,7.5*aS/1.65,0,
+          Math.PI*2);g.fill();
+        if(flameMix>0&&flameMix<1){
+          /* 接觸點一圈小黑炎環（在手邊，不蓋臉） */
+          g.strokeStyle="rgba(192,132,252,"+
+            (0.9*Math.sin(flameMix*Math.PI))+")";
+          g.lineWidth=3.4;g.beginPath();
+          g.arc(orbX,orbY,20+flameMix*54,0,Math.PI*2);g.stroke();
+          g.strokeStyle="rgba(125,211,252,"+
+            (0.75*Math.sin(flameMix*Math.PI))+")";
+          g.lineWidth=2.2;g.beginPath();
+          g.arc(orbX,orbY,12+flameMix*36,0,Math.PI*2);g.stroke();
+        }
+        g.restore();g.lineCap="butt";
+      }
+      if(flameMix>=1)A._flameLabel=1;else delete A._flameLabel;
+      }
     }else if(A.t==="b"){
       waBallUnit(g,ax,ay,(A.r||27)*Math.min(1,e+0.25),A.col,A.emblem,alpha);
     }else if(A.t==="c"){
@@ -28703,7 +28872,7 @@ function waDrawLong(g,t){
     if(A.label){
       var la=waSeg(lt,delay+1.7,delay+3.2)*alpha;
       var ly=ay+(A.ly||(A.t==="b"?-58:-(105*aS+38)));
-      waLabel(g,A.label,ch.planar?waClamp(ax,76,884):ax,
+      waLabel(g,A._flameLabel?"殘火狙擊手":A.label,ch.planar?waClamp(ax,76,884):ax,
         ch.planar?Math.max(ly,64):ly,la,ch.planar?15:23,A.lcol);}}
   /* 前景特效 */
   if(bg.rain||fx==="rain")waRainFall(g,t,36);
@@ -33245,6 +33414,8 @@ var SNIPER_FLAME_INTRO_HTML=
    按鈕在選角畫面右欄（#btnChangelog，紅色），對戰畫面沒有這個按鈕。 */
 var CHANGELOG=[
  {date:"2026-12-31",groups:[
+  {title:"第 23 集修正・接觸殘火後變殘火狙擊手・維克爾神性消散・特效不糊臉",items:[
+   ["第 23 集狙擊手伸手觸碰殘火後變殘火狙擊手","作者裁示狙擊手的外觀在接觸殘火後要變殘火狙擊手，立繪不動、特效不要糊臉。原本第 18–36 鏡他碰了殘火、灌體、躍下塔頂到塔下全程還是原本狙擊手小人，現在改：第 18 鏡他伸出手（肩→肘→手伸向王座上的殘火，黑焰外層、藍火芯、紅心核，像還沒死的心臟跳動），手碰到殘火那一刻殘火縮進手裡、接觸點一圈黑炎環，狙擊手當場變身——照遊戲殘火造型小人：破損高冠、灰白羽鬃、巨大尖刺肩甲、黑銀鎧甲、紫色破布披風、胸口紅心核、王劍式紫晶槍，身上微微黑炎；第 19 鏡能量灌體、黑焰爬上槍身、迷彩燒成鎧甲、胸口紅光、他終究成了殘火，到塔傳巨響、躍下塔頂、衝擊波落地、塔下士兵與赫曼看著他、獲得執念的力量，第 19–36 鏡全程都是殘火狙擊手，名牌也改「殘火狙擊手」。特效不糊臉：殘火停在伸出的手邊（臉的右側外）、變身只是短暫交疊不加白閃蓋臉，灌體紫光柱與碎片爆散改錨在身側不再壓在臉上。維克爾之死照作者裁示更有神性：拿掉原本蓋在他臉上的巨眼特效（特效糊臉），改成像消散一樣一點一點消失在風中——說遺言時腳下與披風先開始化，話還沒說完身體自下而上逐漸消散、臉最後才散，化掉的部分變成金、白、淡藍光點自身體兩側升起被風吹散，半神隕落那一鏡只剩光點散進雲海，身後一圈神性金環，臉全程不被任何特效遮住；子彈貫穿心臟的爆發也移到胸口下方不再糊臉。劇情、字幕、配音、音樂、音效與時長全不變，立繪沒有動，防卡頓不變。"]]},
   {title:"第 23 集《塔崩殘火》動畫上線・3 分鐘・屏氣一槍貫穿心臟・半神隕落・觸碰殘火・躍下塔頂",items:[
    ["第 23 集動畫上線（約 3 分鐘・快切・素材不重複）","作者口述並裁示這集可以做了：第 23 集 3 分鐘，屏氣、子彈貫穿維克爾心臟、消散、殘火、躍下，照標準快切、無重複、角色小人、特效聲音音樂、畫面配音相符、不要一直抖、槍一幕一發原版槍聲、立繪不動、不要卡頓。劇情照口述走：雲端塔頂劍盾倒下之後只剩狙擊手與維克爾，狙擊手屏氣凝神、雲海的風停了、心跳一下又一下，最終射出一發子彈（全集只此一幕一發原版槍聲、槍聲對齊畫面）貫穿維克爾的心臟，胸口紅光裂開、巨劍滑落插進塔頂；維克爾說「我終究要回到……那個……家啊……」後消散，半神隕落，光點散進雲海。王座上只剩下未達成遺願形成的殘火，像還沒死的心臟跳動，狙擊手上前觸碰，瞬間巨大的能量灌進體內，黑焰爬上槍身、迷彩燒成黑銀鎧甲、軍帽燒成破損高冠、胸口裂開紅光——他終究是成了殘火。此時塔傳來巨響、塔身裂開紅磚掉落、即將倒塌，狙擊手直接從高聳的塔頂躍下直達地面，衝擊波像是大爆炸一樣、大地裂開，他卻毫髮無傷到達塔下；塔下只剩下殘餘的王國士兵及滿身是傷的赫曼，士兵們看著他沒人敢先開口，而狙擊手獲得了能夠實現他執念的力量。照標準：36 鏡×5 秒＝3 分鐘，每鏡一個專屬場景（t23 雲海／王座／王旗／虛無／魔法陣／灰燼／塔頂門／天光／殘火／塔身／裂谷／村莊…五階段色調）、特效每鏡不同、素材不重複；角色照遊戲小人（狙擊手、維克爾、英勇劍盾、王國士兵、赫曼守護者剪影）；畫面只在命中瞬間短震一下，屏氣、消散、殘火與落地段不抖；配音屏氣凝神放慢、維克爾遺言放最慢最沉、半神隕落與成了殘火放沉、塔崩躍下揚起、毫髮無傷與執念收沉，音樂決戰餘燼緊繃→屏氣悲痛稀疏→一槍銅管→消散哀歌→殘火稀疏→灌體銅管高潮→塔崩緊繃→躍下銅管→落地哀歌收尾，每鏡都有專屬音效，灌體、塔響、落地三處加爆炸低鳴。播完第 22 集自動接第 23 集，圖鑑新增第 23 集文字版與播放按鈕，全劇顯示改第 1–23 集；維克爾、狙擊手、赫曼的故事同步補上劇情段落（原文保留）。防卡頓不變：24fps 上限、解析度跟顯示大小、自動降畫質、看門狗；立繪沒有動。"]]},
   {title:"第 22 集《雲端塔決戰》動畫上線・3 分鐘・維克爾首領戰互打・英勇劍盾死在絕招下",items:[
