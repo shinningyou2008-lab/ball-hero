@@ -925,7 +925,7 @@ body.waPlaying .codex-detail{clip-path:none}
   font-size:clamp(14px,2.6vw,23px);line-height:1.55;letter-spacing:.06em;
   padding:7px 14px 8px;border-radius:6px;
   background:linear-gradient(90deg,transparent,rgba(3,5,9,.62) 12%,rgba(3,5,9,.62) 88%,transparent);
-  text-shadow:0 1px 3px #000;opacity:0;transition:opacity .3s}
+  text-shadow:0 1px 2px #000,0 0 14px rgba(0,0,0,.65);opacity:0;transition:opacity .3s}
 .waSub.show{opacity:1}
 .waPlay{position:absolute;inset:0;z-index:3;width:100%;height:100%;display:flex;flex-direction:column;
   align-items:center;justify-content:center;gap:13px;cursor:pointer;border:0;
@@ -20469,17 +20469,35 @@ function waHex(h){return [parseInt(h.slice(1,3),16),parseInt(h.slice(3,5),16),pa
 function waMix(c1,c2,u){var a=waHex(c1),b=waHex(c2);
   return "rgb("+Math.round(waLerp(a[0],b[0],u))+","+Math.round(waLerp(a[1],b[1],u))+","+
     Math.round(waLerp(a[2],b[2],u))+")"}
-/* 光暈改三層半透明圓疊出：每幀 createRadialGradient＋漸層填色在手機
-   畫布上比純色圓貴得多，演員一多（守護者眼／餘燼、祖靈印、核心、太陽）
-   就頓；疊圓看起來幾乎一樣，成本低很多。rgb 傳 "255,140,50" 這種。 */
+/* 光暈品質升級（特效不要糊團）：舊版三層半透明圓疊出，邊緣一圈圈
+   色階、外圍又糊又散，疊多了整團糊掉。改預先渲染的放射漸層
+   sprite（每色只做一次、之後 drawImage，GPU 加速比三層填圓便宜）：
+   中心亮而集中、外圍快速收掉不洗畫面；大光暈再加一圈細鋒邊，
+   太陽／衝擊／爆發有輪廓不糊團。rgb 傳 "255,140,50" 這種。 */
+var WA_HALO_SPRITES={};
+function waHaloSprite(rgb){
+  var sp=WA_HALO_SPRITES[rgb];
+  if(sp)return sp;
+  sp=document.createElement("canvas");sp.width=sp.height=160;
+  var sg=sp.getContext("2d");
+  var gr=sg.createRadialGradient(80,80,0,80,80,80);
+  gr.addColorStop(0,"rgba("+rgb+",0.9)");
+  gr.addColorStop(0.16,"rgba("+rgb+",0.55)");
+  gr.addColorStop(0.4,"rgba("+rgb+",0.24)");
+  gr.addColorStop(0.68,"rgba("+rgb+",0.08)");
+  gr.addColorStop(1,"rgba("+rgb+",0)");
+  sg.fillStyle=gr;sg.fillRect(0,0,160,160);
+  WA_HALO_SPRITES[rgb]=sp;return sp;
+}
 function waHalo(g,x,y,r,rgb,a){
   if(a<=0.01||r<=0)return;
-  g.fillStyle="rgba("+rgb+","+(0.16*a)+")";
-  g.beginPath();g.arc(x,y,r,0,Math.PI*2);g.fill();
-  g.fillStyle="rgba("+rgb+","+(0.26*a)+")";
-  g.beginPath();g.arc(x,y,r*0.62,0,Math.PI*2);g.fill();
-  g.fillStyle="rgba("+rgb+","+(0.5*a)+")";
-  g.beginPath();g.arc(x,y,r*0.34,0,Math.PI*2);g.fill();
+  var aa=Math.min(1,a),pa=g.globalAlpha;
+  g.globalAlpha=pa*aa;
+  g.drawImage(waHaloSprite(rgb),x-r,y-r,r*2,r*2);
+  g.globalAlpha=pa;
+  if(r>=42){g.strokeStyle="rgba("+rgb+","+(0.16*aa*pa)+")";
+    g.lineWidth=Math.max(1.2,r*0.028);
+    g.beginPath();g.arc(x,y,r*0.94,0,Math.PI*2);g.stroke();}
 }
 /* 靜態場景資料只算一次，播放時不再每幀重算亂數（舊版每幀上百次 sin） */
 var WA_TREES=[],WA_EMBERS=[],WA_SNOW=[],WA_REFL=[];
@@ -20513,13 +20531,18 @@ function waResizeCanvas(){
   if(!WA||!WA.cv)return;
   var stage=WA.cv.parentNode;
   var w=(stage&&stage.clientWidth)||640;
-  /* 手機實測仍卡：解析度再壓一截（觸控裝置上限 720、倍率上限 1，
-     畫質階梯四階 0.85/0.68/0.52/0.4）。剪影＋色塊畫風縮小幾乎看不出來，
-     但每幀要填的像素少一半以上，是最有效的防卡頓手段。 */
+  /* 畫質升級：舊版手機畫布只有顯示寬的 0.85 倍（約 320px 拉到
+     整個舞台），線條與特效邊緣全糊。改跟著裝置像素比走（觸控
+     上限 1.65 倍／1088px、桌機 2 倍／1600px，最低 1.3 倍超取樣
+     抗鋸齒），畫質階梯四階仍在：量到卡頓自動降階（0.95/0.78/
+     0.6/0.44），流暢優先、清晰其次，兩邊都顧。 */
   var coarse=window.matchMedia&&window.matchMedia("(pointer:coarse)").matches;
-  var qScale=(coarse?[0.85,0.68,0.52,0.4]:[1,0.82,0.64,0.5])[WA.q||0]||0.4;
-  var target=Math.round(Math.max(320,Math.min(coarse?720:960,
-    w*Math.min(window.devicePixelRatio||1,coarse?1:1.5))*qScale)/16)*16;
+  var qScale=(coarse?[0.95,0.78,0.6,0.44]:[1,0.84,0.66,0.5])[WA.q||0]||0.44;
+  var dpr=window.devicePixelRatio||1;
+  var rs=coarse?Math.min(Math.max(dpr,1.3),1.65)
+    :Math.min(Math.max(dpr,1.3),2);
+  var target=Math.round(Math.max(320,Math.min(coarse?1088:1600,
+    w*rs*qScale))/16)*16;
   if(WA.cv.width!==target){
     WA.cv.width=target;WA.cv.height=Math.round(target*9/16);
   }
@@ -20609,7 +20632,12 @@ function waFlame(g,x,y,h,t,i){
     var sway=Math.sin(t*7+i+k)*h*0.06;
     g.fillStyle=cols[k];g.beginPath();
     g.moveTo(x-w/2,y);g.quadraticCurveTo(x-w*0.2,y-hh*0.55,x+sway,y-hh);
-    g.quadraticCurveTo(x+w*0.25,y-hh*0.5,x+w/2,y);g.closePath();g.fill()}
+    g.quadraticCurveTo(x+w*0.25,y-hh*0.5,x+w/2,y);g.closePath();g.fill();
+    if(k===0){g.strokeStyle="rgba(255,170,70,.55)";g.lineWidth=1.6;
+      g.stroke()}}
+  /* 白熱火芯：火焰有最亮的中心，不糊成橘色一團 */
+  g.fillStyle="rgba(255,246,200,.95)";g.beginPath();
+  g.ellipse(x,y-h*0.15,h*0.11,h*0.2,0,0,Math.PI*2);g.fill();
 }
 /* ===== 動畫共用畫法（輕量原則） =====
    不用 shadowBlur；天空／河面漸層快取；場景資料預先算好（WA_TREES 等）；
@@ -20633,9 +20661,19 @@ function waBackdrop(g,t,o){
   var peaks=[[0,250],[150,300],[300,225],[470,295],[620,240],[790,300],[960,255],[1120,320]];
   for(var i=0;i<peaks.length;i++)g.lineTo(peaks[i][0],peaks[i][1]);
   g.lineTo(1120,360);g.lineTo(-160,360);g.closePath();g.fill();
+  /* 山稜高光線：遠山有輪廓不糊成一片 */
+  g.strokeStyle="rgba(255,238,205,.16)";g.lineWidth=2;g.beginPath();
+  g.moveTo(-160,330);
+  for(var pi2=0;pi2<peaks.length;pi2++)g.lineTo(peaks[pi2][0],peaks[pi2][1]);
+  g.stroke();
   g.fillStyle=o.ground;g.beginPath();g.moveTo(-160,352);
   g.quadraticCurveTo(300,330,560,352);g.quadraticCurveTo(820,372,1120,350);
   g.lineTo(1120,620);g.lineTo(-160,620);g.closePath();g.fill();
+  /* 近山第二層（景深：遠山／近山／地面三層分開，不糊團） */
+  g.fillStyle="rgba(6,12,16,.5)";g.beginPath();g.moveTo(-160,356);
+  var peaks2=[[0,322],[180,344],[360,314],[560,342],[760,318],[960,346],[1120,326]];
+  for(var pj=0;pj<peaks2.length;pj++)g.lineTo(peaks2[pj][0],peaks2[pj][1]);
+  g.lineTo(1120,384);g.lineTo(-160,384);g.closePath();g.fill();
   /* 河 */
   var u=o.riverU||0, rgKey=WA.chapter*100+Math.round(u*20);
   g.save();g.beginPath();
@@ -20656,6 +20694,12 @@ function waBackdrop(g,t,o){
   if(o.riverGlow){g.fillStyle=o.riverGlow;
     for(var q=0;q<WA_REFL.length;q++){var RF=WA_REFL[q];
       g.fillRect(RF.x+Math.sin(t*6+RF.ph)*7,RF.y,RF.w,3)}}
+  /* 河面亮芯線：水紋有銳利反光，不只是一片色 */
+  g.strokeStyle="rgba(255,255,255,.26)";g.lineWidth=1.1;
+  for(var r2=0;r2<5;r2++){var ry2=362+r2*36,
+      off2=Math.sin(t*1.9+r2*2.1)*20;
+    g.beginPath();g.moveTo(240+off2,ry2);
+    g.quadraticCurveTo(520+off2,ry2-6,820-off2,ry2+3);g.stroke()}
   g.restore();
   /* 森林（同色合併一次填，見 waPines） */
   var burnt=o.burnt||0, grow=o.treeGrow===undefined?1:o.treeGrow;
@@ -20697,7 +20741,8 @@ function waLabel(g,text,x,y,alpha,size,col){
   if(alpha<=0.01)return;
   g.save();g.globalAlpha=alpha;g.textAlign="center";
   g.font="700 "+(size||24)+"px 'Noto Serif TC',serif";
-  g.fillStyle="rgba(0,0,0,.8)";g.fillText(text,x+2,y+2);
+  g.lineJoin="round";g.strokeStyle="rgba(0,0,0,.88)";
+  g.lineWidth=Math.max(3,(size||24)*0.16);g.strokeText(text,x,y);
   g.fillStyle=col||"#ffeec4";g.fillText(text,x,y);g.restore();
 }
 function waBallUnit(g,x,y,r,col,emblem,alpha){
@@ -20872,14 +20917,19 @@ var WA_KIND_CHAR={robe:"huangyi",mech:"jinghai",kraken:"kelaken",
 var WA_KIND_SCALE={kraken:2.5,yilong:2.15,hawk:2.3,giant:2.2,
   mechangel:1.75,dragon:2.0,bat:2.0,eye:2.0,juntuan:2.0,
   knight:1.85,yezhou:2.0,yezhouclone:1.65};
+var WA_BALL_GRADS={};
 function waBallBase(g,col){
-  /* 遊戲同款圓球：球心在原點、半徑 BALL_LOCAL_R，縫線＋反光 */
+  /* 遊戲同款圓球：球心在原點、半徑 BALL_LOCAL_R，縫線＋反光。
+     漸層依顏色快取（舊版每位演員每幀建一次漸層，省下來給
+     解析度與幀率升級用；小人畫法與立繪不動）。 */
   var base=/^#[0-9a-fA-F]{6}$/.test(col||"")?col:"#64748b";
-  var bg=g.createRadialGradient(-BALL_LOCAL_R*0.35,
-    -BALL_LOCAL_R*0.4,1.5,0,0,BALL_LOCAL_R*1.15);
-  bg.addColorStop(0,waMix(base,"#ffffff",0.38));
-  bg.addColorStop(0.55,base);
-  bg.addColorStop(1,waMix(base,"#000000",0.5));
+  var bg=WA_BALL_GRADS[base];
+  if(!bg){bg=g.createRadialGradient(-BALL_LOCAL_R*0.35,
+      -BALL_LOCAL_R*0.4,1.5,0,0,BALL_LOCAL_R*1.15);
+    bg.addColorStop(0,waMix(base,"#ffffff",0.38));
+    bg.addColorStop(0.55,base);
+    bg.addColorStop(1,waMix(base,"#000000",0.5));
+    WA_BALL_GRADS[base]=bg;}
   g.fillStyle=bg;g.beginPath();
   g.arc(0,0,BALL_LOCAL_R,0,Math.PI*2);g.fill();
   g.strokeStyle="rgba(236,226,200,.75)";g.lineWidth=0.9;
@@ -21844,13 +21894,16 @@ function waTitleEnd(g,t){
   var black=Math.max(1-waSeg(t,0,1.1),waSeg(t,dur-0.8,dur)*0.55);
   if(black>0.01){g.fillStyle="rgba(0,0,0,"+black+")";g.fillRect(0,0,960,540)}
   if((WA.q||0)<2){
-    if(!WA.vgGrad){var vg=g.createRadialGradient(480,270,227,480,270,513);
-      vg.addColorStop(0,"rgba(0,0,0,0)");vg.addColorStop(1,"rgba(0,0,0,.52)");
+    if(!WA.vgGrad){var vg=g.createRadialGradient(480,270,308,480,270,545);
+      vg.addColorStop(0,"rgba(0,0,0,0)");vg.addColorStop(1,"rgba(0,0,0,.44)");
       WA.vgGrad=vg;}
     g.fillStyle=WA.vgGrad;g.fillRect(0,0,960,540);}
   /* 平面戰鬥照遊戲對戰全畫面，不加電影黑邊（血條／回合數不被蓋） */
   if(!ch.planar){g.fillStyle="#000";
-    g.fillRect(0,0,960,34);g.fillRect(0,506,960,34);}
+    g.fillRect(0,0,960,34);g.fillRect(0,506,960,34);
+    /* 黑邊內緣細金線：電影框有定義，不是一片死黑 */
+    g.fillStyle="rgba(240,212,122,.32)";
+    g.fillRect(0,34,960,1.6);g.fillRect(0,504.4,960,1.6);}
 }
 /* ===== 新故事《登天者》資料：快切（第 14 集 24 鏡×5 秒＝2 分鐘；第 15 集 42 鏡×5 秒＝3 分 30 秒、第 16–17 集 36 鏡×5 秒＝3 分鐘） =====
    登天計劃＋狙擊手守王國＋守城戰；英勇劍盾（海之族）短暫穿插，
@@ -28401,17 +28454,20 @@ function waAtmo(g,t,idx,bg,fx,u){
   for(var ci=0;ci<5;ci++){
     var cx=((ci*260+t*(7+ci*2))%1240)-140;
     var cy=64+(ci%3)*44;
-    g.fillStyle="rgba(235,242,250,"+(0.10+0.05*(ci%2))+")";
+    g.fillStyle="rgba(235,242,250,"+(0.07+0.04*(ci%2))+")";
     g.beginPath();g.ellipse(cx,cy,110,17,0,0,Math.PI*2);g.fill();
-    g.beginPath();g.ellipse(cx+52,cy+9,76,13,0,0,Math.PI*2);g.fill();}
+    g.beginPath();g.ellipse(cx+52,cy+9,76,13,0,0,Math.PI*2);g.fill();
+    /* 雲頂亮芯：雲有明暗面，不是一片白糊 */
+    g.fillStyle="rgba(255,250,238,"+(0.10+0.04*(ci%2))+")";
+    g.beginPath();g.ellipse(cx-14,cy-6,64,10,0,0,Math.PI*2);g.fill();}
   /* 斜射光束（清晨／黃昏場景） */
   if(fx==="sun"||fx==="birds"||fx==="motes"){
     g.save();g.globalCompositeOperation="lighter";
     for(var ri=0;ri<3;ri++){
       var rx=180+ri*300+Math.sin(t*0.3+ri)*22;
-      g.fillStyle="rgba(255,214,140,0.05)";
-      g.beginPath();g.moveTo(rx,-40);g.lineTo(rx+90,-40);
-      g.lineTo(rx-120,470);g.lineTo(rx-250,470);g.closePath();g.fill();}
+      g.fillStyle="rgba(255,214,140,0.045)";
+      g.beginPath();g.moveTo(rx,-40);g.lineTo(rx+64,-40);
+      g.lineTo(rx-88,470);g.lineTo(rx-188,470);g.closePath();g.fill();}
     g.restore();}
   /* 前景剪影：草叢＋碎石（壓暗前景、拉出景深） */
   g.fillStyle="rgba(4,8,10,.88)";
@@ -28498,7 +28554,10 @@ function waGrade(g,bg,fx){
     col="rgba(170,70,30,0.17)";
   else if(fx.indexOf("t23")===0)col="rgba(170,70,30,0.14)";
   if(!col)return;
+  /* 色罩減霧：舊版整片 0.1–0.2 的色霧會把特效邊緣洗糊，
+     強度收至 55%，氣氛還在、畫面先銳利 */
   g.save();g.setTransform(WA.scale||1,0,0,WA.scale||1,0,0);
+  g.globalAlpha=0.55;
   g.fillStyle=col;g.fillRect(0,0,960,540);g.restore();
 }
 
@@ -32729,7 +32788,7 @@ function waDrawLong(g,t){
       (idx===0||idx===2||idx===13||idx===14||idx===25||idx===35))){
     var imp=Math.max(0,1-Math.abs(u-0.47)*16);
     if(imp>0.02){var S2=WA.scale||1;g.setTransform(S2,0,0,S2,0,0);
-      g.fillStyle="rgba(255,252,240,"+(imp*0.34)+")";
+      g.fillStyle="rgba(255,252,240,"+(imp*0.26)+")";
       g.fillRect(0,0,960,540);}}
   /* 場景間淡黑轉場（第一場開頭與最後一場結尾交給片頭片尾字卡） */
   var dip=0;
@@ -32747,6 +32806,8 @@ function waDraw(t){
      若直接拋錯，會連圖鑑渲染一起拖垮、看起來像整個卡住 */
   try{
     var ch=waChapter();
+    WA.g.imageSmoothingEnabled=true;
+    try{WA.g.imageSmoothingQuality=(WA.q||0)>=2?"medium":"high"}catch(e2){}
     if(ch.draw)ch.draw(WA.g,t);
     return true;
   }catch(e){return false}
@@ -32957,6 +33018,15 @@ function waAudioStart(){
       WA.drone2.frequency.value=82.5;
       var dg2=WA.ac.createGain();dg2.gain.value=0.05;
       WA.drone2.connect(dg2);dg2.connect(WA.master);WA.drone2.start();
+      /* 底噪呼吸感：低鳴音量與火聲濾波緩慢起伏，背景活起來
+         而不是一條死直線（兩個 LFO，成本可忽略） */
+      var lfo1=WA.ac.createOscillator();lfo1.frequency.value=0.07;
+      var lfo1g=WA.ac.createGain();lfo1g.gain.value=0.035;
+      lfo1.connect(lfo1g);lfo1g.connect(dg.gain);lfo1.start();
+      var lfo2=WA.ac.createOscillator();lfo2.frequency.value=0.11;
+      var lfo2g=WA.ac.createGain();lfo2g.gain.value=90;
+      lfo2.connect(lfo2g);lfo2g.connect(WA.fireFilter.frequency);
+      lfo2.start();
     }
     if(WA.ac.state!=="running"){auUnlock(true);
       try{var wp=WA.ac.resume();if(wp&&wp.catch)wp.catch(function(){})}catch(e){}}
@@ -32987,6 +33057,19 @@ function waDrum(big){
     gn.gain.setValueAtTime(big?0.7:0.45,t0);
     gn.gain.exponentialRampToValueAtTime(0.001,t0+0.7);
     o.connect(gn);gn.connect(WA.master);o.start(t0);o.stop(t0+0.75);
+    /* 鼓皮敲擊瞬態：鼓點有打擊定義，不只是一團低鳴 */
+    if(WA.noiseBuf){
+      var nsD=WA.ac.createBufferSource();nsD.buffer=WA.noiseBuf;
+      nsD.loop=true;nsD.playbackRate.value=1.4;
+      var nfD=WA.ac.createBiquadFilter();nfD.type="bandpass";
+      nfD.frequency.value=big?700:1050;nfD.Q.value=0.9;
+      var ngD=WA.ac.createGain();
+      ngD.gain.setValueAtTime(big?0.16:0.1,t0);
+      ngD.gain.exponentialRampToValueAtTime(0.001,t0+0.1);
+      nsD.connect(nfD);nfD.connect(ngD);ngD.connect(WA.master);
+      nsD.onended=function(){try{nfD.disconnect();ngD.disconnect();
+        nsD.disconnect()}catch(e){}};
+      nsD.start(t0);nsD.stop(t0+0.12);}
   }catch(e){}
 }
 /* 崩塌爆炸聲（第 4 集）：噪聲轟鳴（低通掃頻）＋次低頻墜落＋碎石脆響，
@@ -33751,6 +33834,28 @@ function waStorySfx(type){
     }
   }catch(e){}
 }
+/* 音樂表現力升級：共用殘響（convolver，脈衝只生成一次）——
+   弦樂墊／主旋律／銅管／唱詩班都送一點進去，聲音有空間深度，
+   不再乾扁貼在喇叭上；濕聲經低通不刺耳，音量吃主通道限幅。 */
+function waVerbSend(ac){
+  if(!WA||!WA.master)return null;
+  if(WA.verbIn)return WA.verbIn;
+  try{
+    var vDur=1.9,vLen=Math.floor(ac.sampleRate*vDur);
+    var vBuf=ac.createBuffer(2,vLen,ac.sampleRate);
+    for(var vc=0;vc<2;vc++){var vd=vBuf.getChannelData(vc);
+      for(var vi=0;vi<vLen;vi++){var vu=vi/vLen;
+        vd[vi]=(Math.random()*2-1)*Math.pow(1-vu,2.6)*0.5;}}
+    var conv=ac.createConvolver();conv.buffer=vBuf;
+    var vlp=ac.createBiquadFilter();vlp.type="lowpass";
+    vlp.frequency.value=3400;
+    var wet=ac.createGain();wet.gain.value=0.5;
+    var vin=ac.createGain();vin.gain.value=1;
+    vin.connect(conv);conv.connect(vlp);vlp.connect(wet);
+    wet.connect(WA.master);
+    WA.verbIn=vin;return vin;
+  }catch(e){return null}
+}
 /* 神聖音樂（眾神神判）：合成唱詩班和聲墊＋鐘聲琶音。
    每 2.4 秒一組和弦（D 大調神聖進行），雙振盪器微失諧模擬人聲合唱，
    慢起慢落＋延遲迴響；只在神判時段排程，不吃效能。 */
@@ -33766,30 +33871,44 @@ function waChoirChord(step){
       var wet=ac.createGain();wet.gain.value=0.4;
       WA.choirEcho.connect(fb);fb.connect(WA.choirEcho);
       WA.choirEcho.connect(wet);wet.connect(WA.master);}
+    var verbC=waVerbSend(ac);
+    var genC=[];
+    if(WA._cGen2)WA._cGen2.forEach(function(n){
+      try{n.disconnect()}catch(e){}});
+    WA._cGen2=WA._cGen1||null;WA._cGen1=genC;
+    function regC(n){genC.push(n);return n;}
     var chord=WA_CHOIR_CHORDS[step%WA_CHOIR_CHORDS.length];
     for(var i=0;i<chord.length;i++){
       for(var d=0;d<2;d++){
-        var o=ac.createOscillator();o.type=d?"triangle":"sine";
+        var o=regC(ac.createOscillator());o.type=d?"triangle":"sine";
         o.frequency.value=chord[i];o.detune.value=d?6:-6;
-        var fl=ac.createBiquadFilter();fl.type="lowpass";
+        var fl=regC(ac.createBiquadFilter());fl.type="lowpass";
         fl.frequency.value=1400;
-        var gn=ac.createGain();
+        var gn=regC(ac.createGain());
         gn.gain.setValueAtTime(0.0001,t0);
         gn.gain.exponentialRampToValueAtTime(i<2?0.055:0.042,t0+0.9);
         gn.gain.setValueAtTime(i<2?0.055:0.042,t0+1.7);
         gn.gain.exponentialRampToValueAtTime(0.0001,t0+3.1);
-        o.connect(fl);fl.connect(gn);gn.connect(WA.master);
+        var destC=WA.master;
+        if(ac.createStereoPanner){var pnC=regC(ac.createStereoPanner());
+          pnC.pan.value=(i%2?0.34:-0.34)*(d?1:0.5);
+          pnC.connect(WA.master);destC=pnC;}
+        o.connect(fl);fl.connect(gn);gn.connect(destC);
         gn.connect(WA.choirEcho);
+        if(verbC){var sgC=regC(ac.createGain());sgC.gain.value=0.22;
+          gn.connect(sgC);sgC.connect(verbC);}
         o.start(t0);o.stop(t0+3.2);}}
     /* 鐘聲琶音：和弦音高八度輕敲 */
     for(var b=0;b<3;b++){
-      var bo=ac.createOscillator();bo.type="sine";
+      var bo=regC(ac.createOscillator());bo.type="sine";
       bo.frequency.value=chord[(step+b)%chord.length]*4;
-      var bg2=ac.createGain(),bt=t0+0.3+b*0.55;
+      var bg2=regC(ac.createGain()),bt=t0+0.3+b*0.55;
       bg2.gain.setValueAtTime(0.0001,bt);
       bg2.gain.exponentialRampToValueAtTime(0.045,bt+0.02);
       bg2.gain.exponentialRampToValueAtTime(0.0001,bt+1.6);
       bo.connect(bg2);bg2.connect(WA.master);bg2.connect(WA.choirEcho);
+      if(verbC){var sgB=regC(ac.createGain());sgB.gain.value=0.3;
+        bg2.connect(sgB);sgB.connect(verbC);}
       bo.start(bt);bo.stop(bt+1.7);}
   }catch(e){}
 }
@@ -33881,63 +34000,171 @@ function waDuelChord(step,tNow){
       for(var ati=0;ati<arcTab.length;ati++)
         if(tNow<arcTab[ati][0]){phase=arcTab[ati][1];break}}
     var padGain=[0.026,0.034,0.042,0.052,0.02,0.016][phase];
+    /* 節點回收：每組和弦建幾十個節點，舊版播完還掛在總線上
+       累積（一集幾千個，越播越重）。保留最近兩組、更早的
+       整批 disconnect，圖大小固定不長大，防卡頓。 */
+    var gen=[];
+    if(WA._mGen2)WA._mGen2.forEach(function(n){
+      try{n.disconnect()}catch(e){}});
+    WA._mGen2=WA._mGen1||null;WA._mGen1=gen;
+    function reg(n){gen.push(n);return n;}
+    /* 表現力：音樂總線依情緒階段自動起伏（稀疏收、驅動推、
+       緊繃再推、高潮最滿、哀歌／悲痛沉下去），2.5 秒一組
+       平滑滑過去，整集有呼吸而不是同一音量播到底 */
+    if(!WA.musicBus){WA.musicBus=ac.createGain();
+      WA.musicBus.gain.value=0.9;WA.musicBus.connect(WA.master);}
+    var out=WA.musicBus;
+    WA.musicBus.gain.setTargetAtTime(
+      [0.82,1,1.07,1.16,0.78,0.68][phase],t0,0.9);
+    var verb=waVerbSend(ac);
+    function send(node,amt){if(verb){var sg=reg(ac.createGain());
+      sg.gain.value=amt;node.connect(sg);sg.connect(verb);}}
     /* 弦樂墊：雙鋸齒微失諧＋低通，慢起慢落 */
     for(var i=0;i<chord.length;i++){
       for(var d=0;d<2;d++){
-        var o=ac.createOscillator();o.type="sawtooth";
+        var o=reg(ac.createOscillator());o.type="sawtooth";
         o.frequency.value=chord[i];o.detune.value=d?7:-7;
-        var fl=ac.createBiquadFilter();fl.type="lowpass";
-        fl.frequency.value=phase>=2?1500:950;
-        var gn=ac.createGain();
+        var fl=reg(ac.createBiquadFilter());fl.type="lowpass";
+        /* 濾波呼吸：每組和弦內緩開再收，弦樂有起伏不死板 */
+        var flBase=phase>=2?1500:950;
+        fl.frequency.setValueAtTime(flBase*0.72,t0);
+        fl.frequency.exponentialRampToValueAtTime(flBase*1.35,t0+1.5);
+        fl.frequency.exponentialRampToValueAtTime(flBase*0.8,t0+2.9);
+        var gn=reg(ac.createGain());
         gn.gain.setValueAtTime(0.0001,t0);
         gn.gain.exponentialRampToValueAtTime(padGain,t0+0.7);
         gn.gain.setValueAtTime(padGain,t0+1.9);
         gn.gain.exponentialRampToValueAtTime(0.0001,t0+2.9);
-        o.connect(fl);fl.connect(gn);gn.connect(WA.master);
+        /* 立體聲展開：聲部左右分開，雙振盪器一內一外 */
+        var dest=out;
+        if(ac.createStereoPanner){var pn=reg(ac.createStereoPanner());
+          pn.pan.value=(i%2?0.38:-0.38)*(d?1:0.55);
+          pn.connect(out);dest=pn;}
+        o.connect(fl);fl.connect(gn);gn.connect(dest);
+        send(gn,0.16);
         o.start(t0);o.stop(t0+3.0);}}
     /* 低音：根音下八度，決戰段脈衝推進 */
     var pulses=phase===0||phase===4||phase===5?[0]:(phase===1?[0,1.25]:[0,0.625,1.25,1.875]);
     pulses.forEach(function(off,pi){
-      var bo=ac.createOscillator(),bg=ac.createGain();
+      var bo=reg(ac.createOscillator()),bg=reg(ac.createGain());
       bo.type="triangle";bo.frequency.value=chord[0]/2;
       bg.gain.setValueAtTime(0.0001,t0+off);
       bg.gain.exponentialRampToValueAtTime(pi?0.07:0.13,t0+off+0.06);
       bg.gain.exponentialRampToValueAtTime(0.001,t0+off+0.85);
-      bo.connect(bg);bg.connect(WA.master);
-      bo.start(t0+off);bo.stop(t0+off+0.95);});
+      bo.connect(bg);bg.connect(out);
+      bo.start(t0+off);bo.stop(t0+off+0.95);
+      /* 緊繃／高潮段加次低頻正弦墊底，推進有重量 */
+      if(phase>=2&&pi%2===0){
+        var so=reg(ac.createOscillator()),sg2=reg(ac.createGain());
+        so.type="sine";so.frequency.value=chord[0]/4;
+        sg2.gain.setValueAtTime(0.0001,t0+off);
+        sg2.gain.exponentialRampToValueAtTime(0.09,t0+off+0.05);
+        sg2.gain.exponentialRampToValueAtTime(0.001,t0+off+0.7);
+        so.connect(sg2);sg2.connect(out);
+        so.start(t0+off);so.stop(t0+off+0.8);}});
     /* 太鼓：決戰段每組一下，高潮段加倍 */
     if(phase>=1&&phase<=3&&(step%2===0||phase===3))waDrum(true);
+    /* 打擊層：驅動段弱拍敲擊、緊繃／高潮段十六分沙鈴，
+       節奏有齒輪感往前推（短噪聲，節點用完即棄） */
+    if(WA.noiseBuf&&phase>=1&&phase<=3){
+      var tickOffs=phase===1?[1.25]:[0.3125,0.9375,1.5625,2.1875];
+      tickOffs.forEach(function(off2){
+        var ts2=reg(ac.createBufferSource());ts2.buffer=WA.noiseBuf;
+        ts2.loop=true;ts2.playbackRate.value=2.2;
+        var tf=reg(ac.createBiquadFilter());tf.type="bandpass";
+        tf.frequency.value=phase===1?1900:6600;tf.Q.value=0.8;
+        var tg=reg(ac.createGain());
+        tg.gain.setValueAtTime(0.0001,t0+off2);
+        tg.gain.exponentialRampToValueAtTime(
+          phase===3?0.05:(phase===2?0.034:0.04),t0+off2+0.012);
+        tg.gain.exponentialRampToValueAtTime(0.001,t0+off2+0.09);
+        ts2.connect(tf);tf.connect(tg);tg.connect(out);
+        ts2.start(t0+off2);ts2.stop(t0+off2+0.12);});}
     /* 主旋律：小提琴式長音（三角波＋顫音），哀歌段獨奏 */
     if(phase>=1){
       var mf=WA_DUEL_MELODY[step%WA_DUEL_MELODY.length];
       if(phase===4)mf=[587.33,523.25,466.16,440,392,440][Math.min(5,step%6)];
-      var mo=ac.createOscillator(),mg=ac.createGain();
-      mo.type="triangle";mo.frequency.value=mf;
-      var vib=ac.createOscillator(),vg=ac.createGain();
-      vib.frequency.value=5.4;vg.gain.value=mf*0.006;
+      var mo=reg(ac.createOscillator()),mg=reg(ac.createGain());
+      mo.type="triangle";
+      /* 滑音連接上一音：旋律像弓弦連奏，不是一顆顆跳 */
+      if(WA.lastMelody&&Math.abs(WA.lastMelody-mf)>1){
+        mo.frequency.setValueAtTime(WA.lastMelody,t0+0.1);
+        mo.frequency.exponentialRampToValueAtTime(mf,t0+0.24);
+      }else mo.frequency.value=mf;
+      WA.lastMelody=mf;
+      var vib=reg(ac.createOscillator()),vg=reg(ac.createGain());
+      vib.frequency.value=5.4;
+      /* 顫音延遲進來：音頭乾淨、長音才抖，像真弦樂 */
+      vg.gain.setValueAtTime(0.0001,t0+0.1);
+      vg.gain.exponentialRampToValueAtTime(mf*0.006,t0+1.0);
       vib.connect(vg);vg.connect(mo.frequency);
-      var mfl=ac.createBiquadFilter();mfl.type="lowpass";
+      var mfl=reg(ac.createBiquadFilter());mfl.type="lowpass";
       mfl.frequency.value=2600;
       var mGain=phase===4||phase===5?0.085:(phase===3?0.07:0.05);
       mg.gain.setValueAtTime(0.0001,t0+0.1);
-      mg.gain.exponentialRampToValueAtTime(mGain,t0+0.45);
+      mg.gain.exponentialRampToValueAtTime(mGain,
+        t0+(phase===4||phase===5?0.65:0.45));
       mg.gain.setValueAtTime(mGain,t0+1.9);
       mg.gain.exponentialRampToValueAtTime(0.0001,t0+2.8);
-      mo.connect(mfl);mfl.connect(mg);mg.connect(WA.master);
+      mo.connect(mfl);mfl.connect(mg);mg.connect(out);
       if(WA.choirEcho)mg.connect(WA.choirEcho);
+      send(mg,0.3);
       mo.start(t0+0.1);mo.stop(t0+2.9);
-      vib.start(t0+0.1);vib.stop(t0+2.9);}
-    /* 高潮銅管：全力一擊段加根音五度長鳴 */
+      vib.start(t0+0.1);vib.stop(t0+2.9);
+      if(phase>=1&&phase<=3){
+        /* 對位副旋律：半組後五度下方輕輕接一句 */
+        var co=reg(ac.createOscillator()),cg=reg(ac.createGain());
+        co.type="triangle";co.frequency.value=mf/1.5;
+        cg.gain.setValueAtTime(0.0001,t0+1.25);
+        cg.gain.exponentialRampToValueAtTime(mGain*0.42,t0+1.55);
+        cg.gain.exponentialRampToValueAtTime(0.0001,t0+2.85);
+        var cDest=out;
+        if(ac.createStereoPanner){var cpn=reg(ac.createStereoPanner());
+          cpn.pan.value=step%2?0.3:-0.3;cpn.connect(out);cDest=cpn;}
+        co.connect(cg);cg.connect(cDest);send(cg,0.25);
+        co.start(t0+1.25);co.stop(t0+2.9);
+      }else{
+        /* 哀歌／悲痛段：高八度微光泛音，孤單但透亮 */
+        var sho=reg(ac.createOscillator()),shg=reg(ac.createGain());
+        sho.type="sine";sho.frequency.value=mf*2;
+        shg.gain.setValueAtTime(0.0001,t0+0.3);
+        shg.gain.exponentialRampToValueAtTime(0.016,t0+1.1);
+        shg.gain.exponentialRampToValueAtTime(0.0001,t0+2.9);
+        sho.connect(shg);shg.connect(out);send(shg,0.4);
+        sho.start(t0+0.3);sho.stop(t0+3.0);
+      }}else WA.lastMelody=null;
+    /* 稀疏／哀歌／悲痛段色彩音：和弦上方五度輕鳴，和聲有顏色
+       不只是三和弦乾站著，左右交替飄 */
+    if(phase===0||phase===4||phase===5){
+      var cto=reg(ac.createOscillator()),ctg=reg(ac.createGain());
+      cto.type="sine";cto.frequency.value=chord[3]*1.5;
+      ctg.gain.setValueAtTime(0.0001,t0+0.2);
+      ctg.gain.exponentialRampToValueAtTime(0.02,t0+1.0);
+      ctg.gain.exponentialRampToValueAtTime(0.0001,t0+2.9);
+      var ctDest=out;
+      if(ac.createStereoPanner){var ctpn=reg(ac.createStereoPanner());
+        ctpn.pan.value=step%2?0.42:-0.42;ctpn.connect(out);
+        ctDest=ctpn;}
+      cto.connect(ctg);ctg.connect(ctDest);send(ctg,0.38);
+      cto.start(t0+0.2);cto.stop(t0+3.0);}
+    /* 高潮銅管：根音／五度／高八度三聲部左右展開長鳴 */
     if(phase===3){
-      [chord[0]*2,chord[0]*3].forEach(function(f){
-        var ho=ac.createOscillator(),hg=ac.createGain();
-        ho.type="sawtooth";ho.frequency.value=f;
-        var hfl=ac.createBiquadFilter();hfl.type="lowpass";
-        hfl.frequency.value=1100;
+      [[chord[0]*2,0.045,-0.2],[chord[0]*3,0.04,0.2],
+       [chord[0]*4,0.02,0]].forEach(function(hp){
+        var ho=reg(ac.createOscillator()),hg=reg(ac.createGain());
+        ho.type="sawtooth";ho.frequency.value=hp[0];
+        var hfl=reg(ac.createBiquadFilter());hfl.type="lowpass";
+        hfl.frequency.setValueAtTime(760,t0);
+        hfl.frequency.exponentialRampToValueAtTime(1500,t0+0.5);
+        hfl.frequency.exponentialRampToValueAtTime(900,t0+2.6);
         hg.gain.setValueAtTime(0.0001,t0);
-        hg.gain.exponentialRampToValueAtTime(0.045,t0+0.35);
+        hg.gain.exponentialRampToValueAtTime(hp[1],t0+0.35);
         hg.gain.exponentialRampToValueAtTime(0.0001,t0+2.6);
-        ho.connect(hfl);hfl.connect(hg);hg.connect(WA.master);
+        var hDest=out;
+        if(ac.createStereoPanner){var hpn=reg(ac.createStereoPanner());
+          hpn.pan.value=hp[2];hpn.connect(out);hDest=hpn;}
+        ho.connect(hfl);hfl.connect(hg);hg.connect(hDest);
+        send(hg,0.22);
         ho.start(t0);ho.stop(t0+2.7);});}
   }catch(e){}
 }
@@ -34015,10 +34242,10 @@ function waFrame(ts){
       $("waPlayHint").textContent="全部播完了・點一下再看一次";
       waDraw(WA.t);waSyncUI();return;
     }
-    /* 約 24fps（低畫質階 20fps）用累積排程：舊版固定間隔門檻在
-       60Hz 螢幕上會變成忽快忽慢的實際幀率；慢推鏡頭 24fps 已夠順，
-       每秒少畫五分之一幀，手機更不容易頓。 */
-    var step=1000/((WA.q||0)>=2?20:24);
+    /* 幀率升級：30fps（畫質階 1 為 25fps、低階 20fps）累積排程，
+       推鏡／滑行／特效動作都更順；光暈 sprite 與球體漸層快取
+       省下的繪圖成本拿來換幀率，量到卡頓仍自動降階保流暢。 */
+    var step=1000/((WA.q||0)>=2?20:((WA.q||0)===1?25:30));
     if(!WA.nextDraw||ts-WA.nextDraw>step*3)WA.nextDraw=ts;
     if(ts<WA.nextDraw-6)return;
     var gapMs=WA.lastDraw?ts-WA.lastDraw:step;
@@ -34043,14 +34270,14 @@ function waFrame(ts){
       if(WA.cv)WA.cv.width=WA.cv.width;
       waResizeCanvas();
     }
-    /* 自動降畫質（更快、更靈敏、共四階）：每 20 個繪圖幀檢查，
+    /* 自動降畫質（更快、更靈敏、共四階）：每 16 個繪圖幀檢查，
        平均幀間隔超過目標 1.45 倍、單幀繪圖平均 >16ms、或出現
        3 次大卡頓（>2.6 倍間隔）就降一階並記住，換集不再重卡。 */
     if(WA.playing&&(WA.q||0)<3){
       WA.qGap=(WA.qGap||0)+Math.min(gapMs,160);
       WA.qDraw=(WA.qDraw||0)+(performance.now()-drawT0);
       if(gapMs>step*2.6)WA.qSlow=(WA.qSlow||0)+1;
-      if(++WA.qN>=20){
+      if(++WA.qN>=16){
         if(WA.qGap/WA.qN>step*1.45||WA.qDraw/WA.qN>16||(WA.qSlow||0)>=3){
           WA.q=(WA.q||0)+1;waQuality=WA.q;waResizeCanvas();}
         WA.qGap=0;WA.qDraw=0;WA.qN=0;WA.qSlow=0;}
@@ -34466,6 +34693,8 @@ var SNIPER_FLAME_INTRO_HTML=
    按鈕在選角畫面右欄（#btnChangelog，紅色），對戰畫面沒有這個按鈕。 */
 var CHANGELOG=[
  {date:"2026-12-31",groups:[
+  {title:"全部動畫品質升級・第 1–24 集畫面／特效不糊團／音樂表現力（內容不變・立繪不動）",items:[
+   ["第 1–24 集全部動畫品質升級（內容不變、立繪不動、不要卡頓）","作者裁示再把全部動畫的品質升級一下、內容不變、立繪不動、不要卡頓，並加音樂表現力升級、特效不要糊團。畫面：舊版手機畫布只有顯示寬的 0.85 倍（約 320px 拉滿整個舞台，線條與特效邊緣全糊），改跟著裝置像素比走（觸控上限 1.65 倍／1088px、桌機 2 倍／1600px、最低 1.3 倍超取樣抗鋸齒），幀率 24 升 30fps（畫質階 1 為 25、低階 20），推鏡滑行特效都更順；自動降畫質四階與看門狗不變，量到卡頓先降階保流暢，檢查也加快（每 16 幀）。特效不糊團：光暈由三層半透明圓（邊緣一圈圈色階、外圍糊散、疊多整團糊掉）改預先渲染放射漸層 sprite（中心亮而集中、外圍快速收掉不洗畫面，大光暈加一圈細鋒邊，太陽／衝擊／爆發有輪廓）；場景色罩整片色霧收至 55% 不洗邊緣；暗角收小變淡；雲加雲頂亮芯、光束收窄；遠山加山稜高光線與近山第二層景深、河面加亮芯反光線；火焰加白熱火芯與外緣描邊；名牌改描邊字；命中白閃減弱不糊臉；電影黑邊內緣加細金線。省效能換品質：光暈 sprite 用 GPU drawImage、圓球漸層依顏色快取（舊版每位演員每幀建一次），省下的成本換解析度與幀率。音樂表現力：新增共用殘響（弦樂墊／主旋律／銅管／唱詩班／鐘聲都送一點，聲音有空間深度不乾扁）；音樂總線依情緒階段自動起伏（稀疏收、驅動推、緊繃再推、高潮最滿、哀歌悲痛沉下去），整集有呼吸；弦樂聲部立體聲左右展開＋濾波呼吸掃頻；主旋律滑音連奏、顫音延遲進來像真弦樂，驅動／緊繃／高潮段加對位副旋律，哀歌段加高八度微光泛音；稀疏／哀歌段加色彩音和聲；銅管改三聲部左右展開＋濾波開合；低音緊繃段加次低頻墊底；打擊層加弱拍敲擊與十六分沙鈴往前推，太鼓加鼓皮敲擊瞬態；低鳴與火聲加緩慢呼吸起伏。音樂節點改整批回收（舊版每組和弦幾十個節點播完還掛著累積、一集幾千個越播越重，現在只留最近兩組），長時間播放不卡。劇情、字幕、配音、場景、站位、時長與每集音樂情緒時間軸全不變，立繪沒有動。"]]},
   {title:"第 24 集《終章》動畫上線・2 分鐘・崇武擴張・永生・赫曼流浪・殘火高塔・全劇終",items:[
    ["角色介紹登天者區濃縮","作者裁示角色介紹登天者區濃縮一下。圖鑑裡每位角色逐集疊加的「在《登天者》的劇情裡」段落全部合併濃縮成一段：狙擊手（守國→殺王子鐵衛奪權→觸殘火永生→崇武擴張→悄然搭殘火塔）、維克爾（放逐半神→建塔→巴列斯獻祭甦醒→被一槍貫穿心臟消散）、赫曼、英勇劍盾、巴列斯、王子、鐵衛、黃衣之主等主線角色保留關鍵轉折與結局，其餘登場角色各濃縮為一小段；首領裂空翼龍、夜咒魔女的登天者段同步濃縮。角色原文一字不動，立繪、技能與數值不變。"],
    ["第 24 集終章動畫上線（約 2 分鐘・快切・素材不重複）","作者口述並裁示可以做了：第 24 集終章 2 分鐘，鏡頭切換至王國，此時的王國已經變成一個崇尚武力積極擴張的強國，在狙擊手的帶領下所有人都崇尚征戰、反之則被視為懦夫，狙擊手已然獲得了永生，而赫曼也在那場戰役後繼續了他的流浪，在此後的數百年一座佈滿殘火的高塔正在悄然搭建，故事結束。照標準：24 鏡×5 秒＝2 分鐘，每鏡一個專屬場景（t24 王國高牆旗海／操練場矛林／擴張地圖邊界往外推／大軍出城／遠城插旗／王座階旗海／少年老人／懦夫垂旗／人群走過／夜牆殘火／四季樹列／墓碑與新旗／永生光柱／焦土遠塔廢墟／燒焦流域綠河／雪原荒原／霧原忘卻／數百年大城／鷹架殘火塔／紅磚疊塔／殘火塔身特寫／夜塔雲層／終章紅磚與殘火塔）、特效每鏡不同、素材不重複；角色照遊戲小人（殘火狙擊手、王國士兵、少年、老人、赫曼守護者剪影），立繪不動；畫面多數鏡穩住不抖，只有大軍出城與插旗段短震；配音崇武擴張揚起、懦夫與永生收沉、赫曼流浪放緩、殘火高塔與故事結束放最沉，音樂擴張驅動→插旗銅管→懦夫緊繃→永生悲痛稀疏→流浪哀歌→殘火高塔驅動→哀歌收尾，每鏡都有專屬音效。播完第 23 集自動接第 24 集終章，圖鑑新增第 24 集文字版與播放按鈕，全劇改第 1–24 集終章、全劇終；狙擊手與赫曼的故事同步補上終章劇情段落（原文保留）。圖鑑章節按鈕只留章節名稱與時長，排版整理。防卡頓不變：24fps 上限、解析度跟顯示大小、自動降畫質、看門狗；立繪沒有動。"]]},
