@@ -2506,7 +2506,7 @@ var HEROES=[
 var CHAR={}; SPECIALS.forEach(function(c){c.kind="special";CHAR[c.id]=c}); HEROES.forEach(function(c){c.kind="hero";CHAR[c.id]=c});
 CHAR.basic={id:"basic",name:"普通兵",kind:"basic",desc:"無特性。移動軌跡接觸敵人造成 1 傷害。"};
 CHAR.demon={id:"demon",name:"惡魔",kind:"summon",desc:"互相接觸疊加階級，低階者死亡；階級20直接獲勝。"};
-CHAR.dummy={id:"dummy",name:"甲人",kind:"basic",desc:"訓練假人，不會行動；被打倒後原位重生。"};
+CHAR.dummy={id:"dummy",name:"甲人",kind:"basic",desc:"訓練假人，不會行動；可按住拖曳移動位置，被打倒後在該位置重生。"};
 CHAR.huanshuClone={id:"huanshuClone",name:"幻術師分身",kind:"summon",desc:"幻術師的分身，不可移動。3個在場：所有敵方不可用技能、移動-1.1格；2個：敵方移動-0.7格；剩1個時傳至我方任一核心並變回幻術師。"};
 CHAR.youbuleTail={id:"youbuleTail",name:"優布勒的尾巴",kind:"summon",desc:"斷尾求生留下的尾巴，1 血、不可移動、可被破壞。優布勒碰到可將其吃掉，解除斷尾的移動距離減少。"};
 CHAR.remnant={id:"remnant",name:"殘軀",kind:"summon",desc:"中立惡魔，不可移動；疊加階級時視為較低階級。場上有殘軀時巴列斯不可移動。"};
@@ -20433,6 +20433,7 @@ var TUT_PAGES=[
 {chip:"訓練場",title:"12. 訓練場",lines:[
   "選角右側選「訓練場」，挑 1 個特殊＋1 個英雄，進去後<b>自己點位置擺</b>。",
   "對面是 3 個不會動的<b>甲人</b>（3 血，打倒後原位重生），不判勝負，隨便練。",
+  "甲人可以<b>按住拖曳</b>搬到任意位置（河裡也可以），放開定住；重生與「甲人重置」都回到新位置。",
   "場地中間有一<b>一小片核污水河</b>，中間有橋；規則跟正式一樣：滑過沒事、停在水裡才死。",
   "想試陰暗魔蟹：把他<b>直接擺進河裡</b>，就能射勾爪；赫曼接近河也會拿祖靈印。",
   "右欄可以重新擺位、甲人重置、狀態重置、開關特殊進化；結束回合會推進冷卻。"],
@@ -36160,6 +36161,8 @@ var SNIPER_FLAME_INTRO_HTML=
    按鈕在選角畫面右欄（#btnChangelog，紅色），對戰畫面沒有這個按鈕。 */
 var CHANGELOG=[
  {date:"2027-01-01",groups:[
+  {title:"訓練場・甲人可拖曳移動位置",items:[
+   ["訓練場甲人可直接按住拖曳移動位置","作者裁示改一下訓練場、可以移動甲人的位置：擺位完成後直接按住甲人拖曳，就能把它搬到場上任意位置（河裡也可以），拖曳中腳下有金色虛線圈標落點，放開定住。新位置就是它的原位：被打倒重生、按「甲人重置」、重新擺位與狀態重置都回到搬過的位置。輕點甲人照舊只是選取查看；技能瞄準中點甲人照舊是選目標、不會誤拖；雙指縮放會取消這次搬移。巴列斯訓練場的敵方階級 1 惡魔同樣可以拖。甲人血量、不會行動與其他規則不變，立繪不動。"]]},
   {title:"優布勒大改・難度 3 顆・大口處決連帶咬",items:[
    ["優布勒大改：拿掉移動 +0.2、石弩 +2.1、移動不造成傷害、2 層 -0.6、處決連帶咬","作者裁示優布勒大改，角色難度由 2 顆變 3 顆：移動距離 +0.2 格拿掉（最遠 5.5→5.3 格，斷尾後永久 -1.3 格最遠 4.0 格照舊、吃掉尾巴解除）；自身移動不造成傷害（滑行接觸敵人、核心、水晶都不扣血，跟赫曼、水龍同一類）；石弩射程由拉動距離 +1.9 格改為 +2.1 格（最遠 7.4 格，移動後一次、不可儲存、命中無傷害照舊）；致殘 2 層移動減少由 -0.5 格改為 -0.6 格（1 層拉動偏移 +5°、晃速 +30% 照舊）。處決新增大口咬特效：優布勒靠近致殘 3 層目標 2.3 格內時，巨大金黃守宮頭伸長脖子張大口咬向敵人——上下顎張到最大、紅墨鏡紅眼鎖定、獠牙交錯咬合，咬下瞬間衝擊環加沙塵碎石噴散、畫面震、咬合脆響加守宮嘶吼，咬住嚼兩下才縮回。新增連帶處決：處決觸發時，同在優布勒 2.3 格內的其他敵方（不論致殘層數）一同被處決，一人一口依序咬下，戰況紀錄與全場提示列出全部被處決者。斷尾求生只能固定向前或向後逃 5 格照舊。選角／圖鑑敘述、技能說明、單位面板與負面效果標籤同步，玩家、電腦、訓練場與連線同一套，立繪不動。"]]},
   {title:"猩紅小蝠・移動減少改 0.2 格・侵蝕拖 6 格",items:[
@@ -39357,14 +39360,18 @@ function beginBattle(toss){
    對面 3 個不會動的甲人（3 血，被打倒後原位重生）。
    回合只推進我方：按「結束回合」冷卻／待處理事件照常走，
    甲人永遠不行動，也不判勝負。 */
-var trainingKeep={specialPos:{x:4.5,y:3.6},heroPos:{x:9.5,y:3.6},evolved:false};
+var trainingKeep={specialPos:{x:4.5,y:3.6},heroPos:{x:9.5,y:3.6},evolved:false,dummyPos:null};
+/* 甲人原位：預設三條 lane 上方；玩家拖曳搬過就記住新位置，
+   重生／甲人重置／重新擺位／狀態重置都回到搬過的位置 */
 function trainingDummyHomes(){
+  if(trainingKeep.dummyPos&&trainingKeep.dummyPos.length===3)
+    return trainingKeep.dummyPos.map(function(p){return {x:p.x,y:p.y}});
   return LANE_X.map(function(cx){return {x:cx,y:H-3.4}});
 }
 function spawnTrainingDummies(){
-  trainingDummyHomes().forEach(function(home){
+  trainingDummyHomes().forEach(function(home,i){
     spawnUnit(1,"basic","dummy",home.x,home.y,
-      {hp:3,name:"甲人",flags:{dummy:true,homeX:home.x,homeY:home.y}});
+      {hp:3,name:"甲人",flags:{dummy:true,homeX:home.x,homeY:home.y,homeIdx:i}});
   });
 }
 function spawnTrainingSpecial(x,y){
@@ -39455,7 +39462,7 @@ function startTraining(placePhase){
   });
   /* 模仿者在訓練場複製不到對方特殊（對面是甲人），維持無被動 */
   spawnTrainingDummies();
-  pointers={};pinch=null;pan=null;camAnim=null;push=null;
+  pointers={};pinch=null;pan=null;camAnim=null;push=null;trainDummyDrag=null;
   $("setup").classList.add("hidden");$("game").classList.remove("hidden");
   $("btnRestart").classList.remove("hidden");
   $("trainBtns").classList.remove("hidden");
@@ -39471,7 +39478,7 @@ function startTraining(placePhase){
   }else{
     spawnTrainingSpecial(trainingKeep.specialPos.x,trainingKeep.specialPos.y);
     spawnTrainingHero(trainingKeep.heroPos.x,trainingKeep.heroPos.y);
-    hint("訓練場：拖曳我方單位滑動、點技能練招；甲人不會行動。");
+    hint("訓練場：拖曳我方單位滑動、點技能練招；甲人可按住拖曳移動位置。");
     showBanner("訓練場","甲人不會行動・不判勝負",0);
   }
   setMusicMode("battle");
@@ -41090,8 +41097,8 @@ function trainingPlace(pos){
     spawnBurst(hero.x,hero.y,"#f0d47a");
     G.selectedId=hero.id;
     G.training.phase="play";
-    log("擺位完成，開始訓練：拖曳滑動、點技能練招，甲人不會行動",0);
-    hint("訓練場：拖曳我方單位滑動、點技能練招；甲人不會行動。");
+    log("擺位完成，開始訓練：拖曳滑動、點技能練招，甲人可按住拖曳移動位置",0);
+    hint("訓練場：拖曳我方單位滑動、點技能練招；甲人可按住拖曳移動位置。");
     showBanner("開始訓練","甲人不會行動・不判勝負",0);
   }
   draw();updatePanel();
@@ -41110,13 +41117,14 @@ function resetTrainingDummies(){
     });
     log("甲人重置：敵方惡魔補齊至 3 隻階級 1",1);
   }else{
-    trainingDummyHomes().forEach(function(home){
+    trainingDummyHomes().forEach(function(home,i){
       var d=G.units.filter(function(u){
-        return u.charId==="dummy"&&u.flags.homeX===home.x&&u.flags.homeY===home.y})[0];
+        return u.charId==="dummy"&&u.flags.homeIdx===i})[0];
       if(!d){
         d=spawnUnit(1,"basic","dummy",home.x,home.y,
-          {hp:3,name:"甲人",flags:{dummy:true,homeX:home.x,homeY:home.y}});
+          {hp:3,name:"甲人",flags:{dummy:true,homeX:home.x,homeY:home.y,homeIdx:i}});
       }
+      d.flags.homeX=home.x;d.flags.homeY=home.y;
       d.alive=true;d.removed=false;d.hp=3;d.maxHp=3;
       d.x=home.x;d.y=home.y;d.marks={};d.fx={};d.moveMods=[];d.debuffSrc={};
       d.flags.chaoMarks=0;d.flags.mud=false;d.flags.hostId=null;d.flags.polarity=null;
@@ -56851,6 +56859,19 @@ function draw(){
     ctx.fillStyle="#fff3cf";ctx.fillText(placeTxt,X(W/2),Y(H/2)+7);
     ctx.restore();
   }
+  /* 訓練場拖曳甲人中：腳下金色虛線圈標出落點 */
+  if(trainDummyDrag){
+    var tdU=unitById(trainDummyDrag.unitId);
+    if(tdU&&tdU.alive){
+      ctx.save();
+      ctx.strokeStyle="rgba(240,212,122,0.95)";ctx.lineWidth=2.6;
+      ctx.setLineDash([9,7]);ctx.lineDashOffset=-performance.now()/45;
+      ctx.beginPath();
+      ctx.ellipse(X(tdU.x),Y(tdU.y),0.85*SX,0.85*SCALE,0,0,7);
+      ctx.stroke();ctx.setLineDash([]);
+      ctx.restore();
+    }
+  }
   /* 選取範圍 */
   var sel=G.selectedId?unitById(G.selectedId):null;
   drawSkillRanges(sel); /* 點選單位顯示技能範圍圈，取消選取消失 */
@@ -67399,6 +67420,7 @@ var DEFAULT_PAD=3.3;
 var PULL_PAD=5.6, PULL_PAD_X=4.2;
 var view={scale:1,tx:0,ty:0};
 var pointers={}, pinch=null, pan=null, ignorePointers={}, camAnim=null;
+var trainDummyDrag=null; /* 訓練場按住拖曳甲人搬位置（放開定住為新原位） */
 function fitScale(){return Math.min(canvas.width/(W*SX),canvas.height/(H*SCALE))}
 function defaultScale(){return canvas.height/(SCALE*VIEW_H)}
 function minScale(){return fitScale()*0.98}
@@ -68667,6 +68689,11 @@ canvas.addEventListener("pointerdown",function(e){
   if(ids.length===2){
     /* 第二指落下：取消玩家尚未放開的推行，進入捏合縮放（電腦蓄力中的牽引不取消） */
     if(push&&push.phase==="contact"&&push.pointerId>=0){push=null;G.pushVisual=null}
+    if(trainDummyDrag){
+      var tdCancel=unitById(trainDummyDrag.unitId);
+      if(tdCancel){tdCancel.x=trainDummyDrag.startX;tdCancel.y=trainDummyDrag.startY}
+      trainDummyDrag=null;
+    }
     pan=null;
     var a=pointers[ids[0]],b=pointers[ids[1]];
     var cp=clientToCanvasPx((a.x+b.x)/2,(a.y+b.y)/2),cx=cp.x,cy=cp.y;
@@ -68861,6 +68888,17 @@ canvas.addEventListener("pointerdown",function(e){
       draw();updatePanel();return;
     }
   }
+  if(target&&isTraining()&&G.training.phase==="play"&&target.team===1&&
+     (target.flags.dummy||(G.baliesiMode&&target.charId==="demon"))){
+    /* 訓練場：按住甲人（巴列斯場的敵方惡魔同樣）拖曳搬位置，
+       放開定住為新原位；輕點不拖＝選取查看（endPointer 處理） */
+    G.selectedId=target.id;
+    trainDummyDrag={id:e.pointerId,unitId:target.id,
+      dx:target.x-pos.x,dy:target.y-pos.y,
+      startX:target.x,startY:target.y,moved:false,
+      sx:e.clientX,sy:e.clientY};
+    draw();updatePanel();return;
+  }
   if(target&&canDragMove(target)){
     G.selectedId=target.id;
     ensurePullRoom(target,moveLimit(target));
@@ -68891,7 +68929,7 @@ function queueDraw(){
 }
 canvas.addEventListener("pointermove",function(e){
   /* 紅方往下推時不要讓瀏覽器把手勢吃成頁面捲動/下拉重新整理 */
-  if(push||pan||pinch)e.preventDefault();
+  if(push||pan||pinch||trainDummyDrag)e.preventDefault();
   if(pointers[e.pointerId])pointers[e.pointerId]={x:e.clientX,y:e.clientY};
   if(pinch&&Object.keys(pointers).length>=2){
     var ids=Object.keys(pointers),a=pointers[ids[0]],b=pointers[ids[1]];
@@ -68901,6 +68939,19 @@ canvas.addEventListener("pointermove",function(e){
     view.tx=cx-pinch.wx*view.scale;
     view.ty=cy-pinch.wy*view.scale;
     clampView();queueDraw();return;
+  }
+  if(trainDummyDrag&&trainDummyDrag.id===e.pointerId){
+    var tdUnit=unitById(trainDummyDrag.unitId);
+    if(!tdUnit){trainDummyDrag=null;return}
+    if(Math.hypot(e.clientX-trainDummyDrag.sx,e.clientY-trainDummyDrag.sy)>7)
+      trainDummyDrag.moved=true;
+    if(trainDummyDrag.moved){
+      var tdPos=canvasPos(e);
+      tdUnit.x=clamp(tdPos.x+trainDummyDrag.dx,0.6,W-0.6);
+      tdUnit.y=clamp(tdPos.y+trainDummyDrag.dy,0.6,H-0.6);
+      queueDraw();
+    }
+    return;
   }
   if(pan&&pan.id===e.pointerId){
     /* 平移量也要轉回畫布本地方向（旋轉時畫面下＝本地右、畫面左＝本地下） */
@@ -68923,7 +68974,7 @@ canvas.addEventListener("pointermove",function(e){
   syncPushVisual();
 });
 function endPointer(e,cancelled){
-  if(push||pan||pinch)e.preventDefault();
+  if(push||pan||pinch||trainDummyDrag)e.preventDefault();
   var wasPinch=!!pinch;
   delete pointers[e.pointerId];
   if(wasPinch){
@@ -68932,6 +68983,31 @@ function endPointer(e,cancelled){
     return;
   }
   if(ignorePointers[e.pointerId]){delete ignorePointers[e.pointerId];return}
+  if(trainDummyDrag&&trainDummyDrag.id===e.pointerId){
+    var tdDrag=trainDummyDrag;trainDummyDrag=null;
+    var tdU2=unitById(tdDrag.unitId);
+    if(tdU2){
+      if(cancelled){
+        tdU2.x=tdDrag.startX;tdU2.y=tdDrag.startY;
+      }else if(tdDrag.moved){
+        /* 新位置就是原位：重生、甲人重置、重新擺位都回到這裡 */
+        tdU2.flags.homeX=tdU2.x;tdU2.flags.homeY=tdU2.y;
+        if(!trainingKeep.dummyPos)
+          trainingKeep.dummyPos=trainingDummyHomes();
+        if(typeof tdU2.flags.homeIdx==="number")
+          trainingKeep.dummyPos[tdU2.flags.homeIdx]={x:tdU2.x,y:tdU2.y};
+        spawnBurst(tdU2.x,tdU2.y,"#fca5a5");
+        spawnFloat(tdU2.x,tdU2.y+1.1,
+          tdU2.charId==="dummy"?"甲人新位置":"惡魔新位置","#fca5a5",true);
+        log((tdU2.charId==="dummy"?"甲人":"敵方惡魔")+
+          "移到新位置（重生與甲人重置都回到這裡）",1);
+        sfx("confirm");buzz(16);
+      }else{
+        G.selectedId=tdU2.id;focusCamera(tdU2.x,tdU2.y);
+      }
+    }
+    draw();updatePanel();return;
+  }
   if(pan&&pan.id===e.pointerId){
     var tap=pan.tap,moved=pan.moved;pan=null;
     if(!moved&&!cancelled&&tap)tap();
