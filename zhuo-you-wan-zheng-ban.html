@@ -2480,7 +2480,7 @@ var HEROES=[
 {id:"moxie",name:"魔蟹",diff:"2",desc:"特性：出場於左右橋前架2座守望塔（無限血，自身死亡時損壞）。每座塔每回合可射1次雷射，命中+1層標記，3層受1傷害並清空。回合結束無人機連線路徑上敵方1傷害。\n絕：受致命傷害時可選1座守望塔損壞（另一座保留）與1顆核心，免疫該傷害，傳送回核心恢復1血（不用先武裝，致命當下跳出來選塔，也可以不要）。"},
 {id:"feihong",name:"猩紅",diff:"1",desc:"特性：猩紅是本體，可移動。開技能在自身1格內放出小蝠（0.1血，移動距離-0.2格），小蝠每回合移動2次不耗移動機會。纏住敵人附身侵蝕，每回合+50%；滿100%宿主該回合不可行動並朝猩紅移動6格，附身結束小蝠死亡。小蝠免疫陷阱與效果。死亡或附身結束2回合後於猩紅處重生；收回下回合重生。猩紅死亡小蝠一同死亡。"},
 {id:"kelaken",name:"私語克拉肯",diff:"2.5",desc:"特性：每回合召喚至多3隻觸手至我方領地（場上至多3隻），下回合伸出；觸手射水球後損壞，命中者下回合前移動-1格，自身+1標記。3標記在觸手處召喚手下（1血、不可移動，被水球命中追加移動）。\n絕：累計召喚3名手下後，觸手可召至敵方領地，2標記即可召手下。"},
-{id:"jiandun",name:"英勇劍盾",diff:"2",desc:"特性：初始劍形態，移動後可換形態。劍：周圍1.6格內敵方1傷害。盾：抵擋任意傷害2次（整場不刷新），移動-3.2格。\n絕：全圖選2×2區域，下回合落大劍99傷害（不傷核心）；碰到大劍收回並追加移動，劍形態以大劍為中心周圍3.1格99傷害。"},
+{id:"jiandun",name:"英勇劍盾",diff:"2",desc:"特性：初始劍形態，移動後可換形態。劍：周圍1.6格內敵方1傷害。盾：抵擋任意傷害2次（整場不刷新；可抵擋處決，消耗2次抵擋，未滿2次照樣被處決），移動-3格。\n絕：全圖選2×2區域，下回合落大劍99傷害（不傷核心）；碰到大劍收回並追加移動，劍形態以大劍為中心周圍3.1格99傷害。"},
 {id:"xiaomodao",name:"小魔導",diff:"2.5",desc:"特性：選2種效果（4回合一次、不可重複）：(1)所有敵方下回合前移動-1.7格 (2)自身與周圍最近的友軍此回合移動+0.6格 (3)法球終點3.3格內敵方推開2格 (4)法球終點1.3格內敵方拉近1格。\n絕：累積3名友軍死亡後，復活1名至我方領地。"},
 {id:"wenyin",name:"古代之印",diff:"3",desc:"特性：記錄1名目標下回合移動（可記錄自身；方位、是否用技能），回合結束化作回憶（至多2份，可刪除）。套用回憶（1回合至多2次、雙方回合、移動前，可套用至自身）：記錄有移動者朝記錄方位移動最遠3.9格，移動途中接觸其敵方造成1傷害（照其本身移動判定），且下回合前不可用技能；未移動者可自由移動但下回合前不可用技能。記錄冷卻3回合。"},
 {id:"liyi",name:"鯉異端",diff:"2.5",desc:"特性：4血，每次移動-1血（致死則不扣）。吃掉友軍或擊殺敵人回滿血並儲存目標，射出儲存目標造成0.5傷害；進食後追加移動1次。\n絕：消耗3個儲存目標回滿血。"},
@@ -2500,7 +2500,7 @@ var HEROES=[
 {id:"mulajibu",name:"姆拉基布怪蟲",diff:"1",desc:"特性：丟大石命中第1名敵人附加汙泥；未命中石塊留在終點，本回合可再丟或不丟，不丟回合結束損壞。汙泥：移動-2格並封技能，接觸友軍傳染，移動解除（3回合一次）。死亡後原地留不可穿越軀殼。\n絕：捲成球免疫所有傷害與效果但不可行動，友軍接觸打開；無友軍直接輸。"},
 {id:"wangzi",name:"王子",diff:"1",desc:"特性：皇家行軍：鐵衛衝鋒至王子1格內，路徑敵人1傷害（4回合一次）\n絕：自身0.5格內召喚進化鐵衛。"},
 {id:"weikeer",name:"維克爾",diff:"3",desc:"特性：彩蛋英雄，打敗首領維克爾解鎖，只可打電腦／訓練場。14血，技能照首領版、無冷卻、每回合限一招：炎王橫斬、隕神突進、王者十字斬、炎環審判、斷冠雙斬、裂地重斬、王旗三角牢、天劍墜落、王劍墜世。移動終點周圍1.6格1傷害。血量七成狂暴、六成半覺醒、三成五崩壞。\n絕：王劍墜世（限一次）：選落點蓄力1回合，下回合巨劍與劍線墜落全圖衝擊，躲障礙後安全，否則99傷害。"},
-{id:"youbule",name:"優布勒",diff:"3",desc:"特性：自身移動不造成傷害。每次自身移動後可發射一次石弩（不可儲存），石弩距離為拉動距離 +2.1 格；命中無傷害，附加致殘標記（最多 3 層）。1 層：拉動角色時偏移幅度 +5°、左右晃動速度 +30%。2 層：再加移動距離 -0.6 格。3 層：再加優布勒靠近該目標 2.3 格內時自動處決，處決時同在優布勒 2.3 格內的其他敵方一同被處決。\n絕：斷尾求生（限一次）——受致命傷害時可使用，原處留下尾巴（1 血、可被破壞）並立刻只能固定向前或向後移動 5 格（不造成傷害，不能往左右或斜向逃）；斷尾後永久移動 -1.3 格，碰到尾巴吃掉可解除移動減少，並長出再生尾（不長回原樣），也不能再用斷尾求生。"},
+{id:"youbule",name:"優布勒",diff:"3",desc:"特性：自身移動不造成傷害。每次自身移動後可發射一次石弩（不可儲存），石弩距離為拉動距離 +1.8 格；命中無傷害，附加致殘標記（最多 3 層，優布勒死亡後敵方身上的致殘標記全部消失）。1 層：拉動角色時偏移幅度 +5°、左右晃動速度 +20%。2 層：再加移動距離 -0.6 格。3 層：再加優布勒靠近該目標 2.3 格內時自動處決，處決時同在優布勒 2.3 格內的其他敵方一同被處決。\n絕：斷尾求生（限一次）——受致命傷害時可使用，原處留下尾巴（1 血、可被破壞）並立刻只能固定向前或向後移動 5 格（不造成傷害，不能往左右或斜向逃）；斷尾後永久移動 -1.3 格，且自身下回合前不可發射石弩；碰到尾巴吃掉可解除移動減少，並長出再生尾（不長回原樣），也不能再用斷尾求生。"},
 {id:"baliesi",name:"巴列斯",diff:"3",desc:"權能：犧牲我方所有單位（至少3位）召喚。登場清除所有技能與召喚物，自身旁召1名階級4惡魔；敵方英雄／特殊／一般變階級3／2／1惡魔。惡魔接觸疊加階級，低階者死亡；階級20直接獲勝，沒有惡魔者落敗。巴列斯每回合移動2次、不受傷害與階級影響、不造成傷害；移動時我方惡魔朝其移動2格。巴列斯移動接觸敵方惡魔、或敵方移動接觸巴列斯時，可選1座橋召喚同階級殘軀；場上有殘軀時巴列斯不可移動，橋上至多1個殘軀，殘軀視為較低階級。"}
 ];
 var CHAR={}; SPECIALS.forEach(function(c){c.kind="special";CHAR[c.id]=c}); HEROES.forEach(function(c){c.kind="hero";CHAR[c.id]=c});
@@ -36198,6 +36198,11 @@ var SNIPER_FLAME_INTRO_HTML=
    按鈕在選角畫面右欄（#btnChangelog，紅色），對戰畫面沒有這個按鈕。 */
 var CHANGELOG=[
  {date:"2027-01-01",groups:[
+  {title:"連線△方召喚英雄左右核心顛倒修好・優布勒削弱・英勇劍盾盾形態移動 -3・盾可擋處決耗 2 次",items:[
+   ["連線對戰△方召喚英雄，左／右核心位置顛倒","作者回報連線對戰中△（山羊角）方召喚英雄時，選擇左／右核心位置會顛倒。查出原因：△方畫面整張地圖旋轉 180°（自己在下方），絕對座標左邊的核心在△畫面其實是右邊，但召喚彈窗的「左核心／右核心」標籤與按鈕順序照絕對座標排，按左核心英雄就出現在畫面右邊。現在標籤與按鈕順序都照看畫面的人的左右算：△方按畫面左邊那顆就是左核心、英雄召在畫面左邊核心前方；同機雙人換△方回合、幻術師剩 1 分身選核心回來（含連線在自己手機選）同一套修法。核心位置、召喚規則與其他判定全不變，立繪不動。"],
+   ["優布勒削弱：死亡後印記消失、石弩 +1.8、斷尾後下回合前不可射、晃速 +20%","作者削弱優布勒四處：①優布勒死亡後，敵方身上的致殘印記全部消失（頭上守宮臉、拉動偏移、移動 -0.6 與處決威脅一起解除，解除當下跳「致殘解除」浮字並寫戰況紀錄；另一名優布勒給的印記不受影響）。②石弩射程由拉動距離 +2.1 格改為 +1.8 格（最遠 7.4→7.1 格，移動後一次、不可儲存、命中無傷害照舊）。③大招斷尾求生後，自身下回合前不可發射石弩：斷尾當下與自己下一個回合整回合都不能射（那回合移動後也不給石弩機會，技能按鈕與單位面板會標明），再下一個自己回合恢復；斷尾留尾巴、只能向前或向後逃 5 格、永久移動 -1.3 格、吃尾巴解除並長再生尾、限一次全不變。④致殘 1 層的左右晃動速度由 +30% 改為 +20%（拉動偏移 +5° 照舊，2 層移動 -0.6 格、3 層靠近 2.3 格處決連帶咬照舊）。選角／圖鑑敘述、技能說明、單位面板標籤、負面效果標籤與斷尾選擇視窗同步，玩家、電腦、訓練場與連線同一套，立繪不動。"],
+   ["英勇劍盾盾形態移速減 3 格","作者裁示英勇劍盾盾形態移速減 3 格：盾形態移動由 -3.2 格改為 -3 格（最遠移動 2.1→2.3 格，與其他加速／減速照常疊加）。劍形態周圍 1.6 格 1 傷害、盾抵擋任意傷害整場 2 次不刷新、大招全圖 2×2 落大劍 99 傷害（不傷核心）、收回追加移動、初始劍形態與移動後換形態全不變。選角／圖鑑敘述與戰況紀錄同步，玩家、電腦、訓練場、模仿者複製與連線同一套，立繪不動。"],
+   ["英勇劍盾盾可抵擋處決，消耗 2 次抵擋","作者裁示英勇劍盾的盾可以抵擋處決，但消耗 2 次抵擋：優布勒大口處決咬下時，盾形態的英勇劍盾若盾還剩 2 次，自動消耗 2 次抵擋活下來（跳「盾擋下處決！」浮字、戰況紀錄與全場提示寫明消耗 2 次，盾變 0 次）；盾剩未滿 2 次（1 次或 0 次）或劍形態，照樣被處決，不會只扣 1 次。連帶處決同在優布勒 2.3 格內的其他敵方照舊一同被處決，英勇劍盾擋下不影響其他人；擋下後致殘標記不清除，優布勒下次再觸發處決判定時盾已不足 2 次，就會被處決。盾抵擋任意傷害整場 2 次不刷新、盾形態移動 -3 格、劍形態與大招全不變。選角／圖鑑敘述、技能說明與戰況紀錄同步，玩家、電腦、訓練場與連線同一套，立繪不動。"]]},
   {title:"優布勒大招・斷尾求生限一次・吃尾巴長再生尾",items:[
    ["斷尾求生只能用一次，吃掉尾巴長再生尾、不長回原樣","作者裁示優布勒大招只能用一次：斷尾求生整場對局只能成功使用一次，吃掉尾巴解除移動 -1.3 格後也不能再斷尾，之後再受致命傷害就直接承受（不用大招自己受傷不算用掉，之後仍可使用）。吃掉尾巴後小人的尾巴變成再生尾、不長回原樣：原本的粗蘿蔔尾是金黃到白粉分節加白色斑紋，再生尾比較短、光滑無分節無斑紋、尾尖圓鈍、顏色偏淡桃色，一眼看得出是再生尾；斷尾中仍只剩一小截尾根，尾巴被破壞就回不來、移動減少也解除不了。斷尾只能固定向前或向後逃 5 格、原處留 1 血尾巴、斷尾後移動 -1.3 格，石弩、致殘與處決全不變。選角／圖鑑敘述、技能說明、單位面板標籤與斷尾選擇視窗同步，玩家、電腦、訓練場與連線同一套，立繪不動。"]]},
   {title:"iOS 無法移動・修復（立繪不動）",items:[
@@ -38595,7 +38600,7 @@ function debuffsOf(u){
   if(u.marks.laser)push("雷"+u.marks.laser,"雷射標記",
     u.marks.laser+" 層（3 層 1 傷害）",debuffSrcOf(u,"laser","moxie"));
   if(u.marks.cripple)push("殘"+u.marks.cripple,"致殘標記",
-    u.marks.cripple+" 層・拉動偏移 +5°、晃速 +30%"+
+    u.marks.cripple+" 層・拉動偏移 +5°、晃速 +20%"+
     (u.marks.cripple>=2?"・移動 -0.6 格":"")+
     (u.marks.cripple>=3?"・優布勒靠近 2.3 格內處決，圈內其他敵方一同處決":""),
     debuffSrcOf(u,"cripple","youbule"));
@@ -38797,8 +38802,18 @@ function huanshuActivate(u){
   log(ret.name+" 在橋上發動三橋分身：移至橋中心，另兩座橋中心各召 1 個分身，自身也變為分身（共 3 個）。3 個分身在場：所有敵方不可用技能、移動 -1.1 格",u.team);
   return true;
 }
+/* 核心左右照「看畫面的人」算：△ 方視角整張地圖旋轉 180°，
+   絕對座標左邊的核心（idx 0）在 △ 畫面是右邊。舊版照 idx
+   標左／右，連線 △ 方召喚英雄按「左核心」，英雄卻出現在
+   畫面右邊（作者回報左右顛倒）。標籤與按鈕排序都照畫面
+   左右：viewTeam=1 時 idx 2 是畫面左、idx 0 是畫面右。 */
+function coreScreenIdx(idx){return viewTeam===1?2-idx:idx}
 function huanshuCoreLabel(core){
-  return ["左","中","右"][core.idx]+"核心";
+  return ["左","中","右"][coreScreenIdx(core.idx)]+"核心";
+}
+function coresScreenOrder(cores){
+  return cores.slice().sort(function(a,b){
+    return coreScreenIdx(a.idx)-coreScreenIdx(b.idx)});
 }
 function huanshuChooseCoreAuto(team){
   var cores=coresOf(team).filter(function(c){return c.alive});
@@ -38865,7 +38880,7 @@ function presentHuanshuReturnAsk(){
     }else{
       showModal("<h2>幻術師・選核心</h2>"+
         "<p>只剩 1 個分身了。選一顆我方核心，分身會傳到那顆核心處並變回幻術師（限一次）。</p>"+
-        "<div class='row'>"+cores.map(function(c){
+        "<div class='row'>"+coresScreenOrder(cores).map(function(c){
           return "<button class='primary' onclick='huanshuReturnDecide("+
             c.idx+")'>"+huanshuCoreLabel(c)+"</button>"}).join("")+
         "</div>");
@@ -39010,8 +39025,8 @@ function moveLimit(u){
   /* 能量星人：開啟技能的該回合 -1 格；每擁有 1 能量自身移動
      +0.5 格（至多 3 能量、最多 +1.5 格，作者裁示：每顆總共 +0.5） */
   if(u.charId==="nengxing"&&u.flags.energyArmedTurn===G.turn)base=MAX_SLIDE-1;
-  if(u.charId==="jiandun"&&u.flags.form!=="sword")base=MAX_SLIDE-3.2;
-  if(u.charId==="scarlet")base=MAX_SLIDE-0.2; /* 小蝠：移動距離固定 -0.2 格（最遠 5.1，作者裁示） */ /* 英勇劍盾削弱（作者裁示）：盾形態移動 -2.6→-3.2 格（最遠 2.7→2.1 格），與其他加減速照常疊加；維克爾沒有盾，移動不打折 */
+  if(u.charId==="jiandun"&&u.flags.form!=="sword")base=MAX_SLIDE-3;
+  if(u.charId==="scarlet")base=MAX_SLIDE-0.2; /* 小蝠：移動距離固定 -0.2 格（最遠 5.1，作者裁示） */ /* 英勇劍盾（作者裁示）：盾形態移動 -3 格（最遠 2.3 格），與其他加減速照常疊加；維克爾沒有盾，移動不打折 */
   var bonus=0,penalty=0;
   /* 姆拉基布沾泥（作者裁示）：泥一接觸就減移動 2 格，泥結束減速
      一起結束——減速直接綁沾泥旗標，不走有期限的 moveMod，
@@ -41223,15 +41238,22 @@ function sharedPair(u){return u.flags.sharedWith?unitById(u.flags.sharedWith):nu
    所有傷害來源都走這裡扣次數：
    移動接觸、技能射擊、範圍、流血／腐蝕等效果傷害經 damage()，
    核污水 99 傷害與刺陷阱這類不經 damage() 的地形致死也一樣要擋。
+   處決（優布勒大口處決）也可抵擋，但消耗 2 次抵擋（cost=2）：
+   盾剩未滿 2 次就擋不住、照樣被處決（作者裁示）。
    犧牲友軍／直接擊殺不是傷害，不在此列。 */
-function jiandunShieldBlock(u,why){
+function jiandunShieldBlock(u,why,cost){
   if(!u||!u.alive||u.charId!=="jiandun"||u.flags.form==="sword")return false; /* 維克爾的盾已移除，不擋傷 */
   if(typeof u.flags.shield!=="number"||!isFinite(u.flags.shield))u.flags.shield=2;
-  if(u.flags.shield<=0)return false;
-  u.flags.shield--;
-  log(u.name+"盾形態擋下"+(why?why:"傷害")+"（剩 "+u.flags.shield+" 次）",u.team);
+  cost=cost||1;
+  if(u.flags.shield<cost)return false;
+  u.flags.shield-=cost;
+  log(u.name+"盾形態擋下"+(why?why:"傷害")+
+    (cost>1?"（消耗 "+cost+" 次抵擋":"（")+
+    "，剩 "+u.flags.shield+" 次）",u.team);
   triggerAnnounce(u,u.name+"・盾擋下（剩 "+u.flags.shield+" 次）",
-    u.name+"盾形態擋下"+(why?why:"傷害")+"，盾還剩 "+u.flags.shield+" 次");
+    u.name+"盾形態擋下"+(why?why:"傷害")+
+    (cost>1?"，消耗 "+cost+" 次抵擋":"")+
+    "，盾還剩 "+u.flags.shield+" 次");
   spawnFloat(u.x,u.y+1.05,"盾擋下！剩 "+u.flags.shield+" 次","#93c5fd",true);
   sfx("hit");
   return true;
@@ -41413,15 +41435,44 @@ function moxieDecline(p,u,src){
 /* ===== 優布勒 =====
    黃色守宮＋紅墨鏡＋自製石弩，移動壓扁彈跳，自身移動不造成
    傷害。每次移動後可射一次石弩（不可儲存，射程拉動距離
-   +2.1 格），命中無傷害疊致殘（最多 3 層）：1 層拉動偏移
-   +5°、晃速 +30%；2 層再移動 -0.6 格；3 層再優布勒靠近
-   2.3 格內自動處決，處決時同在優布勒 2.3 格內的其他敵方
-   一同被處決（大口咬特效）。
+   +1.8 格），命中無傷害疊致殘（最多 3 層，優布勒死亡後
+   敵方身上的致殘標記全部消失）：1 層拉動偏移 +5°、晃速
+   +20%；2 層再移動 -0.6 格；3 層再優布勒靠近 2.3 格內
+   自動處決，處決時同在優布勒 2.3 格內的其他敵方一同被
+   處決（大口咬特效）。
    大招斷尾求生（限一次）：致命傷害時跳選擇，原處留尾巴
    （1 血可破壞）並只能固定向前或向後移動 5 格不造成傷害
-   （不能左右／斜向）；斷尾永久 -1.3 格，碰到尾巴吃掉解除
-   移動減少並長出再生尾（小人尾巴變再生尾、不長回原樣），
-   之後也不能再斷尾（尾巴被破壞就回不來）。 */
+   （不能左右／斜向）；斷尾永久 -1.3 格，且自身下回合前
+   不可發射石弩（比照「下回合前」減速慣例：含斷尾當下與
+   自己下一個回合，那回合移動後也不給石弩）；碰到尾巴
+   吃掉解除移動減少並長出再生尾（小人尾巴變再生尾、不
+   長回原樣），之後也不能再斷尾（尾巴被破壞就回不來）。 */
+function youbuleStoneBanned(u){
+  return !!(u&&u.flags&&u.flags.stoneBanUntil&&
+    G&&G.turn<u.flags.stoneBanUntil);
+}
+/* 優布勒死亡：敵方身上的致殘標記全部消失（kill 內呼叫；
+   只清對面那隊，另一名優布勒給的標記不受影響） */
+function clearYoubuleCripple(src){
+  if(!src||typeof G==="undefined"||!G)return;
+  var cleared=[];
+  G.units.forEach(function(a){
+    if(a.team===src.team||!(a.marks&&a.marks.cripple>0))return;
+    a.marks.cripple=0;
+    if(a.debuffSrc)delete a.debuffSrc.cripple;
+    if(a.alive&&!a.removed){
+      cleared.push(a);
+      spawnFloat(a.x,a.y+1.35,"致殘解除","#fde68a",true);
+      spawnBurst(a.x,a.y,"#f5c518","rgba(253,230,138,.85)");
+    }
+  });
+  if(cleared.length){
+    var names=cleared.map(function(a){return a.name}).join("、");
+    log("優布勒死亡，敵方身上的致殘標記全部消失："+names,src.team);
+    triggerAnnounce(src,"致殘標記消失",
+      "優布勒死亡，敵方身上的致殘標記全部消失："+names);
+  }
+}
 function youbuleDirs(u){
   /* 作者裁示：斷尾只能固定向前或向後移動（直線 5 格，
      不能往左右或斜向逃）；向前＝朝敵方、向後＝朝我方 */
@@ -41443,13 +41494,18 @@ function applyYoubuleUlt(u,dirIdx){
   u.flags.youbuleUltUsed=true; /* 斷尾求生限一次，吃回尾巴也不能再用 */
   u.flags.tailLost=true;
   u.flags.stoneReady=false;
+  /* 斷尾後自身下回合前不可發射石弩：封到自己下一個回合
+     結束（對方回合斷尾→下個自己回合整回合不能射；自己
+     回合斷尾→本回合剩餘＋下個自己回合都不能射） */
+  u.flags.stoneBanUntil=(G.turnPlayer===u.team?G.turn+2:G.turn+1)+1;
   spawnBurst(ox,oy,"#f5c518","rgba(220,38,38,.9)",true);
   spawnFloat(ox,oy+1.25,"斷尾求生！","#fde68a",true);
   sfx("hit");buzz([30,40,30]);
   pushUnit(u,dir.dx*5,dir.dy*5); /* 固定向前或向後移動 5 格，不造成傷害 */
   log("優布勒大招斷尾求生（限一次，已用掉）：原處留下尾巴"+
     "（1 血、可被破壞），"+dir.label+"移動 5 格；"+
-    "永久移動 -1.3 格，碰到尾巴吃掉可解除並長出再生尾",u.team);
+    "永久移動 -1.3 格，下回合前不可發射石弩，"+
+    "碰到尾巴吃掉可解除並長出再生尾",u.team);
   triggerAnnounce(u,"優布勒・斷尾求生！",
     "優布勒斷尾求生：留下尾巴，"+dir.label+"移動 5 格",true);
   youbuleExecuteCheck(u);
@@ -41510,30 +41566,48 @@ function youbuleDecline(p,u,src){
 /* 致殘 3 層：優布勒靠近該目標 2.3 格內自動直接處決；作者
    裁示新增：處決時同在優布勒 2.3 格內的其他敵方（不論致殘
    層數）一同被處決。每名被處決者都有一口大口咬特效——優布勒
-   張大嘴咬向敵人、上下顎咬合（spawnYoubuleBiteFx）。 */
+   張大嘴咬向敵人、上下顎咬合（spawnYoubuleBiteFx）。
+   英勇劍盾盾形態可抵擋處決：消耗 2 次抵擋活下來（盾剩
+   未滿 2 次、或劍形態，照樣被處決；作者裁示）。擋下後
+   致殘標記不清除，優布勒下次再觸發處決判定時盾已不足
+   2 次，就會被處決。 */
 function youbuleExecuteCheck(u){
   if(!u||u.charId!=="youbule"||!u.alive||u.removed)return;
   var near=enemiesOf(u).filter(function(e){return dist(e,u)<=2.3});
   var triggers=near.filter(function(e){
     return (e.marks.cripple||0)>=3});
   if(!triggers.length)return;
-  var names=near.map(function(e){return e.name}).join("、");
+  var executed=[],blocked=[];
   near.forEach(function(e,i){
     if(!e.alive||e.removed)return;
     spawnYoubuleBiteFx(u.x,u.y,e.x,e.y,i*110);
+    if(jiandunShieldBlock(e,"優布勒的處決",2)){
+      blocked.push(e);
+      spawnFloat(e.x,e.y+1.35,"盾擋下處決！","#93c5fd",true);
+      return;
+    }
+    executed.push(e);
     spawnBurst(e.x,e.y,"#dc2626","rgba(245,197,24,.95)",true);
     spawnFloat(e.x,e.y+1.35,"處決！","#f87171",true);
     kill(e,u,{execute:true});
   });
   sfx("youbuleBite");buzz([50,30,70]);
+  var names=executed.map(function(e){return e.name}).join("、");
   log("優布勒靠近致殘 3 層的 "+
     triggers.map(function(e){return e.name}).join("、")+
     " 2.3 格內，張大口咬下自動處決"+
     (near.length>triggers.length?
       "，同在 2.3 格內的其他敵方一同被處決":"")+
-    "："+names,u.team);
-  triggerAnnounce(u,"優布勒・大口處決！",
-    "優布勒處決 "+names,true);
+    (executed.length?"："+names:"")+
+    (blocked.length?"；"+
+      blocked.map(function(e){return e.name}).join("、")+
+      " 以盾形態消耗 2 次抵擋擋下處決":""),u.team);
+  triggerAnnounce(u,executed.length?
+    "優布勒・大口處決！":"處決被盾擋下！",
+    (executed.length?"優布勒處決 "+names:"")+
+    (blocked.length?(executed.length?"；":"")+
+      blocked.map(function(e){return e.name}).join("、")+
+      " 盾擋下處決（消耗 2 次抵擋）":""),true);
 }
 /* 碰到自己的尾巴：吃掉，解除斷尾移動減少，長出再生尾
    （小人尾巴變再生尾、不長回原樣；大招已用掉不能再斷） */
@@ -41638,7 +41712,7 @@ function presentGuardAsk(){
         Math.max(0,u.hp)+" 血）。可以開大招「斷尾求生」：</p>"+
         "<p>原處留下尾巴（1 血、可被破壞），立刻只能固定向前或"+
         "向後移動 5 格（不造成傷害，不能往左右或斜向逃）；"+
-        "斷尾後永久移動 -1.3 格，"+
+        "斷尾後永久移動 -1.3 格，且自身下回合前不可發射石弩，"+
         "之後碰到尾巴吃掉可解除並長出再生尾（不長回原樣）。"+
         "斷尾求生限一次，用掉就不能再用。選向前或向後：</p>";
       var ybDirs=youbuleDirs(u);
@@ -42193,6 +42267,8 @@ function kill(u,src,opts){
   clearTotemsOf(u);
   /* 作者裁示：扭曲於意外者死亡後解除（只解除他給的層數） */
   if(u.charId==="yiwai")clearYiwaiTwist(u);
+  /* 作者裁示：優布勒死亡後敵方的致殘印記消失 */
+  if(u.charId==="youbule")clearYoubuleCripple(u);
   if(u.flags.skewerStage)u.flags.skewerStage=null;u.flags.skewerFirst=null; /* 疾速丸子死時待放的第二根竹籤取消 */
   if(u.charId==="mulajibu")G.objects.push({type:"obstacle",x:u.x,y:u.y,r:0.6});
   /* 姆拉基布石塊：主人死亡就沒人能丟，石塊直接碎裂消失，
@@ -43155,7 +43231,8 @@ function doMove(u,tx,ty,opts){
      回合開始清掉）；移動碰到自己的尾巴吃掉解除斷尾減速；
      靠近致殘 3 層目標 2.3 格內自動處決 */
   if(u.charId==="youbule"&&u.alive&&!u.removed){
-    if(u.team===G.turnPlayer)u.flags.stoneReady=true;
+    if(u.team===G.turnPlayer&&!youbuleStoneBanned(u))
+      u.flags.stoneReady=true;
     youbuleEatTailCheck(u,effPath);
     youbuleExecuteCheck(u);
   }
@@ -43304,7 +43381,7 @@ function presentHeroSummonAsk(){
     "<p>第 "+G.round+" 輪，英雄「"+esc(heroName)+
     "」可以召喚了。要召喚在哪裡？選一顆我方核心，"+
     heroName+"會召在該核心前方，選完才能行動。</p>"+
-    "<div class='row'>"+cores.map(function(c){
+    "<div class='row'>"+coresScreenOrder(cores).map(function(c){
       return "<button class='primary' onclick='heroSummonDecide("+
         c.idx+")'>"+huanshuCoreLabel(c)+"</button>"}).join("")+
     "</div>");
@@ -45841,11 +45918,11 @@ SKILLS.jiandun=[
    spawnFloat(u.x,u.y+1.25,u.flags.form==="sword"?"劍形態！":"盾形態！",
      u.flags.form==="sword"?"#fde68a":"#a5f3fc",true);
    sfx("jiandunForm",u.flags.form);
-   log("英勇劍盾切換為"+(u.flags.form==="sword"?"劍形態（周圍 1.6 格傷害）":"盾形態（擋傷害、移動 -3.2）"),u.team);
+   log("英勇劍盾切換為"+(u.flags.form==="sword"?"劍形態（周圍 1.6 格傷害）":"盾形態（擋傷害、移動 -3）"),u.team);
  },{can:function(u){
      if(u.flags.formTurn===G.turn)return "一回合只能變更型態一次";
      return u.movedThisTurn?true:"移動後才能變更型態（原文）"},
-   sub:"初始為劍；移動後可變更型態，一回合一次。盾擋 2 次／劍傷周圍"}),
+   sub:"初始為劍；移動後可變更型態，一回合一次。盾擋 2 次（擋處決耗 2 次）／劍傷周圍"}),
  S("ult","大招・落大劍","point",function(u,p){
    G.objects.push({type:"sword",team:u.team,x:p.x,y:p.y,placedTurn:G.turn,landed:false});
    spawnGreatswordFx("greatswordCast",p.x,p.y);
@@ -47046,7 +47123,7 @@ SKILLS.youbule=[
      spawnFloat(t.x,t.y+1.05,"致殘 "+t.marks.cripple+" 層","#fde68a",true);
      log("優布勒石弩命中 "+t.name+"，附加致殘標記（"+
        t.marks.cripple+" 層"+
-       (t.marks.cripple===1?"：拉動偏移 +5°、晃速 +30%":
+       (t.marks.cripple===1?"：拉動偏移 +5°、晃速 +20%":
         t.marks.cripple===2?"：再移動 -0.6 格":
         "：優布勒靠近 2.3 格內處決，圈內其他敵方一同處決")+"）",u.team);
      triggerAnnounce(t,"致殘 "+t.marks.cripple+" 層",
@@ -47059,18 +47136,23 @@ SKILLS.youbule=[
      setTimeout(function(){sfx("stoneMiss")},flyMs2);
      log("優布勒石弩沒有命中",u.team);
    }
- },{range:MAX_SLIDE+2.1,sfx:"none",
-   can:function(u){return u.flags.stoneReady?true:
-     "移動後才能射石弩（每次移動後一次、不可儲存）"},
-   metaText:function(u){return u.flags.stoneReady?"可發射":"移動後可用"},
-   sub:"移動後發射一次（不可儲存，射程 +2.1 格）；命中無傷害，疊致殘（最多 3 層）"}),
+ },{range:MAX_SLIDE+1.8,sfx:"none",
+   can:function(u){
+     if(youbuleStoneBanned(u))
+       return "斷尾後下回合前不可發射石弩";
+     return u.flags.stoneReady?true:
+       "移動後才能射石弩（每次移動後一次、不可儲存）"},
+   metaText:function(u){return youbuleStoneBanned(u)?
+     "斷尾後下回合前不可發射":
+     u.flags.stoneReady?"可發射":"移動後可用"},
+   sub:"移動後發射一次（不可儲存，射程 +1.8 格）；命中無傷害，疊致殘（最多 3 層，優布勒死亡後消失）"}),
  S("info","被動：斷尾求生","self",function(u){
    toast(u.flags.tailLost?
-     "斷尾中：移動 -1.3 格，碰到場上的尾巴吃掉可解除並長出再生尾（不長回原樣；尾巴被破壞就回不來）":
+     "斷尾中：移動 -1.3 格（斷尾後下回合前不可發射石弩），碰到場上的尾巴吃掉可解除並長出再生尾（不長回原樣；尾巴被破壞就回不來）":
      u.flags.youbuleUltUsed?
      "斷尾求生已用過（限一次）：再生尾不長回原樣，不能再斷尾":
-     "受致命傷害時跳選擇（限一次）：原處留尾巴（1 血可破壞）並只能固定向前或向後移動 5 格，斷尾後永久移動 -1.3 格，吃掉尾巴解除並長出再生尾");
- },{ignoreBlock:true,sub:"致命傷害時可斷尾（限一次）：留尾巴只能向前或向後逃 5 格，移動 -1.3 格，吃尾巴解除並長再生尾"})
+     "受致命傷害時跳選擇（限一次）：原處留尾巴（1 血可破壞）並只能固定向前或向後移動 5 格，斷尾後永久移動 -1.3 格且下回合前不可發射石弩，吃掉尾巴解除並長出再生尾");
+ },{ignoreBlock:true,sub:"致命傷害時可斷尾（限一次）：留尾巴只能向前或向後逃 5 格，移動 -1.3 格、下回合前不可射石弩，吃尾巴解除並長再生尾"})
 ];
 SKILLS.youbuleTail=[S("info","被動：尾巴","self",function(u){
   toast("優布勒的尾巴：1 血、不可移動、可被破壞；優布勒碰到可吃掉解除斷尾減速並長出再生尾")},
@@ -66121,7 +66203,9 @@ function updatePanel(){
       u.flags.youbuleUltUsed?
       "<span class='tag bad'>移動不造成傷害・斷尾求生已用過（限一次）・再生尾</span>":
       "<span class='tag good'>移動不造成傷害・斷尾求生可用（限一次）</span>");
-    if(u.flags.stoneReady)
+    if(youbuleStoneBanned(u))
+      tags.push("<span class='tag bad'>斷尾後下回合前不可發射石弩</span>");
+    else if(u.flags.stoneReady)
       tags.push("<span class='tag good'>石弩可發射（移動後一次・不可儲存）</span>");
   }
   if(u.charId==="youbuleTail")
@@ -68028,8 +68112,8 @@ function wobbleOffsetAt(p,now){
   /* 拖越久越不穩：幅度由約六成漸增到上限 */
   var hold=0.55+0.45*(1-Math.exp(-t/2.2));
   var knots=p.wobbleKnots,v=knots[knots.length-1].v;
-  /* 致殘 1 層：左右晃動速度 +30%（節點時間壓縮） */
-  var wt=(!p.shot&&p.unit&&(p.unit.marks.cripple||0)>=1)?t*1.3:t;
+  /* 致殘 1 層：左右晃動速度 +20%（節點時間壓縮） */
+  var wt=(!p.shot&&p.unit&&(p.unit.marks.cripple||0)>=1)?t*1.2:t;
   for(var i=1;i<knots.length;i++){
     if(wt<=knots[i].t){
       var a=knots[i-1],b=knots[i],f=(wt-a.t)/Math.max(0.001,b.t-a.t);
@@ -68043,7 +68127,7 @@ function wobbleOffsetAt(p,now){
      電腦放手判定與勝率模擬共用這一條曲線，看到的角度就是放開
      滑出的角度。 */
   var twistExtra=(!p.shot&&p.unit)?twistLayersOf(p.unit)*5*Math.PI/180:0;
-  /* 優布勒致殘 1 層：拉動角色時偏移幅度 +5°（晃速 +30% 在上方
+  /* 優布勒致殘 1 層：拉動角色時偏移幅度 +5°（晃速 +20% 在上方
      節點時間縮放）；只放大移動，技能射擊不吃 */
   var crippleExtra=(!p.shot&&p.unit&&(p.unit.marks.cripple||0)>=1)?
     5*Math.PI/180:0;
@@ -71066,7 +71150,7 @@ function netOnMessage(msg){
           (msg.unitHp||0)+" 血）。可以開大招「斷尾求生」：</p>"+
           "<p>原處留下尾巴（1 血、可被破壞），立刻只能固定向前或"+
           "向後移動 5 格（不造成傷害，不能往左右或斜向逃）；"+
-          "斷尾後永久移動 -1.3 格，"+
+          "斷尾後永久移動 -1.3 格，且自身下回合前不可發射石弩，"+
           "之後碰到尾巴吃掉可解除並長出再生尾（不長回原樣）。"+
           "斷尾求生限一次，用掉就不能再用。選向前或向後：</p>"+
           "<div class='row'>"+
@@ -71107,9 +71191,11 @@ function netOnMessage(msg){
       if(!hsCores.length)hsCores=[0,1,2];
       showModal("<h2>幻術師・選核心</h2>"+
         "<p>只剩 1 個分身了。選一顆我方核心，分身會傳到那顆核心處並變回幻術師（限一次）。</p>"+
-        "<div class='row'>"+hsCores.map(function(i){
+        "<div class='row'>"+hsCores.slice().sort(function(a,b){
+          return coreScreenIdx(a)-coreScreenIdx(b)}).map(function(i){
           return "<button class='primary' onclick='netHuanshuAnswer("+i+
-            ")'>"+["左核心","中核心","右核心"][i]+"</button>"}).join("")+
+            ")'>"+["左核心","中核心","右核心"][coreScreenIdx(i)]+
+            "</button>"}).join("")+
         "</div>");
       break;}
     case "huanshuAnswer":
