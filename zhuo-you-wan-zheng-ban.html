@@ -156,7 +156,7 @@ clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 
 border:2px solid var(--gold);border-radius:4px;overflow:hidden;background:#0b1220;
 box-shadow:0 0 0 1px #000,0 0 34px rgba(201,162,39,.28),0 18px 44px rgba(0,0,0,.65)}
 canvas{display:block;width:100%;height:auto}
-#board{touch-action:none}
+#board{touch-action:none;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
 .panel{display:flex;flex-direction:column;gap:12px}
 .box{border:1px solid var(--line);background:var(--panel);padding:13px;
 clip-path:polygon(12px 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%,0 12px)}
@@ -20550,10 +20550,34 @@ function itutStart(step){
     "<div class='itut-actions' id='itutActions'></div>");
   $("modalSheet").classList.add("itut");
   var cv=$("itutCanvas");
-  cv.addEventListener("pointerdown",itutDown);
-  cv.addEventListener("pointermove",itutMove);
-  cv.addEventListener("pointerup",itutUp);
-  cv.addEventListener("pointercancel",function(){if(itut)itut.drag=null});
+  /* iOS：Safari/WKWebView 的 pointer 拖曳常被系統手勢（捲動／長按／縮放）
+     接管而 pointercancel，角色拖不動；改用原生 touch 事件驅動同一套
+     處理，並忽略 touch 型 pointer 事件避免重複。Android/電腦不變。 */
+  var itutIosTouch=(typeof auIsIOS==="function"&&auIsIOS());
+  cv.addEventListener("pointerdown",function(e){
+    if(itutIosTouch&&e.pointerType==="touch")return;itutDown(e)});
+  cv.addEventListener("pointermove",function(e){
+    if(itutIosTouch&&e.pointerType==="touch")return;itutMove(e)});
+  cv.addEventListener("pointerup",function(e){
+    if(itutIosTouch&&e.pointerType==="touch")return;itutUp(e)});
+  cv.addEventListener("pointercancel",function(e){
+    if(itutIosTouch&&e.pointerType==="touch")return;
+    if(itut)itut.drag=null});
+  if(itutIosTouch){
+    var itutTouchEv=function(t){return {pointerId:t.identifier+100000,
+      pointerType:"touch",clientX:t.clientX,clientY:t.clientY,
+      preventDefault:function(){}}};
+    cv.addEventListener("touchstart",function(e){e.preventDefault();
+      itutDown(itutTouchEv(e.changedTouches[0]))},{passive:false});
+    cv.addEventListener("touchmove",function(e){e.preventDefault();
+      itutMove(itutTouchEv(e.changedTouches[0]))},{passive:false});
+    cv.addEventListener("touchend",function(e){e.preventDefault();
+      itutUp(itutTouchEv(e.changedTouches[0]))},{passive:false});
+    cv.addEventListener("touchcancel",function(e){e.preventDefault();
+      if(itut)itut.drag=null},{passive:false});
+    cv.addEventListener("gesturestart",function(e){e.preventDefault()});
+  }
+  cv.addEventListener("contextmenu",function(e){e.preventDefault()});
   itutSync();itutLoop();
 }
 function itutSync(){
@@ -36161,6 +36185,8 @@ var SNIPER_FLAME_INTRO_HTML=
    按鈕在選角畫面右欄（#btnChangelog，紅色），對戰畫面沒有這個按鈕。 */
 var CHANGELOG=[
  {date:"2027-01-01",groups:[
+  {title:"iOS 無法移動・修復（立繪不動）",items:[
+   ["iOS 的遊戲無法移動","作者回報 iOS 的遊戲無法移動。查出原因：戰鬥地圖與教學練習場的拖曳只靠 pointer 事件，iOS Safari／App 內建瀏覽器在旋轉版面下長按蓄力拖曳時，系統手勢（頁面捲動、長按選單、雙指縮放）會接管手勢並取消拖曳，角色完全拉不動。現在 iOS（含 iPad）改用原生觸控事件驅動同一套拖曳邏輯並擋下系統手勢接管：按住角色往反方向拉、蓄力 1.3 秒放開滑行照舊，拖空白平移地圖、雙指捏合縮放、訓練場拖甲人、技能射擊拖曳與互動教學拖曳全部同一套；地圖長按選單一併擋下。Android 與電腦操作路徑完全不變，移動距離、蓄力、晃動與所有判定數值不變，立繪不動。"]]},
   {title:"訓練場・甲人可拖曳移動位置",items:[
    ["訓練場甲人可直接按住拖曳移動位置","作者裁示改一下訓練場、可以移動甲人的位置：擺位完成後直接按住甲人拖曳，就能把它搬到場上任意位置（河裡也可以），拖曳中腳下有金色虛線圈標落點，放開定住。新位置就是它的原位：被打倒重生、按「甲人重置」、重新擺位與狀態重置都回到搬過的位置。輕點甲人照舊只是選取查看；技能瞄準中點甲人照舊是選目標、不會誤拖；雙指縮放會取消這次搬移。巴列斯訓練場的敵方階級 1 惡魔同樣可以拖。甲人血量、不會行動與其他規則不變，立繪不動。"]]},
   {title:"優布勒大改・難度 3 顆・大口處決連帶咬",items:[
@@ -68679,7 +68705,14 @@ function commitPush(){
   }
   draw();updatePanel();ensurePushLoop();netSyncSoon();
 }
-canvas.addEventListener("pointerdown",function(e){
+/* iOS 觸控橋：Safari/WKWebView 在旋轉版面＋蓄力長按拖曳時，
+   系統手勢（頁面捲動／長按選單／雙指縮放）常接管手勢送出
+   pointercancel，角色完全拖不動。iOS 改用原生 touch 事件
+   （passive:false＋preventDefault 擋下系統手勢）驅動同一套
+   boardPointerDown/Move/endPointer，並忽略 touch 型 pointer
+   事件避免同一指被處理兩次；Android 與電腦維持 pointer 路徑。 */
+var iosTouchBridge=(typeof auIsIOS==="function"&&auIsIOS());
+function boardPointerDown(e){
   if(!G)return;
   e.preventDefault();
   camAnim=null;
@@ -68921,13 +68954,16 @@ canvas.addEventListener("pointerdown",function(e){
           "，也沒有追加移動"));
     }
   }
-});
+}
+canvas.addEventListener("pointerdown",function(e){
+  if(iosTouchBridge&&e.pointerType==="touch")return;
+  boardPointerDown(e)});
 var drawQueued=false;
 function queueDraw(){
   if(drawQueued)return;drawQueued=true;
   requestAnimationFrame(function(){drawQueued=false;if(G)draw()});
 }
-canvas.addEventListener("pointermove",function(e){
+function boardPointerMove(e){
   /* 紅方往下推時不要讓瀏覽器把手勢吃成頁面捲動/下拉重新整理 */
   if(push||pan||pinch||trainDummyDrag)e.preventDefault();
   if(pointers[e.pointerId])pointers[e.pointerId]={x:e.clientX,y:e.clientY};
@@ -68972,7 +69008,10 @@ canvas.addEventListener("pointermove",function(e){
   push.peakSpeed=Math.max(push.peakSpeed,swipeVelocity(push,pos));
   updatePushForce(push,pos);
   syncPushVisual();
-});
+}
+canvas.addEventListener("pointermove",function(e){
+  if(iosTouchBridge&&e.pointerType==="touch")return;
+  boardPointerMove(e)});
 function endPointer(e,cancelled){
   if(push||pan||pinch||trainDummyDrag)e.preventDefault();
   var wasPinch=!!pinch;
@@ -69018,8 +69057,41 @@ function endPointer(e,cancelled){
     else releasePush(canvasPos(e));
   }
 }
-canvas.addEventListener("pointerup",function(e){endPointer(e,false)});
-canvas.addEventListener("pointercancel",function(e){endPointer(e,true)});
+canvas.addEventListener("pointerup",function(e){
+  if(iosTouchBridge&&e.pointerType==="touch")return;
+  endPointer(e,false)});
+canvas.addEventListener("pointercancel",function(e){
+  if(iosTouchBridge&&e.pointerType==="touch")return;
+  endPointer(e,true)});
+if(iosTouchBridge){
+  var boardTouchEv=function(t){return {pointerId:t.identifier+100000,
+    pointerType:"touch",clientX:t.clientX,clientY:t.clientY,
+    preventDefault:function(){}}};
+  canvas.addEventListener("touchstart",function(e){
+    e.preventDefault();
+    for(var i=0;i<e.changedTouches.length;i++)
+      boardPointerDown(boardTouchEv(e.changedTouches[i]));
+  },{passive:false});
+  canvas.addEventListener("touchmove",function(e){
+    e.preventDefault();
+    for(var i=0;i<e.changedTouches.length;i++)
+      boardPointerMove(boardTouchEv(e.changedTouches[i]));
+  },{passive:false});
+  canvas.addEventListener("touchend",function(e){
+    e.preventDefault();
+    for(var i=0;i<e.changedTouches.length;i++)
+      endPointer(boardTouchEv(e.changedTouches[i]),false);
+  },{passive:false});
+  canvas.addEventListener("touchcancel",function(e){
+    e.preventDefault();
+    for(var i=0;i<e.changedTouches.length;i++)
+      endPointer(boardTouchEv(e.changedTouches[i]),true);
+  },{passive:false});
+  /* iOS 雙指手勢縮放接管：遊戲自己處理捏合縮放，擋下系統縮放 */
+  canvas.addEventListener("gesturestart",function(e){e.preventDefault()});
+}
+/* 蓄力要長按拖曳 1.3 秒：擋下長按選單，避免拖曳被打斷 */
+canvas.addEventListener("contextmenu",function(e){e.preventDefault()});
 canvas.addEventListener("wheel",function(e){
   if(!G)return;
   e.preventDefault();
