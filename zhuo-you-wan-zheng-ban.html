@@ -8132,7 +8132,19 @@ function sfx(name,arg){
       filterType:"bandpass",q:0.9,vol:0.12,attack:0.06});
     auNoise(ssDur*0.95,{when:t+0.02,freq:1100,freqTo:190,
       filterType:"lowpass",vol:0.16,attack:0.025});
-    buzz([26,18,34]);
+    /* 子彈劃開空氣的鞭裂：出手一聲尖銳音爆鞭響，緊接著裂口
+       撕開的長撕裂聲由近往遠竄，尾巴帶低頻爆鳴回震 */
+    auNoise(0.045,{when:t,freq:9800,freqTo:3200,filterType:"highpass",
+      vol:0.38,attack:0.001});
+    auTone(6200,0.09,{when:t,type:"sine",slideTo:1700,vol:0.11,
+      attack:0.001});
+    auNoise(ssDur+0.18,{when:t+0.01,freq:8800,freqTo:640,
+      filterType:"bandpass",q:2.4,vol:0.30,attack:0.006});
+    auTone(96,0.62,{when:t+0.02,type:"sine",slideTo:32,vol:0.34,
+      attack:0.002});
+    auNoise(0.7,{when:t+0.10,freq:340,freqTo:60,filterType:"lowpass",
+      vol:0.20,attack:0.03});
+    buzz([34,20,48]);
   }else if(name==="stoneHit"){
     /* 石弩命中致殘：石彈碎裂脆響＋悶重擊＋沙塵爆開＋守宮嘶吼，
        層數越高吼越低越兇（3 層加深鼓） */
@@ -8166,7 +8178,14 @@ function sfx(name,arg){
     auTone(252-shLv*30,0.36,{when:t+0.07,type:"square",
       slideTo:118-shLv*10,vol:0.035,lowpass:900,attack:0.03});
     if(shLv>=3)auDrum(t+0.04,0.5,true);
-    buzz(shLv>=3?[45,30,80]:shLv===2?[35,25,55]:28);
+    /* 命中爆鳴回震：劃開的裂口在目標身上炸開，低頻往外滾 */
+    auTone(72,0.85,{when:t+0.03,type:"sine",slideTo:26,vol:0.38,
+      attack:0.002});
+    auNoise(0.9,{when:t+0.05,freq:460,freqTo:55,filterType:"lowpass",
+      vol:0.28,attack:0.004});
+    auNoise(0.16,{when:t,freq:9200,freqTo:2400,filterType:"highpass",
+      vol:0.30,attack:0.001});
+    buzz(shLv>=3?[60,35,110]:shLv===2?[48,30,80]:40);
   }else if(name==="stoneMiss"){
     /* 石弩沒中：石彈砸進沙裡悶響＋沙塵落下嘶聲＋小石子跳開 */
     auNoise(0.28,{when:t,freq:760,freqTo:150,filterType:"lowpass",
@@ -11034,11 +11053,12 @@ function stoneRnd(seed,i){var v=Math.sin(seed*127.1+i*311.7)*43758.5453;
   return v-Math.floor(v)}
 /* 兇惡守宮臉：金黃寬頭＋白斑＋壓低怒眉＋紅眼直立瞳孔＋齜牙
    咆哮嘴；1 層小而淡、2 層變大露齒、3 層最大＋紅色兇氣火焰
-   ＋獠牙＋爪痕，嘴巴開合速度也隨層數加快。 */
+   ＋獠牙＋爪痕，嘴巴開合速度也隨層數加快。作者裁示標記改小
+   一點：整體縮到約六成五，層數大小差異照舊、不擋住角色本體。 */
 function drawCrippleGeckoFace(c,x,y,layers,now,alpha,pop){
   layers=Math.max(1,Math.min(3,layers||1));
-  var s=(layers===1?0.72:layers===2?0.92:1.16)*(pop||1);
-  var bob=Math.sin(now/(layers===3?150:220))*2.2;
+  var s=(layers===1?0.46:layers===2?0.59:0.75)*(pop||1);
+  var bob=Math.sin(now/(layers===3?150:220))*1.5;
   var jaw=0.45+0.55*Math.abs(Math.sin(now/(layers===3?95:150)));
   c.save();c.translate(x,y+bob);c.scale(s,s);
   c.globalAlpha=alpha===undefined?1:alpha;
@@ -11155,12 +11175,12 @@ function spawnStoneFx(x1,y1,x2,y2,hit,layers){
   var rm=reducedMotionFx();
   G.stoneFx.push({x1:x1,y1:y1,x2:x2,y2:y2,hit:!!hit,
     layers:layers||0,fly:rm?Math.round(fly*0.65):fly,
-    life:(rm?Math.round(fly*0.65):fly)+(hit?1150:680),
+    life:(rm?Math.round(fly*0.65):fly)+(hit?1550:1000),
     seed:Math.random()*1000,rm:rm,born:performance.now()});
   if(G.stoneFx.length>6)G.stoneFx.shift();
   if(!rm&&typeof hemanShake==="function"){
-    hemanShake(4,x2-x1,y2-y1); /* 發射破空小震 */
-    setTimeout(function(){hemanShake(hit?10:6,x2-x1,y2-y1)},fly);
+    hemanShake(8,x2-x1,y2-y1); /* 發射音爆重震 */
+    setTimeout(function(){hemanShake(hit?17:11,x2-x1,y2-y1)},fly);
   }
   ensurePushLoop();
   return fly;
@@ -11180,21 +11200,113 @@ function drawStoneFx(now){
       return [sx+dx*q,sy+dy*q-Math.sin(q*Math.PI)*arcH]};
     var head=posAt(pe);
     ctx.save();ctx.lineCap="round";ctx.lineJoin="round";
+    /* —— 子彈劃開的痕跡（作者裁示）：石彈像子彈一樣把空氣整條
+       劃開——彈道留下一道白熾裂口，兩側翻起的「唇」金紅發亮，
+       裂口往外竄出鋸齒狀空氣裂紋；飛行時跟著石彈拉長，命中
+       後整條痕跡留在空中慢慢癒合消散 —— */
+    var traceA=p<1?1:Math.max(0,1-(age-fx.fly)/(fx.hit?1550:1000));
+    if(pe>0.02&&traceA>0.01){
+      var qEnd=p<1?pe:1;
+      var seg=fx.rm||low?14:28;
+      /* 裂口本體：外層橘紅熱暈→金→白→白熾核心，越內越細越亮 */
+      [[30,"rgba(220,38,38,",0.20],[19,"rgba(249,115,22,",0.34],
+       [11,"rgba(253,224,71,",0.50],[5.5,"rgba(255,255,255,",0.75],
+       [2.4,"rgba(255,255,255,",1]].forEach(function(L,li3){
+        ctx.strokeStyle=L[1]+(L[2]*traceA)+")";
+        ctx.lineWidth=L[0]*(p<1?1:0.55+0.45*traceA);
+        ctx.beginPath();
+        for(var qi=0;qi<=seg;qi++){
+          var qq=qEnd*qi/seg,qp=posAt(qq);
+          /* 外層邊緣帶鋸齒抖動，核心保持一條筆直的切口 */
+          var jit=li3<3?(stoneRnd(fx.seed,2000+qi*7+li3)-0.5)*
+            (7-li3*2)*(qi>0&&qi<seg?1:0):0;
+          var jx=qp[0]+px*jit,jy=qp[1]+py*jit;
+          if(qi===0)ctx.moveTo(jx,jy);else ctx.lineTo(jx,jy);
+        }
+        ctx.stroke();
+      });
+      /* 裂口兩側翻起的唇：貼著切口的兩條金白亮邊，微微外翻 */
+      [-1,1].forEach(function(sd){
+        ctx.strokeStyle=sd<0?"rgba(255,247,237,"+(0.9*traceA)+")":
+          "rgba(253,224,71,"+(0.9*traceA)+")";
+        ctx.lineWidth=2.2;
+        ctx.beginPath();
+        for(var qi2=0;qi2<=seg;qi2++){
+          var qq2=qEnd*qi2/seg,qp2=posAt(qq2);
+          var lip=5.5+Math.sin(qq2*26+now/60+sd*2)*2.2;
+          var lx2=qp2[0]+px*sd*lip,ly2=qp2[1]+py*sd*lip;
+          if(qi2===0)ctx.moveTo(lx2,ly2);else ctx.lineTo(lx2,ly2);
+        }
+        ctx.stroke();
+      });
+      /* 鋸齒空氣裂紋：從裂口往兩側竄開的閃電狀細裂，忽明忽滅 */
+      var nCrackA=fx.rm||low?5:13;
+      for(var cai=0;cai<nCrackA;cai++){
+        var cq=stoneRnd(fx.seed,cai+2200)*qEnd;
+        if(cq<0.04)continue;
+        var cp=posAt(cq),csd=cai%2?1:-1;
+        var flick=0.35+0.65*Math.abs(Math.sin(now/47+cai*1.9));
+        ctx.strokeStyle="rgba(255,255,255,"+(0.85*traceA*flick)+")";
+        ctx.lineWidth=1.8;
+        ctx.beginPath();ctx.moveTo(cp[0],cp[1]);
+        var cx3=cp[0],cy3=cp[1];
+        for(var cs=1;cs<=3;cs++){
+          cx3+=px*csd*(13+stoneRnd(fx.seed,cai*3+cs+2260)*17)
+            +ux*(stoneRnd(fx.seed,cai*3+cs+2300)-0.5)*22;
+          cy3+=py*csd*(13+stoneRnd(fx.seed,cai*3+cs+2260)*17)
+            +uy*(stoneRnd(fx.seed,cai*3+cs+2300)-0.5)*22;
+          ctx.lineTo(cx3,cy3);
+        }
+        ctx.stroke();
+      }
+      /* 裂口邊緣被撕下的火星與沙粒，沿痕跡閃爍飄落 */
+      var nSparkT=fx.rm||low?8:22;
+      for(var sti=0;sti<nSparkT;sti++){
+        var sq2=stoneRnd(fx.seed,sti+2400)*qEnd;
+        var sp3=posAt(sq2);
+        var soff=(stoneRnd(fx.seed,sti+2440)-0.5)*30;
+        ctx.globalAlpha=traceA*(0.4+0.6*
+          Math.abs(Math.sin(now/63+sti*2.4)));
+        ctx.fillStyle=sti%3?"#fde68a":"#ffffff";
+        ctx.beginPath();
+        ctx.arc(sp3[0]+px*soff,sp3[1]+py*soff+
+          (p<1?0:(1-traceA)*26),1.5+stoneRnd(fx.seed,sti+2480)*1.8,
+          0,7);ctx.fill();
+      }
+      ctx.globalAlpha=1;
+    }
     /* —— 發射瞬間：弦響閃光＋揚沙＋後座速度線 —— */
-    if(age<340){
-      var lt=age/340;
-      /* 音爆衝擊環：發射瞬間一圈白金衝擊波炸開＋沙牆被掀起 */
-      ctx.globalAlpha=(1-lt)*0.9;
-      ctx.strokeStyle="#ffffff";ctx.lineWidth=3.4*(1-lt)+1;
-      ellipseAt(sx,sy+10,14+lt*105,(14+lt*105)*0.46);ctx.stroke();
-      ctx.strokeStyle="rgba(253,224,71,.95)";ctx.lineWidth=2.4*(1-lt)+0.8;
-      ellipseAt(sx,sy+10,8+lt*76,(8+lt*76)*0.46);ctx.stroke();
+    if(age<420){
+      var lt=age/420;
+      /* 音爆衝擊環：發射瞬間三圈白金衝擊波炸開＋沙牆被掀起 */
+      ctx.globalAlpha=(1-lt)*0.95;
+      ctx.strokeStyle="#ffffff";ctx.lineWidth=5*(1-lt)+1.2;
+      ellipseAt(sx,sy+10,16+lt*178,(16+lt*178)*0.46);ctx.stroke();
+      ctx.strokeStyle="rgba(253,224,71,.95)";ctx.lineWidth=3.6*(1-lt)+1;
+      ellipseAt(sx,sy+10,10+lt*132,(10+lt*132)*0.46);ctx.stroke();
+      ctx.strokeStyle="rgba(249,115,22,.9)";ctx.lineWidth=2.8*(1-lt)+0.8;
+      ellipseAt(sx,sy+10,6+lt*92,(6+lt*92)*0.46);ctx.stroke();
+      ctx.globalAlpha=1;
+      /* 發射放射速度線：音爆把空氣往四周劈出長短不一的白線 */
+      var nBurst=fx.rm||low?8:18;
+      for(var bui=0;bui<nBurst;bui++){
+        var bua=bui/nBurst*Math.PI*2+stoneRnd(fx.seed,bui+2600)*0.5;
+        var bur0=12+lt*(46+stoneRnd(fx.seed,bui+2640)*70);
+        var bur1=bur0+(66*(1-lt)+14)*(0.6+stoneRnd(fx.seed,bui+2680));
+        ctx.globalAlpha=(1-lt)*0.9;
+        ctx.strokeStyle=bui%3?"#ffffff":"#fde68a";
+        ctx.lineWidth=bui%4===0?3.4:2;
+        ctx.beginPath();
+        ctx.moveTo(sx+Math.cos(bua)*bur0,sy+6+Math.sin(bua)*bur0*0.62);
+        ctx.lineTo(sx+Math.cos(bua)*bur1,sy+6+Math.sin(bua)*bur1*0.62);
+        ctx.stroke();
+      }
       ctx.globalAlpha=1;
       /* 發射沙爆：大量沙粒向四周噴散、往上翻捲 */
-      var nBlast=fx.rm||low?12:30;
+      var nBlast=fx.rm||low?16:52;
       for(var bi=0;bi<nBlast;bi++){
         var ba=stoneRnd(fx.seed,bi+700)*Math.PI*2;
-        var bd=(20+stoneRnd(fx.seed,bi+740)*86)*lt;
+        var bd=(24+stoneRnd(fx.seed,bi+740)*150)*lt;
         ctx.globalAlpha=(1-lt)*0.95;
         ctx.fillStyle=bi%3?"#e8c98f":"#f5e3b8";
         ctx.beginPath();
@@ -11248,17 +11360,17 @@ function drawStoneFx(now){
       ellipseAt(sx+dx*pe,sy+dy*pe+16,13,5);ctx.fill();
       ctx.globalAlpha=1;
       /* 沙塵尾流：沿軌跡一團團揚起的沙，越後越大越淡 */
-      var nTrail=fx.rm||low?10:24;
+      var nTrail=fx.rm||low?14:38;
       for(var ti2=1;ti2<=nTrail;ti2++){
-        var q=pe-ti2*0.016;
+        var q=pe-ti2*0.013;
         if(q<0)break;
         var tp=posAt(q),tf=ti2/nTrail;
-        ctx.globalAlpha=(1-tf)*0.55;
+        ctx.globalAlpha=(1-tf)*0.62;
         ctx.fillStyle=ti2%3?"#d9b478":"#e8c98f";
         ctx.beginPath();
-        ctx.arc(tp[0]+(stoneRnd(fx.seed,ti2+80)-0.5)*14,
-          tp[1]+6+tf*16+(stoneRnd(fx.seed,ti2+120)-0.5)*8,
-          3+tf*11,0,7);ctx.fill();
+        ctx.arc(tp[0]+(stoneRnd(fx.seed,ti2+80)-0.5)*22,
+          tp[1]+6+tf*24+(stoneRnd(fx.seed,ti2+120)-0.5)*12,
+          4+tf*19,0,7);ctx.fill();
         /* 沙粒 */
         ctx.globalAlpha=(1-tf)*0.9;
         ctx.fillStyle="#f5e3b8";
@@ -11266,43 +11378,56 @@ function drawStoneFx(now){
         ctx.arc(tp[0]+(stoneRnd(fx.seed,ti2+160)-0.5)*22,
           tp[1]+(stoneRnd(fx.seed,ti2+200)-0.5)*16,1.6,0,7);ctx.fill();
       }
-      /* 地面沙痕：石彈掠過處沙面被劃開一道痕 */
-      ctx.globalAlpha=0.35;
-      ctx.strokeStyle="#e8c98f";ctx.lineWidth=5;
+      /* 地面沙痕：石彈掠過處沙面被犁開一道深溝、兩邊翻起亮沙 */
+      ctx.globalAlpha=0.5;
+      ctx.strokeStyle="#8a6a35";ctx.lineWidth=11;
       ctx.beginPath();ctx.moveTo(sx,sy+16);
       ctx.lineTo(sx+dx*pe,sy+dy*pe+16);ctx.stroke();
+      ctx.globalAlpha=0.65;
+      ctx.strokeStyle="#f5e3b8";ctx.lineWidth=3;
+      [-7,7].forEach(function(go){
+        ctx.beginPath();ctx.moveTo(sx+px*go,sy+16+py*go*0.4);
+        ctx.lineTo(sx+dx*pe+px*go,sy+dy*pe+16+py*go*0.4);ctx.stroke();
+      });
       ctx.globalAlpha=1;
       /* 速度線：平行於彈道的長線，貼著石彈兩側竄 */
-      var nLine=fx.rm||low?7:18;
+      var nLine=fx.rm||low?10:32;
       for(var li=0;li<nLine;li++){
-        var off=(stoneRnd(fx.seed,li+240)-0.5)*92;
-        if(Math.abs(off)<9)off+=off<0?-11:11;
-        var back=18+stoneRnd(fx.seed,li+280)*70;
-        var len=58+stoneRnd(fx.seed,li+320)*118;
+        var off=(stoneRnd(fx.seed,li+240)-0.5)*150;
+        if(Math.abs(off)<10)off+=off<0?-13:13;
+        var back=14+stoneRnd(fx.seed,li+280)*90;
+        var len=90+stoneRnd(fx.seed,li+320)*210;
         var lx=head[0]+px*off-ux*back,ly=head[1]+py*off-uy*back;
-        ctx.globalAlpha=0.28+stoneRnd(fx.seed,li+360)*0.5;
-        ctx.strokeStyle=li%3?"#fff7ed":"#fde68a";
-        ctx.lineWidth=li%4===0?3.4:1.9;
+        ctx.globalAlpha=0.32+stoneRnd(fx.seed,li+360)*0.58;
+        ctx.strokeStyle=li%4===0?"#fca5a5":li%3?"#fff7ed":"#fde68a";
+        ctx.lineWidth=li%4===0?4.4:2.4;
         ctx.beginPath();ctx.moveTo(lx,ly);
         ctx.lineTo(lx-ux*len,ly-uy*len);ctx.stroke();
       }
       ctx.globalAlpha=1;
-      /* 破空錐：空氣被劈開的 V 形撕裂線＋一圈圈氣環 */
-      ctx.strokeStyle="rgba(255,255,255,.95)";ctx.lineWidth=3.2;
-      [-1,1].forEach(function(sd){
-        ctx.beginPath();
-        ctx.moveTo(head[0]+ux*10,head[1]+uy*10);
-        ctx.quadraticCurveTo(
-          head[0]-ux*52+px*sd*20,head[1]-uy*52+py*sd*20,
-          head[0]-ux*122+px*sd*52,head[1]-uy*122+py*sd*52);
-        ctx.stroke();
+      /* 破空錐：三層嵌套 V 形撕裂線，空氣被一層層劈開＋氣環 */
+      [[190,84,"rgba(249,115,22,.55)",3],
+       [150,62,"rgba(253,224,71,.85)",3.6],
+       [112,44,"rgba(255,255,255,.98)",4.2]].forEach(function(cone){
+        ctx.strokeStyle=cone[2];ctx.lineWidth=cone[3];
+        [-1,1].forEach(function(sd){
+          ctx.beginPath();
+          ctx.moveTo(head[0]+ux*14,head[1]+uy*14);
+          ctx.quadraticCurveTo(
+            head[0]-ux*cone[0]*0.42+px*sd*cone[1]*0.42,
+            head[1]-uy*cone[0]*0.42+py*sd*cone[1]*0.42,
+            head[0]-ux*cone[0]+px*sd*cone[1],
+            head[1]-uy*cone[0]+py*sd*cone[1]);
+          ctx.stroke();
+        });
       });
-      for(var ri=0;ri<6;ri++){
-        var rq=pe-0.04-ri*0.055;
+      for(var ri=0;ri<9;ri++){
+        var rq=pe-0.03-ri*0.042;
         if(rq<0)continue;
-        var rp=posAt(rq),rr=13+ri*11+((age/7+ri*9)%13);
-        ctx.globalAlpha=Math.max(0.12,0.8-ri*0.13);
-        ctx.strokeStyle=ri%2?"#ffffff":"#fde68a";ctx.lineWidth=ri<2?3:2.2;
+        var rp=posAt(rq),rr=16+ri*13+((age/6+ri*9)%15);
+        ctx.globalAlpha=Math.max(0.14,0.88-ri*0.1);
+        ctx.strokeStyle=ri%3===0?"#fca5a5":ri%2?"#ffffff":"#fde68a";
+        ctx.lineWidth=ri<2?4:2.8;
         ctx.save();ctx.translate(rp[0],rp[1]);
         ctx.rotate(Math.atan2(uy,ux));
         ctx.beginPath();ctx.ellipse(0,0,rr*0.42,rr,0,0,7);ctx.stroke();
@@ -11311,61 +11436,70 @@ function drawStoneFx(now){
       ctx.globalAlpha=1;
       /* —— 浮誇破空：空氣被撕開的白色裂口＋周圍沙子飄散 —— */
       /* 空氣撕裂帶：石彈正後方一道漸寬的白金裂口 */
-      var tear=posAt(Math.max(0,pe-0.30));
+      var tear=posAt(Math.max(0,pe-0.42));
       var tGrad=ctx.createLinearGradient(tear[0],tear[1],head[0],head[1]);
       tGrad.addColorStop(0,"rgba(255,255,255,0)");
-      tGrad.addColorStop(0.55,"rgba(255,247,237,.34)");
-      tGrad.addColorStop(1,"rgba(255,255,255,.85)");
+      tGrad.addColorStop(0.5,"rgba(255,247,237,.42)");
+      tGrad.addColorStop(1,"rgba(255,255,255,.92)");
       ctx.fillStyle=tGrad;
       ctx.beginPath();
       ctx.moveTo(tear[0],tear[1]);
-      ctx.lineTo(head[0]+px*11,head[1]+py*11);
-      ctx.lineTo(head[0]+ux*16,head[1]+uy*16);
-      ctx.lineTo(head[0]-px*11,head[1]-py*11);
+      ctx.lineTo(head[0]+px*17,head[1]+py*17);
+      ctx.lineTo(head[0]+ux*22,head[1]+uy*22);
+      ctx.lineTo(head[0]-px*17,head[1]-py*17);
       ctx.closePath();ctx.fill();
       /* 沙子飄散：破空帶起的沙粒沿彈道兩側螺旋外擴、翻捲飄散 */
-      var nSand=fx.rm||low?16:44;
+      var nSand=fx.rm||low?24:84;
       for(var sdi=0;sdi<nSand;sdi++){
-        var sq=pe-stoneRnd(fx.seed,sdi+900)*0.34;
+        var sq=pe-stoneRnd(fx.seed,sdi+900)*0.44;
         if(sq<0)continue;
         var sp2=posAt(sq);
         var sAge=(pe-sq)*7; /* 離石彈越遠＝被捲起越久 */
-        var swirl=stoneRnd(fx.seed,sdi+950)*Math.PI*2+sAge*2.6;
-        var sRad=8+sAge*(16+stoneRnd(fx.seed,sdi+990)*30);
+        var swirl=stoneRnd(fx.seed,sdi+950)*Math.PI*2+sAge*3.1;
+        var sRad=9+sAge*(24+stoneRnd(fx.seed,sdi+990)*46);
         var sdx2=px*Math.cos(swirl)*sRad-ux*sAge*9;
         var sdy2=py*Math.cos(swirl)*sRad*0.72
           +Math.sin(swirl)*sRad*0.5+sAge*sAge*4.5; /* 先被捲起再落下 */
-        ctx.globalAlpha=Math.max(0,0.95-sAge*0.42);
+        ctx.globalAlpha=Math.max(0,0.98-sAge*0.34);
         ctx.fillStyle=sdi%4===0?"#f5e3b8":sdi%4===1?"#e8c98f":
           sdi%4===2?"#d9b478":"#fff7ed";
         ctx.beginPath();
         ctx.arc(sp2[0]+sdx2,sp2[1]+sdy2,
-          1.1+stoneRnd(fx.seed,sdi+1030)*2.3,0,7);ctx.fill();
+          1.4+stoneRnd(fx.seed,sdi+1030)*3.1,0,7);ctx.fill();
+        /* 沙流絲：被破空拉長的沙痕，像被風撕開的緞帶 */
+        if(sdi%3===0){
+          ctx.strokeStyle="rgba(232,201,143,.75)";ctx.lineWidth=2;
+          ctx.beginPath();
+          ctx.moveTo(sp2[0]+sdx2,sp2[1]+sdy2);
+          ctx.lineTo(sp2[0]+sdx2-ux*(22+sAge*16),
+            sp2[1]+sdy2-uy*(22+sAge*16));
+          ctx.stroke();
+        }
       }
       ctx.globalAlpha=1;
       /* 兩側沙塵巨浪：破空衝擊把地面沙往兩邊掀成翻捲的沙牆 */
-      var nWave=fx.rm||low?5:11;
+      var nWave=fx.rm||low?7:16;
       for(var wi=1;wi<=nWave;wi++){
-        var wq=pe-wi*0.026;
+        var wq=pe-wi*0.022;
         if(wq<0)break;
         var wp=posAt(wq),wf=wi/nWave;
         [-1,1].forEach(function(sd){
-          var wob=Math.sin(age/46+wi*1.7+sd)*5;
-          ctx.globalAlpha=(1-wf)*0.5;
+          var wob=Math.sin(age/40+wi*1.7+sd)*7;
+          ctx.globalAlpha=(1-wf)*0.58;
           ctx.fillStyle=wi%2?"#d9b478":"#e8c98f";
           ctx.beginPath();
-          ctx.arc(wp[0]+px*sd*(16+wf*52),wp[1]+14+py*sd*(16+wf*52)*0.4
-            -wf*22+wob,6+wf*19,0,7);ctx.fill();
-          ctx.globalAlpha=(1-wf)*0.35;
+          ctx.arc(wp[0]+px*sd*(18+wf*84),wp[1]+14+py*sd*(18+wf*84)*0.4
+            -wf*38+wob,8+wf*30,0,7);ctx.fill();
+          ctx.globalAlpha=(1-wf)*0.42;
           ctx.fillStyle="#f5e3b8";
           ctx.beginPath();
-          ctx.arc(wp[0]+px*sd*(10+wf*38),wp[1]+8+py*sd*(10+wf*38)*0.4
-            -wf*30-wob,4+wf*12,0,7);ctx.fill();
+          ctx.arc(wp[0]+px*sd*(11+wf*58),wp[1]+8+py*sd*(11+wf*58)*0.4
+            -wf*52-wob,5+wf*19,0,7);ctx.fill();
         });
       }
       ctx.globalAlpha=1;
       /* 金紅尾跡帶 */
-      var tail=posAt(Math.max(0,pe-0.14));
+      var tail=posAt(Math.max(0,pe-0.20));
       var grad=ctx.createLinearGradient(tail[0],tail[1],head[0],head[1]);
       grad.addColorStop(0,"rgba(220,38,38,0)");
       grad.addColorStop(0.6,"rgba(249,115,22,.55)");
@@ -11373,52 +11507,108 @@ function drawStoneFx(now){
       ctx.fillStyle=grad;
       ctx.beginPath();
       ctx.moveTo(tail[0],tail[1]);
-      ctx.lineTo(head[0]+px*6,head[1]+py*6);
-      ctx.lineTo(head[0]-px*6,head[1]-py*6);
+      ctx.lineTo(head[0]+px*9,head[1]+py*9);
+      ctx.lineTo(head[0]-px*9,head[1]-py*9);
       ctx.closePath();ctx.fill();
       /* 石彈本體＋殘影：旋轉的灰石，前面一點火光 */
-      for(var gi=3;gi>=0;gi--){
-        var gp=posAt(Math.max(0,pe-gi*0.022));
-        ctx.globalAlpha=gi===0?1:0.30-gi*0.07;
+      for(var gi=6;gi>=0;gi--){
+        var gp=posAt(Math.max(0,pe-gi*0.02));
+        ctx.globalAlpha=gi===0?1:0.36-gi*0.045;
         ctx.save();ctx.translate(gp[0],gp[1]);
-        ctx.rotate(age/38+gi*0.5);
+        ctx.rotate(age/32+gi*0.5);
         ctx.fillStyle=gi===0?"#a8a29e":"#d6d3d1";
-        ctx.strokeStyle="#0a0f1e";ctx.lineWidth=1.8;
+        ctx.strokeStyle="#0a0f1e";ctx.lineWidth=2;
         ctx.beginPath();
-        ctx.moveTo(9,0);ctx.lineTo(4,-6.5);ctx.lineTo(-5,-5.5);
-        ctx.lineTo(-9,1);ctx.lineTo(-3,6.5);ctx.lineTo(5,5.5);
+        ctx.moveTo(12,0);ctx.lineTo(5,-8.5);ctx.lineTo(-6,-7);
+        ctx.lineTo(-12,1);ctx.lineTo(-4,8.5);ctx.lineTo(6,7);
         ctx.closePath();ctx.fill();if(gi===0)ctx.stroke();
         if(gi===0){ctx.fillStyle="#e7e5e4";
-          ctx.beginPath();ctx.moveTo(9,0);ctx.lineTo(4,-6.5);
+          ctx.beginPath();ctx.moveTo(12,0);ctx.lineTo(5,-8.5);
           ctx.lineTo(-1,-1);ctx.closePath();ctx.fill()}
         ctx.restore();
+      }
+      ctx.globalAlpha=1;
+      /* 石彈周身火星：摩擦空氣燒出的火花繞著石彈旋轉噴濺 */
+      var nEmber=fx.rm||low?6:14;
+      for(var emi=0;emi<nEmber;emi++){
+        var ema=age/26+emi/nEmber*Math.PI*2;
+        var emr=14+7*Math.sin(age/31+emi*2.2);
+        ctx.globalAlpha=0.65+0.35*Math.sin(age/23+emi*3.1);
+        ctx.fillStyle=emi%3?"#fde68a":"#f97316";
+        ctx.beginPath();
+        ctx.arc(head[0]+Math.cos(ema)*emr,
+          head[1]+Math.sin(ema)*emr*0.72,2.1,0,7);ctx.fill();
       }
       ctx.globalAlpha=1;
     }else{
       /* —— 命中／落地 —— */
       var ht=age-fx.fly;
-      var hq=Math.min(1,ht/(fx.hit?1150:680));
+      var hq=Math.min(1,ht/(fx.hit?1550:1000));
       var fade=hq>0.72?1-(hq-0.72)/0.28:1;
-      /* 衝擊環（金＋紅雙圈） */
-      if(ht<520){
-        var rt=ht/520;
-        ctx.globalAlpha=(1-rt)*0.95*fade;
-        ctx.strokeStyle="#fde68a";ctx.lineWidth=4*(1-rt)+1.2;
-        ellipseAt(ex,ey+14,14+rt*118,(14+rt*118)*0.46);ctx.stroke();
+      /* 命中白閃核心：撞擊瞬間一團白金閃光炸開 */
+      if(ht<300){
+        var flt=ht/300;
+        var flg=ctx.createRadialGradient(ex,ey,2,ex,ey,26+flt*86);
+        flg.addColorStop(0,"rgba(255,255,255,"+(0.95*(1-flt))+")");
+        flg.addColorStop(0.45,"rgba(253,224,71,"+(0.55*(1-flt))+")");
+        flg.addColorStop(1,"rgba(249,115,22,0)");
+        ctx.fillStyle=flg;
+        ctx.beginPath();ctx.arc(ex,ey,26+flt*86,0,7);ctx.fill();
+      }
+      /* 衝擊環（白＋金＋紅三圈，往外炸到快兩格） */
+      if(ht<680){
+        var rt=ht/680;
+        ctx.globalAlpha=(1-rt)*0.98*fade;
+        ctx.strokeStyle="#ffffff";ctx.lineWidth=5.5*(1-rt)+1.4;
+        ellipseAt(ex,ey+14,16+rt*196,(16+rt*196)*0.46);ctx.stroke();
+        ctx.strokeStyle="#fde68a";ctx.lineWidth=4.2*(1-rt)+1.2;
+        ellipseAt(ex,ey+14,11+rt*148,(11+rt*148)*0.46);ctx.stroke();
         ctx.strokeStyle=fx.hit?"rgba(220,38,38,.95)":"rgba(217,180,120,.9)";
-        ctx.lineWidth=3*(1-rt)+1;
-        ellipseAt(ex,ey+14,8+rt*82,(8+rt*82)*0.46);ctx.stroke();
+        ctx.lineWidth=3.4*(1-rt)+1;
+        ellipseAt(ex,ey+14,7+rt*104,(7+rt*104)*0.46);ctx.stroke();
+        ctx.globalAlpha=1;
+        /* 放射衝擊線：命中點往四周劈出的速度線 */
+        var nHitLine=fx.rm||low?8:18;
+        for(var hli=0;hli<nHitLine;hli++){
+          var hla=hli/nHitLine*Math.PI*2+stoneRnd(fx.seed,hli+2800)*0.4;
+          var hlr0=14+rt*(60+stoneRnd(fx.seed,hli+2840)*90);
+          var hlr1=hlr0+(84*(1-rt)+16)*(0.6+stoneRnd(fx.seed,hli+2880));
+          ctx.globalAlpha=(1-rt)*0.92*fade;
+          ctx.strokeStyle=hli%3?"#ffffff":"#fca5a5";
+          ctx.lineWidth=hli%4===0?3.8:2.2;
+          ctx.beginPath();
+          ctx.moveTo(ex+Math.cos(hla)*hlr0,ey+Math.sin(hla)*hlr0*0.66);
+          ctx.lineTo(ex+Math.cos(hla)*hlr1,ey+Math.sin(hla)*hlr1*0.66);
+          ctx.stroke();
+        }
+        ctx.globalAlpha=1;
+      }
+      /* 沙塵噴泉柱：命中點一柱沙塵直衝上天再翻捲落下 */
+      if(ht<980){
+        var nJet=fx.rm||low?12:34;
+        for(var ji=0;ji<nJet;ji++){
+          var jt=Math.min(1,ht/980);
+          var jph=stoneRnd(fx.seed,ji+3000);
+          var jx2=ex+(jph-0.5)*(26+jt*86);
+          var jy2=ey+12-Math.sin(Math.min(1,jt*(0.75+jph*0.5))*Math.PI)*
+            (86+stoneRnd(fx.seed,ji+3040)*104);
+          ctx.globalAlpha=fade*(1-jt*0.55)*0.8;
+          ctx.fillStyle=ji%3?"#e8c98f":"#f5e3b8";
+          ctx.beginPath();
+          ctx.arc(jx2,jy2,3.4+jt*8+stoneRnd(fx.seed,ji+3080)*4,0,7);
+          ctx.fill();
+        }
         ctx.globalAlpha=1;
       }
       /* 地面裂痕放射（命中才有，層數越高裂越長） */
-      if(fx.hit&&ht<900){
-        ctx.globalAlpha=fade*0.8;
-        ctx.strokeStyle="#451a03";ctx.lineWidth=2;
-        var nCrack=5+fx.layers*2;
+      if(fx.hit&&ht<1100){
+        ctx.globalAlpha=fade*0.85;
+        ctx.strokeStyle="#451a03";ctx.lineWidth=2.6;
+        var nCrack=7+fx.layers*3;
         for(var ci2=0;ci2<nCrack;ci2++){
           var ca=ci2/nCrack*Math.PI*2+stoneRnd(fx.seed,ci2+400);
-          var cl=(26+stoneRnd(fx.seed,ci2+440)*30)*(0.7+fx.layers*0.22)*
-            Math.min(1,ht/260);
+          var cl=(40+stoneRnd(fx.seed,ci2+440)*52)*(0.7+fx.layers*0.26)*
+            Math.min(1,ht/300);
           ctx.beginPath();
           ctx.moveTo(ex,ey+14);
           ctx.lineTo(ex+Math.cos(ca)*cl,ey+14+Math.sin(ca)*cl*0.44);
@@ -11427,14 +11617,14 @@ function drawStoneFx(now){
         ctx.globalAlpha=1;
       }
       /* 碎石＋沙塵噴泉 */
-      var nShard=fx.rm||low?12:30;
+      var nShard=fx.rm||low?16:50;
       for(var shi=0;shi<nShard;shi++){
         var sang=stoneRnd(fx.seed,shi+480)*Math.PI*2;
-        var sspd=0.5+stoneRnd(fx.seed,shi+520)*1.5;
-        var st2=Math.min(1,ht/760);
-        var shx=ex+Math.cos(sang)*sspd*96*st2;
-        var shy=ey+8+Math.sin(sang)*sspd*26*st2-
-          Math.sin(st2*Math.PI)*(48+stoneRnd(fx.seed,shi+560)*66);
+        var sspd=0.5+stoneRnd(fx.seed,shi+520)*1.9;
+        var st2=Math.min(1,ht/920);
+        var shx=ex+Math.cos(sang)*sspd*150*st2;
+        var shy=ey+8+Math.sin(sang)*sspd*40*st2-
+          Math.sin(st2*Math.PI)*(70+stoneRnd(fx.seed,shi+560)*104);
         ctx.globalAlpha=fade*(1-st2*0.5);
         if(shi%3===2){ctx.fillStyle="#d9b478";
           ctx.beginPath();ctx.arc(shx,shy+8,4+st2*7,0,7);ctx.fill()}
@@ -11449,24 +11639,30 @@ function drawStoneFx(now){
       ctx.globalAlpha=1;
       if(fx.hit){
         /* 爪痕劃過目標 */
-        if(ht>60&&ht<820){
+        if(ht>60&&ht<980){
           var clawA=Math.min(1,(ht-60)/160)*fade;
           ctx.globalAlpha=clawA;
           ctx.strokeStyle="rgba(220,38,38,.95)";
-          ctx.lineWidth=3.4;ctx.lineCap="round";
+          ctx.lineWidth=4.4;ctx.lineCap="round";
           for(var cli=0;cli<3;cli++){
             ctx.beginPath();
-            ctx.moveTo(ex-20+cli*15,ey-38+cli*4);
-            ctx.lineTo(ex-4+cli*15,ey+16+cli*4);
+            ctx.moveTo(ex-27+cli*19,ey-50+cli*5);
+            ctx.lineTo(ex-5+cli*19,ey+22+cli*5);
             ctx.stroke();
+            ctx.strokeStyle="rgba(255,255,255,.8)";ctx.lineWidth=1.6;
+            ctx.beginPath();
+            ctx.moveTo(ex-24+cli*19,ey-50+cli*5);
+            ctx.lineTo(ex-2+cli*19,ey+22+cli*5);
+            ctx.stroke();
+            ctx.strokeStyle="rgba(220,38,38,.95)";ctx.lineWidth=4.4;
           }
           ctx.globalAlpha=1;
         }
-        /* 兇惡守宮臉從目標頭上彈出，層數越高越大越兇 */
+        /* 兇惡守宮臉從目標頭上彈出，層數越高越大越兇（標記已縮小） */
         var popT=Math.min(1,ht/240);
         var pop=0.4+0.6*(1-Math.pow(1-popT,3))+
           Math.sin(popT*Math.PI)*0.22;
-        drawCrippleGeckoFace(ctx,ex,ey-66,fx.layers,now,
+        drawCrippleGeckoFace(ctx,ex,ey-57,fx.layers,now,
           fade*0.98,pop);
       }else{
         /* 沒中：石彈半埋進沙裡，沙坑一圈 */
@@ -35735,6 +35931,8 @@ var SNIPER_FLAME_INTRO_HTML=
    按鈕在選角畫面右欄（#btnChangelog，紅色），對戰畫面沒有這個按鈕。 */
 var CHANGELOG=[
  {date:"2027-01-01",groups:[
+  {title:"優布勒・致殘標記縮小・石弩特效再浮誇・子彈劃開痕跡",items:[
+   ["標記改小、石弩像子彈劃開空氣","作者裁示被命中的標記改小一點、石弩特效不夠浮誇，發射後的痕跡要像被子彈劃開一樣。致殘標記的兇惡守宮臉整體縮到約六成五（常駐頭上與命中彈出都縮小、位置貼近頭頂不擋本體），1／2／3 層的大小差異與變兇要素（怒眉、紅眼、齜牙、鼻孔噴氣、爪痕、3 層兇氣火焰）照舊。石弩特效再浮誇一大級：發射瞬間三圈音爆衝擊環炸開到快兩格、放射速度線劈出、沙爆噴得更遠、畫面重震；飛行時石彈像子彈一樣把空氣整條劃開——彈道留下一道白熾裂口（橘紅熱暈→金→白熾核心）、裂口兩側翻起金白亮唇、往外竄鋸齒狀空氣裂紋忽明忽滅、邊緣火星沙粒閃爍，命中後整條劃痕留在空中慢慢癒合消散；三層嵌套破空錐、九圈音爆氣環、速度線更多更長更粗、沙子螺旋飄散加倍並拉出沙流絲、兩側沙牆更高更寬、地面被犁開深溝翻亮沙、石彈殘影加長、周身火星旋轉噴濺。命中白閃核心、三圈衝擊環炸到快兩格、放射衝擊線、沙塵噴泉柱直衝上天、地面裂痕更多更長、碎石噴得更高更遠、爪痕加粗帶白邊、畫面重震。音效同步浮誇：發射加子彈鞭裂音爆加裂口長撕裂竄遠、低頻爆鳴回震，命中加爆鳴往外滾。技能、數值、致殘層數與處決判定全不變，玩家、電腦、訓練場與連線同一套，立繪不動。"]]},
   {title:"優布勒・可處決時顯示處決範圍",items:[
    ["致殘 3 層顯示處決範圍圈","作者裁示優布勒可處決該目標的時候顯示可以處決的範圍：目標致殘疊到 3 層（可處決）時，腳下常駐一圈紅色 2.3 格處決範圍——淡紅填滿加紅虛線圈（判定圈就是畫面圈，優布勒中心一進 2.3 格內就自動處決）、圈底掛「處決範圍 2.3 格」牌，並與優布勒之間拉一條紅虛線，雙方都看得出還差多遠；選取優布勒時圈與虛線變亮變粗，方便瞄落點。優布勒倒下不在場時圈消失。處決判定（靠近 2.3 格內自動處決）、致殘層數效果與其他數值全不變，玩家、電腦、訓練場與連線同一套顯示，立繪不動。"]]},
   {title:"優布勒移動動作照班恩影片・壓扁彈起一跳一跳",items:[
@@ -57401,7 +57599,7 @@ function draw(){
     }
     /* 致殘標記：頭上常駐兇惡守宮臉，層數越高越大越兇 */
     if(u.marks.cripple&&u.alive&&!u.flags.ball)
-      drawCrippleGeckoFace(ctx,0,-68,u.marks.cripple,animNow,0.96,1);
+      drawCrippleGeckoFace(ctx,0,-59,u.marks.cripple,animNow,0.96,1);
     if(u.evolved){ctx.fillStyle="#e9d5ff";ctx.font="900 11px sans-serif";
       ctx.shadowColor="rgba(124,58,237,.95)";ctx.shadowBlur=6;
       ctx.fillText("進化",22,-28);ctx.shadowBlur=0}
