@@ -2500,7 +2500,7 @@ var HEROES=[
 {id:"mulajibu",name:"姆拉基布怪蟲",diff:"1",desc:"特性：丟大石命中第1名敵人附加汙泥；未命中石塊留在終點，本回合可再丟或不丟，不丟回合結束損壞。汙泥：移動-2格並封技能，接觸友軍傳染，移動解除（3回合一次）。死亡後原地留不可穿越軀殼。\n絕：捲成球免疫所有傷害與效果但不可行動，友軍接觸打開；無友軍直接輸。"},
 {id:"wangzi",name:"王子",diff:"1",desc:"特性：皇家行軍：鐵衛衝鋒至王子1格內，路徑敵人1傷害（4回合一次）\n絕：自身0.5格內召喚進化鐵衛。"},
 {id:"weikeer",name:"維克爾",diff:"3",desc:"特性：彩蛋英雄，打敗首領維克爾解鎖，只可打電腦／訓練場。14血，技能照首領版、無冷卻、每回合限一招：炎王橫斬、隕神突進、王者十字斬、炎環審判、斷冠雙斬、裂地重斬、王旗三角牢、天劍墜落、王劍墜世。移動終點周圍1.6格1傷害。血量七成狂暴、六成半覺醒、三成五崩壞。\n絕：王劍墜世（限一次）：選落點蓄力1回合，下回合巨劍與劍線墜落全圖衝擊，躲障礙後安全，否則99傷害。"},
-{id:"youbule",name:"優布勒",diff:"3",desc:"特性：自身移動不造成傷害。每次自身移動後可發射一次石弩（不可儲存），石弩距離為拉動距離 +2.1 格；命中無傷害，附加致殘標記（最多 3 層）。1 層：拉動角色時偏移幅度 +5°、左右晃動速度 +30%。2 層：再加移動距離 -0.6 格。3 層：再加優布勒靠近該目標 2.3 格內時自動處決，處決時同在優布勒 2.3 格內的其他敵方一同被處決。\n絕：斷尾求生——受致命傷害時可使用，原處留下尾巴（1 血、可被破壞）並立刻只能固定向前或向後移動 5 格（不造成傷害，不能往左右或斜向逃）；斷尾後永久移動 -1.3 格，碰到尾巴吃掉可解除減少、恢復正常。"},
+{id:"youbule",name:"優布勒",diff:"3",desc:"特性：自身移動不造成傷害。每次自身移動後可發射一次石弩（不可儲存），石弩距離為拉動距離 +2.1 格；命中無傷害，附加致殘標記（最多 3 層）。1 層：拉動角色時偏移幅度 +5°、左右晃動速度 +30%。2 層：再加移動距離 -0.6 格。3 層：再加優布勒靠近該目標 2.3 格內時自動處決，處決時同在優布勒 2.3 格內的其他敵方一同被處決。\n絕：斷尾求生（限一次）——受致命傷害時可使用，原處留下尾巴（1 血、可被破壞）並立刻只能固定向前或向後移動 5 格（不造成傷害，不能往左右或斜向逃）；斷尾後永久移動 -1.3 格，碰到尾巴吃掉可解除移動減少，並長出再生尾（不長回原樣），也不能再用斷尾求生。"},
 {id:"baliesi",name:"巴列斯",diff:"3",desc:"權能：犧牲我方所有單位（至少3位）召喚。登場清除所有技能與召喚物，自身旁召1名階級4惡魔；敵方英雄／特殊／一般變階級3／2／1惡魔。惡魔接觸疊加階級，低階者死亡；階級20直接獲勝，沒有惡魔者落敗。巴列斯每回合移動2次、不受傷害與階級影響、不造成傷害；移動時我方惡魔朝其移動2格。巴列斯移動接觸敵方惡魔、或敵方移動接觸巴列斯時，可選1座橋召喚同階級殘軀；場上有殘軀時巴列斯不可移動，橋上至多1個殘軀，殘軀視為較低階級。"}
 ];
 var CHAR={}; SPECIALS.forEach(function(c){c.kind="special";CHAR[c.id]=c}); HEROES.forEach(function(c){c.kind="hero";CHAR[c.id]=c});
@@ -2508,7 +2508,7 @@ CHAR.basic={id:"basic",name:"普通兵",kind:"basic",desc:"無特性。移動軌
 CHAR.demon={id:"demon",name:"惡魔",kind:"summon",desc:"互相接觸疊加階級，低階者死亡；階級20直接獲勝。"};
 CHAR.dummy={id:"dummy",name:"甲人",kind:"basic",desc:"訓練假人，不會行動；可按住拖曳移動位置，被打倒後在該位置重生。"};
 CHAR.huanshuClone={id:"huanshuClone",name:"幻術師分身",kind:"summon",desc:"幻術師的分身，不可移動。3個在場：所有敵方不可用技能、移動-1.1格；2個：敵方移動-0.7格；剩1個時傳至我方任一核心並變回幻術師。"};
-CHAR.youbuleTail={id:"youbuleTail",name:"優布勒的尾巴",kind:"summon",desc:"斷尾求生留下的尾巴，1 血、不可移動、可被破壞。優布勒碰到可將其吃掉，解除斷尾的移動距離減少。"};
+CHAR.youbuleTail={id:"youbuleTail",name:"優布勒的尾巴",kind:"summon",desc:"斷尾求生留下的尾巴，1 血、不可移動、可被破壞。優布勒碰到可將其吃掉，解除斷尾的移動距離減少並長出再生尾（不長回原樣）。"};
 CHAR.remnant={id:"remnant",name:"殘軀",kind:"summon",desc:"中立惡魔，不可移動；疊加階級時視為較低階級。場上有殘軀時巴列斯不可移動。"};
 /* 首領戰專屬首領（不可選角）：技能輪流施放，警告區會先顯示一整回合 */
 CHAR.godzilla={id:"godzilla",name:"哥吉拉",kind:"boss",desc:"哥吉拉（日語：ゴジラ，羅馬化：Gojira；英語：Godzilla）是日本東寶株式會社《哥吉拉系列》登場的怪獸，1954 年首次亮相，是日本影史上最悠久、世界影史上公認最經典也最有名的怪獸角色，更是日本流行文化中最知名的象徵之一。牠的名字是日語混成詞：取自大猩猩「gorilla（ゴリラ）」與鯨魚「kujira（クジラ）」——最初的規劃裡，牠被描述為大猩猩和鯨魚的雜交種。\n在設定中，哥吉拉是一頭巨大、具破壞性的史前巨獸，在被輻射污染的海域中復活後，開始在日本本土展開破壞城市等巨大災害。牠的誕生被視為日本人對戰爭記憶、以及對原子能愛恨交加的矛盾情緒的體會，背後影射廣島與長崎原子彈爆炸、以及第五福龍丸等核子試驗造成的污染，因此牠也曾被視為核武器的隱喻。隨著系列擴展，牠在銀幕上的性格與形象逐漸改變，被描繪成反英雄或捍衛人類的守護者，並與拉頓、摩斯拉並稱「東寶三大怪獸」。\n而在這片戰場上，核污水灌進河流的那天，藍色輻射順著裂縫爬滿大地，也爬進了輻射廢土深處牠的巢穴——牠就是在那一天醒來的。牠的背鰭參差如山，皮膚粗糙龜裂，尾巴長得看不見盡頭；牠體內的輻射是藍色的，呼吸之間，廢土上的輻射池便跟著一明一滅。沒有人知道牠活了多久，只知道每當黑雨落下，廢土深處就會傳來一步一步的沉重腳步聲。牠不為誰而戰，牠只是醒了，然後朝著有人的方向走來。"};
@@ -3269,7 +3269,9 @@ function drawSpriteBody(c,d,opts,charId){
          守宮——側身橫長體型一眼就是守宮：寬扁三角頭在前、
          身體低趴橫長、粗蘿蔔尾在後捲起（金黃→白粉分節）、
          四肢貼地長趾張開、紅墨鏡透紅眼、樹枝石弩擱在身前。
-         斷尾後 opts.noTail 只剩尾根；尾巴單位只畫捲起的粗尾。 */
+         斷尾後 opts.noTail 只剩尾根；吃掉尾巴後 opts.regenTail
+         長再生尾（短、光滑無分節無斑紋、圓鈍尾尖，不長回原樣）；
+         尾巴單位只畫捲起的粗尾。 */
       var gToes=function(x,y,dir,spread){ /* 張開的長趾＋趾墊（白粉色） */
         [-0.9,-0.3,0.3,0.9].forEach(function(k){
           var tx=x+dir*(4.2-Math.abs(k)*1.1),ty=y+k*spread+1.4;
@@ -3307,7 +3309,18 @@ function drawSpriteBody(c,d,opts,charId){
       c.save();
       c.translate(14,8);c.rotate(hLag*0.13*hAmp);
       c.translate(-14,-8+hLag*2.4*hAmp);
-      if(!opts.noTail){
+      if(opts.regenTail&&!opts.noTail){
+        /* 再生尾：比原尾短、光滑無分節無斑紋，尾尖圓鈍、
+           顏色偏淡桃色，不捲回原樣（吃掉斷尾後長出） */
+        sEll(c,15,9,6.2,4.3,"#f2a65a",SPRITE_OUTLINE,1.7);
+        sEll(c,20,6.5,4.8,3.9,"#f7c08a",SPRITE_OUTLINE,1.6);
+        sEll(c,23,3.5,3.4,3.2,"#fbd9b0",SPRITE_OUTLINE,1.5);
+        sEll(c,24.2,1.2,2.2,2.3,"#fde8e8",SPRITE_OUTLINE,1.3); /* 圓鈍尾尖 */
+        c.strokeStyle="rgba(255,241,242,.75)";c.lineWidth=1.4;c.lineCap="round";
+        c.beginPath();c.moveTo(13.5,6.8);
+        c.quadraticCurveTo(19,4.2,23.2,1.8);c.stroke(); /* 光滑高光 */
+        sEll(c,12.8,9,1.5,3.2,"rgba(217,119,6,.55)"); /* 斷口接合處 */
+      }else if(!opts.noTail){
         sEll(c,15,9,7,4.8,m,SPRITE_OUTLINE,1.8);
         sEll(c,21,7,5.6,4.6,"#f6c453",SPRITE_OUTLINE,1.7);
         sEll(c,24.5,2.5,4.2,4.2,"#fbe3c2",SPRITE_OUTLINE,1.6);
@@ -6016,7 +6029,7 @@ function spriteCacheKey(charId,opts){
     opts.rank||0,opts.team===undefined?"":opts.team,
     hk.call?1:0,hk.shell?1:0,hk.revenge?1:0,hk.ready?1:0,hk.count||0,
     opts.form||"",typeof opts.shieldLeft==="number"?opts.shieldLeft:"",
-    opts.batOnBody===false?0:1,opts.revived?1:0,opts.flameForm?1:0,opts.noTail?1:0].join("|");
+    opts.batOnBody===false?0:1,opts.revived?1:0,opts.flameForm?1:0,opts.noTail?1:0,opts.regenTail?1:0].join("|");
 }
 function drawSpriteStatic(c,charId,d,opts){
   if(charId==="juji"&&opts.flameForm){
@@ -36185,6 +36198,8 @@ var SNIPER_FLAME_INTRO_HTML=
    按鈕在選角畫面右欄（#btnChangelog，紅色），對戰畫面沒有這個按鈕。 */
 var CHANGELOG=[
  {date:"2027-01-01",groups:[
+  {title:"優布勒大招・斷尾求生限一次・吃尾巴長再生尾",items:[
+   ["斷尾求生只能用一次，吃掉尾巴長再生尾、不長回原樣","作者裁示優布勒大招只能用一次：斷尾求生整場對局只能成功使用一次，吃掉尾巴解除移動 -1.3 格後也不能再斷尾，之後再受致命傷害就直接承受（不用大招自己受傷不算用掉，之後仍可使用）。吃掉尾巴後小人的尾巴變成再生尾、不長回原樣：原本的粗蘿蔔尾是金黃到白粉分節加白色斑紋，再生尾比較短、光滑無分節無斑紋、尾尖圓鈍、顏色偏淡桃色，一眼看得出是再生尾；斷尾中仍只剩一小截尾根，尾巴被破壞就回不來、移動減少也解除不了。斷尾只能固定向前或向後逃 5 格、原處留 1 血尾巴、斷尾後移動 -1.3 格，石弩、致殘與處決全不變。選角／圖鑑敘述、技能說明、單位面板標籤與斷尾選擇視窗同步，玩家、電腦、訓練場與連線同一套，立繪不動。"]]},
   {title:"iOS 無法移動・修復（立繪不動）",items:[
    ["iOS 的遊戲無法移動","作者回報 iOS 的遊戲無法移動。查出原因：戰鬥地圖與教學練習場的拖曳只靠 pointer 事件，iOS Safari／App 內建瀏覽器在旋轉版面下長按蓄力拖曳時，系統手勢（頁面捲動、長按選單、雙指縮放）會接管手勢並取消拖曳，角色完全拉不動。現在 iOS（含 iPad）改用原生觸控事件驅動同一套拖曳邏輯並擋下系統手勢接管：按住角色往反方向拉、蓄力 1.3 秒放開滑行照舊，拖空白平移地圖、雙指捏合縮放、訓練場拖甲人、技能射擊拖曳與互動教學拖曳全部同一套；地圖長按選單一併擋下。Android 與電腦操作路徑完全不變，移動距離、蓄力、晃動與所有判定數值不變，立繪不動。"]]},
   {title:"訓練場・甲人可拖曳移動位置",items:[
@@ -41402,10 +41417,11 @@ function moxieDecline(p,u,src){
    +5°、晃速 +30%；2 層再移動 -0.6 格；3 層再優布勒靠近
    2.3 格內自動處決，處決時同在優布勒 2.3 格內的其他敵方
    一同被處決（大口咬特效）。
-   大招斷尾求生：致命傷害時跳選擇，原處留尾巴（1 血可破壞）
-   並只能固定向前或向後移動 5 格不造成傷害（不能左右／斜向）；
-   斷尾永久 -1.3 格，
-   碰到尾巴吃掉解除（尾巴被破壞就回不來、也不能再斷尾）。 */
+   大招斷尾求生（限一次）：致命傷害時跳選擇，原處留尾巴
+   （1 血可破壞）並只能固定向前或向後移動 5 格不造成傷害
+   （不能左右／斜向）；斷尾永久 -1.3 格，碰到尾巴吃掉解除
+   移動減少並長出再生尾（小人尾巴變再生尾、不長回原樣），
+   之後也不能再斷尾（尾巴被破壞就回不來）。 */
 function youbuleDirs(u){
   /* 作者裁示：斷尾只能固定向前或向後移動（直線 5 格，
      不能往左右或斜向逃）；向前＝朝敵方、向後＝朝我方 */
@@ -41424,15 +41440,16 @@ function applyYoubuleUlt(u,dirIdx){
   var tail=spawnUnit(u.team,"summon","youbuleTail",ox,oy,
     {name:"優布勒的尾巴"});
   tail.owner=u.owner;
+  u.flags.youbuleUltUsed=true; /* 斷尾求生限一次，吃回尾巴也不能再用 */
   u.flags.tailLost=true;
   u.flags.stoneReady=false;
   spawnBurst(ox,oy,"#f5c518","rgba(220,38,38,.9)",true);
   spawnFloat(ox,oy+1.25,"斷尾求生！","#fde68a",true);
   sfx("hit");buzz([30,40,30]);
   pushUnit(u,dir.dx*5,dir.dy*5); /* 固定向前或向後移動 5 格，不造成傷害 */
-  log("優布勒大招斷尾求生：原處留下尾巴（1 血、可被破壞），"+
-    dir.label+"移動 5 格；永久移動 -1.3 格，"+
-    "碰到尾巴吃掉可解除",u.team);
+  log("優布勒大招斷尾求生（限一次，已用掉）：原處留下尾巴"+
+    "（1 血、可被破壞），"+dir.label+"移動 5 格；"+
+    "永久移動 -1.3 格，碰到尾巴吃掉可解除並長出再生尾",u.team);
   triggerAnnounce(u,"優布勒・斷尾求生！",
     "優布勒斷尾求生：留下尾巴，"+dir.label+"移動 5 格",true);
   youbuleExecuteCheck(u);
@@ -41457,7 +41474,8 @@ function youbuleCpuPickDir(u){
 function youbuleUltAsk(u,amt,src,opts){
   opts=opts||{};
   if(!u||u.charId!=="youbule"||opts.youbuleAsked)return false;
-  if(u.flags.tailLost)return false; /* 沒尾巴可斷（吃回尾巴才能再用） */
+  if(u.flags.youbuleUltUsed||u.flags.tailLost)return false;
+  /* 斷尾求生限一次：用過就不能再用，吃掉尾巴長再生尾也不行 */
   if(u.flags.youbuleUltPending)return true;
   if(cpuControlsTeam(u.team)){
     applyYoubuleUlt(u,youbuleCpuPickDir(u));return true;
@@ -41517,7 +41535,8 @@ function youbuleExecuteCheck(u){
   triggerAnnounce(u,"優布勒・大口處決！",
     "優布勒處決 "+names,true);
 }
-/* 碰到自己的尾巴：吃掉，解除斷尾移動減少 */
+/* 碰到自己的尾巴：吃掉，解除斷尾移動減少，長出再生尾
+   （小人尾巴變再生尾、不長回原樣；大招已用掉不能再斷） */
 function youbuleEatTailCheck(u,path){
   if(!u||u.charId!=="youbule"||!u.alive||!u.flags.tailLost)return;
   var tail=youbuleTailOf(u.team);
@@ -41527,11 +41546,13 @@ function youbuleEatTailCheck(u,path){
   if(!touch)return;
   tail.alive=false;tail.removed=true;tail.hp=0;
   u.flags.tailLost=false;
+  u.flags.tailRegen=true; /* 再生尾：不長回原樣 */
   spawnBurst(tail.x,tail.y,"#f5c518","rgba(254,243,199,.95)",true);
-  spawnFloat(u.x,u.y+1.25,"吃掉尾巴・移動恢復！","#fde68a",true);
+  spawnFloat(u.x,u.y+1.25,"吃掉尾巴・長出再生尾！","#fde68a",true);
   sfx("heal");
-  log("優布勒碰到尾巴並將其吃掉，解除移動距離減少，恢復正常",u.team);
-  triggerAnnounce(u,"優布勒吃掉尾巴・移動恢復");
+  log("優布勒碰到尾巴並將其吃掉，解除移動距離減少，"+
+    "長出再生尾（不長回原樣，斷尾求生已用掉不能再用）",u.team);
+  triggerAnnounce(u,"優布勒吃掉尾巴・再生尾");
 }
 function presentGuardAsk(){
   var q=guardQueue();
@@ -41609,7 +41630,7 @@ function presentGuardAsk(){
       return;
     }
     if(p.kind==="youbule"){
-      if(u.flags.tailLost){q.shift();
+      if(u.flags.tailLost||u.flags.youbuleUltUsed){q.shift();
         youbuleDecline(p,u,p.srcId?unitById(p.srcId):null);continue}
       p.presented=true;
       var ybInfo="<p>"+teamName(u.team)+" 的優布勒要受到致命傷害（"+
@@ -41618,7 +41639,8 @@ function presentGuardAsk(){
         "<p>原處留下尾巴（1 血、可被破壞），立刻只能固定向前或"+
         "向後移動 5 格（不造成傷害，不能往左右或斜向逃）；"+
         "斷尾後永久移動 -1.3 格，"+
-        "之後碰到尾巴吃掉可解除。選向前或向後：</p>";
+        "之後碰到尾巴吃掉可解除並長出再生尾（不長回原樣）。"+
+        "斷尾求生限一次，用掉就不能再用。選向前或向後：</p>";
       var ybDirs=youbuleDirs(u);
       if(p.remote){
         if(!p.sent){p.sent=true;
@@ -41680,7 +41702,7 @@ function guardDecide(doIt,choice){
   }
   if(p.kind==="youbule"){
     if(u&&u.alive&&!u.removed){
-      if(doIt&&!u.flags.tailLost)
+      if(doIt&&!u.flags.tailLost&&!u.flags.youbuleUltUsed)
         applyYoubuleUlt(u,typeof choice==="number"?choice:1);
       else youbuleDecline(p,u,src);
     }
@@ -47044,12 +47066,14 @@ SKILLS.youbule=[
    sub:"移動後發射一次（不可儲存，射程 +2.1 格）；命中無傷害，疊致殘（最多 3 層）"}),
  S("info","被動：斷尾求生","self",function(u){
    toast(u.flags.tailLost?
-     "斷尾中：移動 -1.3 格，碰到場上的尾巴吃掉可解除恢復（尾巴被破壞就回不來）":
-     "受致命傷害時跳選擇：原處留尾巴（1 血可破壞）並只能固定向前或向後移動 5 格，斷尾後永久移動 -1.3 格，吃掉尾巴解除");
- },{ignoreBlock:true,sub:"致命傷害時可斷尾：留尾巴只能向前或向後逃 5 格，移動 -1.3 格，吃尾巴解除"})
+     "斷尾中：移動 -1.3 格，碰到場上的尾巴吃掉可解除並長出再生尾（不長回原樣；尾巴被破壞就回不來）":
+     u.flags.youbuleUltUsed?
+     "斷尾求生已用過（限一次）：再生尾不長回原樣，不能再斷尾":
+     "受致命傷害時跳選擇（限一次）：原處留尾巴（1 血可破壞）並只能固定向前或向後移動 5 格，斷尾後永久移動 -1.3 格，吃掉尾巴解除並長出再生尾");
+ },{ignoreBlock:true,sub:"致命傷害時可斷尾（限一次）：留尾巴只能向前或向後逃 5 格，移動 -1.3 格，吃尾巴解除並長再生尾"})
 ];
 SKILLS.youbuleTail=[S("info","被動：尾巴","self",function(u){
-  toast("優布勒的尾巴：1 血、不可移動、可被破壞；優布勒碰到可吃掉解除斷尾減速")},
+  toast("優布勒的尾巴：1 血、不可移動、可被破壞；優布勒碰到可吃掉解除斷尾減速並長出再生尾")},
   {ignoreBlock:true})];
 SKILLS.baliesi=[
  S("info","權能：惡魔階級","self",function(u){
@@ -57795,6 +57819,7 @@ function draw(){
       batOnBody:u.charId==="feihong"?!batOf(u.team)&&!batRespawnPending(u.team):undefined, /* 重生中（2 回合）小蝠不在猩紅身上，重生後才回來 */
       revived:u.charId==="wangling"&&!!u.flags.revived,
       noTail:u.charId==="youbule"&&!!u.flags.tailLost,
+      regenTail:u.charId==="youbule"&&!!u.flags.tailRegen&&!u.flags.tailLost,
       hop:u.charId==="youbule"?hopFx:null,
       flameForm:u.charId==="juji"&&!!u.flags.flameForm,
       godForm:u.charId==="huangyi"&&!!u.flags.huangyiUltMove,
@@ -66092,13 +66117,15 @@ function updatePanel(){
   });
   if(u.charId==="youbule"){
     tags.push(u.flags.tailLost?
-      "<span class='tag bad'>斷尾中・移動 -1.3 格（碰到尾巴吃掉解除）</span>":
-      "<span class='tag good'>移動不造成傷害・斷尾求生可用</span>");
+      "<span class='tag bad'>斷尾中・移動 -1.3 格（碰到尾巴吃掉解除，長再生尾）</span>":
+      u.flags.youbuleUltUsed?
+      "<span class='tag bad'>移動不造成傷害・斷尾求生已用過（限一次）・再生尾</span>":
+      "<span class='tag good'>移動不造成傷害・斷尾求生可用（限一次）</span>");
     if(u.flags.stoneReady)
       tags.push("<span class='tag good'>石弩可發射（移動後一次・不可儲存）</span>");
   }
   if(u.charId==="youbuleTail")
-    tags.push("<span class='tag'>1 血・可被破壞・優布勒碰到吃掉解除減速</span>");
+    tags.push("<span class='tag'>1 血・可被破壞・優布勒碰到吃掉解除減速並長再生尾</span>");
   if(u.charId==="eshou"){
     tags.push("<span class='tag "+((u.flags.swords||0)>0?"good":"bad")+"'>飛劍剩 "+
       (u.flags.swords||0)+" 把</span>");
@@ -71040,7 +71067,8 @@ function netOnMessage(msg){
           "<p>原處留下尾巴（1 血、可被破壞），立刻只能固定向前或"+
           "向後移動 5 格（不造成傷害，不能往左右或斜向逃）；"+
           "斷尾後永久移動 -1.3 格，"+
-          "之後碰到尾巴吃掉可解除。選向前或向後：</p>"+
+          "之後碰到尾巴吃掉可解除並長出再生尾（不長回原樣）。"+
+          "斷尾求生限一次，用掉就不能再用。選向前或向後：</p>"+
           "<div class='row'>"+
           ybLabels.map(function(lb,i){
             return "<button class='primary' onclick='netGuardAnswer(true,"+
