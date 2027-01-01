@@ -13963,6 +13963,49 @@ function drawCharResidentFx(){
     var st=(u.charId==="juji"&&u.flags.flameForm)?SNIPER_FLAME_FX:
       CHARFX[u.charId];
     var cx=X(u.x),cy=Y(u.y);
+    /* 優布勒處決範圍：致殘 3 層（可處決）的目標常駐顯示
+       2.3 格處決圈——優布勒一進圈就自動處決，判定圈就是
+       畫面圈（中心距 2.3 格）；優布勒不在場（倒下）就不畫，
+       圈底掛「處決範圍」牌、與優布勒之間拉一條虛線方便
+       雙方判斷距離。純顯示，處決判定不變。 */
+    if((u.marks.cripple||0)>=3&&inView(u.x,u.y,3.0)){
+      var ybExec=G.units.filter(function(a){
+        return a.charId==="youbule"&&a.alive&&!a.removed&&
+          a.team!==u.team})[0];
+      if(ybExec){
+        var ybHot=G.selectedId===ybExec.id;
+        ctx.save();
+        ctx.globalAlpha=(ybHot?0.16:0.10)+0.05*pulse;
+        ctx.fillStyle="#dc2626";
+        ellipseAt(cx,cy,2.3*SX,2.3*SCALE);ctx.fill();
+        ctx.restore();
+        cfRing(cx,cy,2.3,ybHot?1:0.92,"#ef4444",ybHot?4:3.4,[16,9]);
+        cfRing(cx,cy,2.09,0.5,"#f5c518",1.8);
+        /* 與優布勒的虛線連接 */
+        ctx.save();ctx.globalAlpha=ybHot?0.75:0.5;
+        ctx.strokeStyle="#f87171";ctx.lineWidth=2;
+        ctx.setLineDash([7,7]);
+        ctx.lineDashOffset=rm?0:-now/36;
+        ctx.beginPath();ctx.moveTo(X(ybExec.x),Y(ybExec.y)+8);
+        ctx.lineTo(cx,cy+8);ctx.stroke();ctx.restore();
+        /* 圈底「處決範圍」牌 */
+        var exLabel="處決範圍 2.3 格";
+        ctx.save();
+        ctx.font="900 13px 'Noto Sans TC',sans-serif";
+        var exW=ctx.measureText(exLabel).width+18;
+        var exX=cx-exW/2,exY=cy+2.3*SCALE+2;
+        ctx.globalAlpha=0.92;ctx.fillStyle="rgba(69,10,10,.92)";
+        ctx.strokeStyle="#ef4444";ctx.lineWidth=1.6;
+        ctx.beginPath();
+        if(ctx.roundRect)ctx.roundRect(exX,exY,exW,22,11);
+        else ctx.rect(exX,exY,exW,22);
+        ctx.fill();ctx.stroke();
+        ctx.globalAlpha=1;ctx.fillStyle="#fecaca";
+        ctx.textAlign="center";ctx.textBaseline="middle";
+        ctx.fillText(exLabel,cx,exY+11.5);
+        ctx.restore();
+      }
+    }
     if(u.charId==="heman"&&inView(u.x,u.y,3.2)){
       /* 赫曼常駐：腳下焦土龜裂、裂縫岩漿脈動，道具愈多
          焦土愈大、岩漿愈旺，買齊整圈熔岩環＋餘燼升騰 */
@@ -35692,6 +35735,8 @@ var SNIPER_FLAME_INTRO_HTML=
    按鈕在選角畫面右欄（#btnChangelog，紅色），對戰畫面沒有這個按鈕。 */
 var CHANGELOG=[
  {date:"2027-01-01",groups:[
+  {title:"優布勒・可處決時顯示處決範圍",items:[
+   ["致殘 3 層顯示處決範圍圈","作者裁示優布勒可處決該目標的時候顯示可以處決的範圍：目標致殘疊到 3 層（可處決）時，腳下常駐一圈紅色 2.3 格處決範圍——淡紅填滿加紅虛線圈（判定圈就是畫面圈，優布勒中心一進 2.3 格內就自動處決）、圈底掛「處決範圍 2.3 格」牌，並與優布勒之間拉一條紅虛線，雙方都看得出還差多遠；選取優布勒時圈與虛線變亮變粗，方便瞄落點。優布勒倒下不在場時圈消失。處決判定（靠近 2.3 格內自動處決）、致殘層數效果與其他數值全不變，玩家、電腦、訓練場與連線同一套顯示，立繪不動。"]]},
   {title:"優布勒移動動作照班恩影片・壓扁彈起一跳一跳",items:[
    ["優布勒移動改成班恩式彈跳","作者裁示優布勒的移動動作照班恩影片：不再是貼地滑行加一點點壓扁，改為一跳一跳前進——落地時身體壓扁攤開（肚子貼地、橫向變寬）、接著拉長彈起、騰空往移動方向前傾、落下再壓扁，約 260ms 一跳，滑多遠就跳幾下，停下會把最後一跳落完再收尾，落地腳邊揚一點沙。紅墨鏡、石弩與粗尾巴都慢半拍跟著晃：騰空時墨鏡往上彈、石弩往下墜、尾巴往上甩，落地壓扁時墨鏡往前下滑歪、石弩上下擺。外型保持豹紋守宮不變（金黃身白斑、粗分節尾、紅墨鏡、樹枝石弩），立繪不動；故事裡刪掉基因那句，並加一段他的個性小故事（不急著下殺手、一發一發打斷退路、平時像石頭、獵物進地盤立刻狂躁、最愛看獵物被逼近絕境的眼神）；移動距離、石弩、致殘標記、斷尾求生等技能數值全不變，純移動演出，玩家、電腦、訓練場與連線同一套。"]]},
   {title:"優布勒小人・立繪確認換成守宮・石弩特效音效浮誇破空",items:[
