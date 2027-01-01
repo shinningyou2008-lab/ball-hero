@@ -2446,7 +2446,7 @@ var SPECIALS=[
 {id:"nengliang",name:"能量",evo:9,desc:"特性：本回合我方全部單位可移動，但不可用技能（限三次）\n進化：犧牲自身，令1名友軍追加移動1次。"},
 {id:"kexuejia",name:"科學家",evo:6,desc:"特性：我方領地與自身位置各放1座傳送門（限一組，不損壞）\n進化：傳送門每回合把2格內目標吸近1格，可關閉。"},
 {id:"yinshi",name:"隱士",evo:7,desc:"特性：與3格內1名敵方交換位置（限一次）\n進化：距離提升至5格。"},
-{id:"quzhu",name:"驅逐",evo:8,desc:"特性：射出炸彈，下回合炸彈周圍3格內敵方受1傷害（限一次）\n進化：可追加使用1次。"},
+{id:"quzhu",name:"驅逐",evo:8,desc:"特性：射出炸彈，下回合炸彈周圍3.7格內敵方受1傷害（限一次）\n進化：可追加使用1次。"},
 {id:"yiduan",name:"異端",evo:6,desc:"特性：丟出食物，2格內單位不分敵我吃掉，下次移動+2.3格（限一次）。沒被吃掉會一直留在場上，單位移動經過或停進2格內也會吃掉。\n進化：死亡時原處留下食物（同上）。"},
 {id:"shizhen",name:"是真",evo:7,desc:"特性：幹！不揪？？？周圍2.3格領域內，移動與技能無法傷害是真。\n進化：領域內敵方不可用技能。"},
 {id:"chuxing",name:"處刑者",evo:7,desc:"特性：射出鉤子（射程+1.6格），命中第1名敵方下回合前移動-3格（限一次）\n進化：可追加使用1次。"},
@@ -13610,7 +13610,7 @@ function drawCharFx(fx,t,alpha,nowFx){
     if(fp<1)cfIcon(st.icon,px,py,1.1,env,fp*5.2,st.c,st.c2);
     var land2=cfEase((age-560)/640);
     if(land2>0){
-      var rr=mode==="foodShot"?2:mode==="bombShot"?3:0.85;
+      var rr=mode==="foodShot"?2:mode==="bombShot"?3.7:0.85;
       cfRing(x2,y2,rr*Math.min(1,land2*1.25),env*0.85,st.c,3.4,
         mode==="bombShot"?[10,8]:null);
       cfRing(x2,y2,0.35+land2*0.8,env,st.c2,3);
@@ -13634,12 +13634,12 @@ function drawCharFx(fx,t,alpha,nowFx){
       });
     }
   }else if(mode==="explode"){
-    /* 驅逐炸彈爆炸：3 格判定圈＋火球＋衝擊波＋彈片＋煙 */
+    /* 驅逐炸彈爆炸：3.7 格判定圈＋火球＋衝擊波＋彈片＋煙 */
     var boom=cfEase(age/420);
     ctx.save();ctx.globalAlpha=env*0.34;ctx.fillStyle="#f97316";
-    ellipseAt(x1,y1+8,3*SX*boom,3*SCALE*boom);ctx.fill();ctx.restore();
-    cfRing(x1,y1,3*boom,env,"#fb923c",5);
-    cfRing(x1,y1,2.2*boom,env*0.9,"#fde68a",3.4);
+    ellipseAt(x1,y1+8,3.7*SX*boom,3.7*SCALE*boom);ctx.fill();ctx.restore();
+    cfRing(x1,y1,3.7*boom,env,"#fb923c",5);
+    cfRing(x1,y1,2.71*boom,env*0.9,"#fde68a",3.4);
     cfRing(x1,y1,0.6+t*2.2,env*0.8,"#fff7ed",3);
     var fire=puffSprite("cfFire","249,115,22"),
         smoke=puffSprite("cfSmoke","60,54,50");
@@ -36198,6 +36198,8 @@ var SNIPER_FLAME_INTRO_HTML=
    按鈕在選角畫面右欄（#btnChangelog，紅色），對戰畫面沒有這個按鈕。 */
 var CHANGELOG=[
  {date:"2027-01-01",groups:[
+  {title:"驅逐炸彈範圍改為 3.7 格",items:[
+   ["驅逐炸彈範圍 3 格改為 3.7 格","作者裁示驅逐的炸彈範圍改成 3.7 格：炸彈下回合爆炸時，周圍 3.7 格內（以炸彈中心算）敵方受 1 傷害，原本 3 格。射出落點的危險圈、場上炸彈常駐判定圈與「下回合爆炸（3.7 格）」標籤、選取驅逐時的炸彈範圍圈、爆炸特效判定圈同步放大到 3.7 格，與實際判定一致。射出方式、限一次（進化追加 1 次）、下回合才爆炸、1 傷害全不變。選角／圖鑑敘述與戰況紀錄同步，玩家、電腦、訓練場、模仿者複製與連線同一套，立繪不動。"]]},
   {title:"連線△方召喚英雄左右核心顛倒修好・優布勒削弱・英勇劍盾盾形態移動 -3・盾可擋處決耗 2 次",items:[
    ["連線對戰△方召喚英雄，左／右核心位置顛倒","作者回報連線對戰中△（山羊角）方召喚英雄時，選擇左／右核心位置會顛倒。查出原因：△方畫面整張地圖旋轉 180°（自己在下方），絕對座標左邊的核心在△畫面其實是右邊，但召喚彈窗的「左核心／右核心」標籤與按鈕順序照絕對座標排，按左核心英雄就出現在畫面右邊。現在標籤與按鈕順序都照看畫面的人的左右算：△方按畫面左邊那顆就是左核心、英雄召在畫面左邊核心前方；同機雙人換△方回合、幻術師剩 1 分身選核心回來（含連線在自己手機選）同一套修法。核心位置、召喚規則與其他判定全不變，立繪不動。"],
    ["優布勒削弱：死亡後印記消失、石弩 +1.8、斷尾後下回合前不可射、晃速 +20%","作者削弱優布勒四處：①優布勒死亡後，敵方身上的致殘印記全部消失（頭上守宮臉、拉動偏移、移動 -0.6 與處決威脅一起解除，解除當下跳「致殘解除」浮字並寫戰況紀錄；另一名優布勒給的印記不受影響）。②石弩射程由拉動距離 +2.1 格改為 +1.8 格（最遠 7.4→7.1 格，移動後一次、不可儲存、命中無傷害照舊）。③大招斷尾求生後，自身下回合前不可發射石弩：斷尾當下與自己下一個回合整回合都不能射（那回合移動後也不給石弩機會，技能按鈕與單位面板會標明），再下一個自己回合恢復；斷尾留尾巴、只能向前或向後逃 5 格、永久移動 -1.3 格、吃尾巴解除並長再生尾、限一次全不變。④致殘 1 層的左右晃動速度由 +30% 改為 +20%（拉動偏移 +5° 照舊，2 層移動 -0.6 格、3 層靠近 2.3 格處決連帶咬照舊）。選角／圖鑑敘述、技能說明、單位面板標籤、負面效果標籤與斷尾選擇視窗同步，玩家、電腦、訓練場與連線同一套，立繪不動。"],
@@ -43602,7 +43604,7 @@ function beginTurn(team,initial,opts){
     if(o.type==="bomb"&&o.team===team&&o.placedTurn<G.turn){
       log("驅逐炸彈爆炸！",team);
       var bombHits=aliveUnits(1-team).filter(function(e){
-        return Math.hypot(e.x-o.x,e.y-o.y)<=3});
+        return Math.hypot(e.x-o.x,e.y-o.y)<=3.7});
       charFxTrigger({id:-2,team:team,x:o.x,y:o.y,name:"驅逐"},
         "驅逐炸彈爆炸！",null,true,true,
         {charId:"quzhu",mode:"explode",x1:o.x,y1:o.y,x2:o.x,y2:o.y,
@@ -45224,7 +45226,7 @@ yinshi:[S("swap","交換位置","enemy",function(u,t){
 },{range:function(u){return u.evolved?5:3},uses:1,sub:"限一次，進化距離 5 格"})],
 quzhu:[S("bomb","射出炸彈","shot",function(u,end){
   G.objects.push({type:"bomb",team:u.team,x:end.x,y:end.y,placedTurn:G.turn});
-  log("驅逐射出炸彈，下回合對周圍 3 格內敵人 1 傷害",u.team);
+  log("驅逐射出炸彈，下回合對周圍 3.7 格內敵人 1 傷害",u.team);
   charFxCast(u,"quzhu","bombShot",u.x,u.y,end.x,end.y);
 },{range:MAX_SLIDE,uses:function(u){return u.evolved?2:1},sub:"拉弓射出，限一次（進化追加 1 次）"})],
 yiduan:[S("food","丟出食物","shot",function(u,p){
@@ -48754,7 +48756,7 @@ function skillRangesOf(u){
   /* 魔蟹瞭望塔雷射不畫距離框（作者裁示拿掉）：射程靠拉距手感，
      跟其他射擊技能一樣不畫射程圈／格數牌 */
   if(u.charId==="kexuejia"&&u.evolved&&u.flags.absorbOn)add(2,"傳送門吸人","aura",objs("portal"));
-  if(u.charId==="quzhu")add(3,"炸彈爆炸","aura",objs("bomb"));
+  if(u.charId==="quzhu")add(3.7,"炸彈爆炸","aura",objs("bomb"));
   /* 腐敗區形狀就是痕跡圍起來的那一面，場上已填滿顯示，不再畫圓圈預覽 */
   if(u.charId==="jiandun")add(1,"大劍落點","aura",objs("sword"),true); /* 2×2 方形（半邊 1 格） */
   out.sort(function(a,b){return b.r-a.r}); /* 大圈先畫，小圈壓在上面 */
@@ -55991,20 +55993,20 @@ function draw(){
       ctx.restore();
     }
     if(o.type==="bomb"){
-      /* 驅逐炸彈常駐：3 格爆炸判定圈脈動＋引信火花＋滴答標籤 */
+      /* 驅逐炸彈常駐：3.7 格爆炸判定圈脈動＋引信火花＋滴答標籤 */
       var boNow=performance.now(),boRm=reducedMotionFx();
       var boPulse=boRm?0.5:0.5+0.5*Math.sin(boNow/300);
       ctx.save();ctx.globalAlpha=0.10+0.07*boPulse;
       ctx.fillStyle="#f97316";
-      ellipseAt(X(o.x),Y(o.y),3*SX,3*SCALE);ctx.fill();ctx.restore();
-      cfRing(X(o.x),Y(o.y),3,0.75+0.25*boPulse,"#fb923c",3,[12,9]);
+      ellipseAt(X(o.x),Y(o.y),3.7*SX,3.7*SCALE);ctx.fill();ctx.restore();
+      cfRing(X(o.x),Y(o.y),3.7,0.75+0.25*boPulse,"#fb923c",3,[12,9]);
       cfRing(X(o.x),Y(o.y),0.62+boPulse*0.14,0.9,"#fbbf24",2.8);
       cfIcon("bomb",X(o.x),Y(o.y)-12,1.25,0.98,
         Math.sin(boNow/340)*0.09,"#fb923c","#fed7aa");
       ctx.save();ctx.fillStyle="rgba(67,20,7,.9)";
       ctx.font="900 11px 'Noto Sans TC',sans-serif";
       ctx.textAlign="center";
-      var boLabel="炸彈・下回合爆炸（3 格）";
+      var boLabel="炸彈・下回合爆炸（3.7 格）";
       var boW=ctx.measureText(boLabel).width+14;
       ctx.beginPath();
       if(ctx.roundRect)ctx.roundRect(X(o.x)-boW/2,Y(o.y)+16,boW,17,6);
