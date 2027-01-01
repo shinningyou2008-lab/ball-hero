@@ -2500,7 +2500,7 @@ var HEROES=[
 {id:"mulajibu",name:"姆拉基布怪蟲",diff:"1",desc:"特性：丟大石命中第1名敵人附加汙泥；未命中石塊留在終點，本回合可再丟或不丟，不丟回合結束損壞。汙泥：移動-2格並封技能，接觸友軍傳染，移動解除（3回合一次）。死亡後原地留不可穿越軀殼。\n絕：捲成球免疫所有傷害與效果但不可行動，友軍接觸打開；無友軍直接輸。"},
 {id:"wangzi",name:"王子",diff:"1",desc:"特性：皇家行軍：鐵衛衝鋒至王子1格內，路徑敵人1傷害（4回合一次）\n絕：自身0.5格內召喚進化鐵衛。"},
 {id:"weikeer",name:"維克爾",diff:"3",desc:"特性：彩蛋英雄，打敗首領維克爾解鎖，只可打電腦／訓練場。14血，技能照首領版、無冷卻、每回合限一招：炎王橫斬、隕神突進、王者十字斬、炎環審判、斷冠雙斬、裂地重斬、王旗三角牢、天劍墜落、王劍墜世。移動終點周圍1.6格1傷害。血量七成狂暴、六成半覺醒、三成五崩壞。\n絕：王劍墜世（限一次）：選落點蓄力1回合，下回合巨劍與劍線墜落全圖衝擊，躲障礙後安全，否則99傷害。"},
-{id:"youbule",name:"優布勒",diff:"2",desc:"特性：移動距離 +0.2 格。每次自身移動後可發射一次石弩（不可儲存），石弩距離為拉動距離 +1.9 格；命中無傷害，附加致殘標記（最多 3 層）。1 層：拉動角色時偏移幅度 +5°、左右晃動速度 +30%。2 層：再加移動距離 -0.5 格。3 層：再加優布勒靠近該目標 2.3 格內時自動處決。\n絕：斷尾求生——受致命傷害時可使用，原處留下尾巴（1 血、可被破壞）並立刻只能固定向前或向後移動 5 格（不造成傷害，不能往左右或斜向逃）；斷尾後失去 +0.2 格並永久移動 -1.3 格，碰到尾巴吃掉可解除減少、恢復正常。"},
+{id:"youbule",name:"優布勒",diff:"3",desc:"特性：自身移動不造成傷害。每次自身移動後可發射一次石弩（不可儲存），石弩距離為拉動距離 +2.1 格；命中無傷害，附加致殘標記（最多 3 層）。1 層：拉動角色時偏移幅度 +5°、左右晃動速度 +30%。2 層：再加移動距離 -0.6 格。3 層：再加優布勒靠近該目標 2.3 格內時自動處決，處決時同在優布勒 2.3 格內的其他敵方一同被處決。\n絕：斷尾求生——受致命傷害時可使用，原處留下尾巴（1 血、可被破壞）並立刻只能固定向前或向後移動 5 格（不造成傷害，不能往左右或斜向逃）；斷尾後永久移動 -1.3 格，碰到尾巴吃掉可解除減少、恢復正常。"},
 {id:"baliesi",name:"巴列斯",diff:"3",desc:"權能：犧牲我方所有單位（至少3位）召喚。登場清除所有技能與召喚物，自身旁召1名階級4惡魔；敵方英雄／特殊／一般變階級3／2／1惡魔。惡魔接觸疊加階級，低階者死亡；階級20直接獲勝，沒有惡魔者落敗。巴列斯每回合移動2次、不受傷害與階級影響、不造成傷害；移動時我方惡魔朝其移動2格。巴列斯移動接觸敵方惡魔、或敵方移動接觸巴列斯時，可選1座橋召喚同階級殘軀；場上有殘軀時巴列斯不可移動，橋上至多1個殘軀，殘軀視為較低階級。"}
 ];
 var CHAR={}; SPECIALS.forEach(function(c){c.kind="special";CHAR[c.id]=c}); HEROES.forEach(function(c){c.kind="hero";CHAR[c.id]=c});
@@ -8199,6 +8199,30 @@ function sfx(name,arg){
         vol:0.07,attack:0.001});
     });
     buzz(16);
+  }else if(name==="youbuleBite"){
+    /* 優布勒處決大口咬：張口嘶吼→上下顎咬合脆響＋悶重擊＋
+       沙塵爆開，之後再嚼一口小的 */
+    auNoise(0.30,{when:t,freq:3400,freqTo:1500,filterType:"bandpass",
+      q:2.2,vol:0.15,attack:0.03});
+    auTone(150,0.36,{when:t,type:"sawtooth",slideTo:74,vol:0.085,
+      lowpass:640,attack:0.03});
+    auNoise(0.10,{when:t+0.34,freq:8600,freqTo:1500,
+      filterType:"highpass",vol:0.42,attack:0.001});
+    auNoise(0.55,{when:t+0.34,freq:1100,freqTo:70,
+      filterType:"lowpass",vol:0.50,attack:0.002});
+    auTone(92,0.62,{when:t+0.34,type:"sine",slideTo:28,vol:0.44,
+      attack:0.002});
+    auDrum(t+0.34,0.55,true);
+    auNoise(0.70,{when:t+0.38,freq:4600,freqTo:1100,
+      filterType:"highpass",vol:0.14,attack:0.01});
+    [0,0.07,0.13].forEach(function(dt2,i){
+      auNoise(0.08,{when:t+0.36+dt2,freq:3800-i*800,freqTo:800,
+        vol:0.11-i*0.025,attack:0.001})});
+    auNoise(0.08,{when:t+0.72,freq:6400,freqTo:1400,
+      filterType:"highpass",vol:0.22,attack:0.001});
+    auTone(84,0.34,{when:t+0.72,type:"sine",slideTo:34,vol:0.26,
+      attack:0.002});
+    buzz([50,30,80]);
   }else if(name==="sniperShot"){
     /* 狙擊手大招・大口徑槍聲：音爆脆裂（高頻瞬態）＋槍口爆轟（低頻噪聲）
        ＋胸腔重擊（超低頻下沉）＋子彈破空撕裂＋遠山回音兩段＋退殼叮噹。
@@ -11165,6 +11189,210 @@ function drawCrippleGeckoFace(c,x,y,layers,now,alpha,pop){
     });
   }
   c.restore();
+}
+/* ===== 優布勒處決・大口咬特效（作者裁示：靠近處決時優布勒
+   張大口咬向敵人）=====
+   一顆巨大的金黃守宮頭從優布勒身上伸長脖子撲向被處決者：
+   上下顎張到最大、紅墨鏡下紅眼鎖定，咬合瞬間衝擊環＋沙塵
+   碎石噴散＋畫面震，咬住後嚼兩下再縮回。連帶處決多人時
+   一人一口、依序咬下。純視覺，不改處決判定；粒子固定上限、
+   裝置吃力（PERF_LEVEL>=2）與減少動態自動減量。玩家、電腦、
+   訓練場與連線（處決在雙方裝置各執行一次）同一套。 */
+function spawnYoubuleBiteFx(x1,y1,x2,y2,delay){
+  if(simOn())return;
+  if(typeof G==="undefined"||!G)return;
+  if(!G.biteFx)G.biteFx=[];
+  var rm=reducedMotionFx();
+  G.biteFx.push({x1:x1,y1:y1,x2:x2,y2:y2,delay:delay||0,
+    life:rm?620:1080,rm:rm,seed:Math.random()*1000,
+    born:performance.now()});
+  if(G.biteFx.length>8)G.biteFx.shift();
+  if(!rm&&typeof hemanShake==="function")
+    setTimeout(function(){hemanShake(15,x2-x1,y2-y1)},
+      (delay||0)+Math.round(1080*0.40));
+  ensurePushLoop();
+}
+function drawYoubuleBiteFx(now){
+  pruneFx(G.biteFx,now,function(fx){return fx.life+fx.delay});
+  var low=(typeof PERF_LEVEL!=="undefined"&&PERF_LEVEL>=2);
+  G.biteFx.forEach(function(fx){
+    var age=now-fx.born-fx.delay;
+    if(age<0)return;
+    var t=Math.min(1,age/fx.life);
+    var sx=X(fx.x1),sy=Y(fx.y1)-20,ex=X(fx.x2),ey=Y(fx.y2)-16;
+    var dx=ex-sx,dy=ey-sy,dl=Math.hypot(dx,dy)||1;
+    var ux=dx/dl,uy=dy/dl,px=-uy,py=ux;
+    var ang=Math.atan2(dy,dx);
+    /* 撲出（0→0.30）→咬合（0.30→0.42）→咬住嚼（→0.72）
+       →縮回淡出（→1） */
+    var lunge=Math.min(1,t/0.30);
+    lunge=1-Math.pow(1-lunge,2.2);
+    var retract=t>0.72?(t-0.72)/0.28:0;
+    var reach=lunge*(1-retract*retract*0.92);
+    var jaw;
+    if(t<0.30)jaw=0.10+0.55*(t/0.30);            /* 張到最大 */
+    else if(t<0.42)jaw=0.65-0.61*((t-0.30)/0.12); /* 猛咬合 */
+    else if(t<0.72)jaw=0.05+0.10*Math.abs(Math.sin((t-0.42)/0.30*Math.PI*2)); /* 嚼兩下 */
+    else jaw=0.05+0.22*retract;
+    var alpha=Math.min(1,age/55)*(t>0.86?Math.max(0,(1-t)/0.14):1);
+    var snap=t>=0.40&&t<0.66?(t-0.40)/0.26:-1; /* 咬合衝擊 */
+    var shake=(t>=0.40&&t<0.58&&!fx.rm)?
+      Math.sin(now/16)*2.4*(1-(t-0.40)/0.18):0;
+    var hx=sx+dx*reach-ux*30+px*shake,
+        hy=sy+dy*reach-uy*30+py*shake-
+          Math.sin(Math.min(1,reach)*Math.PI)*14; /* 撲出帶弧 */
+    ctx.save();ctx.lineCap="round";ctx.lineJoin="round";
+    ctx.globalAlpha=alpha;
+    /* 撲出速度線：沿脖子兩側往後竄 */
+    if(t<0.42&&reach>0.08){
+      var nLine=fx.rm||low?4:9;
+      for(var li=0;li<nLine;li++){
+        var lo=(stoneRnd(fx.seed,li+40)-0.5)*74;
+        var lq=0.15+stoneRnd(fx.seed,li+80)*0.75*reach;
+        var lx=sx+dx*lq+px*lo,ly=sy+dy*lq+py*lo;
+        var llen=26+stoneRnd(fx.seed,li+120)*44;
+        ctx.strokeStyle=li%3?"rgba(253,224,71,.55)":
+          "rgba(255,255,255,.7)";
+        ctx.lineWidth=2.4;
+        ctx.beginPath();ctx.moveTo(lx,ly);
+        ctx.lineTo(lx-ux*llen,ly-uy*llen);ctx.stroke();
+      }
+    }
+    /* 脖子：從優布勒身上伸長的金黃粗頸＋白斑，撲出時繃緊 */
+    if(reach>0.03){
+      var neckW=30*(0.55+0.45*reach);
+      var mx=(sx+hx)/2+px*6,my=(sy+hy)/2+py*6+8;
+      ctx.strokeStyle="#0a0f1e";ctx.lineWidth=neckW+5;
+      ctx.beginPath();ctx.moveTo(sx,sy);
+      ctx.quadraticCurveTo(mx,my,hx-ux*34,hy-uy*34);ctx.stroke();
+      ctx.strokeStyle="#f2b01e";ctx.lineWidth=neckW;
+      ctx.beginPath();ctx.moveTo(sx,sy);
+      ctx.quadraticCurveTo(mx,my,hx-ux*34,hy-uy*34);ctx.stroke();
+      ctx.strokeStyle="rgba(255,243,214,.85)";
+      ctx.lineWidth=neckW*0.34;
+      ctx.setLineDash([13,17]);ctx.lineDashOffset=-now/9;
+      ctx.beginPath();ctx.moveTo(sx,sy-4);
+      ctx.quadraticCurveTo(mx,my-4,hx-ux*34,hy-uy*34-4);ctx.stroke();
+      ctx.setLineDash([]);
+    }
+    /* 咬合衝擊：紅白雙環＋放射裂線＋沙塵碎石噴散 */
+    if(snap>=0){
+      var sr=18+snap*86;
+      ctx.globalAlpha=alpha*(1-snap);
+      ctx.strokeStyle="#fff7ed";ctx.lineWidth=5*(1-snap)+1;
+      ctx.beginPath();ctx.ellipse(ex,ey,sr,sr*0.72,0,0,7);ctx.stroke();
+      ctx.strokeStyle="#dc2626";ctx.lineWidth=3.4*(1-snap)+0.8;
+      ctx.beginPath();
+      ctx.ellipse(ex,ey,sr*0.68,sr*0.5,0,0,7);ctx.stroke();
+      var nP=fx.rm||low?10:24;
+      for(var pi2=0;pi2<nP;pi2++){
+        var pa=stoneRnd(fx.seed,pi2+300)*Math.PI*2;
+        var pd=(0.25+stoneRnd(fx.seed,pi2+340)*0.95)*snap*118;
+        var pxx=ex+Math.cos(pa)*pd,
+            pyy=ey+Math.sin(pa)*pd*0.72+snap*snap*30;
+        ctx.fillStyle=pi2%4===0?"#dc2626":
+          (pi2%3?"#f5c518":"#fff3d6");
+        ctx.beginPath();
+        ctx.arc(pxx,pyy,1.6+stoneRnd(fx.seed,pi2+380)*3.2,0,7);
+        ctx.fill();
+      }
+      ctx.globalAlpha=alpha;
+    }
+    /* —— 巨頭本體（局部座標：+x 朝敵人，鉸鏈在原點）—— */
+    ctx.save();ctx.translate(hx,hy);ctx.rotate(ang);
+    var hs=1.06+0.14*lunge;ctx.scale(hs,hs);
+    /* 口腔：上下顎之間的暗紅深淵＋舌頭 */
+    ctx.fillStyle="#7f1d1d";
+    ctx.beginPath();ctx.moveTo(-8,0);
+    ctx.lineTo(66,-Math.sin(jaw)*62);
+    ctx.lineTo(70,Math.sin(jaw)*58);
+    ctx.closePath();ctx.fill();
+    ctx.fillStyle="#f472b6";
+    ctx.save();ctx.rotate(jaw*0.85);
+    ctx.beginPath();ctx.ellipse(34,3,26,6.5,0,0,7);ctx.fill();
+    ctx.restore();
+    /* 下顎：奶油色下巴＋向上獠牙，繞鉸鏈張開 */
+    ctx.save();ctx.rotate(jaw);
+    ctx.fillStyle="#f7c948";ctx.strokeStyle="#0a0f1e";
+    ctx.lineWidth=3;
+    ctx.beginPath();
+    ctx.moveTo(-34,-2);
+    ctx.quadraticCurveTo(6,16,52,12);
+    ctx.quadraticCurveTo(72,10,74,2);
+    ctx.quadraticCurveTo(40,-3,-6,-3);
+    ctx.quadraticCurveTo(-28,-3,-34,-2);
+    ctx.closePath();ctx.fill();ctx.stroke();
+    ctx.fillStyle="#fff1f2";
+    ctx.beginPath();ctx.ellipse(22,10,30,6,0,0,7);ctx.fill();
+    ctx.fillStyle="#fff7ed";ctx.strokeStyle="rgba(10,15,30,.6)";
+    ctx.lineWidth=1;
+    for(var lt=0;lt<7;lt++){
+      var ltx=2+lt*10.5,ltl=(lt===6?15:8+(lt%2)*3);
+      ctx.beginPath();ctx.moveTo(ltx-3.4,0);ctx.lineTo(ltx+3.4,0);
+      ctx.lineTo(ltx,-ltl);ctx.closePath();ctx.fill();ctx.stroke();
+    }
+    ctx.restore();
+    /* 上顎＋頭顱：寬扁金黃頭、白斑、怒眉、紅墨鏡紅眼 */
+    ctx.save();ctx.rotate(-jaw*0.72);
+    ctx.fillStyle="#f2b01e";ctx.strokeStyle="#0a0f1e";
+    ctx.lineWidth=3.2;
+    ctx.beginPath();
+    ctx.moveTo(-42,4);
+    ctx.quadraticCurveTo(-48,-26,-16,-36);
+    ctx.quadraticCurveTo(26,-44,56,-26);
+    ctx.quadraticCurveTo(78,-14,76,-3);
+    ctx.quadraticCurveTo(40,3,-4,4);
+    ctx.quadraticCurveTo(-32,5,-42,4);
+    ctx.closePath();ctx.fill();ctx.stroke();
+    ctx.fillStyle="#fff3d6";
+    [[-24,-28,9,5],[8,-34,10,5.4],[36,-28,8,4.6],[-2,-22,7,4],
+     [52,-17,6,3.6]].forEach(function(pt){
+      ctx.beginPath();ctx.ellipse(pt[0],pt[1],pt[2],pt[3],0,0,7);
+      ctx.fill()});
+    ctx.fillStyle="#d97706";
+    [[-32,-16],[-8,-30],[22,-24],[46,-12]].forEach(function(pt){
+      ctx.beginPath();ctx.arc(pt[0],pt[1],2.4,0,7);ctx.fill()});
+    /* 鼻孔＋噴氣 */
+    ctx.fillStyle="#0a0f1e";
+    ctx.beginPath();ctx.arc(64,-13,2.6,0,7);ctx.fill();
+    if(t<0.42){
+      ctx.strokeStyle="rgba(255,255,255,.8)";ctx.lineWidth=2.4;
+      ctx.beginPath();ctx.moveTo(68,-11);
+      ctx.quadraticCurveTo(84,-8,94,-14);ctx.stroke();
+    }
+    /* 上排獠牙：前排最長，咬合時交錯下顎牙 */
+    ctx.fillStyle="#fff7ed";ctx.strokeStyle="rgba(10,15,30,.6)";
+    ctx.lineWidth=1;
+    for(var ut=0;ut<8;ut++){
+      var utx=-2+ut*10.2,utl=(ut>=6?17:9+(ut%2)*3.5);
+      ctx.beginPath();ctx.moveTo(utx-3.6,2);ctx.lineTo(utx+3.6,2);
+      ctx.lineTo(utx,2+utl);ctx.closePath();ctx.fill();ctx.stroke();
+    }
+    /* 紅墨鏡：鏡框壓低、紅鏡片透出直立瞳孔紅眼 */
+    ctx.save();ctx.translate(6,-21);ctx.rotate(0.10);
+    ctx.fillStyle="rgba(220,38,38,.88)";
+    ctx.strokeStyle="#0a0f1e";ctx.lineWidth=2.6;
+    ctx.beginPath();
+    if(ctx.roundRect)ctx.roundRect(-17,-9,36,17,7);
+    else ctx.rect(-17,-9,36,17);
+    ctx.fill();ctx.stroke();
+    ctx.strokeStyle="#0a0f1e";ctx.lineWidth=3.4;
+    ctx.beginPath();ctx.moveTo(-17,-4);ctx.lineTo(-40,-9);ctx.stroke();
+    ctx.fillStyle="#450a0a";
+    ctx.beginPath();ctx.ellipse(4,0,2.6,6.4,0,0,7);ctx.fill();
+    ctx.fillStyle="rgba(255,255,255,.95)";
+    ctx.beginPath();ctx.arc(-6,-4,2.2,0,7);ctx.fill();
+    ctx.restore();
+    /* 壓低的怒眉脊 */
+    ctx.fillStyle="#b45309";ctx.strokeStyle="#0a0f1e";
+    ctx.lineWidth=1.8;
+    ctx.beginPath();ctx.moveTo(-16,-33);ctx.lineTo(22,-27);
+    ctx.lineTo(21,-22);ctx.lineTo(-14,-27);
+    ctx.closePath();ctx.fill();ctx.stroke();
+    ctx.restore();
+    ctx.restore();
+    ctx.restore();
+  });
 }
 function spawnStoneFx(x1,y1,x2,y2,hit,layers){
   var dist=Math.hypot(x2-x1,y2-y1);
@@ -14160,10 +14388,11 @@ function drawCharResidentFx(){
       CHARFX[u.charId];
     var cx=X(u.x),cy=Y(u.y);
     /* 優布勒處決範圍：致殘 3 層（可處決）的目標常駐顯示
-       2.3 格處決圈——優布勒一進圈就自動處決，判定圈就是
+       2.3 格處決圈——優布勒一進圈就自動處決，處決時同在
+       優布勒 2.3 格內的其他敵方一同被處決；判定圈就是
        畫面圈（中心距 2.3 格）；優布勒不在場（倒下）就不畫，
        圈底掛「處決範圍」牌、與優布勒之間拉一條虛線方便
-       雙方判斷距離。純顯示，處決判定不變。 */
+       雙方判斷距離。純顯示。 */
     if((u.marks.cripple||0)>=3&&inView(u.x,u.y,3.0)){
       var ybExec=G.units.filter(function(a){
         return a.charId==="youbule"&&a.alive&&!a.removed&&
@@ -35931,6 +36160,8 @@ var SNIPER_FLAME_INTRO_HTML=
    按鈕在選角畫面右欄（#btnChangelog，紅色），對戰畫面沒有這個按鈕。 */
 var CHANGELOG=[
  {date:"2027-01-01",groups:[
+  {title:"優布勒大改・難度 3 顆・大口處決連帶咬",items:[
+   ["優布勒大改：拿掉移動 +0.2、石弩 +2.1、移動不造成傷害、2 層 -0.6、處決連帶咬","作者裁示優布勒大改，角色難度由 2 顆變 3 顆：移動距離 +0.2 格拿掉（最遠 5.5→5.3 格，斷尾後永久 -1.3 格最遠 4.0 格照舊、吃掉尾巴解除）；自身移動不造成傷害（滑行接觸敵人、核心、水晶都不扣血，跟赫曼、水龍同一類）；石弩射程由拉動距離 +1.9 格改為 +2.1 格（最遠 7.4 格，移動後一次、不可儲存、命中無傷害照舊）；致殘 2 層移動減少由 -0.5 格改為 -0.6 格（1 層拉動偏移 +5°、晃速 +30% 照舊）。處決新增大口咬特效：優布勒靠近致殘 3 層目標 2.3 格內時，巨大金黃守宮頭伸長脖子張大口咬向敵人——上下顎張到最大、紅墨鏡紅眼鎖定、獠牙交錯咬合，咬下瞬間衝擊環加沙塵碎石噴散、畫面震、咬合脆響加守宮嘶吼，咬住嚼兩下才縮回。新增連帶處決：處決觸發時，同在優布勒 2.3 格內的其他敵方（不論致殘層數）一同被處決，一人一口依序咬下，戰況紀錄與全場提示列出全部被處決者。斷尾求生只能固定向前或向後逃 5 格照舊。選角／圖鑑敘述、技能說明、單位面板與負面效果標籤同步，玩家、電腦、訓練場與連線同一套，立繪不動。"]]},
   {title:"猩紅小蝠・移動減少改 0.2 格・侵蝕拖 6 格",items:[
    ["小蝠移動 -0.2 格、被侵蝕目標朝猩紅移動 6 格","作者裁示小蝠可以改了：小蝠移動距離減少由 0.3 格改為 0.2 格（最遠 5.0→5.1 格，兩次移動都一樣）；被侵蝕滿 100% 的目標朝猩紅移動的距離由 5 格改為 6 格（離猩紅不到 6 格就拖到猩紅處），該回合不可行動照舊。猩紅本體可移動、開技能在 1 格內放出小蝠、小蝠每回合移動 2 次不耗移動機會、附身侵蝕每回合 +50%、死亡或附身結束 2 回合後於猩紅處重生、收回下回合重生、猩紅死亡小蝠一同死亡，全不變。選角／圖鑑敘述、技能說明、單位面板與戰況紀錄同步，玩家、電腦、訓練場與連線同一套，立繪不動。"]]},
   {title:"優布勒大招・斷尾只能固定向前或向後",items:[
@@ -38321,8 +38552,8 @@ function debuffsOf(u){
     u.marks.laser+" 層（3 層 1 傷害）",debuffSrcOf(u,"laser","moxie"));
   if(u.marks.cripple)push("殘"+u.marks.cripple,"致殘標記",
     u.marks.cripple+" 層・拉動偏移 +5°、晃速 +30%"+
-    (u.marks.cripple>=2?"・移動 -0.5 格":"")+
-    (u.marks.cripple>=3?"・優布勒靠近 2.3 格內自動處決":""),
+    (u.marks.cripple>=2?"・移動 -0.6 格":"")+
+    (u.marks.cripple>=3?"・優布勒靠近 2.3 格內處決，圈內其他敵方一同處決":""),
     debuffSrcOf(u,"cripple","youbule"));
   if(u.marks.sword)push("劍"+u.marks.sword,"飛劍累積",
     u.marks.sword+" 把（3 把 2 傷害・移動 -"+(u.marks.sword*0.1).toFixed(1)+" 格）",
@@ -38399,7 +38630,7 @@ function isFlying(u){return u.charId==="cangkong"||u.charId==="scarlet"}
 /* 刺陷阱判定：中心進入 0.42 格內即觸發（滑行經過或停下都算） */
 function onTrap(x,y){return TRAPS.some(function(t){return Math.hypot(x-t.x,y-t.y)<0.42})}
 function moveNoDamage(u){
-  if(["heman","chaonong","shuilong","yiwai","knight","giant","fragment","bionic","scarlet","baliesi","demon","remnant","cangkong","huanshuClone"].indexOf(u.charId)>=0)return true;
+  if(["heman","chaonong","shuilong","yiwai","knight","giant","fragment","bionic","scarlet","baliesi","demon","remnant","cangkong","huanshuClone","youbule"].indexOf(u.charId)>=0)return true; /* 優布勒：自身移動不造成傷害（作者裁示） */
   if(u.flags.driving)return true; /* 軍團大招駕駛核心：無法造成傷害（可攻擊核心，另行判定） */
   if(u.flags.chaoMarks>=3)return true;
   /* 獵影三段移動：只有第 2、3 段（tripleStage 1／2）不造成傷害；
@@ -38769,13 +39000,11 @@ function moveLimit(u){
   if(u.charId==="yiwai")bonus+=0.2;
   /* 奪命：自身移動距離永久 +0.2 格（5.3→5.5，作者裁示） */
   if(u.charId==="duoming")bonus+=0.2;
-  /* 優布勒：自身移動 +0.2 格（5.3→5.5）；斷尾後失去 +0.2 並
-     永久 -1.3 格（最遠 4.0），吃掉尾巴解除恢復 */
-  if(u.charId==="youbule"){
-    if(u.flags.tailLost)penalty-=1.3;else bonus+=0.2;
-  }
-  /* 優布勒致殘標記 2 層以上：移動距離 -0.5 格 */
-  if((u.marks.cripple||0)>=2)penalty-=0.5;
+  /* 優布勒：移動距離照常（最遠 5.3 格，作者裁示拿掉 +0.2）；
+     斷尾後永久 -1.3 格（最遠 4.0），吃掉尾巴解除恢復 */
+  if(u.charId==="youbule"&&u.flags.tailLost)penalty-=1.3;
+  /* 優布勒致殘標記 2 層以上：移動距離 -0.6 格 */
+  if((u.marks.cripple||0)>=2)penalty-=0.6;
   /* 能量星人：每 1 能量自身移動 +0.5 格，至多算 3 能量（+1.5 格） */
   if(u.charId==="nengxing")bonus+=Math.min(u.marks.energy||0,3)*0.5;
   /* 惡獸飛劍（飛刀）：身上每一把移動距離 -0.1 格（作者裁示）。
@@ -41132,14 +41361,16 @@ function moxieDecline(p,u,src){
   }
 }
 
-/* ===== 優布勒（新英雄）=====
-   黃色守宮＋紅墨鏡＋自製石弩，移動壓扁彈跳。移動 +0.2 格；
-   每次移動後可射一次石弩（不可儲存，射程拉動距離 +1.9 格），
-   命中無傷害疊致殘（最多 3 層）：1 層拉動偏移 +5°、晃速 +30%；
-   2 層再移動 -0.5 格；3 層再優布勒靠近 2.3 格內自動處決。
+/* ===== 優布勒 =====
+   黃色守宮＋紅墨鏡＋自製石弩，移動壓扁彈跳，自身移動不造成
+   傷害。每次移動後可射一次石弩（不可儲存，射程拉動距離
+   +2.1 格），命中無傷害疊致殘（最多 3 層）：1 層拉動偏移
+   +5°、晃速 +30%；2 層再移動 -0.6 格；3 層再優布勒靠近
+   2.3 格內自動處決，處決時同在優布勒 2.3 格內的其他敵方
+   一同被處決（大口咬特效）。
    大招斷尾求生：致命傷害時跳選擇，原處留尾巴（1 血可破壞）
    並只能固定向前或向後移動 5 格不造成傷害（不能左右／斜向）；
-   斷尾失去 +0.2、永久 -1.3 格，
+   斷尾永久 -1.3 格，
    碰到尾巴吃掉解除（尾巴被破壞就回不來、也不能再斷尾）。 */
 function youbuleDirs(u){
   /* 作者裁示：斷尾只能固定向前或向後移動（直線 5 格，
@@ -41166,7 +41397,7 @@ function applyYoubuleUlt(u,dirIdx){
   sfx("hit");buzz([30,40,30]);
   pushUnit(u,dir.dx*5,dir.dy*5); /* 固定向前或向後移動 5 格，不造成傷害 */
   log("優布勒大招斷尾求生：原處留下尾巴（1 血、可被破壞），"+
-    dir.label+"移動 5 格；失去 +0.2 格、永久移動 -1.3 格，"+
+    dir.label+"移動 5 格；永久移動 -1.3 格，"+
     "碰到尾巴吃掉可解除",u.team);
   triggerAnnounce(u,"優布勒・斷尾求生！",
     "優布勒斷尾求生：留下尾巴，"+dir.label+"移動 5 格",true);
@@ -41224,23 +41455,35 @@ function youbuleDecline(p,u,src){
     damage(u,p.amt,src,o);
   }
 }
-/* 致殘 3 層：優布勒靠近該目標 2.3 格內自動直接處決 */
+/* 致殘 3 層：優布勒靠近該目標 2.3 格內自動直接處決；作者
+   裁示新增：處決時同在優布勒 2.3 格內的其他敵方（不論致殘
+   層數）一同被處決。每名被處決者都有一口大口咬特效——優布勒
+   張大嘴咬向敵人、上下顎咬合（spawnYoubuleBiteFx）。 */
 function youbuleExecuteCheck(u){
   if(!u||u.charId!=="youbule"||!u.alive||u.removed)return;
-  enemiesOf(u).filter(function(e){
-    return (e.marks.cripple||0)>=3&&dist(e,u)<=2.3;
-  }).forEach(function(e){
+  var near=enemiesOf(u).filter(function(e){return dist(e,u)<=2.3});
+  var triggers=near.filter(function(e){
+    return (e.marks.cripple||0)>=3});
+  if(!triggers.length)return;
+  var names=near.map(function(e){return e.name}).join("、");
+  near.forEach(function(e,i){
     if(!e.alive||e.removed)return;
+    spawnYoubuleBiteFx(u.x,u.y,e.x,e.y,i*110);
     spawnBurst(e.x,e.y,"#dc2626","rgba(245,197,24,.95)",true);
     spawnFloat(e.x,e.y+1.35,"處決！","#f87171",true);
-    sfx("killJuice","big");buzz([40,30,60]);
-    log("優布勒靠近致殘 3 層的 "+e.name+" 2.3 格內，自動處決！",u.team);
-    triggerAnnounce(u,"優布勒・處決！",
-      "優布勒處決致殘 3 層的 "+e.name,true);
     kill(e,u,{execute:true});
   });
+  sfx("youbuleBite");buzz([50,30,70]);
+  log("優布勒靠近致殘 3 層的 "+
+    triggers.map(function(e){return e.name}).join("、")+
+    " 2.3 格內，張大口咬下自動處決"+
+    (near.length>triggers.length?
+      "，同在 2.3 格內的其他敵方一同被處決":"")+
+    "："+names,u.team);
+  triggerAnnounce(u,"優布勒・大口處決！",
+    "優布勒處決 "+names,true);
 }
-/* 碰到自己的尾巴：吃掉，解除斷尾移動減少（恢復 +0.2） */
+/* 碰到自己的尾巴：吃掉，解除斷尾移動減少 */
 function youbuleEatTailCheck(u,path){
   if(!u||u.charId!=="youbule"||!u.alive||!u.flags.tailLost)return;
   var tail=youbuleTailOf(u.team);
@@ -41253,7 +41496,7 @@ function youbuleEatTailCheck(u,path){
   spawnBurst(tail.x,tail.y,"#f5c518","rgba(254,243,199,.95)",true);
   spawnFloat(u.x,u.y+1.25,"吃掉尾巴・移動恢復！","#fde68a",true);
   sfx("heal");
-  log("優布勒碰到尾巴並將其吃掉，解除移動距離減少，恢復 +0.2 格",u.team);
+  log("優布勒碰到尾巴並將其吃掉，解除移動距離減少，恢復正常",u.team);
   triggerAnnounce(u,"優布勒吃掉尾巴・移動恢復");
 }
 function presentGuardAsk(){
@@ -41340,7 +41583,7 @@ function presentGuardAsk(){
         Math.max(0,u.hp)+" 血）。可以開大招「斷尾求生」：</p>"+
         "<p>原處留下尾巴（1 血、可被破壞），立刻只能固定向前或"+
         "向後移動 5 格（不造成傷害，不能往左右或斜向逃）；"+
-        "斷尾後失去 +0.2 格、永久移動 -1.3 格，"+
+        "斷尾後永久移動 -1.3 格，"+
         "之後碰到尾巴吃掉可解除。選向前或向後：</p>";
       var ybDirs=youbuleDirs(u);
       if(p.remote){
@@ -46748,8 +46991,8 @@ SKILLS.youbule=[
      log("優布勒石弩命中 "+t.name+"，附加致殘標記（"+
        t.marks.cripple+" 層"+
        (t.marks.cripple===1?"：拉動偏移 +5°、晃速 +30%":
-        t.marks.cripple===2?"：再移動 -0.5 格":
-        "：優布勒靠近 2.3 格內自動處決")+"）",u.team);
+        t.marks.cripple===2?"：再移動 -0.6 格":
+        "：優布勒靠近 2.3 格內處決，圈內其他敵方一同處決")+"）",u.team);
      triggerAnnounce(t,"致殘 "+t.marks.cripple+" 層",
        "優布勒石弩命中 "+t.name+"，致殘 "+t.marks.cripple+" 層",
        t.marks.cripple>=3);
@@ -46760,11 +47003,11 @@ SKILLS.youbule=[
      setTimeout(function(){sfx("stoneMiss")},flyMs2);
      log("優布勒石弩沒有命中",u.team);
    }
- },{range:MAX_SLIDE+1.9,sfx:"none",
+ },{range:MAX_SLIDE+2.1,sfx:"none",
    can:function(u){return u.flags.stoneReady?true:
      "移動後才能射石弩（每次移動後一次、不可儲存）"},
    metaText:function(u){return u.flags.stoneReady?"可發射":"移動後可用"},
-   sub:"移動後發射一次（不可儲存，射程 +1.9 格）；命中無傷害，疊致殘（最多 3 層）"}),
+   sub:"移動後發射一次（不可儲存，射程 +2.1 格）；命中無傷害，疊致殘（最多 3 層）"}),
  S("info","被動：斷尾求生","self",function(u){
    toast(u.flags.tailLost?
      "斷尾中：移動 -1.3 格，碰到場上的尾巴吃掉可解除恢復（尾巴被破壞就回不來）":
@@ -58132,6 +58375,7 @@ function draw(){
     });
   }
   if(G.stoneFx)drawStoneFx(nowFx); /* 優布勒石弩：發射／飛行／命中 */
+  if(G.biteFx)drawYoubuleBiteFx(nowFx); /* 優布勒處決大口咬 */
   /* 小提琴家第一顆音符：停在移動終點等第二顆，終點標記明顯留在場上 */
   if(G.violinMark&&nowFx-G.violinMark.born<30000){
     var vm=G.violinMark,vmPulse=0.5+0.5*Math.sin(nowFx/280);
@@ -65802,7 +66046,7 @@ function updatePanel(){
   if(u.charId==="youbule"){
     tags.push(u.flags.tailLost?
       "<span class='tag bad'>斷尾中・移動 -1.3 格（碰到尾巴吃掉解除）</span>":
-      "<span class='tag good'>移動 +0.2 格・斷尾求生可用</span>");
+      "<span class='tag good'>移動不造成傷害・斷尾求生可用</span>");
     if(u.flags.stoneReady)
       tags.push("<span class='tag good'>石弩可發射（移動後一次・不可儲存）</span>");
   }
@@ -70647,7 +70891,7 @@ function netOnMessage(msg){
           (msg.unitHp||0)+" 血）。可以開大招「斷尾求生」：</p>"+
           "<p>原處留下尾巴（1 血、可被破壞），立刻只能固定向前或"+
           "向後移動 5 格（不造成傷害，不能往左右或斜向逃）；"+
-          "斷尾後失去 +0.2 格、永久移動 -1.3 格，"+
+          "斷尾後永久移動 -1.3 格，"+
           "之後碰到尾巴吃掉可解除。選向前或向後：</p>"+
           "<div class='row'>"+
           ybLabels.map(function(lb,i){
