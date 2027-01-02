@@ -36584,6 +36584,8 @@ var SNIPER_FLAME_INTRO_HTML=
    按鈕在選角畫面右欄（#btnChangelog，紅色），對戰畫面沒有這個按鈕。 */
 var CHANGELOG=[
  {date:"2027-01-02",groups:[
+  {title:"修復：精銳騎士團進化不召普通兵、軍團入場有時沒士兵",items:[
+   ["精銳騎士團進化召普通兵＋軍團入場士兵修復","作者回報精銳騎士團進化後不會召喚普通兵、軍團入場時有時候也會沒有，兩處都查修：一、軍團入場召士兵的位置變數漏定義，入場當下直接出錯——普通兵轉士兵在出錯前已完成，所以有普通兵時看起來正常、沒普通兵（精銳騎士團／深影／恐怖巨人＆博士當特殊，或普通兵已倒下）就整場少那名士兵，後面的選取、重畫與連線同步也一起被中斷，電腦軍團還會卡住整個回合；現在士兵照常在核心旁生成，巴列斯入場召階級 4 惡魔同一個錯誤也一起修好。二、精銳騎士團進化當下直接選取騎士／法師並跳出「召普通兵到我方領地」選點，點我方領地就召，不用自己找按鈕；按取消技能可先做其他行動，之後點騎士或法師的按鈕照樣能召，全團共用限一次不變。電腦的騎士團進化召普通兵改為必放、不再吃技能使用率機率，訓練場開特殊進化也會選取騎士並提示。騎士末端 2 傷害、致命無效、法師魔彈、追加移動、軍團命令與黏液召士兵全不變，玩家、電腦、訓練場與連線同一套，立繪不動。"]]},
   {title:"連線修復：畫面不同步然後卡掉",items:[
    ["連線對戰／合作首領：不同步與卡死修復","作者回報連線有嚴重問題、畫面會不同步然後就卡掉，這次把同步核心整套修好：①局面沒變不再整包重送——以前每次同步都把整包局面重送一遍（Firestore 一包要寫好幾份文件），通道被重複局面塞滿，真正的行動排在後面，畫面自然落後不同步；現在只有局面真的改變才送，序號也只在改變時前進。②舊局面不再蓋掉新局面——重同步或遲到的舊包以前會把剛做完的行動倒帶，兩邊都以為是對方回合、一起卡死；現在會分辨新舊，舊包直接丟棄並回送最新局面讓對方跟上，雙方真的同時行動才以開房者為準。③同步佇列只留最新一包，不再逐包套用過期局面讓畫面越追越落後，中間的播報提示會併進最新包。④對方滑行動畫卡住（切背景、特效出錯）會自動收尾套用局面，不再把操作與後續同步永久鎖死。⑤局面核對不再誤判——以前把兩邊各自的本地編號算進核對，永遠對不上就無限互送重同步把通道灌爆；現在只比對真正的遊戲狀態，連續兩次心跳對不上才重同步。⑥等待對方決定的詢問（鐵衛承擔、模仿者打斷、幻術師選核心）遺失會自動重送，不再永遠等在彈窗；選角準備與英雄公開確認遺失也會重送。⑦Firestore 通道補強：訊息遺失缺號等待由 8 秒縮短為 4 秒並自動要求重同步補齊，送失敗重試加快，監聽靜默失效（訊息不再進來）會自動重新訂閱。兩邊都要重新整理到最新版再連，選角、投硬幣、技能與首領合作規則全不變，立繪不動。"]]},
   {title:"角蛙：自身不可吃自己丟的食物",items:[
@@ -41821,6 +41823,12 @@ $("btnTrainEvo").onclick=function(){
         spawnCharFx(evoFxId,"evo",u.x,u.y,u.x,u.y,{quiet:true});
     })}
   log("訓練場：特殊進化"+(trainingKeep.evolved?"開啟":"關閉"),0);
+  if(trainingKeep.evolved){
+    var qk=specialsOf(0).filter(function(u){
+      return u.charId==="knight"||u.charId==="mage"})[0];
+    if(qk){G.selectedId=qk.id;
+      hint("精銳騎士團進化：點騎士或法師，按「召普通兵到我方領地」選位置（全團限一次）")}
+  }
   draw();updatePanel();
 };
 $("btnTrainSoldier").onclick=function(){
@@ -44193,11 +44201,12 @@ function beginTurn(team,initial,opts){
     return;
   }
   /* 進化（訓練場改由「特殊進化」開關控制，不自動進化） */
-  var syEvoFxDone=false;
+  var syEvoFxDone=false,qishiEvoNow=null;
   if(!G.baliesiMode&&!isTraining())specialsOf(team).forEach(function(u){
     var spId=u.flags.specialId||u.charId;var c=CHAR[spId];
     if(c&&c.evo&&G.round>=c.evo&&!u.evolved){
       u.evolved=true;log(u.name+" 進化了！",team);
+      if(spId==="qishi"&&!qishiEvoNow)qishiEvoNow=u; /* 進化召普通兵：回合開始就跳選點，見下 */
       spawnBurst(u.x,u.y,"#a855f7","#e9d5ff",true);spawnFloat(u.x,u.y+0.9,"進化！","#e9d5ff",true);
       sfx("evolution");showKillFeed(u.name+" 進化了！");
       /* 深影進化：三具身體一起影柱沖天（純視覺，只播一次） */
@@ -44580,6 +44589,22 @@ function beginTurn(team,initial,opts){
   }
   checkWin();draw();updatePanel();
   presentHeroSummonAsk(); /* 可召英雄就直接跳窗問召喚在哪裡 */
+  /* 精銳騎士團進化召普通兵（作者回報進化後不會召喚）：進化當下直接
+     選取騎士／法師並進入「召普通兵到我方領地」選點，不用自己找按鈕；
+     按取消技能可先做其他行動，之後點騎士或法師的按鈕照樣能召（全團限一次）。
+     被跳過回合／先召英雄／電腦／觀戰／連線對方回合不跳，照舊用按鈕。 */
+  if(qishiEvoNow&&!skipping&&!heroSummonPending()&&!cpuTurn()&&
+     !isSpectateMode()&&!isBossMode()&&
+     (!isOnlineMode()||team===NET.myTeam)&&
+     (G.winner===null||G.winner===undefined)){
+    var qd=getSkills(qishiEvoNow).filter(function(d){return d.id==="evoSummon"})[0];
+    G.selectedId=qishiEvoNow.id;
+    if(qd&&!skillReason(qishiEvoNow,qd))startSkill(qishiEvoNow,qd);
+    else{
+      hint("精銳騎士團進化！點騎士或法師，按「召普通兵到我方領地」選位置（全團限一次）");
+      draw();updatePanel();
+    }
+  }
   if(cpuTurn()){
     /* 作者裁示：古代之印對電腦開放套用記憶，電腦回合開始前先給
        玩家套用窗口，避免與電腦行動競態；套用完或跳過才讓電腦行動。
@@ -45284,6 +45309,9 @@ function summonHero(team,core){
   G.mode=null; /* 召完解除強制流程，恢復一般行動與結束回合 */
   var heroId=G.picks[team].hero;
   var spot=heroSummonSpot(team,core);
+  var hx=spot.x,hy=spot.y; /* 英雄落點：軍團士兵／巴列斯階級4惡魔的生成位置基準，
+     舊版漏定義 hx／hy，軍團入場召士兵與巴列斯召惡魔會直接出錯、士兵沒出現，
+     後面的選取／重畫／連線同步也一起被中斷（電腦軍團還會卡住整個回合） */
   var hero=spawnUnit(team,"hero",heroId,spot.x,spot.y);
   if(spot.shifted)
     log("核心前方被 "+(spot.blocker?spot.blocker.name:"單位")+
@@ -46112,7 +46140,9 @@ knight:[
  S("info","被動：騎士","self",function(u){toast("移動不造成傷害，末端敵人 2 傷害；致命攻擊自動無效並強制結束敵方回合（限一次，不在敵方回合觸發時跳過敵方下回合）；我方騎士或是法師移動後，另一方可追加移動（1 回合限 1 次，對面與其他友軍移動不觸發）")},{ignoreBlock:true}),
  S("evoSummon","召普通兵到我方領地","point",qishiEvoSummonExec,
   {uses:1,can:qishiEvoSummonCan,
-   pointCan:function(u,p){return inOwnTerritory(u.team,p.y)?true:"要召在我方領地"},sub:"進化限定，全團共用限一次"})
+   pointCan:function(u,p){return inOwnTerritory(u.team,p.y)?true:"要召在我方領地"},
+   pointHint:"精銳騎士團進化：點我方領地召普通兵（全團限一次；按取消技能可之後再召）",
+   sub:"進化限定，全團共用限一次"})
 ],
 mage:[
  S("info","被動：法師","self",function(u){toast("魔彈限 2 顆、1 回合 1 顆，命中者移動 -1 格；我方騎士或是法師移動後，另一方可追加移動（1 回合限 1 次，對面與其他友軍移動不觸發）")},{ignoreBlock:true}),
@@ -46123,7 +46153,9 @@ mage:[
  },{range:MAX_SLIDE,cd:1,uses:2,sub:"限2顆・1回合1顆，命中者移動 -1 格"}),
  S("evoSummon","召普通兵到我方領地","point",qishiEvoSummonExec,
   {uses:1,can:qishiEvoSummonCan,
-   pointCan:function(u,p){return inOwnTerritory(u.team,p.y)?true:"要召在我方領地"},sub:"進化限定，全團共用限一次"})
+   pointCan:function(u,p){return inOwnTerritory(u.team,p.y)?true:"要召在我方領地"},
+   pointHint:"精銳騎士團進化：點我方領地召普通兵（全團限一次；按取消技能可之後再召）",
+   sub:"進化限定，全團共用限一次"})
 ],
 zero:[
  S("shadow","留下殘影","self",function(u){
@@ -67970,13 +68002,15 @@ async function cpuMaybeSkill(u,usedSkills,token){
     .filter(function(x){return x.plan})
     .sort(function(a,b){return b.plan.score-a.plan.score});
   if(!plans.length)return false;
-  var prob=cpuLevel==="nightmare"?0.97:0.80;
-  if(Math.random()>prob)return false;
   /* 普通不再永遠選評分最高的技能：三成機會在前三名裡挑，
      決策沒那麼精準，但不會挑到明顯亂放的技能。惡夢永遠選最高分。 */
   var pick=(cpuLevel!=="nightmare"&&Math.random()<0.3)
     ?plans[Math.floor(Math.random()*Math.min(3,plans.length))]
     :plans[0];
+  var prob=cpuLevel==="nightmare"?0.97:0.80;
+  /* 精銳騎士團進化召普通兵是進化效果，電腦必放，不吃技能使用率機率，
+     不然進化了卻遲遲不召、團員倒下就整場沒了 */
+  if(pick.d.id!=="evoSummon"&&Math.random()>prob)return false;
   usedSkills[pick.d.id]=(usedSkills[pick.d.id]||0)+1;
   return cpuUseSkill(u,pick.d,pick.plan,token);
 }
