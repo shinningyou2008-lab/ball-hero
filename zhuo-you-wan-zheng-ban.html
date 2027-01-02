@@ -2540,7 +2540,7 @@ var HEROES=[
 {id:"qixia",name:"奇蝦",diff:"3",tags:["突進"],desc:"特性：移動永久+0.3格（最遠5.6），移動終點周圍1.2格內敵方受1傷害。射出標記（場上至多2個、1回合2個，可收回、受擊損壞）；衝殺至標記處路徑敵人1傷害，該標記損壞（不可選當回合標記）。\n絕：1.6格內敵人2傷害；擊殺則吃掉回血至2。"},
 {id:"huangyi",name:"黃衣之主",diff:"1",tags:["控場"],desc:"特性：任一位置召喚觸手（3回合一次、場上至多1隻，召喚當回合不可拍擊）。觸手拍擊1.5格外敵人1傷害後損壞；1.5格內敵人恐懼移動-1.6格。觸手0.1血。\n絕：只剩自身時可用，免疫特殊效果；所有敵方移動永久-1.2格，自身移動+0.4格（最遠5.7）。"},
 {id:"cangkong",name:"蒼空獵手",diff:"3",tags:["突進","控場"],desc:"特性：移動不造成傷害，永遠飛行（不受傷害與技能效果），每回合移動2次，第二次-0.7格。移動痕跡圍成的獵場內目標受其移動傷害；自身在獵場內可受傷害與效果。獵場多大都成立、包住核心也成立，但不可傷核心。\n絕：擊退周圍2格內敵人2格。"},
-{id:"xupuer",name:"宇宙鐵官・蓄普爾星人",diff:"2",tags:["消耗"],desc:"特性：每回合丟正極或負極磁鐵，2.1格內目標變為同極性，自身極性同上一顆磁鐵。同極2.3格內互相排斥各退2.1格；異極2.3格內互相吸引至重疊。觸發者下回合前不可用技能與造成傷害，極性消失。瞄準時顯示落點2.1格範圍圈（正極紅、負極藍）；帶極性單位常駐顯示2.3格吸斥判定圈。大招「殖民彗星大轟炸」（整場一次）：丟出宇宙磁鐵選落點，以落點為中心左右＋上下貫穿全場、寬2格十字轟炸區常駐警告，2回合後自己回合開始引爆，帶內敵方2傷害（交叉處只受一次、不上極性、不傷核心）。"},
+{id:"xupuer",name:"宇宙鐵官・蓄普爾星人",diff:"2",tags:["消耗"],desc:"特性：每回合丟正極或負極磁鐵，2.1格內目標變為同極性，自身極性同上一顆磁鐵。同極2.3格內互相排斥各退2.1格；異極2.3格內互相吸引至重疊。觸發者下回合前不可用技能與造成傷害，極性消失。瞄準時顯示落點2.1格範圍圈（正極紅、負極藍）；帶極性單位常駐顯示2.3格吸斥判定圈。大招「殖民彗星大轟炸」（整場一次）：丟出宇宙磁鐵選落點，以落點為中心左右＋上下貫穿全場、寬1.8格十字轟炸區常駐警告，2回合後自己回合開始引爆，帶內敵方2傷害（交叉處只受一次、不上極性、不傷核心）。"},
 {id:"fubai",name:"腐敗海怪",diff:"1.5",tags:["防守","控場"],desc:"特性：移動前射吐息（射程+0.2格），命中+2層腐蝕，痕跡末端產生腐敗團可再射出留痕（腐敗團射程+0.1格；2回合一次）。移動也留痕；痕跡圍成的腐敗區內目標+1層腐蝕。2層腐蝕受2傷害並清空；擁有腐蝕的敵方移動距離減少0.3格，自身免疫。\n絕：選1處腐敗區，中心放2×2紫色強酸猛毒流域（場上不標字；中心2×2內有敵人時該處不能放，不能直接罩住敵人），接觸直接死亡（停留或滑過都算，雙方都死，自身免疫；限一次）。"},
 {id:"liuguai",name:"瘤怪",diff:"1",tags:["防守","控場"],desc:"特性：自身處放1×1圖騰，或射碎片於末端放2×2圖騰（命中者下回合前不可用技能），兩種可同回合各用一次（各自冷卻2回合）。敵方穿越圖騰時結束敵方回合，自身傳送至圖騰處並破壞圖騰；停在圖騰內則破壞圖騰。自身死亡圖騰消失。\n絕：死亡閃電——在地圖任一處選擇一個底邊3格、高3格的等腰三角形區域（尖端固定朝敵方，不用轉方向），下回合劈下死亡閃電，該處敵方目標受2傷害（不可攻擊核心，範圍不可涵蓋敵方核心；限一次）。"},
 {id:"nailuo",name:"奈落狙擊手",diff:"1.5",tags:["消耗"],desc:"特性：射子彈（射程+1.8格）命中+1層出血；出血者每次移動或用技能+1層，3層受99傷害；整回合無動作-1層（3回合一次）。\n絕：擊殺1名友軍並傳送至該處，出血敵方再+1層。"},
@@ -4138,17 +4138,114 @@ function drawSpriteBody(c,d,opts,charId){
       sCirc(c,-5.4,-9.6,0.9,"#fff");sCirc(c,3.8,-9.6,0.9,"#fff");
       c.strokeStyle="#052e16";c.lineWidth=1.6;c.beginPath();c.arc(0,-2.4,2.6,0.15*Math.PI,0.85*Math.PI);c.stroke();
       sHeadgear(c,d);sProp(c,d);break;
-    case "magnet":
-      sLine(c,-11,7,-16,12,SPRITE_OUTLINE,4.6);sLine(c,11,7,16,12,SPRITE_OUTLINE,4.6);
+    case "magnet":{
+      /* 蓄普爾星人（照立繪造型，立繪本身不動）：藍皮膚光頭
+         外星人、額頭 X 疤、粉紅鼻子與臉頰、咧嘴大笑露牙、
+         巨大紅色高領披風、白銀鎧甲胸前紅色 U 型磁鐵徽記、
+         白肩甲紅 U、金邊金鈕、藍手臂、紅腰帶金扣、周身
+         藍色電弧環。 */
+      /* 藍色電弧環（身後兩道） */
+      c.save();c.lineCap="round";
+      c.shadowColor="rgba(56,189,248,.95)";c.shadowBlur=6;
+      c.strokeStyle="rgba(125,211,252,.9)";c.lineWidth=2.2;
+      c.beginPath();c.ellipse(0,0,20.5,19,-0.35,Math.PI*0.75,Math.PI*1.72);c.stroke();
+      c.beginPath();c.ellipse(0,1,20.5,19,-0.35,Math.PI*-0.28,Math.PI*0.62);c.stroke();
+      c.strokeStyle="rgba(224,242,254,.95)";c.lineWidth=1.1;
+      c.beginPath();c.ellipse(0,0,20.5,19,-0.35,Math.PI*0.85,Math.PI*1.6);c.stroke();
+      c.beginPath();c.ellipse(0,1,20.5,19,-0.35,Math.PI*-0.18,Math.PI*0.5);c.stroke();
+      c.restore();
+      /* 巨大紅色高領披風（頭兩側立起） */
+      sPoly(c,[[-19.5,8],[-19,-16],[-10.5,-19.5],[-7,-6],[-9,6]],"#b91c1c",SPRITE_OUTLINE,1.9);
+      sPoly(c,[[19.5,8],[19,-16],[10.5,-19.5],[7,-6],[9,6]],"#b91c1c",SPRITE_OUTLINE,1.9);
+      sPoly(c,[[-17,-12],[-11.5,-16],[-9,-5],[-11,3]],"#7f1d1d");
+      sPoly(c,[[17,-12],[11.5,-16],[9,-5],[11,3]],"#7f1d1d");
+      /* 藍手臂＋紅銀護腕＋藍手 */
+      sLine(c,-12,4,-16.5,13,"#1e40af",6.4);
+      sLine(c,12,4,16.5,13,"#1e40af",6.4);
+      sRR(c,-19.5,11.5,7,6,2,"#dc2626",SPRITE_OUTLINE,1.4);
+      sRR(c,12.5,11.5,7,6,2,"#dc2626",SPRITE_OUTLINE,1.4);
+      sLine(c,-17.5,13,-13.5,13,"#e8edf3",2);
+      sLine(c,13.5,13,17.5,13,"#e8edf3",2);
+      sCirc(c,-16,18.6,3.1,"#5b8fd6",SPRITE_OUTLINE,1.3);
+      sCirc(c,16,18.6,3.1,"#5b8fd6",SPRITE_OUTLINE,1.3);
+      /* 白銀鎧甲軀幹＋紅側甲 */
+      sRR(c,-12.5,-3,25,21,7,"#e8edf3",SPRITE_OUTLINE,2);
+      sPoly(c,[[-12.5,1],[-9.6,-1],[-9.6,18],[-11,18],[-12.5,12]],"#dc2626");
+      sPoly(c,[[12.5,1],[9.6,-1],[9.6,18],[11,18],[12.5,12]],"#dc2626");
+      /* 胸前紅色 U 型磁鐵徽記（立繪招牌） */
+      c.save();c.lineCap="round";
+      c.strokeStyle="#dc2626";c.lineWidth=4.1;
+      c.beginPath();c.moveTo(-3.9,2.5);c.lineTo(-3.9,9.5);
+      c.quadraticCurveTo(-3.9,13.8,0,13.8);
+      c.quadraticCurveTo(3.9,13.8,3.9,9.5);c.lineTo(3.9,2.5);c.stroke();
+      c.strokeStyle="rgba(255,255,255,.55)";c.lineWidth=1.3;
+      c.beginPath();c.moveTo(-4.7,3.5);c.lineTo(-4.7,9.5);c.stroke();
+      c.restore();
+      /* 金邊＋金鈕＋紅腰帶金扣 */
+      c.strokeStyle="#b45309";c.lineWidth=1.7;
+      c.beginPath();c.moveTo(-9.5,-1.5);
+      c.quadraticCurveTo(0,1.6,9.5,-1.5);c.stroke();
+      sCirc(c,-8.6,0.6,1.9,"#d97706",SPRITE_OUTLINE,1);
+      sCirc(c,8.6,0.6,1.9,"#d97706",SPRITE_OUTLINE,1);
+      sCirc(c,-8.6,0.6,0.8,"#fde68a");sCirc(c,8.6,0.6,0.8,"#fde68a");
+      sRR(c,-11.5,15.8,23,4.6,2,"#b91c1c",SPRITE_OUTLINE,1.4);
+      sRR(c,-2.6,16.1,5.2,4,1.2,"#d97706",SPRITE_OUTLINE,1.1);
+      /* 白肩甲＋紅 U＋金邊 */
+      [-1,1].forEach(function(sgn){
+        sEll(c,sgn*13.5,-1.5,7.6,6.2,"#eef2f7",SPRITE_OUTLINE,1.9);
+        c.save();c.lineCap="round";c.strokeStyle="#dc2626";c.lineWidth=2.6;
+        c.beginPath();c.moveTo(sgn*13.5-2.6,-4.4);
+        c.lineTo(sgn*13.5-2.6,0.4);
+        c.quadraticCurveTo(sgn*13.5-2.6,3.2,sgn*13.5,3.2);
+        c.quadraticCurveTo(sgn*13.5+2.6,3.2,sgn*13.5+2.6,0.4);
+        c.lineTo(sgn*13.5+2.6,-4.4);c.stroke();c.restore();
+        c.strokeStyle="#b45309";c.lineWidth=1.5;
+        c.beginPath();c.ellipse(sgn*13.5,-1.5,7.6,6.2,0,
+          Math.PI*0.15,Math.PI*0.85);c.stroke();
+      });
+      /* 藍皮膚光頭＋耳朵 */
+      sCirc(c,-9.6,-11.5,2.7,"#6ea8dc",SPRITE_OUTLINE,1.3);
+      sCirc(c,9.6,-11.5,2.7,"#6ea8dc",SPRITE_OUTLINE,1.3);
+      sEll(c,0,-12.5,9.8,10.4,"#8fc1ee",SPRITE_OUTLINE,2);
+      sEll(c,-3.4,-18.5,4.6,2.8,"rgba(255,255,255,.55)");
+      /* 金頸環 */
+      c.strokeStyle="#b45309";c.lineWidth=3;c.lineCap="round";
+      c.beginPath();c.arc(0,-6.5,7.6,Math.PI*0.18,Math.PI*0.82);c.stroke();
+      sCirc(c,0,-0.6,1.7,"#d97706",SPRITE_OUTLINE,0.9);
+      /* 額頭 X 疤 */
+      sLine(c,-2.2,-20.6,1.4,-17.4,"rgba(30,58,95,.85)",1.5);
+      sLine(c,1.4,-20.6,-2.2,-17.4,"rgba(30,58,95,.85)",1.5);
+      /* 眯眼壞笑眉眼 */
+      sLine(c,-7,-15.6,-2.6,-14.4,"#1e3a5f",2);
+      sLine(c,7,-15.6,2.6,-14.4,"#1e3a5f",2);
+      sEll(c,-4.4,-12.8,2.5,1.7,"#ffffff",SPRITE_OUTLINE,1.1);
+      sEll(c,4.4,-12.8,2.5,1.7,"#ffffff",SPRITE_OUTLINE,1.1);
+      sCirc(c,-3.7,-12.8,1.05,"#111827");sCirc(c,5.1,-12.8,1.05,"#111827");
+      sCirc(c,-3.4,-13.2,0.38,"#fff");sCirc(c,5.4,-13.2,0.38,"#fff");
+      /* 粉紅臉頰＋粉紅圓鼻 */
+      sEll(c,-6.8,-8.6,2.5,1.7,"rgba(244,114,182,.75)");
+      sEll(c,6.8,-8.6,2.5,1.7,"rgba(244,114,182,.75)");
+      sCirc(c,0,-10.2,2.5,"#f472b6",SPRITE_OUTLINE,1.2);
+      sCirc(c,-0.8,-11,0.8,"rgba(255,255,255,.8)");
+      /* 咧嘴大笑露牙 */
+      c.save();
       c.beginPath();
-      c.moveTo(-12,17);c.lineTo(-12,-6);c.arc(0,-6,12,Math.PI,0);c.lineTo(12,17);
-      c.lineTo(4,17);c.lineTo(4,-5);c.arc(0,-5,4,0,Math.PI,true);c.lineTo(-4,17);c.closePath();
-      c.fillStyle=m;c.fill();c.strokeStyle=SPRITE_OUTLINE;c.lineWidth=2;c.stroke();
-      sRR(c,-12,9,8,8,1,sub,SPRITE_OUTLINE,1.5);sRR(c,4,9,8,8,1,sub,SPRITE_OUTLINE,1.5);
-      c.fillStyle=SPRITE_OUTLINE;c.font="900 8px sans-serif";c.textAlign="center";
-      c.fillText("N",-8,16);c.fillText("S",8,16);
-      sFace(c,0,-11,0.8,d.face);
-      sLine(c,-17,-14,-13,-10,a,2.4);sLine(c,17,-14,13,-10,a,2.4);break;
+      c.moveTo(-6.6,-7.6);
+      c.quadraticCurveTo(0,-3.4,6.6,-7.6);
+      c.quadraticCurveTo(5.2,-1.6,0,-1.4);
+      c.quadraticCurveTo(-5.2,-1.6,-6.6,-7.6);
+      c.closePath();
+      c.fillStyle="#7f1d2d";c.fill();
+      c.strokeStyle=SPRITE_OUTLINE;c.lineWidth=1.5;c.stroke();
+      c.clip();
+      c.fillStyle="#ffffff";c.fillRect(-6.6,-8.4,13.2,2.9);
+      c.strokeStyle="rgba(30,30,40,.55)";c.lineWidth=0.9;
+      [-4,-2,0,2,4].forEach(function(tx){
+        c.beginPath();c.moveTo(tx,-8.4);c.lineTo(tx,-5.4);c.stroke()});
+      c.fillStyle="#e11d48";
+      c.beginPath();c.ellipse(0,-1.2,3.6,1.7,0,Math.PI,Math.PI*2);c.fill();
+      c.restore();
+      break}
     case "dango":{
       /* 疾速丸子：煮熟牛肉丸＋一橫一直兩根竹籤 */
       sLine(c,0,-21,0,20,"#d9b380",3.4);           /* 直竹籤 */
@@ -5672,10 +5769,14 @@ var STORY_FX={
   qixia:function(c){},
   huangyi:function(c){},
   cangkong:function(c){},
-  xupuer:function(c){c.strokeStyle="rgba(56,189,248,.8)";c.lineWidth=1.6;
-    c.beginPath();c.arc(0,2,17.5,3.4,5.9);c.stroke();
-    c.beginPath();c.arc(0,2,17.5,0.2,2.7);c.stroke();
-    sStar(c,0,-16,2.8,"#f0d47a")},
+  xupuer:function(c){c.save();c.lineCap="round";c.lineJoin="round";
+    c.shadowColor="rgba(56,189,248,.95)";c.shadowBlur=5;
+    c.strokeStyle="rgba(125,211,252,.95)";c.lineWidth=1.7;
+    [[-19,-8,-15,-4,-18,1],[18,-12,14,-8,17,-3],[-16,14,-12,17,-15,20]]
+      .forEach(function(p){c.beginPath();c.moveTo(p[0],p[1]);
+        c.lineTo(p[2],p[3]);c.lineTo(p[4],p[5]);c.stroke()});
+    c.restore();
+    fxGlowDots(c,[[-18,-14],[17,8],[13,-17]],"#7dd3fc",1.3)},
   fubai:function(c){},
   liuguai:function(c){},
   nailuo:function(c){fxWisps(c,"rgba(40,25,70,.9)");
@@ -6028,12 +6129,12 @@ function drawHuangyiGodFront(c,time){
 function drawSpriteDetail(c,d,charId){
   var body=d.body,a=d.accent;
   var metal=["bot","mechAngel","mechaCrab","shadowCrab","ironGuard","legionLord",
-    "legionSoldier","cannon","watchtower","knight","soldier"].indexOf(body)>=0;
+    "legionSoldier","cannon","watchtower","knight","soldier","magnet"].indexOf(body)>=0;
   var sea=["kraken","octopus","octoshell","seaFighter","waterDino","carpMan",
     "shrimp","trilobite","trilobiteMonster","tentacle"].indexOf(body)>=0&&
     charId!=="tentacle_h"; /* 黃衣深淵觸手不疊海浪鱗紋，改走霧氣細節 */
   var fur=["fluffyGiant","giantDoc","bladeBeast","scarletBat","turtleKaiju"].indexOf(body)>=0;
-  var gem=["crystal","orb","energyAlien","magnet","zero","linked"].indexOf(body)>=0;
+  var gem=["crystal","orb","energyAlien","zero","linked"].indexOf(body)>=0;
   var doll=["doll","dollBird","parasite"].indexOf(body)>=0;
   var stone=["skeleton","rock","totemDemon","eyeMonster","turtle"].indexOf(body)>=0;
   var mist=["shadow","blob","trio","demonBody","demonMage","accidentDemon",
@@ -10178,29 +10279,57 @@ function sfx(name,arg){
     auNoise(0.55,{when:t+0.05,freq:500,freqTo:4200,vol:0.15,attack:0.08});
     auDrum(t+0.52,0.42,true);
     auNoise(0.4,{when:t+0.52,freq:1600,freqTo:160,filterType:"lowpass",vol:0.24});
-    [0.62,0.82].forEach(function(dt2,i){
-      auTone(i?1175:880,0.16,{when:t+dt2,type:"square",vol:0.045,lowpass:3200});
+    [0.62,0.80,0.98].forEach(function(dt2,i){
+      auTone([880,1175,1568][i],0.17,{when:t+dt2,type:"square",
+        vol:0.042,lowpass:3400});
     });
+    auTone(65,0.9,{when:t+0.52,type:"sine",slideTo:33,vol:0.20});
     buzz([45,30,70]);
   }else if(name==="cometBoom"){
-    /* 殖民彗星引爆：彗星尖嘯墜下→中心大爆炸→十字帶連環
-       爆炸由近到遠滾過去＋碎片雨＋低頻轟鳴拖尾 */
-    auTone(2400,0.42,{when:t,type:"sine",slideTo:320,vol:0.13,attack:0.02});
-    auNoise(0.45,{when:t,freq:6000,freqTo:500,vol:0.16,attack:0.03});
-    auNoise(1.15,{when:t+0.38,freq:1100,freqTo:55,filterType:"lowpass",
-      vol:0.48,attack:0.01});
-    auTone(64,1.25,{when:t+0.38,type:"sine",slideTo:24,vol:0.42});
-    auDrum(t+0.38,0.55,true);
-    [0.55,0.72,0.9,1.1,1.32].forEach(function(dt2,i){
-      auDrum(t+dt2,0.40-i*0.045,true);
-      auNoise(0.34,{when:t+dt2,freq:2400-i*320,freqTo:180,
-        filterType:"lowpass",vol:0.22-i*0.025});
+    /* 殖民彗星引爆（極度浮誇版）：彗星尖嘯呼嘯墜下（0~0.42s，
+       兩道滑音＋風切噪聲漸強＋磁力嗡鳴）→砸落大爆炸（0.42s：
+       次低頻重擊＋寬頻爆裂＋金屬磁鐵碎裂）→十字帶連環爆炸
+       由中心往四邊滾（0.55~1.6s 一串由密到疏的悶爆）→碎片雨
+       ＋低頻轟鳴拖尾。各層峰值錯開、單層音量收斂，靠層數與
+       低頻厚度震撼，不靠硬推音量，壓縮＋限幅兜底不破音。 */
+    /* 呼嘯墜下 */
+    auTone(3200,0.44,{when:t,type:"sine",slideTo:340,vol:0.11,attack:0.03});
+    auTone(2150,0.44,{when:t+0.03,type:"triangle",slideTo:255,
+      vol:0.07,attack:0.04});
+    auNoise(0.46,{when:t,freq:900,freqTo:6500,vol:0.15,attack:0.30});
+    auNoise(0.46,{when:t,freq:240,freqTo:1800,filterType:"lowpass",
+      vol:0.10,attack:0.28});
+    auTone(156,0.44,{when:t,type:"sawtooth",slideTo:622,vol:0.035,
+      attack:0.10,lowpass:2200}); /* 宇宙磁鐵嗡鳴拉高 */
+    /* 砸落大爆炸 0.42s */
+    auNoise(1.25,{when:t+0.42,freq:1500,freqTo:48,filterType:"lowpass",
+      vol:0.42,attack:0.008});
+    auTone(76,1.35,{when:t+0.42,type:"sine",slideTo:29,vol:0.38});
+    auTone(114,0.9,{when:t+0.42,type:"triangle",slideTo:43,vol:0.16});
+    auDrum(t+0.42,0.50,true);
+    auNoise(0.30,{when:t+0.42,freq:6800,freqTo:1600,filterType:"highpass",
+      vol:0.13}); /* 爆裂高頻 */
+    [1568,2093,2637].forEach(function(f,i){
+      auTone(f,0.5-i*0.09,{when:t+0.43+i*0.035,type:"square",
+        slideTo:f*0.62,vol:0.028,lowpass:5200});
+    }); /* 磁鐵金屬碎裂 */
+    /* 十字帶連環爆炸：由密到疏往四邊滾 */
+    [0.56,0.66,0.77,0.89,1.02,1.16,1.32,1.50].forEach(function(dt2,i){
+      auDrum(t+dt2,0.34-i*0.028,true);
+      auNoise(0.36,{when:t+dt2,freq:2600-i*240,freqTo:150,
+        filterType:"lowpass",vol:0.19-i*0.016});
+      if(i%2===0)auTone(92-i*5,0.5,{when:t+dt2,type:"sine",
+        slideTo:36,vol:0.15-i*0.012});
     });
-    auNoise(1.3,{when:t+0.5,freq:5200,freqTo:900,filterType:"highpass",
-      vol:0.10,attack:0.05}); /* 碎片雨 */
-    auNoise(1.8,{when:t+0.6,freq:260,freqTo:60,filterType:"lowpass",
-      vol:0.20,attack:0.2});
-    buzz([90,40,120,40,90]);
+    /* 二次悶爆＋碎片雨＋轟鳴拖尾 */
+    auNoise(0.9,{when:t+1.05,freq:700,freqTo:60,filterType:"lowpass",
+      vol:0.22,attack:0.02});
+    auNoise(1.7,{when:t+0.55,freq:5600,freqTo:800,filterType:"highpass",
+      vol:0.085,attack:0.06});
+    auNoise(2.0,{when:t+0.65,freq:240,freqTo:52,filterType:"lowpass",
+      vol:0.19,attack:0.22});
+    auTone(49,1.9,{when:t+0.7,type:"sine",slideTo:27,vol:0.17,attack:0.18});
+    buzz([70,35,130,45,90,40,70]);
   }else if(name==="tentacleH"){
     /* 黃衣觸手伸出：低沉嗡鳴＋不協和泛音＋氣息噪聲，像恐懼先到 */
     auTone(98,0.85,{when:t,type:"sine",slideTo:58,vol:0.22,attack:0.05});
@@ -12359,10 +12488,13 @@ function spawnDeathBoltFx(x,y,points,opt){
     points:(points||[]).map(function(pt){return {x:pt.x,y:pt.y}})});
   ensurePushLoop();
 }
-/* 蓄普爾大招・殖民彗星大轟炸引爆：彗星拖火焰尾砸進落點、
-   十字帶（寬 2 格橫帶＋直帶）連環爆炸往四邊滾、衝擊波與
-   碎片飛散；粒子數固定上限、裝置吃力／減少動態自動減量，
-   約 1.6 秒收掉不擋單位，連線對方同播。 */
+/* 蓄普爾大招・殖民彗星大轟炸引爆（極度浮誇版）：天色壓暗、
+   巨大彗星拖長火焰尾＋伴隨小彗星群斜砸落點，砸落大閃光＋
+   十字衝擊光束＋多層衝擊波，十字帶連環爆炸加密加大往四邊
+   滾、每爆帶火柱，碎片飛散、煙塵與焦痕收尾；砸落瞬間小震
+   一下（幅度小、作者會暈）。粒子數固定上限、裝置吃力／減少
+   動態自動減量，約 2.4 秒收掉、後段只剩半透明煙塵焦痕不擋
+   單位，連線對方同播。 */
 function spawnCometFx(x,y,points,opt){
   if(simOn())return;
   if(typeof G==="undefined"||!G)return;
@@ -12371,8 +12503,9 @@ function spawnCometFx(x,y,points,opt){
   var rm=reducedMotionFx();
   G.quakeFx.push({kind:"comet",x:x,y:y,team:opt.team||0,
     points:(points||[]).map(function(pt){return {x:pt.x,y:pt.y}}),
-    seed:Math.random()*1000,rm:rm,life:rm?900:1650,born:performance.now()});
+    seed:Math.random()*1000,rm:rm,life:rm?1000:2400,born:performance.now()});
   if(G.quakeFx.length>16)G.quakeFx.shift();
+  if(!rm)setTimeout(function(){hemanShake(6,0,1)},420); /* 砸落小震 */
   if(!opt.quiet)sfx("cometBoom");
   if(!opt.noSync)fxTriggerSync({kind:"comet",x:x,y:y,team:opt.team||0,
     points:(points||[]).map(function(pt){return {x:pt.x,y:pt.y}})});
@@ -14857,11 +14990,13 @@ function shotAimLanding(pv){
   return {x:lx,y:ly};
 }
 /* 蓄普爾大招十字轟炸判定：以落點為中心，左右貫穿全場
-   寬 2 格橫帶（|y−落點y|≤1）＋上下貫穿全場寬 2 格直帶
-   （|x−落點x|≤1），聯集判定、交叉處只算一次。警告帶
-   畫面邊界與此判定完全一致。 */
+   寬 1.8 格橫帶（|y−落點y|≤0.9）＋上下貫穿全場寬 1.8 格
+   直帶（|x−落點x|≤0.9），聯集判定、交叉處只算一次。
+   警告帶畫面邊界與此判定完全一致。 */
+var COMET_HALF=0.9; /* 十字帶半寬：帶寬 1.8 格 */
 function cometContains(cx,cy,x,y){
-  return Math.abs(y-cy)<=1+1e-9||Math.abs(x-cx)<=1+1e-9;
+  return Math.abs(y-cy)<=COMET_HALF+1e-9||
+         Math.abs(x-cx)<=COMET_HALF+1e-9;
 }
 /* 彗星剩餘回合：丟出當下 2，施放者下個自己回合 1，
    再下個自己回合開始引爆（detonateTurn＝丟出回合+4，
@@ -14873,8 +15008,10 @@ function cometRemain(o){
    就是實際判定邊界，半透明填色＋虛線邊，畫在單位底下。 */
 function drawCometCrossBands(cx,cy,alpha,now){
   var hx1=Math.min(X(0),X(W)),hx2=Math.max(X(0),X(W));
-  var hy1=Math.min(Y(cy-1),Y(cy+1)),hy2=Math.max(Y(cy-1),Y(cy+1));
-  var vx1=Math.min(X(cx-1),X(cx+1)),vx2=Math.max(X(cx-1),X(cx+1));
+  var hy1=Math.min(Y(cy-COMET_HALF),Y(cy+COMET_HALF)),
+      hy2=Math.max(Y(cy-COMET_HALF),Y(cy+COMET_HALF));
+  var vx1=Math.min(X(cx-COMET_HALF),X(cx+COMET_HALF)),
+      vx2=Math.max(X(cx-COMET_HALF),X(cx+COMET_HALF));
   var vy1=Math.min(Y(0),Y(H)),vy2=Math.max(Y(0),Y(H));
   var pulse=reducedMotionFx()?0.5:0.5+0.5*Math.sin(now/170);
   ctx.save();
@@ -14937,7 +15074,7 @@ function drawCometAimBand(){
     ellipseAt(ax,ay,ar*SX,ar*SCALE);ctx.stroke();
     ctx.restore();
   });
-  var label="殖民彗星大轟炸・十字寬2格・2回合後引爆・2傷害";
+  var label="殖民彗星大轟炸・十字寬1.8格・2回合後引爆・2傷害";
   ctx.save();
   ctx.font="900 12px 'Noto Sans TC',sans-serif";
   var lw=ctx.measureText(label).width+18;
@@ -23229,33 +23366,89 @@ function waFigureSilhouette(g,x,y,s,col,kind,alpha,t){
     g.beginPath();g.moveTo(4,-24);g.quadraticCurveTo(24,-8,40-ysw,6);g.stroke();
     g.lineCap="butt";
   }else if(kind==="xupuer"){
-    /* 蓄普爾星人：紅白藍磁鐵隊長＋大頭天線＋正負極磁場環 */
+    /* 蓄普爾星人（照立繪造型）：藍皮膚光頭、粉紅鼻、咧嘴
+       大笑、巨大紅高領、白銀鎧甲紅 U 徽記、藍色電弧環 */
     var xpu=Math.sin((t||0)*2.6)*4;
     waHalo(g,0,-52,58,"120,180,255",0.75);
-    g.strokeStyle="rgba(220,60,60,.8)";g.lineWidth=3;
-    g.beginPath();g.ellipse(0,-52,44+xpu,44+xpu,0,Math.PI*0.6,Math.PI*1.7);g.stroke();
-    g.strokeStyle="rgba(56,150,248,.8)";
-    g.beginPath();g.ellipse(0,-52,44+xpu,44+xpu,0,Math.PI*-0.4,Math.PI*0.6);g.stroke();
-    g.fillStyle="#f2f4f6";g.beginPath();
-    g.moveTo(-15,-52);g.lineTo(15,-52);g.lineTo(18,0);g.lineTo(-18,0);
+    g.save();g.lineCap="round";
+    g.shadowColor="rgba(56,189,248,.95)";g.shadowBlur=9;
+    g.strokeStyle="rgba(125,211,252,.9)";g.lineWidth=3.4;
+    g.beginPath();g.ellipse(0,-50,50+xpu,52+xpu,-0.3,Math.PI*0.7,Math.PI*1.75);g.stroke();
+    g.beginPath();g.ellipse(0,-48,50+xpu,52+xpu,-0.3,Math.PI*-0.3,Math.PI*0.65);g.stroke();
+    g.restore();
+    /* 紅高領披風 */
+    g.fillStyle="#b91c1c";g.beginPath();
+    g.moveTo(-34,0);g.lineTo(-30,-66);g.lineTo(-13,-76);
+    g.lineTo(-11,-40);g.lineTo(11,-40);g.lineTo(13,-76);
+    g.lineTo(30,-66);g.lineTo(34,0);g.closePath();g.fill();
+    g.fillStyle="#7f1d1d";g.beginPath();
+    g.moveTo(-27,-58);g.lineTo(-16,-68);g.lineTo(-14,-42);g.lineTo(-22,-10);
     g.closePath();g.fill();
-    g.fillStyle="#dc2626";g.fillRect(-15,-52,30,10);
-    g.fillStyle="#2563eb";g.fillRect(-16,-14,32,9);
-    g.fillStyle="#e8d8c8";g.beginPath();
-    g.ellipse(0,-72,20,17,0,0,Math.PI*2);g.fill();
-    g.strokeStyle="#8a97a8";g.lineWidth=3.4;
-    g.beginPath();g.moveTo(0,-87);g.lineTo(0,-106);g.stroke();
-    g.fillStyle="#ffdf6a";g.beginPath();g.arc(0,-109,5,0,Math.PI*2);g.fill();
-    g.fillStyle="#0d1420";
-    g.beginPath();g.ellipse(-7,-72,4.2,6.4,0.3,0,Math.PI*2);
-    g.ellipse(7,-72,4.2,6.4,-0.3,0,Math.PI*2);g.fill();
-    g.strokeStyle="#c23b4a";g.lineWidth=10;g.lineCap="round";
-    g.beginPath();g.arc(42,-46,17,Math.PI*0.85,Math.PI*2.1);g.stroke();
-    g.strokeStyle="#2563eb";
-    g.beginPath();g.arc(42,-46,17,Math.PI*-0.1,Math.PI*0.85);g.stroke();
+    g.beginPath();
+    g.moveTo(27,-58);g.lineTo(16,-68);g.lineTo(14,-42);g.lineTo(22,-10);
+    g.closePath();g.fill();
+    /* 藍手臂 */
+    g.strokeStyle="#1e40af";g.lineWidth=13;g.lineCap="round";
+    g.beginPath();g.moveTo(-20,-34);g.lineTo(-29,-8);g.stroke();
+    g.beginPath();g.moveTo(20,-34);g.lineTo(29,-8);g.stroke();
     g.lineCap="butt";
-    g.fillStyle="#fff";g.font="900 15px serif";g.textAlign="center";
-    g.fillText("+",26,-66);g.fillText("−",58,-24);
+    /* 白銀鎧甲＋紅側甲＋紅 U 徽記＋金邊金鈕＋紅腰帶 */
+    g.fillStyle="#e8edf3";g.beginPath();
+    g.moveTo(-21,-44);g.lineTo(21,-44);g.lineTo(23,0);g.lineTo(-23,0);
+    g.closePath();g.fill();
+    g.fillStyle="#dc2626";
+    g.fillRect(-23,-40,8,40);g.fillRect(15,-40,8,40);
+    g.save();g.lineCap="round";g.strokeStyle="#dc2626";g.lineWidth=10;
+    g.beginPath();g.moveTo(-8.5,-34);g.lineTo(-8.5,-18);
+    g.quadraticCurveTo(-8.5,-9,0,-9);
+    g.quadraticCurveTo(8.5,-9,8.5,-18);g.lineTo(8.5,-34);g.stroke();
+    g.restore();
+    g.strokeStyle="#b45309";g.lineWidth=3;
+    g.beginPath();g.moveTo(-17,-42);g.quadraticCurveTo(0,-36,17,-42);g.stroke();
+    g.fillStyle="#d97706";
+    g.beginPath();g.arc(-15,-38,3.6,0,Math.PI*2);g.fill();
+    g.beginPath();g.arc(15,-38,3.6,0,Math.PI*2);g.fill();
+    g.fillStyle="#b91c1c";g.fillRect(-22,-7,44,7);
+    g.fillStyle="#d97706";g.fillRect(-4.5,-7,9,7);
+    /* 白肩甲紅 U */
+    [-24,24].forEach(function(sx){
+      g.fillStyle="#eef2f7";g.beginPath();
+      g.ellipse(sx,-40,13,10.5,0,0,Math.PI*2);g.fill();
+      g.save();g.lineCap="round";g.strokeStyle="#dc2626";g.lineWidth=6;
+      g.beginPath();g.moveTo(sx-4.5,-46);g.lineTo(sx-4.5,-38);
+      g.quadraticCurveTo(sx-4.5,-33,sx,-33);
+      g.quadraticCurveTo(sx+4.5,-33,sx+4.5,-38);g.lineTo(sx+4.5,-46);
+      g.stroke();g.restore();
+    });
+    /* 藍皮膚光頭：X 疤、眯眼、粉紅鼻頰、咧嘴大笑 */
+    g.fillStyle="#8fc1ee";g.beginPath();
+    g.ellipse(0,-68,19,20,0,0,Math.PI*2);g.fill();
+    g.strokeStyle="rgba(30,58,95,.85)";g.lineWidth=2.4;g.lineCap="round";
+    g.beginPath();g.moveTo(-4,-84);g.lineTo(2.5,-78);
+    g.moveTo(2.5,-84);g.lineTo(-4,-78);g.stroke();
+    g.strokeStyle="#1e3a5f";g.lineWidth=3.4;
+    g.beginPath();g.moveTo(-13,-74);g.lineTo(-5,-72);
+    g.moveTo(13,-74);g.lineTo(5,-72);g.stroke();
+    g.fillStyle="#ffffff";
+    g.beginPath();g.ellipse(-8,-68.5,4.6,3.1,0,0,Math.PI*2);g.fill();
+    g.beginPath();g.ellipse(8,-68.5,4.6,3.1,0,0,Math.PI*2);g.fill();
+    g.fillStyle="#111827";
+    g.beginPath();g.arc(-6.8,-68.5,1.9,0,Math.PI*2);g.fill();
+    g.beginPath();g.arc(9.2,-68.5,1.9,0,Math.PI*2);g.fill();
+    g.fillStyle="rgba(244,114,182,.75)";
+    g.beginPath();g.ellipse(-12.5,-60,4.6,3.1,0,0,Math.PI*2);g.fill();
+    g.beginPath();g.ellipse(12.5,-60,4.6,3.1,0,0,Math.PI*2);g.fill();
+    g.fillStyle="#f472b6";g.beginPath();
+    g.arc(0,-63,4.6,0,Math.PI*2);g.fill();
+    g.fillStyle="#7f1d2d";g.beginPath();
+    g.moveTo(-12,-57);g.quadraticCurveTo(0,-49,12,-57);
+    g.quadraticCurveTo(9.5,-46,0,-45.5);
+    g.quadraticCurveTo(-9.5,-46,-12,-57);g.closePath();g.fill();
+    g.fillStyle="#ffffff";g.fillRect(-11,-58.5,22,5);
+    g.strokeStyle="rgba(30,30,40,.55)";g.lineWidth=1.4;
+    [-7,-3.5,0,3.5,7].forEach(function(tx){
+      g.beginPath();g.moveTo(tx,-58.5);g.lineTo(tx,-53.5);g.stroke()});
+    g.lineCap="butt";
   }else if(kind==="nengxing"){
     /* 能量星人：灰綠大頭＋紅眼＋嗡嗡能量環＋殘渣光點 */
     var npu=1+Math.sin((t||0)*5.2)*0.07;
@@ -36891,6 +37084,10 @@ var SNIPER_FLAME_INTRO_HTML=
    按鈕在選角畫面右欄（#btnChangelog，紅色），對戰畫面沒有這個按鈕。 */
 var CHANGELOG=[
  {date:"2027-01-02",groups:[
+  {title:"殖民彗星大轟炸特效再浮誇化・十字帶寬改 1.8 格",items:[
+   ["蓄普爾大招：特效極度浮誇＋十字帶寬 2 格改 1.8 格","作者裁示「殖民彗星大轟炸」特效不夠浮誇，大幅加強：引爆前天色壓暗、落點收縮警戒環，巨大彗星拖超長火焰尾、帶著伴隨小彗星群斜砸落點（核上是紅藍宇宙磁鐵）；砸落瞬間大閃光、十字衝擊光束沿兩條帶貫穿全場、多層衝擊波與放射碎片，十字帶連環爆炸加密加大由中心往四邊滾、每爆帶火柱與升起的煙塵，中心巨型火柱＋蕈狀火頭，地面焦痕與熔岩裂紋、火星雨收尾，螢幕只小震一下。音效同步加厚：彗星尖嘯呼嘯墜下、砸落次低頻大爆炸＋磁鐵金屬碎裂、十字帶一串由密到疏的連環悶爆、碎片雨與低頻轟鳴拖尾，各層峰值錯開不破音。同時十字轟炸帶寬度由 2 格改為 1.8 格（橫帶直帶都是，落點兩側各 0.9 格），瞄準預覽、常駐警告帶、小地圖十字、帶內敵方亮圈與實際判定全部同步，警告邊界仍等於判定範圍；2 回合後引爆、帶內敵方 2 傷害、交叉處只受一次、不上極性、不傷核心、整場一次全不變。粒子固定上限、裝置吃力與減少動態自動減量，約 2.4 秒收掉、後段只剩半透明煙塵焦痕不擋單位，玩家、電腦、訓練場、模仿者複製與連線同一套，立繪不動。"]]},
+  {title:"蓄普爾星人場上小人改照立繪造型",items:[
+   ["蓄普爾星人小人：藍皮膚光頭紅高領白甲紅 U","作者裁示蓄普爾星人場上小人改成跟立繪一樣的造型（立繪本身不動）：舊版一顆 U 型磁鐵身體換成藍皮膚光頭外星人——額頭 X 疤、眯眼壞笑、粉紅圓鼻與臉頰、咧嘴大笑露牙，巨大紅色高領披風、白銀鎧甲胸前紅色 U 型磁鐵徽記、白肩甲紅 U、金邊金鈕、藍手臂紅護腕、紅腰帶金扣，周身藍色電弧環與電火花。選角小圖、圖鑑小圖、對戰場上與劇情動畫裡的他同一造型；技能、數值與立繪全不動。"]]},
   {title:"蓄普爾星人新增大招「殖民彗星大轟炸」",items:[
    ["蓄普爾大招：殖民彗星大轟炸（十字轟炸・2 回合後引爆）","作者裁示蓄普爾星人新增大招「殖民彗星大轟炸」，整場一次：丟出宇宙磁鐵選落點（射程照丟磁鐵、瞄準時即時顯示十字警告帶，帶內敵方腳下亮圈），以落點為中心左右貫穿全場寬 2 格橫帶＋上下貫穿全場寬 2 格直帶，十字轟炸區常駐顯示警告與剩餘回合（落點宇宙磁鐵＋「剩 N 回合」牌、小地圖同步標紅色十字），2 回合後在蓄普爾星人自己回合開始時引爆，帶內敵方受 2 傷害、交叉處只受一次，不上極性、不傷核心，蓄普爾倒下照樣炸。警告帶邊界等於實際判定範圍。引爆特效極度浮誇：彗星拖著火焰尾巴斜砸進落點、撞擊閃光與火柱、十字帶連環爆炸由中心往四邊滾、衝擊波擴散、碎片飛散，配專屬丟出／引爆音效與震動；粒子固定上限、裝置吃力自動減量，約 1.6 秒收掉不擋單位太久。電腦蓄普爾照十字判定選罩最多敵人的落點、罩不到人不空放，電腦也會逃出十字警告區。選角／圖鑑敘述與技能說明同步，玩家、電腦、訓練場、模仿者複製與連線同一套，立繪不動。"]]},
   {title:"蓄普爾星人磁鐵顯示範圍圈",items:[
@@ -44628,7 +44825,7 @@ function beginTurn(team,initial,opts){
     return true;
   });
   /* 蓄普爾大招・殖民彗星大轟炸引爆：丟出後 2 回合，
-     施放者自己回合開始引爆十字帶（寬 2 格橫帶＋直帶
+     施放者自己回合開始引爆十字帶（寬 1.8 格橫帶＋直帶
      貫穿全場，聯集判定交叉處只受一次），帶內敵方
      2 傷害、不上極性、不傷核心；施放者倒下照樣炸。 */
   G.objects=G.objects.filter(function(o){
@@ -47627,8 +47824,8 @@ function resolvePolarityInner(src){
   }
 }
 /* 大招・殖民彗星大轟炸（整場一次）：丟出宇宙磁鐵選落點，
-   以落點為中心左右貫穿全場寬 2 格橫帶＋上下貫穿全場
-   寬 2 格直帶十字轟炸區常駐警告，2 回合後在施放者自己
+   以落點為中心左右貫穿全場寬 1.8 格橫帶＋上下貫穿全場
+   寬 1.8 格直帶十字轟炸區常駐警告，2 回合後在施放者自己
    回合開始引爆（beginTurn 結算），帶內敵方 2 傷害、
    交叉處只受一次、不上極性、不傷核心。丟出當下不造成
    傷害；施放者倒下照樣引爆。與每回合丟一顆正／負磁鐵
@@ -47636,11 +47833,11 @@ function resolvePolarityInner(src){
 function cometThrow(u,end){
   G.objects.push({type:"comet",team:u.team,ownerId:u.id,
     x:end.x,y:end.y,placedTurn:G.turn,detonateTurn:G.turn+4});
-  spawnKnockFx(end.x,end.y,1.6,"#f97316");
+  spawnKnockFx(end.x,end.y,2.3,"#f97316");
   spawnBurst(end.x,end.y,"#f97316","rgba(254,215,170,.9)",true);
   spawnFloat(end.x,end.y+1.35,"殖民彗星・2回合後引爆！","#fdba74",true);
   log("蓄普爾星人大招・殖民彗星大轟炸：宇宙磁鐵落下，"+
-    "以落點為中心十字轟炸區（左右＋上下貫穿全場、寬2格）"+
+    "以落點為中心十字轟炸區（左右＋上下貫穿全場、寬1.8格）"+
     "常駐警告，2回合後自己回合開始引爆，帶內敵方2傷害"+
     "（交叉處只受一次、不上極性、不傷核心）",u.team);
 }
@@ -47653,7 +47850,7 @@ SKILLS.xupuer=[
    sub:"落點2.1格內目標變負極（瞄準時藍圈顯示落點範圍）；同極2.3格內各退2.1格，異極吸引重疊，帶極性單位常駐顯示2.3格判定圈"}),
  S("ult","大招・殖民彗星大轟炸","shot",function(u,end){cometThrow(u,end)},
   {uses:1,range:MAX_SLIDE,sfx:"cometUlt",
-   sub:"丟宇宙磁鐵選落點（瞄準時顯示十字警告帶）：以落點為中心左右＋上下貫穿全場、寬2格十字轟炸區常駐警告，2回合後自己回合開始引爆，帶內敵方2傷害（交叉處只受一次、不上極性、不傷核心；限一次）"})
+   sub:"丟宇宙磁鐵選落點（瞄準時顯示十字警告帶）：以落點為中心左右＋上下貫穿全場、寬1.8格十字轟炸區常駐警告，2回合後自己回合開始引爆，帶內敵方2傷害（交叉處只受一次、不上極性、不傷核心；限一次）"})
 ];
 /* 腐敗海怪：移動前射出吐息（射程 MAX_SLIDE+0.2＝最遠 5.5 格，
    作者裁示加強），命中敵方疊 2 層腐蝕（滿 2 層受
@@ -57637,7 +57834,7 @@ function draw(){
       ctx.fillStyle="#c4b5fd";ctx.fillText("死亡閃電將至↓",dbCx,dbLabelY);
     }
     if(o.type==="comet"){
-      /* 蓄普爾大招十字警告區：寬 2 格橫帶＋直帶貫穿全場
+      /* 蓄普爾大招十字警告區：寬 1.8 格橫帶＋直帶貫穿全場
          常駐顯示（邊界＝實際判定），落點宇宙磁鐵＋剩餘
          回合牌，帶內敵方腳下亮圈；剩 1 回合脈動加快。 */
       var cmNow=performance.now(),cmCx=X(o.x),cmCy=Y(o.y);
@@ -59922,141 +60119,370 @@ function draw(){
         ctx.fill();
         ctx.restore();
       }else if(fx.kind==="comet"){
-        /* 殖民彗星大轟炸引爆：彗星拖火焰尾斜砸進落點，
-           撞擊後十字帶（寬 2 格橫帶＋直帶）連環爆炸由
-           中心往四邊滾、衝擊波沿帶擴散、碎片飛散；全部
-           固定數量、種子決定位置，低畫質／減少動態減量，
-           約 1.6 秒收掉不擋單位太久。 */
+        /* 殖民彗星大轟炸引爆（極度浮誇版）：天色壓暗＋落點
+           收縮警戒環，巨大彗星拖超長火焰尾、伴隨小彗星群斜
+           砸落點；砸落大閃光＋十字衝擊光束＋多層衝擊波＋放射
+           碎片，十字帶（寬 1.8 格）連環爆炸加密加大由中心往
+           四邊滾、每爆帶火柱與煙塵，中心巨型火柱＋蕈狀火頭，
+           地面焦痕與熔岩裂紋收尾。全部固定數量、種子決定
+           位置，低畫質／減少動態減量，約 2.4 秒收掉、後段只
+           剩半透明煙塵焦痕不擋單位。 */
         var cmT=nowFx-fx.born,cmCx2=X(fx.x),cmGy2=Y(fx.y);
         var cmLow=fx.rm||PERF_LEVEL>=2;
+        var cmMid=!cmLow&&PERF_LEVEL>=1;
+        var cmImp=0.175; /* 砸落時刻（約 0.42 秒，與音效同步） */
+        var cmFade=t>0.78?Math.max(0,(1-t)/0.22):1;
         ctx.save();ctx.lineCap="round";ctx.lineJoin="round";
-        /* 十字帶焦痕底（撞擊後亮起再淡出） */
-        if(t>0.16){
-          var cmScorch=Math.min(1,(t-0.16)/0.12)*(1-t);
-          ctx.globalAlpha=cmScorch*0.30;ctx.fillStyle="#431407";
-          var cmHx1=Math.min(X(0),X(W)),cmHx2=Math.max(X(0),X(W));
-          var cmHy1=Math.min(Y(fx.y-1),Y(fx.y+1)),
-              cmHy2=Math.max(Y(fx.y-1),Y(fx.y+1));
-          var cmVx1=Math.min(X(fx.x-1),X(fx.x+1)),
-              cmVx2=Math.max(X(fx.x-1),X(fx.x+1));
-          var cmVy1=Math.min(Y(0),Y(H)),cmVy2=Math.max(Y(0),Y(H));
+        var cmHx1=Math.min(X(0),X(W)),cmHx2=Math.max(X(0),X(W));
+        var cmHy1=Math.min(Y(fx.y-COMET_HALF),Y(fx.y+COMET_HALF)),
+            cmHy2=Math.max(Y(fx.y-COMET_HALF),Y(fx.y+COMET_HALF));
+        var cmVx1=Math.min(X(fx.x-COMET_HALF),X(fx.x+COMET_HALF)),
+            cmVx2=Math.max(X(fx.x-COMET_HALF),X(fx.x+COMET_HALF));
+        var cmVy1=Math.min(Y(0),Y(H)),cmVy2=Math.max(Y(0),Y(H));
+        /* 天色壓暗（彗星接近時壓下、砸落后散開） */
+        if(!fx.rm){
+          var cmDark=t<cmImp?(t/cmImp)*0.36:
+            Math.max(0,0.36-(t-cmImp)*1.15);
+          if(cmDark>0.01){
+            ctx.globalAlpha=cmDark;ctx.fillStyle="#160702";
+            ctx.fillRect(cmHx1-40,cmVy1-40,
+              (cmHx2-cmHx1)+80,(cmVy2-cmVy1)+80);
+            ctx.globalAlpha=1;
+          }
+        }
+        /* 十字帶焦痕底＋熔岩裂紋（撞擊後亮起、慢慢冷卻淡出） */
+        if(t>cmImp){
+          var cmScorch=Math.min(1,(t-cmImp)/0.07)*cmFade;
+          ctx.globalAlpha=cmScorch*0.46;ctx.fillStyle="#2a0d02";
           ctx.fillRect(cmHx1,cmHy1,cmHx2-cmHx1,cmHy2-cmHy1);
           ctx.fillRect(cmVx1,cmVy1,cmVx2-cmVx1,cmVy2-cmVy1);
           ctx.globalAlpha=1;
-        }
-        /* 彗星墜落（前 22%）：火焰尾＋燃燒磁鐵核斜砸落點 */
-        if(t<0.30){
-          var cmFall=Math.min(1,t/0.22);
-          var cmEase=cmFall*cmFall;
-          var cmSx=cmCx2-(cmLow?150:280)*(1-cmEase),
-              cmSy=cmGy2-(cmLow?190:340)*(1-cmEase);
-          var cmTail=cmLow?5:9;
-          for(var cmTi=cmTail;cmTi>=1;cmTi--){
-            var cmTf=cmTi/cmTail;
-            var cmTx=cmSx-(cmLow?90:170)*cmTf*(0.4+0.6*cmEase),
-                cmTy=cmSy-(cmLow?110:205)*cmTf*(0.4+0.6*cmEase);
-            ctx.globalAlpha=(1-cmTf)*0.75;
-            ctx.strokeStyle=cmTi%3===0?"#f97316":
-              (cmTi%3===1?"#ef4444":"#fbbf24");
-            ctx.lineWidth=3+13*(1-cmTf);
-            ctx.beginPath();ctx.moveTo(cmTx,cmTy);
-            ctx.lineTo(cmSx,cmSy);ctx.stroke();
+          var cmCracks=cmLow?12:(cmMid?20:30);
+          for(var cmCi=0;cmCi<cmCracks;cmCi++){
+            var cmHoriz=cmCi%2===0;
+            var cmCp=cfHash(fx.seed+cmCi*31.7);
+            var cmCpx=cmHoriz?cmHx1+cmCp*(cmHx2-cmHx1):
+              cmCx2+(cfHash(fx.seed+cmCi*17.3)-0.5)*SX*1.5;
+            var cmCpy=cmHoriz?cmGy2+(cfHash(fx.seed+cmCi*23.9)-0.5)*SCALE*1.5:
+              cmVy1+cmCp*(cmVy2-cmVy1);
+            var cmCa=cfHash(fx.seed+cmCi*41.1)*Math.PI*2;
+            var cmCl=7+cfHash(fx.seed+cmCi*53.3)*15;
+            var cmGlow2=Math.max(0,1-(t-cmImp)/0.62)*
+              (0.65+0.35*Math.sin(cmT/90+cmCi*2.4));
+            if(cmGlow2<=0.02)continue;
+            ctx.globalAlpha=cmGlow2*0.9;
+            ctx.strokeStyle=cmCi%3?"#f97316":"#fbbf24";
+            ctx.lineWidth=2.1;
+            ctx.beginPath();ctx.moveTo(cmCpx,cmCpy);
+            ctx.lineTo(cmCpx+Math.cos(cmCa)*cmCl,
+              cmCpy+Math.sin(cmCa)*cmCl*0.55);
+            ctx.lineTo(cmCpx+Math.cos(cmCa+0.7)*cmCl*1.5,
+              cmCpy+Math.sin(cmCa+0.7)*cmCl*0.8);
+            ctx.stroke();
           }
           ctx.globalAlpha=1;
-          var cmGlow=ctx.createRadialGradient(cmSx,cmSy,2,cmSx,cmSy,34);
-          cmGlow.addColorStop(0,"rgba(255,255,255,.98)");
-          cmGlow.addColorStop(0.35,"rgba(253,224,71,.92)");
-          cmGlow.addColorStop(0.7,"rgba(249,115,22,.55)");
-          cmGlow.addColorStop(1,"rgba(220,38,38,0)");
-          ctx.fillStyle=cmGlow;
-          ctx.beginPath();ctx.arc(cmSx,cmSy,34,0,7);ctx.fill();
-          ctx.fillStyle="#7c2d12";
-          ctx.beginPath();ctx.arc(cmSx,cmSy,10,0,7);ctx.fill();
-          ctx.strokeStyle="#fca5a5";ctx.lineWidth=3.4;
-          ctx.beginPath();ctx.moveTo(cmSx-5,cmSy-7);ctx.lineTo(cmSx-5,cmSy+2);
-          ctx.quadraticCurveTo(cmSx-5,cmSy+7,cmSx,cmSy+7);ctx.stroke();
-          ctx.strokeStyle="#93c5fd";
-          ctx.beginPath();ctx.moveTo(cmSx+5,cmSy-7);ctx.lineTo(cmSx+5,cmSy+2);
-          ctx.quadraticCurveTo(cmSx+5,cmSy+7,cmSx,cmSy+7);ctx.stroke();
         }
-        /* 撞擊閃光＋中心衝擊波（22% 起） */
-        if(t>=0.20){
-          var cmImp=Math.min(1,(t-0.20)/0.55);
-          if(t<0.42){
-            var cmFlash=1-(t-0.20)/0.22;
-            ctx.globalAlpha=cmFlash*0.75;ctx.fillStyle="#fff7ed";
-            ellipseAt(cmCx2,cmGy2,SX*(1.2+2.6*(1-cmFlash)),
-              SCALE*(1.2+2.6*(1-cmFlash)));ctx.fill();
-            ctx.globalAlpha=1;
+        /* 落點收縮警戒環（砸落前） */
+        if(t<cmImp&&!fx.rm){
+          for(var cmWi=0;cmWi<2;cmWi++){
+            var cmWp=((cmT/420)+cmWi*0.5)%1;
+            ctx.globalAlpha=(1-cmWp)*0.85;
+            ctx.strokeStyle="#f87171";ctx.lineWidth=3;
+            ellipseAt(cmCx2,cmGy2,SX*(2.6-2.1*cmWp),
+              SCALE*(2.6-2.1*cmWp));ctx.stroke();
           }
-          [0,0.16,0.32].forEach(function(cmDelay,cmRi){
-            var cmRp=Math.min(1,Math.max(0,(t-0.20-cmDelay)/0.62));
-            if(cmRp<=0)return;
-            ctx.globalAlpha=(1-cmRp)*0.85;
-            ctx.strokeStyle=cmRi===1?"#fbbf24":"#f97316";
-            ctx.lineWidth=5*(1-cmRp)+1.4;
-            ellipseAt(cmCx2,cmGy2,Math.max(3,cmRp*9*SX),
-              Math.max(3,cmRp*9*SCALE));ctx.stroke();
-          });
           ctx.globalAlpha=1;
-          /* 十字帶連環爆炸：沿橫帶／直帶每約 2 格一爆，
-             依離中心距離依序引爆，火球＋煙環＋碎片 */
-          var cmStep=cmLow?3.4:2.1;
-          var cmBoom=function(bx,by,seed){
-            var bd=Math.hypot(bx-fx.x,by-fx.y);
-            var bt=(t-0.22-bd*0.016)/0.34;
-            if(bt<=0||bt>=1)return;
-            var bpx=X(bx),bpy=Y(by);
-            var br=(0.55+1.15*Math.sin(Math.min(1,bt)*Math.PI));
-            var ba=Math.sin(Math.min(1,bt)*Math.PI);
-            var bg=ctx.createRadialGradient(bpx,bpy-6,2,bpx,bpy-6,
-              br*SX*0.95);
-            bg.addColorStop(0,"rgba(255,255,255,"+(0.92*ba)+")");
-            bg.addColorStop(0.35,"rgba(253,224,71,"+(0.85*ba)+")");
-            bg.addColorStop(0.68,"rgba(249,115,22,"+(0.62*ba)+")");
-            bg.addColorStop(1,"rgba(153,27,27,0)");
-            ctx.fillStyle=bg;
-            ctx.beginPath();
-            ctx.ellipse(bpx,bpy-6,br*SX*0.95,br*SCALE*0.95,0,0,7);
-            ctx.fill();
-            /* 碎片飛散（種子決定方向，數量固定） */
-            var cmDeb=cmLow?3:6;
-            for(var cmDi=0;cmDi<cmDeb;cmDi++){
-              var cmDa=cfHash(seed+cmDi*17.3)*Math.PI*2;
-              var cmDd=bt*(26+cfHash(seed+cmDi*29.7)*44);
-              var cmDx=bpx+Math.cos(cmDa)*cmDd;
-              var cmDy=bpy-8+Math.sin(cmDa)*cmDd*0.55+bt*bt*30;
-              ctx.globalAlpha=ba*0.95;
-              ctx.fillStyle=cmDi%2?"#78350f":"#fbbf24";
+        }
+        /* 彗星墜落：主彗星＋伴隨小彗星群，超長火焰尾 */
+        if(t<cmImp+0.035){
+          var cmFall=Math.min(1,t/cmImp);
+          var cmEase=Math.pow(cmFall,1.75);
+          var cmOffX=(cmLow?270:470)*(1-cmEase),
+              cmOffY=(cmLow?330:570)*(1-cmEase);
+          var cmSx=cmCx2-cmOffX,cmSy=cmGy2-cmOffY;
+          var cmComet=function(hx,hy,scale,seed){
+            var cmTailN=cmLow?7:14;
+            for(var cmTi=cmTailN;cmTi>=1;cmTi--){
+              var cmTf=cmTi/cmTailN;
+              var cmWig=Math.sin(cmT/34+cmTi*1.35+seed)*13*cmTf*scale;
+              var cmTx=hx-(cmLow?190:330)*cmTf*scale+cmWig*0.72,
+                  cmTy=hy-(cmLow?230:400)*cmTf*scale-cmWig*0.6;
+              ctx.globalAlpha=(1-cmTf)*0.8*Math.min(1,cmFall*3+0.25);
+              ctx.strokeStyle=cmTi%4===0?"#dc2626":
+                (cmTi%4===1?"#f97316":(cmTi%4===2?"#fbbf24":"#fff7ed"));
+              ctx.lineWidth=(2.5+24*(1-cmTf))*scale;
+              ctx.beginPath();ctx.moveTo(cmTx,cmTy);
+              ctx.quadraticCurveTo((cmTx+hx)/2+cmWig,(cmTy+hy)/2,hx,hy);
+              ctx.stroke();
+            }
+            /* 尾巴火星 */
+            var cmEmb=cmLow?8:20;
+            for(var cmEi=0;cmEi<cmEmb;cmEi++){
+              var cmEf=cfHash(seed+cmEi*19.7);
+              var cmEx=hx-(cmLow?180:320)*cmEf*scale+
+                (cfHash(seed+cmEi*29.3)-0.5)*46*scale*cmEf;
+              var cmEy=hy-(cmLow?220:390)*cmEf*scale+
+                (cfHash(seed+cmEi*37.9)-0.5)*46*scale*cmEf;
+              ctx.globalAlpha=(1-cmEf)*0.95;
+              ctx.fillStyle=cmEi%3?"#fbbf24":"#f97316";
               ctx.beginPath();
-              ctx.arc(cmDx,cmDy,2.6*(1-bt)+0.8,0,7);ctx.fill();
+              ctx.arc(cmEx,cmEy,(2.6*(1-cmEf)+0.8)*scale,0,7);ctx.fill();
             }
             ctx.globalAlpha=1;
-          };
-          for(var cmBx=1;cmBx<W;cmBx+=cmStep)
-            cmBoom(cmBx+(cfHash(fx.seed+cmBx*3.1)-0.5)*0.7,
-              fx.y+(cfHash(fx.seed+cmBx*7.7)-0.5)*1.1,fx.seed+cmBx*13);
-          for(var cmBy=1;cmBy<H;cmBy+=cmStep)
-            cmBoom(fx.x+(cfHash(fx.seed+cmBy*5.3)-0.5)*1.1,
-              cmBy+(cfHash(fx.seed+cmBy*9.1)-0.5)*0.7,fx.seed+cmBy*19+500);
-          /* 命中目標處再補一爆 */
-          (fx.points||[]).forEach(function(pt,pi){
-            cmBoom(pt.x,pt.y,fx.seed+pi*47+900)});
-          /* 中心火柱 */
-          var cmPillar=Math.sin(Math.min(1,(t-0.20)/0.6)*Math.PI);
-          if(cmPillar>0.02){
-            var cmPg=ctx.createLinearGradient(cmCx2,cmGy2,cmCx2,
-              cmGy2-(cmLow?90:150));
-            cmPg.addColorStop(0,"rgba(255,247,237,"+(0.85*cmPillar)+")");
-            cmPg.addColorStop(0.45,"rgba(249,115,22,"+(0.55*cmPillar)+")");
-            cmPg.addColorStop(1,"rgba(220,38,38,0)");
-            ctx.fillStyle=cmPg;
+            var cmGR=(cmLow?50:80)*scale;
+            var cmGlow=ctx.createRadialGradient(hx,hy,2,hx,hy,cmGR);
+            cmGlow.addColorStop(0,"rgba(255,255,255,.99)");
+            cmGlow.addColorStop(0.30,"rgba(253,224,71,.95)");
+            cmGlow.addColorStop(0.62,"rgba(249,115,22,.60)");
+            cmGlow.addColorStop(1,"rgba(220,38,38,0)");
+            ctx.fillStyle=cmGlow;
+            ctx.beginPath();ctx.arc(hx,hy,cmGR,0,7);ctx.fill();
+            /* 燃燒岩核＋熔岩裂紋 */
+            ctx.fillStyle="#571f08";
+            ctx.beginPath();ctx.arc(hx,hy,19*scale,0,7);ctx.fill();
+            ctx.strokeStyle="#fbbf24";ctx.lineWidth=2.2*scale;
             ctx.beginPath();
-            ctx.moveTo(cmCx2-SX*0.85,cmGy2);
-            ctx.lineTo(cmCx2-SX*0.3,cmGy2-(cmLow?90:150));
-            ctx.lineTo(cmCx2+SX*0.3,cmGy2-(cmLow?90:150));
-            ctx.lineTo(cmCx2+SX*0.85,cmGy2);
-            ctx.closePath();ctx.fill();
+            ctx.moveTo(hx-13*scale,hy-6*scale);
+            ctx.lineTo(hx-4*scale,hy+1*scale);
+            ctx.lineTo(hx+5*scale,hy-4*scale);
+            ctx.lineTo(hx+13*scale,hy+3*scale);ctx.stroke();
+            ctx.beginPath();
+            ctx.moveTo(hx-3*scale,hy+13*scale);
+            ctx.lineTo(hx+2*scale,hy+4*scale);ctx.stroke();
+          };
+          /* 伴隨小彗星（殖民彗星群，落點散在十字帶上） */
+          var cmMates=cmLow?1:3;
+          for(var cmMi=0;cmMi<cmMates;cmMi++){
+            var cmLag=0.16+cmMi*0.13;
+            var cmMf=Math.max(0,Math.min(1,(cmFall-cmLag)/(1-cmLag)));
+            if(cmMf<=0)continue;
+            var cmMe=Math.pow(cmMf,1.75);
+            var cmMx=cmCx2+(cmMi-1)*SX*3.4-(cmLow?250:430)*(1-cmMe);
+            var cmMy=cmGy2+(cmMi%2?SCALE*2.2:-SCALE*2.6)-
+              (cmLow?310:520)*(1-cmMe);
+            cmComet(cmMx,cmMy,0.42-cmMi*0.07,fx.seed+cmMi*71+13);
+          }
+          cmComet(cmSx,cmSy,1,fx.seed);
+          /* 主彗星核上的宇宙磁鐵（紅藍 U 型，立繪同款配色） */
+          ctx.lineWidth=8;ctx.lineCap="round";
+          ctx.strokeStyle="#dc2626";
+          ctx.beginPath();ctx.moveTo(cmSx-9,cmSy-13);
+          ctx.lineTo(cmSx-9,cmSy+3);
+          ctx.quadraticCurveTo(cmSx-9,cmSy+12,cmSx,cmSy+12);ctx.stroke();
+          ctx.strokeStyle="#2563eb";
+          ctx.beginPath();ctx.moveTo(cmSx+9,cmSy-13);
+          ctx.lineTo(cmSx+9,cmSy+3);
+          ctx.quadraticCurveTo(cmSx+9,cmSy+12,cmSx,cmSy+12);ctx.stroke();
+          ctx.fillStyle="#f8fafc";
+          ctx.fillRect(cmSx-13,cmSy-18,8,6);
+          ctx.fillRect(cmSx+5,cmSy-18,8,6);
+        }
+        /* 砸落之後：大閃光、十字光束、衝擊波、連環爆炸 */
+        if(t>=cmImp){
+          var cmIt=(t-cmImp)/(1-cmImp); /* 砸落後進度 0~1 */
+          /* 大閃光 */
+          if(cmIt<0.13){
+            var cmFlash=1-cmIt/0.13;
+            var cmFG=ctx.createRadialGradient(cmCx2,cmGy2,4,
+              cmCx2,cmGy2,SX*8.5);
+            cmFG.addColorStop(0,"rgba(255,255,255,"+(0.92*cmFlash)+")");
+            cmFG.addColorStop(0.4,"rgba(254,215,170,"+(0.55*cmFlash)+")");
+            cmFG.addColorStop(1,"rgba(249,115,22,0)");
+            ctx.fillStyle=cmFG;
+            ctx.beginPath();
+            ctx.ellipse(cmCx2,cmGy2,SX*8.5,SCALE*8.5,0,0,7);ctx.fill();
+            ctx.globalAlpha=cmFlash*0.9;ctx.fillStyle="#ffffff";
+            ellipseAt(cmCx2,cmGy2,SX*(1.6+3.4*(1-cmFlash)),
+              SCALE*(1.6+3.4*(1-cmFlash)));ctx.fill();
+            ctx.globalAlpha=1;
+          }
+          /* 十字衝擊光束：沿兩條帶瞬間貫穿全場再收掉 */
+          if(cmIt<0.30){
+            var cmBeam=Math.sin(Math.min(1,cmIt/0.30)*Math.PI);
+            var cmReach=Math.min(1,cmIt/0.10);
+            var cmBw=SCALE*1.7*cmBeam+2;
+            var cmBeamDraw=function(x1,y1,x2,y2){
+              ctx.globalAlpha=cmBeam*0.55;ctx.strokeStyle="#f97316";
+              ctx.lineWidth=cmBw*1.9;
+              ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke();
+              ctx.globalAlpha=cmBeam*0.95;ctx.strokeStyle="#fff7ed";
+              ctx.lineWidth=cmBw;
+              ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke();
+            };
+            cmBeamDraw(cmCx2,cmGy2,
+              cmCx2-(cmCx2-cmHx1)*cmReach,cmGy2);
+            cmBeamDraw(cmCx2,cmGy2,
+              cmCx2+(cmHx2-cmCx2)*cmReach,cmGy2);
+            cmBeamDraw(cmCx2,cmGy2,cmCx2,
+              cmGy2-(cmGy2-cmVy1)*cmReach);
+            cmBeamDraw(cmCx2,cmGy2,cmCx2,
+              cmGy2+(cmVy2-cmGy2)*cmReach);
+            ctx.globalAlpha=1;
+          }
+          /* 多層衝擊波 */
+          [0,0.07,0.15,0.25,0.38].forEach(function(cmDelay,cmRi){
+            var cmRp=Math.min(1,Math.max(0,(cmIt-cmDelay)/0.55));
+            if(cmRp<=0||cmRp>=1)return;
+            ctx.globalAlpha=(1-cmRp)*0.9;
+            ctx.strokeStyle=cmRi%2?"#fbbf24":"#f97316";
+            ctx.lineWidth=8*(1-cmRp)+1.6;
+            ellipseAt(cmCx2,cmGy2,Math.max(3,cmRp*14*SX),
+              Math.max(3,cmRp*14*SCALE));ctx.stroke();
+          });
+          ctx.globalAlpha=1;
+          /* 放射碎片速度線 */
+          if(cmIt<0.4&&!cmLow){
+            var cmStreaks=cmMid?16:28;
+            for(var cmSi2=0;cmSi2<cmStreaks;cmSi2++){
+              var cmSa=cfHash(fx.seed+cmSi2*43.7)*Math.PI*2;
+              var cmSd=cmIt*(9+cfHash(fx.seed+cmSi2*59.1)*7);
+              var cmSx2=cmCx2+Math.cos(cmSa)*cmSd*SX;
+              var cmSy2=cmGy2+Math.sin(cmSa)*cmSd*SCALE-cmIt*46;
+              ctx.globalAlpha=(1-cmIt/0.4)*0.9;
+              ctx.strokeStyle=cmSi2%3?"#78350f":"#fbbf24";
+              ctx.lineWidth=3.2;
+              ctx.beginPath();ctx.moveTo(cmSx2,cmSy2);
+              ctx.lineTo(cmSx2-Math.cos(cmSa)*22,
+                cmSy2-Math.sin(cmSa)*13+7);ctx.stroke();
+            }
+            ctx.globalAlpha=1;
+          }
+          /* 十字帶連環爆炸：加密加大、火柱＋煙塵＋碎片 */
+          var cmStep=cmLow?3.0:(cmMid?1.9:1.35);
+          var cmBoom=function(bx,by,seed,scale){
+            var bd=Math.hypot(bx-fx.x,by-fx.y);
+            var bt=(t-cmImp-0.015-bd*0.0105)/0.27;
+            if(bt<=0||bt>=1.55)return;
+            var bpx=X(bx),bpy=Y(by);
+            if(bt<1){
+              var br=(0.75+1.55*Math.sin(Math.min(1,bt)*Math.PI))*scale;
+              var ba=Math.sin(Math.min(1,bt)*Math.PI);
+              var bg=ctx.createRadialGradient(bpx,bpy-8,2,bpx,bpy-8,
+                br*SX*1.05);
+              bg.addColorStop(0,"rgba(255,255,255,"+(0.95*ba)+")");
+              bg.addColorStop(0.32,"rgba(253,224,71,"+(0.90*ba)+")");
+              bg.addColorStop(0.65,"rgba(249,115,22,"+(0.68*ba)+")");
+              bg.addColorStop(1,"rgba(153,27,27,0)");
+              ctx.fillStyle=bg;
+              ctx.beginPath();
+              ctx.ellipse(bpx,bpy-8,br*SX*1.05,br*SCALE*1.05,0,0,7);
+              ctx.fill();
+              /* 每爆一根火柱 */
+              var cmPh=br*SCALE*2.1*Math.sin(Math.min(1,bt*1.15)*Math.PI);
+              if(cmPh>4){
+                ctx.globalAlpha=ba*0.75;ctx.fillStyle="#ea580c";
+                ctx.beginPath();
+                ctx.moveTo(bpx-SX*0.42*scale,bpy);
+                ctx.quadraticCurveTo(bpx-SX*0.16*scale,bpy-cmPh*0.6,
+                  bpx+(cfHash(seed+7)-0.5)*8,bpy-cmPh);
+                ctx.quadraticCurveTo(bpx+SX*0.16*scale,bpy-cmPh*0.6,
+                  bpx+SX*0.42*scale,bpy);
+                ctx.closePath();ctx.fill();
+                ctx.globalAlpha=ba*0.85;ctx.fillStyle="#fde68a";
+                ctx.beginPath();
+                ctx.moveTo(bpx-SX*0.2*scale,bpy);
+                ctx.quadraticCurveTo(bpx,bpy-cmPh*0.55,bpx,bpy-cmPh*0.78);
+                ctx.quadraticCurveTo(bpx+SX*0.2*scale,bpy-cmPh*0.55,
+                  bpx+SX*0.2*scale,bpy);
+                ctx.closePath();ctx.fill();
+                ctx.globalAlpha=1;
+              }
+              /* 碎片飛散（條狀，種子決定方向） */
+              var cmDeb=cmLow?3:(cmMid?5:7);
+              for(var cmDi=0;cmDi<cmDeb;cmDi++){
+                var cmDa=cfHash(seed+cmDi*17.3)*Math.PI*2;
+                var cmDd=bt*(34+cfHash(seed+cmDi*29.7)*62)*scale;
+                var cmDx=bpx+Math.cos(cmDa)*cmDd;
+                var cmDy=bpy-10+Math.sin(cmDa)*cmDd*0.55+bt*bt*44;
+                ctx.globalAlpha=ba*0.95;
+                ctx.strokeStyle=cmDi%2?"#571f08":"#fbbf24";
+                ctx.lineWidth=3;
+                ctx.beginPath();ctx.moveTo(cmDx,cmDy);
+                ctx.lineTo(cmDx-Math.cos(cmDa)*11,
+                  cmDy-Math.sin(cmDa)*6+3);ctx.stroke();
+              }
+              ctx.globalAlpha=1;
+            }
+            /* 煙塵：爆炸後升起擴散、半透明不擋人 */
+            if(bt>0.38&&cfHash(seed+3.3)<0.72){
+              var cmSt=Math.min(1,(bt-0.38)/1.05);
+              var cmSr=(0.55+1.15*cmSt)*scale;
+              ctx.globalAlpha=(1-cmSt)*0.30*cmFade;
+              ctx.fillStyle="#44403c";
+              ctx.beginPath();
+              ctx.ellipse(bpx+(cfHash(seed+9.1)-0.5)*14,
+                bpy-16-cmSt*58,cmSr*SX*0.8,cmSr*SCALE*0.8,0,0,7);
+              ctx.fill();
+              ctx.globalAlpha=(1-cmSt)*0.20*cmFade;
+              ctx.fillStyle="#78716c";
+              ctx.beginPath();
+              ctx.ellipse(bpx+10,bpy-26-cmSt*72,
+                cmSr*SX*0.55,cmSr*SCALE*0.55,0,0,7);
+              ctx.fill();
+              ctx.globalAlpha=1;
+            }
+          };
+          for(var cmBx=0.7;cmBx<W;cmBx+=cmStep)
+            cmBoom(cmBx+(cfHash(fx.seed+cmBx*3.1)-0.5)*0.6,
+              fx.y+(cfHash(fx.seed+cmBx*7.7)-0.5)*1.2,
+              fx.seed+cmBx*13,1);
+          for(var cmBy=0.7;cmBy<H;cmBy+=cmStep)
+            cmBoom(fx.x+(cfHash(fx.seed+cmBy*5.3)-0.5)*1.2,
+              cmBy+(cfHash(fx.seed+cmBy*9.1)-0.5)*0.6,
+              fx.seed+cmBy*19+500,1);
+          /* 命中目標處再補一爆（放大） */
+          (fx.points||[]).forEach(function(pt,pi){
+            cmBoom(pt.x,pt.y,fx.seed+pi*47+900,1.3)});
+          /* 中心巨型火柱＋蕈狀火頭 */
+          var cmPillar=Math.sin(Math.min(1,cmIt/0.62)*Math.PI);
+          if(cmPillar>0.02){
+            var cmPH=(cmLow?190:320)*cmPillar;
+            [[1.55,"rgba(220,38,38,",0.55],[1.05,"rgba(249,115,22,",0.7],
+             [0.58,"rgba(255,247,237,",0.9]].forEach(function(layer){
+              var cmPg=ctx.createLinearGradient(cmCx2,cmGy2,
+                cmCx2,cmGy2-cmPH);
+              cmPg.addColorStop(0,layer[1]+(layer[2]*cmPillar)+")");
+              cmPg.addColorStop(1,layer[1]+"0)");
+              ctx.fillStyle=cmPg;
+              ctx.beginPath();
+              ctx.moveTo(cmCx2-SX*layer[0],cmGy2);
+              ctx.quadraticCurveTo(cmCx2-SX*layer[0]*0.42,
+                cmGy2-cmPH*0.62,cmCx2-SX*layer[0]*0.30,cmGy2-cmPH);
+              ctx.lineTo(cmCx2+SX*layer[0]*0.30,cmGy2-cmPH);
+              ctx.quadraticCurveTo(cmCx2+SX*layer[0]*0.42,
+                cmGy2-cmPH*0.62,cmCx2+SX*layer[0],cmGy2);
+              ctx.closePath();ctx.fill();
+            });
+            var cmCap=ctx.createRadialGradient(cmCx2,cmGy2-cmPH,4,
+              cmCx2,cmGy2-cmPH,SX*2.6*cmPillar+8);
+            cmCap.addColorStop(0,"rgba(255,247,237,"+(0.9*cmPillar)+")");
+            cmCap.addColorStop(0.45,"rgba(249,115,22,"+(0.65*cmPillar)+")");
+            cmCap.addColorStop(1,"rgba(220,38,38,0)");
+            ctx.fillStyle=cmCap;
+            ctx.beginPath();
+            ctx.ellipse(cmCx2,cmGy2-cmPH,SX*2.6*cmPillar+8,
+              SCALE*1.5*cmPillar+6,0,0,7);ctx.fill();
+          }
+          /* 十字帶上火星雨（後段飄落） */
+          if(!cmLow&&cmIt>0.12){
+            var cmRain=cmMid?22:40;
+            for(var cmRi2=0;cmRi2<cmRain;cmRi2++){
+              var cmRh=cfHash(fx.seed+cmRi2*67.3);
+              var cmRph=(cmIt*1.4+cmRh)%1;
+              var cmRx,cmRy;
+              if(cmRi2%2===0){
+                cmRx=cmHx1+cfHash(fx.seed+cmRi2*71.9)*(cmHx2-cmHx1);
+                cmRy=cmGy2+(cfHash(fx.seed+cmRi2*79.7)-0.5)*SCALE*1.6;
+              }else{
+                cmRx=cmCx2+(cfHash(fx.seed+cmRi2*71.9)-0.5)*SX*1.6;
+                cmRy=cmVy1+cfHash(fx.seed+cmRi2*79.7)*(cmVy2-cmVy1);
+              }
+              ctx.globalAlpha=(1-cmRph)*0.85*cmFade;
+              ctx.fillStyle=cmRi2%3?"#fbbf24":"#f97316";
+              ctx.beginPath();
+              ctx.arc(cmRx,cmRy-70+cmRph*76,1.9,0,7);ctx.fill();
+            }
+            ctx.globalAlpha=1;
           }
         }
         ctx.restore();
@@ -69511,10 +69937,10 @@ function drawMinimap(){
   G.objects.forEach(function(o){
     if(o.type!=="comet")return;
     ctx.fillStyle="rgba(220,38,38,0.38)";
-    ctx.fillRect(mx,Math.min(py(o.y-1),py(o.y+1)),mw,
-      Math.abs(py(o.y+1)-py(o.y-1)));
-    ctx.fillRect(Math.min(px(o.x-1),px(o.x+1)),my,
-      Math.abs(px(o.x+1)-px(o.x-1)),mh);
+    ctx.fillRect(mx,Math.min(py(o.y-COMET_HALF),py(o.y+COMET_HALF)),mw,
+      Math.abs(py(o.y+COMET_HALF)-py(o.y-COMET_HALF)));
+    ctx.fillRect(Math.min(px(o.x-COMET_HALF),px(o.x+COMET_HALF)),my,
+      Math.abs(px(o.x+COMET_HALF)-px(o.x-COMET_HALF)),mh);
     ctx.beginPath();ctx.arc(px(o.x),py(o.y),3.2,0,7);
     ctx.fillStyle="#f97316";ctx.fill();
     ctx.strokeStyle="#fecaca";ctx.lineWidth=1.1;ctx.stroke();
