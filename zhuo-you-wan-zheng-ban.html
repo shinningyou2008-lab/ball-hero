@@ -2528,7 +2528,7 @@ var HEROES=[
 {id:"eshou",name:"惡獸",diff:"3",tags:["消耗","突進"],desc:"特性：每回合射2次飛劍（射程+1.7格，不累積）；目標累計3把飛劍受2傷害，身上一把移動-0.1格。\n絕：擊殺時可用，追加移動1次並再射2次飛劍；每次擊殺刷新。"},
 {id:"shuilong",name:"水龍",diff:"2",tags:["控場"],desc:"特性：2血，移動不造成傷害。選1處下回合產生8×7危險流域（不可轉向，冷卻1回合，場上至多1個）；重疊的橋整座變流域。流域內敵方移動瞬間或用技能受1傷害；自身不在流域內或主動解除時流域消失。\n絕：選1名敵方朝自身移動2格。"},
 {id:"yiwai",name:"意外者",diff:"3",tags:["突進","控場"],desc:"特性：移動永久+0.2格（最遠5.5），移動不造成傷害但命中+1層標記，2層受3傷害。2.3格內有敵方時追加移動（1回合2次）。受致命傷害時可犧牲所有友軍免疫該傷害（限一次，不用先武裝）。扭曲：每回合開始，離自身最近的敵方+1層扭曲（自身至多給予同一目標2層）；每層移動-0.1格、移動時偏移角度+5°；意外者死亡後解除。\n絕：選1座橋變刺陷阱（橋上不可有目標；雙方停在橋上都受1傷害）。"},
-{id:"mulajibu",name:"姆拉基布怪蟲",diff:"1",desc:"特性：丟大石命中第1名敵人附加汙泥；未命中石塊留在終點，本回合可再丟或不丟，不丟回合結束損壞。汙泥：移動-2格並封技能，接觸友軍傳染，移動解除（3回合一次）。死亡後原地留不可穿越軀殼。\n絕：捲成球免疫所有傷害與效果但不可行動，友軍接觸打開；無友軍直接輸。"},
+{id:"mulajibu",name:"姆拉基布怪蟲",diff:"1",tags:["控場"],desc:"特性：丟大石命中第1名敵人附加汙泥；未命中石塊留在終點，本回合可再丟或不丟，不丟回合結束損壞。汙泥：移動-2格並封技能，接觸友軍傳染，移動解除（3回合一次）。死亡後原地留不可穿越軀殼。\n絕：捲成球免疫所有傷害與效果但不可行動，友軍接觸打開；無友軍直接輸。"},
 {id:"wangzi",name:"王子",diff:"1",tags:["突進"],desc:"特性：皇家行軍：鐵衛衝鋒至王子1格內，路徑敵人1傷害（4回合一次）\n絕：自身0.5格內召喚進化鐵衛。"},
 {id:"weikeer",name:"維克爾",diff:"3",desc:"特性：彩蛋英雄，打敗首領維克爾解鎖，只可打電腦／訓練場。14血，技能照首領版、無冷卻、每回合限一招：炎王橫斬、隕神突進、王者十字斬、炎環審判、斷冠雙斬、裂地重斬、王旗三角牢、天劍墜落、王劍墜世。移動終點周圍1.6格1傷害。血量七成狂暴、六成半覺醒、三成五崩壞。\n絕：王劍墜世（限一次）：選落點蓄力1回合，下回合巨劍與劍線墜落全圖衝擊，躲障礙後安全，否則99傷害。"},
 {id:"youbule",name:"優布勒",diff:"3",tags:["突進","消耗"],desc:"特性：自身移動不造成傷害，自身移動距離減少 0.3 格（最遠 5.0 格）。每次自身移動後可發射一次石弩（不可儲存），石弩距離為拉動距離 +2.4 格；命中無傷害，附加致殘標記（最多 4 層，優布勒死亡後敵方身上的致殘標記全部消失）。1 層：拉動角色時偏移幅度 +5°、左右晃動速度 +20%。2 層：再加移動距離 -0.4 格。3 層：左右晃動速度再 +15%（共 +35%）、移動距離減少變為 -0.6 格。4 層：再加優布勒靠近該目標 2.5 格內時自動處決，處決時同在優布勒 2.5 格內的其他敵方一同被處決。\n絕：斷尾求生（限一次）——受致命傷害時可使用，原處留下尾巴（1 血、可被破壞）並立刻只能固定向前或向後移動 5 格（不造成傷害，不能往左右或斜向逃）；斷尾後永久移動再 -1.3 格（最遠 3.7 格），且自身下回合前不可發射石弩；碰到尾巴吃掉可解除斷尾的移動減少（回到最遠 5.0 格），並長出再生尾（不長回原樣），也不能再用斷尾求生。"},
@@ -7632,14 +7632,14 @@ function ensureAudio(){
   if(!AC)return null;
   var ctx=new AC();AU.ctx=ctx;
   AU.master=ctx.createGain();AU.master.gain.value=AU.muted?0:AU.vol;
-  /* 破音修復：舊壓縮器門檻 -16dB、5:1，戰鼓低頻一打就整段被壓扁、
-     泵動變形，聽起來就是破音。改溫和壓縮（-14dB、3.5:1、軟拐點、
-     起音放慢讓鼓頭過去），後面再串一顆軟削波限幅器兜底：
-     0.72 以下完全線性不染色，超過才平滑收向 0.95，
-     音樂＋音效疊到再大也不會硬削波破音。 */
+  /* 破音修復（二）：上一版壓縮器 -14dB／3.5:1 幾乎全程在壓，
+     每下戰鼓整段音樂被泵動變形，還是破。這版把門檻抬到 -11dB、
+     3:1、起音 3ms 只抓峰值，平常不壓、鼓頭瞬間才收；
+     後面軟削波限幅器兜底：0.72 以下完全線性不染色，
+     超過才平滑收向 0.95，音樂＋音效疊到再大也不硬削波。 */
   var comp=ctx.createDynamicsCompressor();
-  comp.threshold.value=-14;comp.knee.value=18;comp.ratio.value=3.5;
-  comp.attack.value=0.008;comp.release.value=0.2;
+  comp.threshold.value=-11;comp.knee.value=12;comp.ratio.value=3;
+  comp.attack.value=0.003;comp.release.value=0.24;
   var limiter=ctx.createWaveShaper();
   var curve=new Float32Array(1024);
   for(var ci=0;ci<1024;ci++){
@@ -7652,7 +7652,14 @@ function ensureAudio(){
   AU.master.connect(comp);comp.connect(limiter);
   limiter.connect(ctx.destination);
   AU.sfxBus=ctx.createGain();AU.sfxBus.gain.value=0.92;AU.sfxBus.connect(AU.master);
-  AU.musicBus=ctx.createGain();AU.musicBus.gain.value=AU.held?0:musicLevel(AU.mode);AU.musicBus.connect(AU.master);
+  AU.musicBus=ctx.createGain();AU.musicBus.gain.value=AU.held?0:musicLevel(AU.mode);
+  /* 音樂專用高通 72Hz：戰鼓／低音的次低頻手機喇叭放不出來，
+     只會把小喇叭推到震破音；切掉後鼓感還在、破音消失，
+     戴耳機也幾乎聽不出差別。殘響／回聲送出也從高通後取，
+     濕聲不帶低頻隆隆聲回來。 */
+  var musicHP=ctx.createBiquadFilter();musicHP.type="highpass";
+  musicHP.frequency.value=72;musicHP.Q.value=0.5;
+  AU.musicBus.connect(musicHP);musicHP.connect(AU.master);
   /* 合成大廳殘響＋少量回聲，讓號角、弦樂與合唱有開場空間感。
      殘響縮短、濕聲降低：舊版 2.4 秒＋0.2 濕聲跟乾聲疊出額外峰值
      又吃手機 CPU，忙時音訊斷續也像破音；衝擊響應頭加 4ms 淡入
@@ -7668,11 +7675,11 @@ function ensureAudio(){
   }
   verb.buffer=verbBuf;
   var verbWet=ctx.createGain();verbWet.gain.value=0.14;
-  AU.musicBus.connect(verb);verb.connect(verbWet);verbWet.connect(AU.master);
+  musicHP.connect(verb);verb.connect(verbWet);verbWet.connect(AU.master);
   var delay=ctx.createDelay(1);delay.delayTime.value=0.31;
   var fb=ctx.createGain();fb.gain.value=0.18;
   var wet=ctx.createGain();wet.gain.value=0.05;
-  AU.musicBus.connect(delay);delay.connect(fb);fb.connect(delay);
+  musicHP.connect(delay);delay.connect(fb);fb.connect(delay);
   delay.connect(wet);wet.connect(AU.master);
   /* 噪聲緩衝做無縫循環：舊版頭尾隨機值直接相接，長噪聲
      （海浪、鈸、合唱氣聲）每 1.2 秒循環點就喀一聲。
@@ -7684,7 +7691,7 @@ function ensureAudio(){
   for(var j=0;j<len-nFade;j++)
     d[j]=j<nFade?raw[j]*(j/nFade)+raw[len-nFade+j]*(1-j/nFade):raw[j];
   AU.noiseBuf=buf;
-  AU.timer=setInterval(musicTick,90);
+  AU.timer=setInterval(musicTick,75);
   /* iOS 被來電／Siri／切 App 打斷會進 interrupted，回到前景就救回來；
      AU.ctx 從不主動 suspend，所以看到非 running 都可以直接 resume */
   ctx.onstatechange=function(){
@@ -7750,6 +7757,16 @@ function setGameMuted(m){
   if(b)b.addEventListener("click",function(){setGameMuted(!AU.muted);});
   syncSoundBtn();
 })();
+/* 節點回收：音樂每步建幾十個節點，播完還掛在總線上累積，
+   一局打 20～30 輪圖越長越大、音訊執行緒越吃力，久了就卡出
+   破音／雜音（故事動畫的音樂修過同樣問題）。每個聲音結束時
+   把自己的節點整批 disconnect，圖大小固定不長大。 */
+function auReap(src,nodes){
+  try{src.onended=function(){
+    for(var i=0;i<nodes.length;i++)
+      try{nodes[i].disconnect()}catch(e){}
+  }}catch(e){}
+}
 function auEnv(gain,t,peak,attack,dur){
   gain.gain.setValueAtTime(0.0001,t);
   gain.gain.exponentialRampToValueAtTime(Math.max(peak,0.0002),t+attack);
@@ -7763,12 +7780,14 @@ function auTone(freq,dur,opts){
   if(opts.slideTo)o.frequency.exponentialRampToValueAtTime(Math.max(20,opts.slideTo),t+dur);
   if(opts.detune)o.detune.value=opts.detune;
   var dest=opts.music?AU.musicBus:AU.sfxBus;
+  var nodes=[o,g];
   if(opts.lowpass){
     var f=ctx.createBiquadFilter();f.type="lowpass";
     f.frequency.setValueAtTime(opts.lowpass,t);
     if(opts.lowpassTo)f.frequency.exponentialRampToValueAtTime(opts.lowpassTo,t+dur);
-    o.connect(f);f.connect(g);
+    o.connect(f);f.connect(g);nodes.push(f);
   }else o.connect(g);
+  auReap(o,nodes);
   /* 音樂音起音至少 6ms：太陡的起音在手機喇叭上就是一聲毛邊 */
   auEnv(g,t,opts.vol||0.15,
     opts.music?Math.max(opts.attack||0.008,0.006):(opts.attack||0.008),dur);
@@ -7785,6 +7804,7 @@ function auNoise(dur,opts){
   var g=ctx.createGain();auEnv(g,t,opts.vol||0.12,
     opts.music?Math.max(opts.attack||0.006,0.006):(opts.attack||0.006),dur);
   src.connect(f);f.connect(g);g.connect(opts.music?AU.musicBus:AU.sfxBus);
+  auReap(src,[src,f,g]);
   src.start(t);src.stop(t+dur+0.05);
 }
 function auDrum(when,vol,deep,music){
@@ -7792,9 +7812,9 @@ function auDrum(when,vol,deep,music){
      手機喇叭放不出來只會震到破音：音樂版音量收 26%、
      低頻下限抬到 44／56Hz，鼓感還在、不再推爆喇叭。
      音效版鼓（勝利、落敗等）維持原樣。 */
-  if(music)vol*=0.74;
+  if(music)vol*=0.70;
   auTone(deep?82:118,deep?0.55:0.34,{when:when,type:"sine",
-    slideTo:music?(deep?44:56):(deep?36:52),
+    slideTo:music?(deep?48:60):(deep?36:52),
     vol:vol,attack:0.004,music:music});
   auNoise(0.16,{when:when,freq:deep?320:900,freqTo:120,filterType:"lowpass",
     vol:vol*0.55,music:music});
@@ -7866,7 +7886,8 @@ function auViolin(midi,when,dur,vol,opts){
     bg.gain.exponentialRampToValueAtTime(0.0001,when+dur);
     src.connect(bf);bf.connect(bg);bg.connect(out);
     src.start(when);src.stop(when+dur+0.05);
-  }
+    auReap(o,[o,o2,og,og2,body,form,form2,out,src,bf,bg]);
+  }else auReap(o,[o,o2,og,og2,body,form,form2,out]);
 }
 function auPluck(midi,when,vol,music){
   auTone(midiHz(midi),0.55,{when:when,type:"triangle",vol:vol,attack:0.005,music:music});
@@ -7887,6 +7908,7 @@ function auVibrato(ctx,oscs,t,dur,cents){
   lg.gain.linearRampToValueAtTime(cents,t+Math.min(dur,0.45));
   lfo.connect(lg);
   oscs.forEach(function(o){lg.connect(o.detune)});
+  auReap(lfo,[lfo,lg]);
   lfo.start(t);lfo.stop(t+dur+0.05);
 }
 /* 號角：雙鋸齒波微失諧＋低八度支撐，濾波器隨吹奏打開，帶一點顫音 */
@@ -7899,17 +7921,19 @@ function auHorn(midi,when,dur,vol){
   filt.frequency.exponentialRampToValueAtTime(920,when+dur);
   filt.connect(out);out.connect(AU.musicBus);
   auSustainEnv(out,when,vol,0.085,dur,0.18);
-  var oscs=[];
+  var oscs=[],nodes=[filt,out];
   /* 內部振盪器增益總和壓在 1.2 以內：舊版 0.55+0.55+0.3=1.4，
      兩支號角（主音＋五度）同時吹峰值直接爆表 */
   [-5,4].forEach(function(det){
     var o=ctx.createOscillator(),g=ctx.createGain();
     o.type="sawtooth";o.frequency.value=f;o.detune.value=det;g.gain.value=0.46;
-    o.connect(g);g.connect(filt);o.start(when);o.stop(when+dur+0.05);oscs.push(o);
+    o.connect(g);g.connect(filt);o.start(when);o.stop(when+dur+0.05);
+    oscs.push(o);nodes.push(o,g);
   });
   var sub=ctx.createOscillator(),sg=ctx.createGain();
   sub.type="triangle";sub.frequency.value=f/2;sg.gain.value=0.26;
   sub.connect(sg);sg.connect(filt);sub.start(when);sub.stop(when+dur+0.05);
+  nodes.push(sub,sg);auReap(oscs[0],nodes);
   auVibrato(ctx,oscs,when,dur,5);
 }
 /* 合唱墊底：多聲部微失諧，經母音共振峰濾波，慢起慢收 */
@@ -7918,21 +7942,25 @@ function auChoir(midi,when,dur,vol){
   var f=midiHz(midi),out=ctx.createGain(),src=ctx.createGain();
   auSustainEnv(out,when,vol,0.55,dur,0.7);
   out.connect(AU.musicBus);
+  var nodes=[out,src];
   var body=ctx.createBiquadFilter();body.type="lowpass";body.frequency.value=1750;
   var bodyG=ctx.createGain();bodyG.gain.value=0.46;
   src.connect(body);body.connect(bodyG);bodyG.connect(out);
+  nodes.push(body,bodyG);
   [[730,1.1,0.7],[1080,1.4,0.38],[2600,2.2,0.1]].forEach(function(fm){
     var bp=ctx.createBiquadFilter();bp.type="bandpass";
     bp.frequency.value=fm[0];bp.Q.value=fm[1];
     var g=ctx.createGain();g.gain.value=fm[2];
-    src.connect(bp);bp.connect(g);g.connect(out);
+    src.connect(bp);bp.connect(g);g.connect(out);nodes.push(bp,g);
   });
   var oscs=[];
   [-7,0,7].forEach(function(det){
     var o=ctx.createOscillator(),g=ctx.createGain();
     o.type="sawtooth";o.frequency.value=f;o.detune.value=det;g.gain.value=0.3;
-    o.connect(g);g.connect(src);o.start(when);o.stop(when+dur+0.05);oscs.push(o);
+    o.connect(g);g.connect(src);o.start(when);o.stop(when+dur+0.05);
+    oscs.push(o);nodes.push(o,g);
   });
+  auReap(oscs[0],nodes);
   auVibrato(ctx,oscs,when,dur,7);
   auNoise(dur,{when:when,freq:950,vol:vol*0.1,attack:Math.min(0.5,dur*0.35),music:true});
 }
@@ -7943,12 +7971,14 @@ function auStringPad(midi,when,dur,vol){
   var filt=ctx.createBiquadFilter();filt.type="lowpass";filt.frequency.value=1550;
   filt.connect(out);out.connect(AU.musicBus);
   auSustainEnv(out,when,vol,0.42,dur,0.55);
-  var oscs=[];
+  var oscs=[],nodes=[filt,out];
   [-6,0,6].forEach(function(det){
     var o=ctx.createOscillator(),g=ctx.createGain();
     o.type="sawtooth";o.frequency.value=f;o.detune.value=det;g.gain.value=0.32;
-    o.connect(g);g.connect(filt);o.start(when);o.stop(when+dur+0.05);oscs.push(o);
+    o.connect(g);g.connect(filt);o.start(when);o.stop(when+dur+0.05);
+    oscs.push(o);nodes.push(o,g);
   });
+  auReap(oscs[0],nodes);
   auVibrato(ctx,oscs,when,dur,4);
 }
 function auStringHit(midi,when,dur,vol){
@@ -7959,11 +7989,14 @@ function auStringHit(midi,when,dur,vol){
   filt.frequency.exponentialRampToValueAtTime(1150,when+dur);
   filt.connect(out);out.connect(AU.musicBus);
   auSustainEnv(out,when,vol,0.014,dur,0.06);
+  var nodes=[filt,out],first=null;
   [-5,5].forEach(function(det){
     var o=ctx.createOscillator(),g=ctx.createGain();
     o.type="sawtooth";o.frequency.value=f;o.detune.value=det;g.gain.value=0.46;
     o.connect(g);g.connect(filt);o.start(when);o.stop(when+dur+0.05);
+    if(!first)first=o;nodes.push(o,g);
   });
+  auReap(first,nodes);
 }
 function auBass(midi,when,dur,vol){
   auTone(midiHz(midi),dur,{when:when,type:"triangle",vol:vol,attack:0.016,music:true});
@@ -10276,9 +10309,9 @@ function battleStageForStep(step){
    破音修復後整體電平降約 1.7dB 留峰值餘裕（壓縮器變溫和後
    實際響度不降反升，只是峰值不再撞牆）。 */
 function musicLevel(mode){
-  return mode==="intro"?0.46:mode==="boss"?0.41:
-    mode==="battle"?0.37+battleMusicStage()*0.03:
-    mode==="select"?0.27:0.35;
+  return mode==="intro"?0.41:mode==="boss"?0.37:
+    mode==="battle"?0.33+battleMusicStage()*0.03:
+    mode==="select"?0.24:0.31;
 }
 /* 音樂音量滑動一律先錨定目前值再 setTargetAtTime：
    直接 cancelScheduledValues＋setTargetAtTime 在部分瀏覽器
@@ -10341,8 +10374,10 @@ function musicTick(){
   if(AU.ctx&&AU.ctx.state!=="running"){auResume(AU.ctx);return}
   violinAmbientTick();
   if(!AU.ctx||!AU.mode||AU.muted||AU.held)return;
-  var ahead=AU.ctx.currentTime+0.38;
-  if(AU.nextTime<AU.ctx.currentTime)AU.nextTime=AU.ctx.currentTime+0.05;
+  /* 預排 0.5 秒：主執行緒被畫布特效卡住時音樂不會斷續爆音；
+     真的落後就從現在重新起排，不把過期的音擠在一起爆出來 */
+  var ahead=AU.ctx.currentTime+0.5;
+  if(AU.nextTime<AU.ctx.currentTime)AU.nextTime=AU.ctx.currentTime+0.08;
   var guard=0;
   while(AU.nextTime<ahead&&guard++<32){
     var dur=scheduleMusicStep(AU.mode,AU.step,AU.nextTime);
@@ -21225,7 +21260,7 @@ function diffDotsHTML(c){
   return "<span class='diffDots' role='img' aria-label='難度圓'>"+dots+"</span>";
 }
 /* 英雄特長標籤（作者裁示）：選角卡／圖鑑卡小標、詳情大標共用；
-   沒給標籤的（姆拉基布怪蟲待定、維克爾不加）不顯示空框。 */
+   沒給標籤的（維克爾不加）不顯示空框。 */
 var ROLE_TAG_CLASS={"突進":"rush","控場":"control","防守":"defense",
   "輔助":"support","消耗":"attrition","成長":"growth","特殊":"special"};
 function roleTagsHTML(c,big){
@@ -36271,6 +36306,8 @@ var SNIPER_FLAME_INTRO_HTML=
    按鈕在選角畫面右欄（#btnChangelog，紅色），對戰畫面沒有這個按鈕。 */
 var CHANGELOG=[
  {date:"2027-01-02",groups:[
+  {title:"姆拉基布怪蟲標籤用控場",items:[
+   ["姆拉基布怪蟲特長標籤：控場","作者裁示姆拉基布怪蟲標籤用控場：原本沒給標籤、選角畫面是空的，現在特長標籤為「控場」，選角卡、圖鑑卡、點開詳情與進戰場公開畫面都顯示紫色「控場」標，選角與圖鑑搜尋打「控場」也找得到他。至此全部英雄標籤齊了（維克爾不加）。技能、數值與立繪全不變。"]]},
   {title:"奈落狙擊手標籤改為消耗",items:[
    ["奈落狙擊手特長標籤：控場改為消耗","作者裁示奈落狙擊手標籤改為消耗：特長標籤由「控場」改為「消耗」，選角卡、圖鑑卡、點開詳情與進戰場公開畫面都顯示黃色「消耗」標，選角與圖鑑搜尋打「消耗」也找得到他（打「控場」不再出現他）。技能、數值與立繪全不變。"]]},
   {title:"進戰場時先公開雙方英雄",items:[
