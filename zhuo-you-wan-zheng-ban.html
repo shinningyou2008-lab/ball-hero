@@ -2329,7 +2329,7 @@ html:fullscreen body,html:-webkit-full-screen body{width:100%;height:100%}
     <div class="bossLevelMenu hidden" id="bossLevelMenu" role="group" aria-label="首領關卡選單"></div>
     <div class="tabs" id="setupTabs">
       <button id="tabSpecial">特殊兵種（33）</button>
-      <button id="tabHero">英雄（29）</button>
+      <button id="tabHero">英雄（28）</button>
     </div>
     <input class="search" id="search" type="search" placeholder="搜尋角色名稱或特長（如：控場）…">
     <div class="grid" id="charGrid"></div>
@@ -2544,7 +2544,7 @@ var HEROES=[
 {id:"fubai",name:"腐敗海怪",diff:"1.5",tags:["防守","控場"],desc:"特性：移動前射吐息（射程+0.2格），命中+2層腐蝕，痕跡末端產生腐敗團可再射出留痕（腐敗團射程+0.1格；2回合一次）。移動也留痕；痕跡圍成的腐敗區內目標+1層腐蝕。2層腐蝕受2傷害並清空；擁有腐蝕的敵方移動距離減少0.3格，自身免疫。\n絕：選1處腐敗區，中心放2×2紫色強酸猛毒流域（場上不標字；中心2×2內有敵人時該處不能放，不能直接罩住敵人），接觸直接死亡（停留或滑過都算，雙方都死，自身免疫；限一次）。"},
 {id:"liuguai",name:"瘤怪",diff:"1",tags:["防守","控場"],desc:"特性：自身處放1×1圖騰，或射碎片於末端放2×2圖騰（命中者下回合前不可用技能），兩種可同回合各用一次（各自冷卻2回合）。敵方穿越圖騰時結束敵方回合，自身傳送至圖騰處並破壞圖騰；停在圖騰內則破壞圖騰。自身死亡圖騰消失。\n絕：死亡閃電——在地圖任一處選擇一個底邊3格、高3格的等腰三角形區域（尖端固定朝敵方，不用轉方向），下回合劈下死亡閃電，該處敵方目標受2傷害（不可攻擊核心，範圍不可涵蓋敵方核心；限一次）。"},
 {id:"nailuo",name:"奈落狙擊手",diff:"1.5",tags:["消耗"],desc:"特性：射子彈（射程+1.8格）命中+1層出血；出血者每次移動或用技能+1層，3層受99傷害；整回合無動作-1層（3回合一次）。\n絕：擊殺1名友軍並傳送至該處，出血敵方再+1層。"},
-{id:"jisuwanzi",name:"疾速丸子",diff:"3",tags:["突進"],desc:"特性：放2根竹籤（中心距≥4格，第一根橫、第二根直，長2格），放完第一根可先移動再放第二根。移動終點停在籤身0.8格內自動移至中心並追加移動（1回合1次）；未停在籤上，場上竹籤全損壞。竹籤存在1回合（冷卻3回合，皆未停上改2回合）。\n絕：死亡下回合2格內爆熱汁2傷害。"},
+{id:"jisuwanzi",name:"疾速丸子",diff:"3",tags:["突進"],codexOnly:true,desc:"特性：放2根竹籤（中心距≥4格，第一根橫、第二根直，長2格），放完第一根可先移動再放第二根。移動終點停在籤身0.8格內自動移至中心並追加移動（1回合1次）；未停在籤上，場上竹籤全損壞。竹籤存在1回合（冷卻3回合，皆未停上改2回合）。\n絕：死亡下回合2格內爆熱汁2傷害。"},
 {id:"xiying",name:"襲影",diff:"3",tags:["控場","突進"],desc:"特性：移動終點0.5格內有障礙時追加移動（1回合限5次），不能攻擊核心。每回合首次移動痕跡化為黑影，可瞬移至黑影處（2回合一次，黑影全損壞）。死亡單位變為不可穿越的黑暗造物。\n絕：地圖任一側生成5×2黑暗造物（與核心、河流至少2格，該處不可有目標）。"},
 {id:"juntuan",name:"軍團",diff:"1",tags:["輔助","控場"],desc:"特性：頭目入場召喚1隻普通兵，普通兵全變士兵。頭目附於核心上時每回合選1種（移動前）：進攻號角（我方領地無敵方時移動所有士兵）、防守訊號（領地有敵方時士兵傳送至頭目旁）、奇襲（士兵移動+0.5格）。士兵死亡+1黏菌，2黏菌在頭目旁召喚普通兵。\n絕：只剩頭目時吸收所有核心駕駛進攻，每顆核心與每消耗2黏菌+1血；無法傷單位、可傷核心。"},
 {id:"eshou",name:"惡獸",diff:"3",tags:["消耗","突進"],desc:"特性：每回合射2次飛劍（射程+1.7格，不累積）；目標累計3把飛劍受2傷害，身上一把移動-0.1格。\n絕：擊殺時可用，追加移動1次並再射2次飛劍；每次擊殺刷新。"},
@@ -36993,7 +36993,8 @@ function renderCodex(){
   $("codexGrid").innerHTML=list.map(function(c){
     var hidden=weikeerHidden(c.id);
     var meta=hidden?"未解鎖・打敗維克爾一次":
-      c.kind==="special"?("第"+(c.evo?c.evo:"X")+"輪進化"):diffDotsHTML(c);
+      c.kind==="special"?("第"+(c.evo?c.evo:"X")+"輪進化")
+      :diffDotsHTML(c)+(c.codexOnly?" 圖鑑限定・暫不開放上場":"");
     return "<button class='card "+(c.kind==="hero"?"heroCard":"specialCard")+
       (codexSel===c.id?" sel":"")+"' data-id='"+c.id+"'>"+
       "<span class='rarity'>"+(hidden?"彩蛋英雄":c.kind==="hero"?"英雄":"特殊")+"</span>"+
@@ -37019,6 +37020,7 @@ function renderCodex(){
     var meta2=c.kind==="special"
       ?"特殊兵種・第 "+(c.evo?c.evo:"X")+" 輪進化"
       :"英雄・"+diffDotsHTML(c)+
+        (c.codexOnly?"・圖鑑限定，暫不開放上場":"")+
         (c.id==="juji"&&sniperFlameEquipped()?"・殘火造型":"");
     /* 狙擊手外觀切換（作者裁示在圖鑑切換）：原本造型／
        維克爾殘火；還沒取得殘火時按鈕鎖住並寫明取得方式，
@@ -37093,6 +37095,8 @@ var SNIPER_FLAME_INTRO_HTML=
    按鈕在選角畫面右欄（#btnChangelog，紅色），對戰畫面沒有這個按鈕。 */
 var CHANGELOG=[
  {date:"2027-01-02",groups:[
+  {title:"疾速丸子暫放圖鑑・暫不開放上場",items:[
+   ["疾速丸子：先放圖鑑就好，選角／電腦／訓練場不能選","作者裁示疾速丸子先移除上場：圖鑑裡保留他的立繪、背景故事與技能敘述（卡片與詳情標明「圖鑑限定・暫不開放上場」），但選角畫面不再出現他，電腦選角與隨機配組也不會抽到他，訓練場同樣不能選他上場；搜尋「丸子」在選角找不到人、在圖鑑照常找得到。其他英雄、技能數值與立繪全不動。"]]},
   {title:"蓄普爾星人新增「控場」標籤・難度改 1 星",items:[
    ["蓄普爾星人：標籤「消耗／控場」・難度 1 星","作者裁示蓄普爾星人新增標籤「控場」，特長標籤由「消耗」改為「消耗／控場」；難度由 2 星改為 1 星。選角卡、圖鑑卡與詳情的標籤和難度圓同步，搜尋「控場」也找得到他。技能、數值與立繪全不動。"]]},
   {title:"殖民彗星大轟炸十字帶寬改回 2 格",items:[
@@ -38233,6 +38237,7 @@ var WEIKEER_LOCKED_HTML="<div class='skillBox'><span class='slabel'>？？？</s
   "解鎖後只可打電腦／訓練場、不可打真人，也不用管平衡。</div></div>";
 function bannedPickReason(team,id){
   if(team!==0&&team!==1)return null;
+  if(CHAR[id]&&CHAR[id].codexOnly)return CHAR[id].name+"暫放圖鑑，暫不開放上場";
   if(id==="weikeer"&&!(typeof isBossSetup==="function"&&isBossSetup())){
     if(!weikeerUnlocked)return "維克爾未解鎖：先打敗首領維克爾一次";
     /* 訓練場也要能用（作者回報無法在訓練場使用）：訓練場只有我方
@@ -38683,7 +38688,7 @@ function uniformInt(n){
 var randomBags={special:[],hero:[]};
 function refillRandomBag(kind){
   var bag=(kind==="special"?SPECIALS:HEROES)
-    .filter(function(c){return c.id!=="weikeer"}) /* 彩蛋不進隨機 */
+    .filter(function(c){return c.id!=="weikeer"&&!c.codexOnly}) /* 彩蛋與圖鑑限定（疾速丸子）不進隨機 */
     .map(function(c){return c.id});
   for(var i=bag.length-1;i>0;i--){
     var j=uniformInt(i+1),t=bag[i];bag[i]=bag[j];bag[j]=t;
@@ -38974,11 +38979,14 @@ function renderSetup(){
   }).join("");
   $("tabSpecial").className=setupTab==="special"?"on":"";
   $("tabHero").className=setupTab==="hero"?"on":"";
+  /* 選角英雄數只算可上場的（圖鑑限定不算；圖鑑分頁照舊顯示全部） */
+  $("tabHero").textContent="英雄（"+HEROES.filter(function(c){return !c.codexOnly}).length+"）";
   $("tabSpecial").disabled=isBossSetup();$("tabHero").disabled=isBossSetup();
   var q=$("search").value.trim();
   /* 首領戰：下方列出四首領立繪卡（點卡選關＋看故事）＋固定陣容只有狙擊手 */
+  /* codexOnly（疾速丸子）：只放圖鑑，選角／訓練場不出現、不能上場 */
   var list=(isBossSetup()?[CHAR.juji]
-    :(setupTab==="special"?SPECIALS:HEROES)).filter(function(c){return charMatchesQuery(c,q)});
+    :(setupTab==="special"?SPECIALS:HEROES)).filter(function(c){return !c.codexOnly&&charMatchesQuery(c,q)});
   var curStep=activeSteps()[setupStep];
   $("charGrid").innerHTML=list.map(function(c){
     /* 同一方互斥：已選機械天使就不能選巴列斯（反之亦然），對方不受影響 */
