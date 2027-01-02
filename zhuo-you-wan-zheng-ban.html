@@ -2500,7 +2500,7 @@ var SPECIALS=[
 {id:"kexuejia",name:"科學家",evo:6,desc:"特性：我方領地與自身位置各放1座傳送門（限一組，不損壞）\n進化：傳送門每回合把2格內目標吸近1格，可關閉。"},
 {id:"yinshi",name:"隱士",evo:7,desc:"特性：與4格內1名敵方交換位置（限一次）\n進化：距離提升至6格。"},
 {id:"quzhu",name:"驅逐",evo:8,desc:"特性：射出炸彈，下回合炸彈周圍3.7格內敵方受1傷害（限一次）\n進化：可追加使用1次。"},
-{id:"yiduan",name:"角蛙",evo:6,desc:"特性：丟出食物，2格內單位不分敵我吃掉，下次移動+2.3格（限一次）。沒被吃掉會一直留在場上，單位移動經過或停進2格內也會吃掉。\n進化：主動技能「鑽土伏擊」（限一次）——在原地鑽進土裡待3回合，土裡不受任何傷害及效果影響、不可行動；3回合後在自己回合開始破土而出，周圍4.3格內敵方受1傷害（不能對核心造成傷害），破土當回合不可移動。"},
+{id:"yiduan",name:"角蛙",evo:6,desc:"特性：丟出食物，2格內單位不分敵我吃掉，下次移動+2.3格（限一次；角蛙自身不可吃自己丟的食物）。沒被吃掉會一直留在場上，單位移動經過或停進2格內也會吃掉（角蛙自身經過也不吃）。\n進化：主動技能「鑽土伏擊」（限一次）——在原地鑽進土裡待3回合，土裡不受任何傷害及效果影響、不可行動；3回合後在自己回合開始破土而出，周圍4.3格內敵方受1傷害（不能對核心造成傷害），破土當回合不可移動。"},
 {id:"shizhen",name:"是真",evo:7,desc:"特性：幹！不揪？？？周圍2.3格領域內，移動與技能無法傷害是真。\n進化：領域內敵方不可用技能。"},
 {id:"chuxing",name:"處刑者",evo:7,desc:"特性：射出鉤子（射程+1.6格），命中第1名敵方下回合前移動-3格（限一次）\n進化：可追加使用1次。"},
 {id:"caice",name:"猜測者",evo:7,desc:"特性：預測敵方下回合行動單位，猜中者該回合不可行動（限一次）\n進化：可追加使用1次。"},
@@ -36584,6 +36584,10 @@ var SNIPER_FLAME_INTRO_HTML=
    按鈕在選角畫面右欄（#btnChangelog，紅色），對戰畫面沒有這個按鈕。 */
 var CHANGELOG=[
  {date:"2027-01-02",groups:[
+  {title:"連線修復：畫面不同步然後卡掉",items:[
+   ["連線對戰／合作首領：不同步與卡死修復","作者回報連線有嚴重問題、畫面會不同步然後就卡掉，這次把同步核心整套修好：①局面沒變不再整包重送——以前每次同步都把整包局面重送一遍（Firestore 一包要寫好幾份文件），通道被重複局面塞滿，真正的行動排在後面，畫面自然落後不同步；現在只有局面真的改變才送，序號也只在改變時前進。②舊局面不再蓋掉新局面——重同步或遲到的舊包以前會把剛做完的行動倒帶，兩邊都以為是對方回合、一起卡死；現在會分辨新舊，舊包直接丟棄並回送最新局面讓對方跟上，雙方真的同時行動才以開房者為準。③同步佇列只留最新一包，不再逐包套用過期局面讓畫面越追越落後，中間的播報提示會併進最新包。④對方滑行動畫卡住（切背景、特效出錯）會自動收尾套用局面，不再把操作與後續同步永久鎖死。⑤局面核對不再誤判——以前把兩邊各自的本地編號算進核對，永遠對不上就無限互送重同步把通道灌爆；現在只比對真正的遊戲狀態，連續兩次心跳對不上才重同步。⑥等待對方決定的詢問（鐵衛承擔、模仿者打斷、幻術師選核心）遺失會自動重送，不再永遠等在彈窗；選角準備與英雄公開確認遺失也會重送。⑦Firestore 通道補強：訊息遺失缺號等待由 8 秒縮短為 4 秒並自動要求重同步補齊，送失敗重試加快，監聽靜默失效（訊息不再進來）會自動重新訂閱。兩邊都要重新整理到最新版再連，選角、投硬幣、技能與首領合作規則全不變，立繪不動。"]]},
+  {title:"角蛙：自身不可吃自己丟的食物",items:[
+   ["角蛙調整：自身不可吃自己丟的食物","作者裁示角蛙改一下、自身不可吃自己丟的食物：丟食物時角蛙本人站在落點 2 格內也不吃、不會拿到下次移動 +2.3 格；食物留在場上時，角蛙自己移動經過或停進 2 格內同樣不吃（只有他一人在範圍內時食物照舊留著等別人）。其他單位照舊不分敵我一起吃（含敵方角蛙；模仿者複製丟食物則模仿者本人不吃）。電腦角蛙改丟給友軍、不再丟給自己，滑向食物的評分也照新規則。選角／圖鑑敘述與技能說明同步，進化鑽土伏擊全不變，立繪不動。"]]},
   {title:"修復：按全螢幕會黑屏",items:[
    ["全螢幕黑屏修復","作者回報按 ⛶ 全螢幕後會黑屏，修好了：內嵌畫面（例如在 Muse 裡開）呼叫原生全螢幕只會給一片黑，現在在這種環境按下去改跳提示、不再黑屏，請用瀏覽器直接開遊戲連結再按 ⛶ 就能全螢幕。用瀏覽器開時，進出全螢幕會連續多次重算尺寸並重畫地圖（以前只算一次，算到工具列收起一半的中間尺寸就會黑），全螢幕尺寸也改用整個螢幕大小計算、直拿旋轉與橫拿都鋪滿；萬一某個瀏覽器全螢幕還是顯示不出來，遊戲會自動離開全螢幕回到正常畫面，不會卡在黑屏。手機與平板版面、聲音鈕位置、遊戲規則與立繪全不變。"]]},
   {title:"介面・全螢幕按鈕",items:[
@@ -37743,8 +37747,11 @@ var cpuBusy=false, cpuToken=0;
    發現不一致以開房者局面重新同步。模仿者打斷由防守方手機決定。 */
 var NET={pc:null,dc:null,role:null,myTeam:0,connected:false,connecting:false,bossCoop:false,
   myReady:false,peerReady:false,peerPicks:null,started:false,winnerShown:false,
-  vec:{h:0,g:0},lastSentHash:{},lastAnim:null,lastAnnounce:null,syncTimer:null,
-  queue:[],animating:false,chunks:{},chunkSeq:0,pingTimer:null,lastActivity:0,
+  vec:{h:0,g:0},appliedVec:{h:0,g:0},lastSentHash:{},lastSentHashStr:"",
+  lastAnim:null,lastAnnounce:null,syncTimer:null,
+  queue:[],animating:false,animatingSince:0,animWatchdog:null,
+  chunks:{},chunkSeq:0,pingTimer:null,lastActivity:0,
+  lastStaleReplyAt:0,lastResyncAt:0,pingMismatch:0,pendingAsk:null,
   lastResyncToast:0,intentionalClose:false,panelStep:null,lastBanner:null,lastTriggers:[],
   panelCodeOut:"",panelCodeIn:"",guestOfferCode:"",hostAnswerCode:"",connTimer:null,
   peer:null,shortCode:"",shortReady:false,shortInput:"",shortBusy:false,shortTimer:null,inviteRetries:0,
@@ -39573,10 +39580,15 @@ function moveLimit(u){
    一起吃掉，下次移動 +2.3 格；2 格內沒人就一直留在場上，
    之後單位移動經過或停進 2 格內（extra＝移動者，經過也算吃）、
    被技能位移／召喚進 2 格內（checkFieldFoods）也會吃掉，
-   當下 2 格內不分敵我一起吃到，食物才消失。 */
+   當下 2 格內不分敵我一起吃到，食物才消失。
+   角蛙自身不可吃自己丟的食物（ownerId 本人一律排除：
+   落地時站在 2 格內、之後經過或停進 2 格內都不吃，
+   只有他一人在範圍內時食物照舊留在場上；其他單位
+   （含敵方角蛙、模仿者複製丟的則排除模仿者本人）照舊吃。 */
 function eatFood(o,extra){
   var eaters=aliveUnits().filter(function(a){
-    return !isBurrowed(a)&&(dist(a,o)<=2||(extra&&a.id===extra.id))});
+    return a.id!==o.ownerId&&!isBurrowed(a)&&
+      (dist(a,o)<=2||(extra&&a.id===extra.id))});
   if(!eaters.length)return eaters;
   G.objects=G.objects.filter(function(x){return x!==o});
   eaters.forEach(function(a){
@@ -39907,8 +39919,9 @@ function beginBattle(toss){
   var mapCfg=boardById(toss&&toss.mapId?toss.mapId:randomMapId());
   applyBoard(mapCfg);
   UID=1;
-  if(isOnlineMode()){NET.started=true;NET.winnerShown=false;NET.vec={h:0,g:0};
-    NET.lastSentHash={};NET.queue=[];NET.lastAnim=null;NET.lastAnnounce=null}
+  if(isOnlineMode()){NET.started=true;NET.winnerShown=false;NET.vec={h:0,g:0};NET.appliedVec={h:0,g:0};NET.lastSentHashStr="";
+    NET.lastSentHash={};NET.queue=[];NET.animating=false;
+    NET.lastAnim=null;NET.lastAnnounce=null;NET.pingMismatch=0}
   var first=toss.first;
   G={mapId:mapCfg.id,picks:JSON.parse(JSON.stringify(picks)),units:[],objects:[],log:[],round:1,turn:1,first:first,turnPlayer:first,
      demonTeam:(typeof toss.demonTeam==="number")?toss.demonTeam:(Math.random()<0.5?0:1),
@@ -40162,8 +40175,9 @@ function startBossGame(coop,bossId){
   ensureAudio();
   applyBoard(BOARD_BOSS);
   UID=1;cpuToken++;cpuBusy=false;viewTeam=0;
-  if(isOnlineMode()){NET.started=true;NET.winnerShown=false;NET.vec={h:0,g:0};
-    NET.lastSentHash={};NET.queue=[];NET.lastAnim=null;NET.lastAnnounce=null}
+  if(isOnlineMode()){NET.started=true;NET.winnerShown=false;NET.vec={h:0,g:0};NET.appliedVec={h:0,g:0};NET.lastSentHashStr="";
+    NET.lastSentHash={};NET.queue=[];NET.animating=false;
+    NET.lastAnim=null;NET.lastAnnounce=null;NET.pingMismatch=0}
   var bossHp=def.hp[coop?1:0]; /* 這一關首領血量 */
   G={demonTeam:1, /* 玩家天使方（天使牽引）；哥吉拉自己行動，不需要天使／惡魔操控者 */
      picks:JSON.parse(JSON.stringify(picks)),
@@ -45981,7 +45995,7 @@ yiduan:[S("food","丟出食物","shot",function(u,p){
   charFxCast(u,"yiduan","foodShot",u.x,u.y,p.x,p.y,
     {points:eaters.map(function(a){return {x:a.x,y:a.y}}),
      hit:eaters.length>0});
-},{range:MAX_SLIDE,uses:1,sub:"按住拖曳丟出，落點 2 格內單位不分敵我吃掉、下次移動 +2.3 格；沒吃掉留在場上，限一次"}),
+},{range:MAX_SLIDE,uses:1,sub:"按住拖曳丟出，落點 2 格內單位不分敵我吃掉、下次移動 +2.3 格（自身不可吃自己丟的食物）；沒吃掉留在場上，限一次"}),
 S("burrow","進化・鑽土伏擊","self",function(u){
   /* 進化效果（限一次）：原地鑽進土裡待 3 回合——鑽土這回合算
      第 1 回合，之後兩個自己回合都在土裡不可行動，
@@ -67536,10 +67550,11 @@ function cpuPlanSkill(u,d){
        的落點（敵方在 2 格內會一起吃到，避開）；深海貝殼／
        奇蝦標記：往敵方丟 */
     if(u.charId==="yiduan"&&d.id==="food"){
-      var pals2=alliesOf(u).concat([u]).filter(function(a){return dist(u,a)<=range});
+      var pals2=alliesOf(u).filter(function(a){return dist(u,a)<=range});
       if(!pals2.length)return null;
       var foodScore=function(a){
-        var own=aliveUnits(u.team).filter(function(x){return dist(x,a)<=2}).length;
+        var own=aliveUnits(u.team).filter(function(x){
+          return x.id!==u.id&&dist(x,a)<=2}).length; /* 自身不可吃自己丟的食物 */
         var foe=aliveUnits(1-u.team).filter(function(x){return dist(x,a)<=2}).length;
         return own*10-foe*13-dist(a,u)*0.2};
       pals2.sort(function(a,b){return foodScore(b)-foodScore(a)});
@@ -68218,7 +68233,7 @@ function cpuChooseMoveScored(u){
       if(o.type!=="food")return;
       if(segDist(o.x,o.y,u.x,u.y,p.x,p.y)<=2){
         var ownEat=aliveUnits(u.team).filter(function(x){
-          return x.id===u.id||dist(x,o)<=2}).length;
+          return x.id!==o.ownerId&&(x.id===u.id||dist(x,o)<=2)}).length;
         var foeEat=aliveUnits(1-u.team).filter(function(x){
           return dist(x,o)<=2}).length;
         sc+=16+ownEat*9-foeEat*12; /* 吃食物下次移動 +2.3，敵方一起吃就扣 */
@@ -71494,10 +71509,10 @@ function netFsSend(fs,str){
         if(NET.connected)netOnDrop();
         return;
       }
-      if(n<6){
+      if(n<10){
         if(!fs.timers)fs.timers=[];
         fs.timers.push(setTimeout(function(){attempt(n+1)},
-          Math.min(1500*(n+1),6000)));
+          Math.min(700*(n+1),4000)));
       }
     });
   };
@@ -71517,8 +71532,16 @@ function netFsDeliver(fs){
       if(fs.closed||NET.fs!==fs)return;
       var seqs=Object.keys(fs.buffer).map(Number)
         .sort(function(a,b){return a-b});
-      if(seqs.length){fs.nextSeq=seqs[0];netFsDeliver(fs)}
-    },8000);
+      if(seqs.length){
+        fs.nextSeq=seqs[0];netFsDeliver(fs);
+        /* 有訊息遺失被跳過：請對方重送整包局面補齊，
+           不然可能停在舊回合、兩邊都等對方而卡死 */
+        if(NET.connected&&NET.started&&
+           Date.now()-NET.lastResyncAt>5000){
+          NET.lastResyncAt=Date.now();netSend({t:"resyncReq"});
+        }
+      }
+    },4000);
   }
 }
 function netFsListenMsgs(fs){
@@ -71526,7 +71549,7 @@ function netFsListenMsgs(fs){
   var unsub=fs.db.collection("rooms").doc(fs.code).collection("msgs")
     .onSnapshot(function(snap){
       if(fs.closed||NET.fs!==fs)return;
-      fs.msgRetry=0;
+      fs.msgRetry=0;fs.lastSnapAt=Date.now();
       snap.docChanges().forEach(function(ch){
         if(ch.type!=="added")return;
         var d=ch.doc.data();
@@ -71553,6 +71576,7 @@ function netFsListenMsgs(fs){
         if(!fs.closed&&NET.fs===fs)netFsListenMsgs(fs);
       },Math.min(1500*fs.msgRetry,8000)));
     });
+  fs.msgUnsub=unsub;
   fs.unsubs.push(unsub);
 }
 function netFsListenRoom(fs,ref){
@@ -71916,6 +71940,7 @@ function netDisconnect(intentional){
   netStopPing();netClosePeer();
   NET.connected=false;NET.connecting=false;
   NET.myReady=false;NET.peerReady=false;NET.peerPicks=null;NET.started=false;
+  NET.queue=[];NET.animating=false;NET.pendingAsk=null;
   netUpdateStatusUI();
 }
 function netLeaveToSetup(){
@@ -71931,7 +71956,8 @@ function netLeaveToSetup(){
 function netResetToSetup(fromPeer){
   heroReveal=null;
   NET.myReady=false;NET.peerReady=false;NET.peerPicks=null;NET.started=false;
-  NET.queue=[];NET.winnerShown=false;window.__pendingSkill=null;window.__pendingGuard=[];window.__pendingHuanshuReturn=[];
+  NET.queue=[];NET.animating=false;NET.appliedVec={h:0,g:0};
+  NET.lastSentHashStr="";NET.pingMismatch=0;NET.startMsg=null;NET.winnerShown=false;window.__pendingSkill=null;window.__pendingGuard=[];window.__pendingHuanshuReturn=[];
   G=null;push=null;viewTeam=NET.myTeam;
   applyBoard(BOARD_NORMAL);setMusicMode("select");
   $("game").classList.add("hidden");$("setup").classList.remove("hidden");
@@ -71958,20 +71984,30 @@ function netCancelReady(){
   renderSetup();showDetail(isBossSetup()?"juji":SPECIALS[0].id);
 }
 function netMaybeStart(){
-  if(NET.role!=="host"||!NET.myReady||!NET.peerReady||NET.started)return;
+  if(NET.role!=="host"||!NET.myReady||!NET.peerReady)return;
+  if(NET.started){
+    /* 加入者還在重送準備＝他沒收到開戰訊息，補送同一包
+       （同一擲硬幣結果），不然他永遠卡在選角畫面 */
+    if(NET.startMsg)netSend(NET.startMsg);
+    return;
+  }
   picks[1]=NET.peerPicks;
   if(NET.bossCoop){
-    netSend({t:"start",picks:picks,bossCoop:true,bossId:selectedBossId});
+    NET.startMsg={t:"start",picks:picks,bossCoop:true,bossId:selectedBossId};
+    netSend(NET.startMsg);
     startBossGame(true,selectedBossId);
     return;
   }
   var toss=decideFirstByCoin(); /* 硬幣由開房者擲，結果同步給加入者 */
-  netSend({t:"start",picks:picks,toss:toss});
+  NET.startMsg={t:"start",picks:picks,toss:toss};
+  netSend(NET.startMsg);
   startGame(toss);
 }
 /* ---------- 訊息傳輸（大局面自動分段） ---------- */
 function netSend(obj){
   if(!NET.dc||NET.dc.readyState!=="open")return false;
+  if(obj&&(obj.t==="guardAsk"||obj.t==="mimicAsk"||obj.t==="huanshuAsk"))
+    NET.pendingAsk={msg:obj,at:Date.now()};
   var str=JSON.stringify(obj);
   try{
     if(str.length>12000){
@@ -71987,7 +72023,11 @@ function netOnRawMessage(data){
   var msg;
   try{msg=JSON.parse(data)}catch(e){return}
   if(msg.t==="chunk"){
-    var c=NET.chunks[msg.id]||(NET.chunks[msg.id]={n:msg.n,parts:[],got:0});
+    var nowC=Date.now();
+    Object.keys(NET.chunks).forEach(function(k){
+      if(nowC-(NET.chunks[k].at||0)>30000)delete NET.chunks[k]});
+    var c=NET.chunks[msg.id]||
+      (NET.chunks[msg.id]={n:msg.n,parts:[],got:0,at:nowC});
     if(c.parts[msg.i]===undefined){c.parts[msg.i]=msg.data;c.got++}
     if(c.got>=c.n){delete NET.chunks[msg.id];netOnRawMessage(c.parts.join(""))}
     return;
@@ -71998,6 +72038,7 @@ function netOnMessage(msg){
   if(!msg||!msg.t)return;
   switch(msg.t){
     case "ready":
+      var wasPeerReady=NET.peerReady;
       NET.peerReady=true;NET.peerPicks=msg.picks;
       NET.peerFlame=!!msg.flame; /* 對方狙擊手殘火造型選擇 */
       /* 合作首領由開房者決定模式，加入者跟隨 */
@@ -72009,14 +72050,14 @@ function netOnMessage(msg){
       }
       if(NET.role==="guest"&&msg.bossCoop&&bossDef(msg.bossId))
         selectedBossId=msg.bossId; /* 關卡以開房者選的為準 */
-      toast(isBossSetup()?"對方已準備（固定陣容：只有狙擊手，"+
+      if(!wasPeerReady)toast(isBossSetup()?"對方已準備（固定陣容：只有狙擊手，"+
         bossLevelLabel()+"）":"對方已準備");
       if(!NET.started)renderSetup();
       netMaybeStart();
       break;
     case "unready":
+      if(NET.peerReady)toast("對方取消準備，重新選角");
       NET.peerReady=false;NET.peerPicks=null;
-      toast(isBossSetup()?"對方取消準備":"對方取消準備，重新選角");
       if(!NET.started)renderSetup();
       break;
     case "bossLevel":
@@ -72027,6 +72068,7 @@ function netOnMessage(msg){
       }
       break;
     case "start":
+      if(NET.started)break; /* 重送的開戰訊息不重開一局 */
       picks=msg.picks;
       if(msg.bossCoop){
         NET.bossCoop=true;gameMode="online";refreshModeUI();
@@ -72037,6 +72079,8 @@ function netOnMessage(msg){
       }
       break;
     case "revealReady":
+      if(!heroReveal&&NET.role==="host"&&NET.started)
+        netSend({t:"revealGo"}); /* 對方沒收到開戰訊號，補送 */
       if(heroReveal){
         heroReveal.peer=true;
         if(NET.role==="host"&&heroReveal.mine){
@@ -72054,7 +72098,7 @@ function netOnMessage(msg){
       break;
     case "state":netOnState(msg);break;
     case "ack":netOnAck(msg);break;
-    case "resyncReq":if(NET.role==="host")netSendState(true);break;
+    case "resyncReq":netSendState(true);break;
     case "ping":netOnPing(msg);break;
     case "mimicAsk":
       showModal("<h2>模仿者打斷？</h2><p>對方的 "+esc(msg.unitName||"單位")+
@@ -72241,7 +72285,7 @@ function netStatePayload(){
     bossMode:G.bossMode?netClone(G.bossMode):null,
     controller:(typeof G.controller==="number")?G.controller:0,
     snapshot:G.snapshot||null,
-    log:G.log.slice(-150),
+    log:G.log.slice(-90),
     mode:netModeDesc(),uid:UID};
 }
 function netHash(str){
@@ -72249,7 +72293,21 @@ function netHash(str){
   for(var i=0;i<str.length;i++){h^=str.charCodeAt(i);h=Math.imul(h,0x01000193)>>>0}
   return h.toString(16);
 }
-function netCurrentHash(){return netHash(JSON.stringify(netStatePayload()))}
+/* 局面雜湊只比對真正的遊戲狀態：uid（兩邊各自累計的編號器）
+   與首領 acting（開房者本機旗標）是裝置本地值，算進去會讓
+   兩邊永遠對不上、無限要求重同步，把通道灌爆到卡死。 */
+function netHashPayload(payload){
+  var p2={};
+  Object.keys(payload).forEach(function(k){p2[k]=payload[k]});
+  delete p2.uid;
+  if(p2.bossMode){
+    var bm={};
+    Object.keys(p2.bossMode).forEach(function(k){bm[k]=p2.bossMode[k]});
+    delete bm.acting;p2.bossMode=bm;
+  }
+  return netHash(JSON.stringify(p2));
+}
+function netCurrentHash(){return netHashPayload(netStatePayload())}
 function netSyncSoon(){
   if(simOn())return;
   if(!isOnlineMode()||!NET.connected||!NET.started||!G)return;
@@ -72258,39 +72316,106 @@ function netSyncSoon(){
 }
 function netSendState(force){
   if(!isOnlineMode()||!NET.connected||!G)return;
-  NET.vec[netMyKey()]++;
   var payload=netStatePayload();
-  var hash=netHash(JSON.stringify(payload));
+  var hash=netHashPayload(payload);
+  var hasFx=!!(NET.lastAnim||NET.lastAnnounce||NET.lastBanner||
+    (NET.lastTriggers&&NET.lastTriggers.length));
+  /* 局面沒變就不重送：以前每次 netSyncSoon／重同步都整包重送
+     還把 vec 灌水，Firestore 一包局面要寫好幾份文件，通道
+     被重複局面塞滿、真正的行動排在後面，畫面就不同步又卡。
+     vec 只在局面真的改變時前進，對方才能分辨新舊。 */
+  if(!force&&!hasFx&&hash===NET.lastSentHashStr)return;
+  if(hash!==NET.lastSentHashStr){
+    NET.vec[netMyKey()]++;NET.lastSentHashStr=hash;
+  }
   NET.lastSentHash[NET.vec[netMyKey()]]=hash;
+  var hashKeys=Object.keys(NET.lastSentHash);
+  if(hashKeys.length>24)
+    hashKeys.slice(0,hashKeys.length-24).forEach(function(k){
+      delete NET.lastSentHash[k]});
   NET.lastActivity=Date.now();
   netSend({t:"state",vec:{h:NET.vec.h,g:NET.vec.g},hash:hash,payload:payload,
+    resync:!!force,
     anim:NET.lastAnim,announce:NET.lastAnnounce,banner:NET.lastBanner,
     triggers:NET.lastTriggers});
   NET.lastAnim=null;NET.lastAnnounce=null;NET.lastBanner=null;NET.lastTriggers=[];
 }
 function netOnState(msg){
-  /* 雙方同時行動（對方還沒看到我最新局面）：以開房者局面為準 */
-  if(msg.vec&&msg.vec[netMyKey()]<NET.vec[netMyKey()]){
+  if(!msg.payload)return;
+  if(!NET.started){
+    /* 還沒開戰／已回選角：上一局遲到的局面不能把戰場復活；
+       對方還停在上一局就請他一起回選角（限流，避免互 ping） */
+    if(!G&&Date.now()-NET.lastStaleReplyAt>5000){
+      NET.lastStaleReplyAt=Date.now();netSend({t:"restart"});
+    }
+    return;
+  }
+  var myKey=netMyKey(),peerKey=myKey==="h"?"g":"h";
+  var mv=msg.vec||{h:0,g:0};
+  var peerNewer=(mv[peerKey]||0)>NET.vec[peerKey];
+  var mineNewer=(mv[myKey]||0)<NET.vec[myKey];
+  if(mineNewer&&peerNewer){
+    /* 雙方真的同時行動（各自基於對方舊局面出手）：開房者為準。
+       開房者不套用、回送自己局面；加入者套用開房者局面。 */
     if(NET.role==="host"){
-      toast("偵測到雙方同時行動，已以開房者局面重新同步");
-      netSendState(true);
+      if(Date.now()-NET.lastStaleReplyAt>3000){
+        NET.lastStaleReplyAt=Date.now();
+        toast("偵測到雙方同時行動，已以開房者局面重新同步");
+        netSendState(true);
+      }
       return;
     }
     toast("局面已以開房者為準同步");
+  }else if(mineNewer||!peerNewer){
+    /* 對方局面比我舊（重同步送到舊包／遲到的包）：套用會把
+       我剛做完的行動倒帶，兩邊都以為是對方回合、一起卡死。
+       不套用；對方若是來重同步的，回送我最新局面讓他跟上。 */
+    var dominated=(mv.h||0)<=NET.appliedVec.h&&(mv.g||0)<=NET.appliedVec.g;
+    var fixDivergence=msg.resync&&!mineNewer&&dominated&&
+      msg.hash!==netCurrentHash()&&
+      !(typeof push!=="undefined"&&push)&&!NET.animating&&!NET.queue.length;
+    if(!fixDivergence){
+      if(msg.resync&&mineNewer&&
+         Date.now()-NET.lastStaleReplyAt>3000){
+        NET.lastStaleReplyAt=Date.now();netSendState(true);
+      }
+      return;
+    }
+    /* 同 vec 但內容真的不同（本地分歧）：套用對方整包修正 */
   }
-  if(msg.vec){
-    NET.vec.h=Math.max(NET.vec.h,msg.vec.h||0);
-    NET.vec.g=Math.max(NET.vec.g,msg.vec.g||0);
-  }
-  NET.queue.push(msg);
+  NET.vec.h=Math.max(NET.vec.h,mv.h||0);
+  NET.vec.g=Math.max(NET.vec.g,mv.g||0);
+  NET.pingMismatch=0;
+  /* 佇列只留最新一包：局面是整包快照，排隊逐包套用舊局面
+     只會讓畫面落後又卡；中間包的播報／觸發提示併進最新包。 */
+  if(NET.queue.length){
+    var old=NET.queue[NET.queue.length-1];
+    msg.triggers=(old.triggers||[]).concat(msg.triggers||[]).slice(-24);
+    if(!msg.announce)msg.announce=old.announce;
+    if(!msg.banner)msg.banner=old.banner;
+    if(!msg.anim)msg.anim=old.anim;
+    NET.queue=[msg];
+  }else NET.queue.push(msg);
   netProcessQueue();
 }
 function netProcessQueue(){
   if(NET.animating||!NET.queue.length)return;
   var msg=NET.queue.shift();
+  var finished=false;
   var finish=function(){
-    NET.animating=false;
+    if(finished)return;finished=true;
+    NET.animating=false;NET.animatingSince=0;
+    clearTimeout(NET.animWatchdog);NET.animWatchdog=null;
+    try{
     netApplyPayload(msg.payload);
+    /* 本地局面已等於這包：記下雜湊，之後 netSyncSoon 不會
+       把對方局面原封不動回送回去（回送會灌水 vec、還可能
+       跟對方下一個行動撞成假的同時行動） */
+    if(msg.hash)NET.lastSentHashStr=msg.hash;
+    if(msg.vec){
+      NET.appliedVec.h=Math.max(NET.appliedVec.h,msg.vec.h||0);
+      NET.appliedVec.g=Math.max(NET.appliedVec.g,msg.vec.g||0);
+    }
     if(msg.announce){
       var u=unitById(msg.announce.unitId);
       if(u)announceSkill(u,{id:"net",label:msg.announce.label});
@@ -72373,14 +72498,17 @@ function netProcessQueue(){
       if(b.delay)setTimeout(function(){showBanner(b.main,b.sub,b.team)},b.delay);
       else showBanner(b.main,b.sub,b.team);
     }
-    NET.lastActivity=Date.now();
-    var myHash=netCurrentHash();
-    netSend({t:"ack",vec:msg.vec,hash:myHash});
-    if(myHash!==msg.hash){
-      toast("偵測到局面不同步，重新同步中…");
-      if(NET.role==="host")netSendState(true);
-      else netSend({t:"resyncReq"});
+    }catch(err){
+      /* 套用或特效出錯也不能讓佇列停擺：請對方重送整包修正 */
+      if(Date.now()-NET.lastResyncAt>5000){
+        NET.lastResyncAt=Date.now();netSend({t:"resyncReq"});
+      }
     }
+    NET.lastActivity=Date.now();
+    /* 已整包套用對方局面，ack 就回報該包雜湊；以前拿本地
+       重算雜湊比對，本地旗標（uid／acting／受傷時間）不同
+       就誤判不同步、雙方無限互送重同步把通道灌爆。 */
+    netSend({t:"ack",vec:msg.vec,hash:msg.hash});
     netProcessQueue();
   };
   var anim=msg.anim;
@@ -72388,8 +72516,14 @@ function netProcessQueue(){
     if(anim.kind==="slide"){
       var u=unitById(anim.unitId);
       if(u&&u.alive){
-        NET.animating=true;
-        netAnimateSlide(u,anim,finish);
+        NET.animating=true;NET.animatingSince=Date.now();
+        clearTimeout(NET.animWatchdog);
+        NET.animWatchdog=setTimeout(function(){
+          if(G)G.netController=null;
+          finish(); /* 動畫卡住也不能擋住後續同步與操作 */
+        },4000);
+        try{netAnimateSlide(u,anim,finish)}
+        catch(err){finish()}
         return;
       }
     }else{
@@ -72507,9 +72641,18 @@ function netAnimateSlide(u,anim,done){
   }
   var dur=Math.max(320/MOVE_DRIFT_SPEED,Math.min(760/MOVE_DRIFT_SPEED,total*130/MOVE_DRIFT_SPEED)); /* 對方移動漂移同樣慢一成：每格 130→約144.4 毫秒 */
   var t0=performance.now();
+  var slideDone=false;
+  var doneOnce=function(){
+    if(slideDone)return;slideDone=true;
+    if(G)G.netController=null;
+    done();
+  };
+  setTimeout(doneOnce,dur+1500); /* rAF 被凍結時強制收尾套用局面 */
   var netImpacted={}; /* 對方滑行撞擊演出每目標一次，跟本機同一套 */
   focusCamera(path[path.length-1].x,path[path.length-1].y);
   var step=function(now){
+    if(slideDone)return;
+    try{
     var f=Math.min(1,(now-t0)/dur);
     var d=total*f,acc=0;
     for(var i=0;i<segs.length;i++){
@@ -72579,8 +72722,9 @@ function netAnimateSlide(u,anim,done){
         spawnFloat(acidEndPt.x,acidEndPt.y+1.05,"腐敗痕跡","#a3e635");
         sfx("acidSizzle");
       }
-      done();
+      doneOnce();
     }
+    }catch(err){doneOnce()}
   };
   requestAnimationFrame(step);
 }
@@ -72931,11 +73075,12 @@ function netApplyPayload(p){
 }
 function netOnAck(msg){
   var seq=msg.vec?msg.vec[netMyKey()]:null;
-  var sent=(seq!==null&&seq!==undefined)?NET.lastSentHash[seq]:null;
-  if(sent&&msg.hash!==sent){
+  if(seq!==NET.vec[netMyKey()])return; /* 舊包的 ack 不算數 */
+  var sent=NET.lastSentHash[seq];
+  if(sent&&msg.hash!==sent&&Date.now()-NET.lastResyncAt>8000){
+    NET.lastResyncAt=Date.now();
     toast("偵測到局面不同步，重新同步中…");
-    if(NET.role==="host")netSendState(true);
-    else netSend({t:"resyncReq"});
+    netSendState(true);
   }
 }
 /* ---------- 心跳核對 ---------- */
@@ -72952,7 +73097,43 @@ function netStartPing(){
     if(NET.transport==="fs"&&NET.fs&&NET.fs.lastPeerAt&&
        !document.hidden&&Date.now()>(NET.fs.graceUntil||0)&&
        Date.now()-NET.fs.lastPeerAt>60000){netOnDrop();return}
-    var hash=(NET.started&&G&&!NET.animating&&!NET.queue.length)?netCurrentHash():null;
+    /* Firestore 監聽靜默失效（不報錯、訊息不再進來）：
+       對方心跳 10 秒一則，28 秒沒收到任何快照就重新訂閱 */
+    if(NET.transport==="fs"&&NET.fs&&NET.fs.opened&&
+       NET.fs.lastSnapAt&&!document.hidden&&
+       Date.now()-NET.fs.lastSnapAt>28000){
+      var fsW=NET.fs;fsW.lastSnapAt=Date.now();
+      try{if(fsW.msgUnsub)fsW.msgUnsub()}catch(e){}
+      try{fsW.db.enableNetwork().catch(function(){})}catch(e){}
+      netFsListenMsgs(fsW);
+    }
+    /* 同步動畫卡超過 6 秒：強制清掉佇列狀態、要求重同步，
+       不讓 animating 旗標把操作與後續同步永久鎖死 */
+    if(NET.animating&&NET.animatingSince&&
+       Date.now()-NET.animatingSince>6000){
+      NET.animating=false;NET.animatingSince=0;NET.queue=[];
+      if(G)G.netController=null;
+      draw();updatePanel();
+      if(Date.now()-NET.lastResyncAt>5000){
+        NET.lastResyncAt=Date.now();netSend({t:"resyncReq"});
+      }
+    }
+    /* 等待對方回答的詢問（鐵衛／模仿者／幻術師）遺失就重送，
+       不然行動方永遠等在「等待對方決定」彈窗 */
+    if(NET.pendingAsk&&Date.now()-NET.pendingAsk.at>6000&&
+       (guardPending()||window.__pendingSkill||
+        (typeof huanshuReturnPending==="function"&&
+         huanshuReturnPending())))
+      netSend(NET.pendingAsk.msg);
+    /* 準備／英雄公開確認遺失就重送，不卡在選角或公開畫面 */
+    if(!NET.started&&NET.myReady)
+      netSend({t:"ready",picks:picks[NET.myTeam],
+        bossCoop:!!NET.bossCoop,bossId:selectedBossId,
+        flame:sniperFlameEquipped()});
+    if(typeof heroReveal!=="undefined"&&heroReveal&&heroReveal.mine)
+      netSend({t:"revealReady"});
+    var hash=(NET.started&&G&&!NET.animating&&!NET.queue.length&&
+      !(typeof push!=="undefined"&&push))?netCurrentHash():null;
     netSend({t:"ping",hash:hash});
   },iv);
 }
@@ -72985,11 +73166,17 @@ window.addEventListener("pageshow",function(){netFsResume()});
 window.addEventListener("online",function(){netFsResume()});
 function netOnPing(msg){
   if(!NET.started||!G||!msg.hash)return;
-  if(NET.animating||NET.queue.length||push)return;
+  if(NET.animating||NET.queue.length||push||guardPending())return;
   if(Date.now()-NET.lastActivity<2500)return;
-  if(msg.hash===netCurrentHash())return;
+  if(msg.hash===netCurrentHash()){NET.pingMismatch=0;return}
+  /* 行動途中兩邊本來就暫時不同：連續兩次心跳都對不上
+     （約 20 秒）才判定真的不同步並重同步，避免誤判時
+     雙方互送整包局面把通道灌爆、越同步越卡。 */
+  NET.pingMismatch++;
+  if(NET.pingMismatch<2)return;
+  NET.pingMismatch=0;
   if(Date.now()-NET.lastResyncToast<8000)return;
-  NET.lastResyncToast=Date.now();
+  NET.lastResyncToast=Date.now();NET.lastResyncAt=Date.now();
   toast("偵測到局面不同步，重新同步中…");
   if(NET.role==="host")netSendState(true);
   else netSend({t:"resyncReq"});
