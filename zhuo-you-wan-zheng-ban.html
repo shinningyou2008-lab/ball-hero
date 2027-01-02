@@ -728,6 +728,7 @@ button.primary::before{content:"";position:absolute;inset:3px;z-index:0;pointer-
 .rowBtns #btnFlipSetup,.rowBtns #btnFlipToggle{font-size:11.5px;padding:3px 2px;line-height:1.25}
 .trainBtns{display:grid;grid-template-columns:1fr 1fr;gap:5px}
 .trainBtns button{min-height:36px;font-size:12.5px;padding:5px 3px;line-height:1.3}
+.trainBtns button.wide{grid-column:1/-1}
 .trainBtns button.on{background:linear-gradient(180deg,#d8b64a,#6e5410);color:#fff8dc;font-weight:900;border-color:#f0d47a}
 .trainBtns.hidden{display:none}
 .modeSel button.wide{grid-column:1/-1}
@@ -2381,6 +2382,7 @@ button.primary:not(:disabled){
             <button id="btnTrainDummy" type="button">甲人重置</button>
             <button id="btnTrainReset" type="button">狀態重置</button>
             <button id="btnTrainEvo" type="button">特殊進化：關</button>
+            <button id="btnTrainSoldier" class="wide" type="button">敵方士兵：關</button>
           </div>
           <button id="btnRestart" class="hidden">離開戰鬥</button>
         </div>
@@ -20447,9 +20449,10 @@ var TUT_PAGES=[
   "選角右側選「訓練場」，挑 1 個特殊＋1 個英雄，進去後<b>自己點位置擺</b>。",
   "對面是 3 個不會動的<b>甲人</b>（3 血，打倒後原位重生），不判勝負，隨便練。",
   "甲人可以<b>按住拖曳</b>搬到任意位置（河裡也可以），放開定住；重生與「甲人重置」都回到新位置。",
+  "右欄「<b>敵方士兵</b>」開關打開，甲人換成 3 名敵方普通兵（1 血）：可以<b>直接按住拖曳滑動</b>他們（不吃你的移動機會、可連續滑，撞你的人／核心照樣 1 傷害），<b>點空白處</b>還能再放置（最多 8 名），打倒後原位重生；關掉就回到甲人。",
   "場地中間有一<b>一小片核污水河</b>，中間有橋；規則跟正式一樣：滑過沒事、停在水裡才死。",
   "想試陰暗魔蟹：把他<b>直接擺進河裡</b>，就能射勾爪；赫曼接近河也會拿祖靈印。",
-  "右欄可以重新擺位、甲人重置、狀態重置、開關特殊進化；結束回合會推進冷卻。"],
+  "右欄可以重新擺位、甲人／士兵重置、狀態重置、開關特殊進化與敵方士兵；結束回合會推進冷卻。"],
  remember:"記住：訓練場隨便試，擺位不受河流擋。"},
 {chip:"連線",title:"13. 6 碼連線對戰",lines:[
   "兩支手機都打開遊戲（<b>同一個 WiFi 最穩</b>，不同網路也可以試），選角右側點「連線對戰」。",
@@ -36198,6 +36201,8 @@ var SNIPER_FLAME_INTRO_HTML=
    按鈕在選角畫面右欄（#btnChangelog，紅色），對戰畫面沒有這個按鈕。 */
 var CHANGELOG=[
  {date:"2027-01-02",groups:[
+  {title:"訓練場新增「敵方士兵」開關：可放置、可滑動",items:[
+   ["訓練場敵方士兵開關","作者裁示訓練場新增開關，可放置敵方士兵，而且敵方士兵也是給我們滑的：右欄「敵方士兵」開關打開後，3 個甲人換成 3 名敵方普通兵（1 血、真普通兵判定），玩家可直接按住拖曳蓄力滑動他們（照一般滑行：蓄力 1.3 秒、左右晃動、接觸我方單位／核心造成 1 傷害、停在核污水裡死亡、經過瘤怪圖騰照樣觸發破壞與傳送），不吃我方移動機會、可連續滑，方便試敵方移動才會觸發的效果；點場上空白處可再放置敵方士兵（最多 8 名，拖曳空白處照舊平移地圖）。士兵被打倒後原位重生，「甲人重置」在開啟時變「士兵重置」（回到 3 名原位、多放的收回）；關閉開關回到 3 個不會動的甲人。重新擺位／狀態重置保留開關狀態，選角畫面與教學同步顯示；巴列斯場敵方是階級 1 惡魔，不換成士兵。立繪不動。"]]},
   {title:"優布勒加強：石弩射程 +2.4 格",items:[
    ["優布勒石弩射程 +2.1 改為 +2.4 格","作者裁示優布勒加強，石弩射程由拉動距離 +2.1 格改為 +2.4 格（最遠 7.4→7.7 格，移動後一次、不可儲存、命中無傷害照舊）。致殘 1～4 層效果（1 層拉動偏移 +5°、晃速 +20%；2 層再移動 -0.4 格；3 層晃速再 +15% 共 +35%、移動減少變 -0.6 格；4 層優布勒靠近 2.3 格內處決、同在 2.3 格內的其他敵方一同被處決）、優布勒死亡後敵方致殘標記全部消失、斷尾求生全不變。選角／圖鑑敘述與技能說明同步，玩家、電腦、訓練場與連線同一套，立繪不動。"]]},
   {title:"優布勒致殘每層效果調整（2 層 -0.4、3 層晃速再 +15% 減速 -0.6、4 層處決）",items:[
@@ -37372,6 +37377,11 @@ function cpuUnitLabel(u){
 function isTrainingMode(){return gameMode==="training"}
 function isOnlineMode(){return gameMode==="online"}
 function isTraining(){return !!(typeof G!=="undefined"&&G&&G.training)}
+/* 訓練場「敵方士兵」開關：打開後甲人換成敵方普通兵，
+   玩家可直接拖曳滑動他們（不吃我方移動機會），點空白處再放置 */
+function trainingSoldierKeepOn(){return typeof trainingKeep!=="undefined"&&!!trainingKeep.enemySoldiers}
+function trainingSoldierOn(){return isTraining()&&trainingSoldierKeepOn()}
+function isTrainSoldier(u){return !!(u&&u.team===1&&u.charId==="basic"&&u.flags&&u.flags.trainSoldier)}
 function cpuTurn(){return typeof G!=="undefined"&&G&&
   (G.winner===null||G.winner===undefined)&&
   (simOn()||isSpectateMode()||(isCpuMode()&&G.turnPlayer===1))}
@@ -37982,8 +37992,10 @@ function renderSetup(){
     "<div class='vsteam t0'><div class='vlabel'>○ 藍方"+(isTrainingMode()?"（你）":isSpectateMode()?"（電腦）":isOnlineMode()?(NET.myTeam===0?"（你・開房）":"（對方・開房）"):"")+"</div>"+slot(0,"special","特殊")+slot(0,"hero","英雄")+"</div>"+
     "<div class='vsmark'>VS</div>"+
     (isTrainingMode()
-      ? "<div class='vsteam t1'><div class='vlabel'>△ 訓練甲人</div>"+
-        "<div class='vslot'>"+avatarHTML("dummy","basic","small",1)+"<span>甲人 ×3</span><span class='vrole'>不會動</span></div>"+
+      ? "<div class='vsteam t1'><div class='vlabel'>△ "+(trainingSoldierKeepOn()?"敵方士兵":"訓練甲人")+"</div>"+
+        "<div class='vslot'>"+avatarHTML(trainingSoldierKeepOn()?"basic":"dummy","basic","small",1)+
+        "<span>"+(trainingSoldierKeepOn()?"普通兵 ×3":"甲人 ×3")+"</span>"+
+        "<span class='vrole'>"+(trainingSoldierKeepOn()?"可放置・可滑":"不會動")+"</span></div>"+
         "<div class='vslot empty'><span>小場地・中間一小片河</span></div></div>"
       : "<div class='vsteam t1'><div class='vlabel'>△ 紅方"+((isCpuMode()||isSpectateMode())?"（電腦）":isOnlineMode()?(NET.myTeam===1?"（你・加入）":"（對方・加入）"):"")+"</div>"+slot(1,"special","特殊")+slot(1,"hero","英雄")+"</div>");
   Array.prototype.forEach.call($("vsbar").querySelectorAll("[data-view]"),function(el){
@@ -38192,7 +38204,7 @@ function setGameMode(mode,level){
   }
   toast(gameMode==="boss"?"首領戰四關、分開打：用關卡選單選關（目前"+bossLevelLabel()+"，"+bossHpLabel(false)+"，很難打），只能用狙擊手（加普通兵），第 1 回合一起上場":
     gameMode==="bossCoop"?"雙人首領四關、分開打：用關卡選單選關（目前"+bossLevelLabel()+"，"+bossHpLabel(true)+"，很難打），玩家1、玩家2 各一隻普通兵＋一隻狙擊手，輪流行動合作":
-    isTrainingMode()?"訓練場：選 1 個特殊＋1 個英雄，進場後自由擺位，對面是 3 個不會動的甲人":
+    isTrainingMode()?(trainingSoldierKeepOn()?"訓練場：選 1 個特殊＋1 個英雄，進場後自由擺位，對面是 3 名敵方士兵（可拖曳滑動、點空白處再放置）":"訓練場：選 1 個特殊＋1 個英雄，進場後自由擺位，對面是 3 個不會動的甲人（右欄可開「敵方士兵」開關）"):
     isSpectateMode()?(cpuLevel==="nightmare"
       ?"電腦互打（惡夢）：兩邊都交給惡夢電腦，你在旁邊看——依序配藍紅兩組陣容，或按「隨機配兩組」兩邊各抽強勢組合；開打後可暫停、加速、隨機換組"
       :"電腦互打（普通）：兩邊都交給電腦，你在旁邊看——依序配藍紅兩組陣容，或按「隨機配兩組」直接開打；開打後可暫停、加速、隨機換組"):
@@ -39184,6 +39196,7 @@ function canMoveNow(u){
   /* 軍團進攻號角：此回合只能移動軍團士兵，士兵以外的單位
      （普通兵／特殊／英雄）連基礎移動與追加移動都不能用 */
   if(u.team===G.turnPlayer&&u.charId!=="soldier"&&legionHornActive(u.team))return false;
+  if(isTraining()&&isTrainSoldier(u))return true; /* 敵方士兵給玩家滑：不吃基礎移動、可連續滑 */
   if(usableExtra(u)>0)return true;
   /* 小蝠的 2 次不消耗移動機會，也不能反過來拿基礎移動滑第 3 次 */
   if(u.charId==="scarlet")return false;
@@ -39220,6 +39233,7 @@ function moveChanceText(u){
   if(moveLimit(u)<=0)return "不可移動";
   if(u.team===G.turnPlayer&&u.charId!=="soldier"&&legionHornActive(u.team))
     return "進攻號角中：這回合只能移動軍團士兵";
+  if(isTraining()&&isTrainSoldier(u))return "敵方士兵：可直接拖曳滑動（不吃移動機會）";
   if(u.team!==G.turnPlayer)return "還沒輪到他";
   var parts=[];
   if((u.triggerMoves||0)>0)parts.push("還能追加移動 "+u.triggerMoves+" 次");
@@ -39433,7 +39447,7 @@ function beginBattle(toss){
    對面 3 個不會動的甲人（3 血，被打倒後原位重生）。
    回合只推進我方：按「結束回合」冷卻／待處理事件照常走，
    甲人永遠不行動，也不判勝負。 */
-var trainingKeep={specialPos:{x:4.5,y:3.6},heroPos:{x:9.5,y:3.6},evolved:false,dummyPos:null};
+var trainingKeep={specialPos:{x:4.5,y:3.6},heroPos:{x:9.5,y:3.6},evolved:false,dummyPos:null,enemySoldiers:false};
 /* 甲人原位：預設三條 lane 上方；玩家拖曳搬過就記住新位置，
    重生／甲人重置／重新擺位／狀態重置都回到搬過的位置 */
 function trainingDummyHomes(){
@@ -39441,9 +39455,14 @@ function trainingDummyHomes(){
     return trainingKeep.dummyPos.map(function(p){return {x:p.x,y:p.y}});
   return LANE_X.map(function(cx){return {x:cx,y:H-3.4}});
 }
+function spawnTrainingSoldier(x,y,homeIdx){
+  return spawnUnit(1,"basic","basic",x,y,
+    {name:"普通兵",flags:{trainSoldier:true,homeX:x,homeY:y,homeIdx:homeIdx}});
+}
 function spawnTrainingDummies(){
   trainingDummyHomes().forEach(function(home,i){
-    spawnUnit(1,"basic","dummy",home.x,home.y,
+    if(trainingKeep.enemySoldiers)spawnTrainingSoldier(home.x,home.y,i);
+    else spawnUnit(1,"basic","dummy",home.x,home.y,
       {hp:3,name:"甲人",flags:{dummy:true,homeX:home.x,homeY:home.y,homeIdx:i}});
   });
 }
@@ -39499,7 +39518,7 @@ function spawnTrainingHero(x,y){
       a.alive=false;a.removed=true;a.hp=0;spawnBurst(a.x,a.y,"#a855f7")});
     G.objects=[];G.pending=[];
     aliveUnits(1).slice().forEach(function(a){
-      a.charId="demon";a.name="惡魔";a.flags.rank=1;a.flags.dummy=false;
+      a.charId="demon";a.name="惡魔";a.flags.rank=1;a.flags.dummy=false;a.flags.trainSoldier=false;
       a.flags.movesPerTurn=1;a.hp=1;a.maxHp=1;a.marks={};
       spawnFloat(a.x,a.y+1.1,"階級 1 惡魔","#fdba74",true);
       spawnBurst(a.x,a.y,"#f97316");
@@ -39543,7 +39562,9 @@ function startTraining(placePhase){
   resizeCanvas();
   focusFullMap(true);
   log("訓練場：小場地，中間有一小片核污水河（中間有橋，規則同正式對戰：滑過沒事、停在水裡才死）。"+
-      CHAR[sp].name+"＋"+CHAR[hr].name+" 對 3 個不會動的甲人（3 血，打倒後原位重生）");
+      CHAR[sp].name+"＋"+CHAR[hr].name+(trainingKeep.enemySoldiers?
+      " 對 3 名敵方士兵（1 血，可直接拖曳滑動、點空白處再放置，打倒後原位重生）":
+      " 對 3 個不會動的甲人（3 血，打倒後原位重生）"));
   if(placePhase){
     log("自由擺位：先點場上任一位置放置特殊「"+CHAR[sp].name+"」，再點位置放置英雄「"+CHAR[hr].name+"」");
     hint("訓練場擺位：點場上任一位置，放置特殊「"+CHAR[sp].name+"」");
@@ -39551,8 +39572,11 @@ function startTraining(placePhase){
   }else{
     spawnTrainingSpecial(trainingKeep.specialPos.x,trainingKeep.specialPos.y);
     spawnTrainingHero(trainingKeep.heroPos.x,trainingKeep.heroPos.y);
-    hint("訓練場：拖曳我方單位滑動、點技能練招；甲人可按住拖曳移動位置。");
-    showBanner("訓練場","甲人不會行動・不判勝負",0);
+    hint(trainingKeep.enemySoldiers?
+      "訓練場：拖曳我方單位滑動、點技能練招；敵方士兵也可按住拖曳滑動，點空白處再放置一名。":
+      "訓練場：拖曳我方單位滑動、點技能練招；甲人可按住拖曳移動位置。");
+    showBanner("訓練場",trainingKeep.enemySoldiers?
+      "敵方士兵可拖曳滑動・不判勝負":"甲人不會行動・不判勝負",0);
   }
   setMusicMode("battle");
   draw();updatePanel();ensurePushLoop();
@@ -41170,9 +41194,13 @@ function trainingPlace(pos){
     spawnBurst(hero.x,hero.y,"#f0d47a");
     G.selectedId=hero.id;
     G.training.phase="play";
-    log("擺位完成，開始訓練：拖曳滑動、點技能練招，甲人可按住拖曳移動位置",0);
-    hint("訓練場：拖曳我方單位滑動、點技能練招；甲人可按住拖曳移動位置。");
-    showBanner("開始訓練","甲人不會行動・不判勝負",0);
+    log("擺位完成，開始訓練：拖曳滑動、點技能練招，"+
+      (trainingKeep.enemySoldiers?"敵方士兵也可按住拖曳滑動、點空白處再放置":"甲人可按住拖曳移動位置"),0);
+    hint(trainingKeep.enemySoldiers?
+      "訓練場：拖曳我方單位滑動、點技能練招；敵方士兵也可按住拖曳滑動，點空白處再放置一名。":
+      "訓練場：拖曳我方單位滑動、點技能練招；甲人可按住拖曳移動位置。");
+    showBanner("開始訓練",trainingKeep.enemySoldiers?
+      "敵方士兵可拖曳滑動・不判勝負":"甲人不會行動・不判勝負",0);
   }
   draw();updatePanel();
 }
@@ -41189,6 +41217,15 @@ function resetTrainingDummies(){
       }
     });
     log("甲人重置：敵方惡魔補齊至 3 隻階級 1",1);
+  }else if(trainingKeep.enemySoldiers){
+    G.units=G.units.filter(function(u){
+      return !isTrainSoldier(u)&&!(u.team===1&&u.charId==="dummy")});
+    if(G.selectedId&&!unitById(G.selectedId))G.selectedId=null;
+    trainingDummyHomes().forEach(function(home,i){
+      spawnTrainingSoldier(home.x,home.y,i);
+      spawnBurst(home.x,home.y,"#fca5a5");
+    });
+    log("士兵重置：敵方士兵回到 3 名原位、血量補滿（多放的收回）",1);
   }else{
     trainingDummyHomes().forEach(function(home,i){
       var d=G.units.filter(function(u){
@@ -41228,6 +41265,26 @@ $("btnTrainEvo").onclick=function(){
         spawnCharFx(evoFxId,"evo",u.x,u.y,u.x,u.y,{quiet:true});
     })}
   log("訓練場：特殊進化"+(trainingKeep.evolved?"開啟":"關閉"),0);
+  draw();updatePanel();
+};
+$("btnTrainSoldier").onclick=function(){
+  if(!isTraining())return;
+  if(G.baliesiMode){toast("巴列斯場的敵方是階級 1 惡魔，不能換成敵方士兵");return}
+  trainingKeep.enemySoldiers=!trainingKeep.enemySoldiers;
+  G.units=G.units.filter(function(u){
+    return !(u.team===1&&(u.charId==="dummy"||(u.flags&&u.flags.trainSoldier)))});
+  if(G.selectedId&&!unitById(G.selectedId))G.selectedId=null;
+  spawnTrainingDummies();
+  trainingDummyHomes().forEach(function(home){
+    spawnBurst(home.x,home.y,"#fca5a5")});
+  sfx("confirm");buzz(16);
+  if(trainingKeep.enemySoldiers){
+    log("訓練場：敵方士兵開啟——甲人換成 3 名敵方普通兵（1 血），可直接按住拖曳滑動（不吃我方移動機會、可連續滑），點空白處可再放置（最多 8 名），被打倒後原位重生",1);
+    hint("敵方士兵：按住士兵往反方向拖曳蓄力、放開滑動；點空白處再放置一名（最多 8 名）。");
+  }else{
+    log("訓練場：敵方士兵關閉——回到 3 個不會動的甲人",1);
+    hint("訓練場：拖曳我方單位滑動、點技能練招；甲人可按住拖曳移動位置。");
+  }
   draw();updatePanel();
 };
 function coresOf(team){return G.cores.filter(function(c){return c.team===team})}
@@ -42326,6 +42383,24 @@ function kill(u,src,opts){
       dummyRef.flags.twistBy={};
       spawnBurst(dummyRef.x,dummyRef.y,"#fca5a5");
       log("甲人重生",dummyRef.team);
+      draw();updatePanel();
+    },1400);
+  }
+  /* 訓練場敵方士兵：被打倒後原位重生，方便連續試敵方移動效果 */
+  if(isTraining()&&isTrainSoldier(u)){
+    var gRef2=G,soldierRef=u;
+    log("敵方士兵被打倒，稍後原位重生（也可按「士兵重置」立刻復原）",u.team);
+    setTimeout(function(){
+      if(G!==gRef2||soldierRef.alive||!isTrainSoldier(soldierRef)||
+         !trainingKeep.enemySoldiers||G.units.indexOf(soldierRef)<0)return;
+      soldierRef.alive=true;soldierRef.removed=false;
+      soldierRef.hp=1;soldierRef.maxHp=1;
+      soldierRef.x=soldierRef.flags.homeX;soldierRef.y=soldierRef.flags.homeY;
+      soldierRef.marks={};soldierRef.fx={};soldierRef.moveMods=[];soldierRef.debuffSrc={};
+      soldierRef.flags.chaoMarks=0;soldierRef.flags.mud=false;soldierRef.flags.polarity=null;
+      soldierRef.flags.twistBy={};
+      spawnBurst(soldierRef.x,soldierRef.y,"#fca5a5");
+      log("敵方士兵重生",soldierRef.team);
       draw();updatePanel();
     },1400);
   }
@@ -43482,7 +43557,7 @@ function beginTurn(team,initial,opts){
         return u.team===t&&u.charId==="nenggai"&&u.alive&&!u.removed}))
         log(teamName(t)+" 的能量・改還活著——存活到下一輪（第 17 輪）"+
           "就直接勝利，這一輪是最後機會",t)});
-  if(isTraining())showBanner("訓練場","第 "+G.round+" 輪・甲人不會行動",0);
+  if(isTraining())showBanner("訓練場","第 "+G.round+" 輪・"+(trainingKeep.enemySoldiers?"敵方士兵可拖曳滑動":"甲人不會行動"),0);
   else if(isBossMode())showBanner(
     team===1?bossCurrentName()+"回合":
     G.bossMode.coop?(isOnlineMode()?(G.controller===NET.myTeam?"你的回合":"夥伴回合")
@@ -43869,7 +43944,7 @@ function beginTurn(team,initial,opts){
   }
   if(heroAvailable(team)&&baliesiReady(team)&&!cpuTurn())
     G.mode={type:"summonHero",forced:true,unitId:null,skill:null,targets:[]};
-  if(isTraining())hint("訓練場第 "+G.round+" 輪：拖曳滑動、點技能練招；結束回合觸發回合結束效果並推進冷卻，甲人不會行動。");
+  if(isTraining())hint("訓練場第 "+G.round+" 輪：拖曳滑動、點技能練招；結束回合觸發回合結束效果並推進冷卻，"+(trainingKeep.enemySoldiers?"敵方士兵也可拖曳滑動、點空白處再放置。":"甲人不會行動。"));
   else if(bossTurnActive())hint(bossCurrentName()+"回合，行動中…");
   else if(isBossMode()&&G.bossMode.telegraph)
     hint("警告："+bossTelegraphLabel(G.bossMode.telegraph)+
@@ -49492,7 +49567,7 @@ function ensureStaticLayer(L,TD){
      重建（神之山崩裂版重建最貴，過渡期每 0.55 秒重建一次就是
      每兩回合卡一陣）：首領戰光色不進 key，地形建一次用到底，
      逐幀場景光照樣疊。 */
-  var key=[W,H,Math.round(SX*10),viewTeam,isTraining()?1:0,
+  var key=[W,H,Math.round(SX*10),viewTeam,isTraining()?(trainingSoldierKeepOn()?2:1):0,
     canvas.width<900?1:0,bossKey,
     bossKey?"boss":lightKeyOf(L),groundTextureReady?1:0,BOARD_ID].join("|");
   if(staticLayer&&key===staticLayerKey)return;
@@ -49530,7 +49605,7 @@ function ensureStaticLayer(L,TD){
 /* 橋體（橋面／欄杆／石獅／橋墩／鐵鏈／燈柱）同樣預渲染：
    河面流光在橋下流，無數雙手與標籤才逐幀疊上。 */
 function ensureBridgeLayer(L){
-  var key=[W,H,Math.round(SX*10),viewTeam,isTraining()?1:0,
+  var key=[W,H,Math.round(SX*10),viewTeam,isTraining()?(trainingSoldierKeepOn()?2:1):0,
     canvas.width<900?1:0,lightKeyOf(L),BOARD_ID].join("|");
   if(bridgeLayer&&key===bridgeLayerKey)return;
   if(bridgeLayer){
@@ -53533,7 +53608,7 @@ function drawStaticTerrain(L,TD){
   ctx.fillStyle="rgba(147,197,253,0.72)";
   ctx.fillText(isTraining()?"○ 我方":"○ 藍方領地",X(0.35),Y(isTraining()?3.4:5.6));
   ctx.fillStyle="rgba(252,165,165,0.72)";
-  ctx.fillText(isTraining()?"△ 甲人":"△ 紅方領地",X(0.35),Y(isTraining()?H-3.4:H-5.6));
+  ctx.fillText(isTraining()?(trainingSoldierKeepOn()?"△ 敵方士兵":"△ 甲人"):"△ 紅方領地",X(0.35),Y(isTraining()?H-3.4:H-5.6));
   /* 不畫網格線：改用三條進軍路線的磨損土痕＋車轍辨距離，地形紋理本身撐畫面 */
   LANE_X.forEach(function(cx){
     var lg=ctx.createLinearGradient(X(cx-1.9),0,X(cx+1.9),0);
@@ -65945,7 +66020,9 @@ function updatePanel(){
   };
   /* 視角方核心排在上方，紅方回合的面板順序與藍方回合完全一致 */
   var dummyAlive=isTraining()?aliveUnits(1).filter(function(u){
-    return u.charId==="dummy"||u.charId==="demon"}).length:0;
+    return u.charId==="dummy"||u.charId==="demon"||isTrainSoldier(u)}).length:0;
+  var soldierTotal=isTraining()?G.units.filter(function(u){
+    return isTrainSoldier(u)}).length:0;
   if(isBossMode()){
     var bossBar=bossAllUnits().map(function(b){
       var dead=!b.alive;
@@ -66013,7 +66090,9 @@ function updatePanel(){
     "<div class='statusextra'>"+
     "<span class='pill turn0'>○ "+CHAR[G.picks[0].special].name+"＋"+CHAR[G.picks[0].hero].name+(G.teamState[0].heroSummoned&&!isTraining()?"（英雄已登場）":"")+"</span>"+
     (isTraining()
-      ?"<span class='pill turn1'>△ 甲人 ×3（存活 "+dummyAlive+"）・不會動</span>"
+      ?(trainingKeep.enemySoldiers&&!G.baliesiMode
+        ?"<span class='pill turn1'>△ 敵方士兵 ×"+soldierTotal+"（存活 "+dummyAlive+"）・可拖曳滑動</span>"
+        :"<span class='pill turn1'>△ 甲人 ×3（存活 "+dummyAlive+"）・不會動</span>")
       :"<span class='pill turn1'>△ "+CHAR[G.picks[1].special].name+"＋"+CHAR[G.picks[1].hero].name+(G.teamState[1].heroSummoned?"（英雄已登場）":"")+"</span>")+
     "<span class='pill movePill'>移動機會："+(G.baseMoveUsed?
       "用完了"+(G.baseMoveUnitId&&unitById(G.baseMoveUnitId)?"（"+esc(unitById(G.baseMoveUnitId).name)+"）":""):
@@ -66030,6 +66109,11 @@ function updatePanel(){
     var evoBtn=$("btnTrainEvo");
     if(evoBtn){evoBtn.textContent="特殊進化："+(trainingKeep.evolved?"開":"關");
       evoBtn.className=trainingKeep.evolved?"on":""}
+    var solBtn=$("btnTrainSoldier");
+    if(solBtn){solBtn.textContent="敵方士兵："+(trainingKeep.enemySoldiers?"開（點空白放置・可滑）":"關");
+      solBtn.className="wide"+(trainingKeep.enemySoldiers?" on":"")}
+    var dumBtn=$("btnTrainDummy");
+    if(dumBtn)dumBtn.textContent=trainingKeep.enemySoldiers&&!G.baliesiMode?"士兵重置":"甲人重置";
   }
   var gameOver=G.winner!==null&&G.winner!==undefined;
   var surrBtn=$("btnSurrender");
@@ -68060,6 +68144,8 @@ function canDragMove(u){
   if(G.skippingTurn)return false; /* 被跳過的回合誰都不能滑 */
   if(knightForceEndActive())return false; /* 騎士強制結束敵方回合：封鎖後續拖曳 */
   if(u.flags.dummy)return false; /* 甲人不會動，只能點選查看 */
+  if(isTraining()&&isTrainSoldier(u))
+    return G.training.phase==="play"&&moveLimit(u)>0; /* 敵方士兵給玩家滑 */
   if(isSpectateMode())return false; /* 觀戰：兩邊都是電腦，誰都不給拖 */
   if(isCpuMode()&&u.team===1)return false; /* 電腦的單位不給玩家拖 */
   if(isBossMode()){
@@ -69099,6 +69185,16 @@ function boardPointerDown(e){
     /* 空白處或不可移動單位：拖曳平移地圖，輕點選取/取消選取 */
     pan={id:e.pointerId,x:e.clientX,y:e.clientY,tx:view.tx,ty:view.ty,moved:false,
       tap:function(){
+        if(!target&&trainingSoldierOn()&&G.training.phase==="play"){
+          var n=G.units.filter(function(a){return isTrainSoldier(a)}).length;
+          if(n>=8){toast("敵方士兵最多 8 名（按「士兵重置」收回多放的）");return}
+          var s=spawnTrainingSoldier(clamp(pos.x,0.6,W-0.6),clamp(pos.y,0.6,H-0.6),n);
+          spawnBurst(s.x,s.y,"#fca5a5");
+          spawnFloat(s.x,s.y+1.1,"敵方士兵放置","#fca5a5",true);
+          sfx("confirm");buzz(16);
+          log("放置敵方士兵（場上共 "+(n+1)+" 名，可直接拖曳滑動）",1);
+          G.selectedId=s.id;draw();updatePanel();return;
+        }
         G.selectedId=target?target.id:null;
         if(target)focusCamera(target.x,target.y);
         draw();updatePanel();
