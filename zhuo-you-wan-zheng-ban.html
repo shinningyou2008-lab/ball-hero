@@ -2540,7 +2540,7 @@ var HEROES=[
 {id:"qixia",name:"奇蝦",diff:"3",tags:["突進"],desc:"特性：移動永久+0.3格（最遠5.6），移動終點周圍1.2格內敵方受1傷害。射出標記（場上至多2個、1回合2個，可收回、受擊損壞）；衝殺至標記處路徑敵人1傷害，該標記損壞（不可選當回合標記）。\n絕：1.6格內敵人2傷害；擊殺則吃掉回血至2。"},
 {id:"huangyi",name:"黃衣之主",diff:"1",tags:["控場"],desc:"特性：任一位置召喚觸手（3回合一次、場上至多1隻，召喚當回合不可拍擊）。觸手拍擊1.5格外敵人1傷害後損壞；1.5格內敵人恐懼移動-1.6格。觸手0.1血。\n絕：只剩自身時可用，免疫特殊效果；所有敵方移動永久-1.2格，自身移動+0.4格（最遠5.7）。"},
 {id:"cangkong",name:"蒼空獵手",diff:"3",tags:["突進","控場"],desc:"特性：移動不造成傷害，永遠飛行（不受傷害與技能效果），每回合移動2次，第二次-0.7格。移動痕跡圍成的獵場內目標受其移動傷害；自身在獵場內可受傷害與效果。獵場多大都成立、包住核心也成立，但不可傷核心。\n絕：擊退周圍2格內敵人2格。"},
-{id:"xupuer",name:"宇宙鐵官・蓄普爾星人",diff:"2",tags:["消耗"],desc:"特性：每回合丟正極或負極磁鐵，2.1格內目標變為同極性，自身極性同上一顆磁鐵。同極2.3格內互相排斥各退2.1格；異極2.3格內互相吸引至重疊。觸發者下回合前不可用技能與造成傷害，極性消失。"},
+{id:"xupuer",name:"宇宙鐵官・蓄普爾星人",diff:"2",tags:["消耗"],desc:"特性：每回合丟正極或負極磁鐵，2.1格內目標變為同極性，自身極性同上一顆磁鐵。同極2.3格內互相排斥各退2.1格；異極2.3格內互相吸引至重疊。觸發者下回合前不可用技能與造成傷害，極性消失。瞄準時顯示落點2.1格範圍圈（正極紅、負極藍）；帶極性單位常駐顯示2.3格吸斥判定圈。大招「殖民彗星大轟炸」（整場一次）：丟出宇宙磁鐵選落點，以落點為中心左右＋上下貫穿全場、寬2格十字轟炸區常駐警告，2回合後自己回合開始引爆，帶內敵方2傷害（交叉處只受一次、不上極性、不傷核心）。"},
 {id:"fubai",name:"腐敗海怪",diff:"1.5",tags:["防守","控場"],desc:"特性：移動前射吐息（射程+0.2格），命中+2層腐蝕，痕跡末端產生腐敗團可再射出留痕（腐敗團射程+0.1格；2回合一次）。移動也留痕；痕跡圍成的腐敗區內目標+1層腐蝕。2層腐蝕受2傷害並清空；擁有腐蝕的敵方移動距離減少0.3格，自身免疫。\n絕：選1處腐敗區，中心放2×2紫色強酸猛毒流域（場上不標字；中心2×2內有敵人時該處不能放，不能直接罩住敵人），接觸直接死亡（停留或滑過都算，雙方都死，自身免疫；限一次）。"},
 {id:"liuguai",name:"瘤怪",diff:"1",tags:["防守","控場"],desc:"特性：自身處放1×1圖騰，或射碎片於末端放2×2圖騰（命中者下回合前不可用技能），兩種可同回合各用一次（各自冷卻2回合）。敵方穿越圖騰時結束敵方回合，自身傳送至圖騰處並破壞圖騰；停在圖騰內則破壞圖騰。自身死亡圖騰消失。\n絕：死亡閃電——在地圖任一處選擇一個底邊3格、高3格的等腰三角形區域（尖端固定朝敵方，不用轉方向），下回合劈下死亡閃電，該處敵方目標受2傷害（不可攻擊核心，範圍不可涵蓋敵方核心；限一次）。"},
 {id:"nailuo",name:"奈落狙擊手",diff:"1.5",tags:["消耗"],desc:"特性：射子彈（射程+1.8格）命中+1層出血；出血者每次移動或用技能+1層，3層受99傷害；整回合無動作-1層（3回合一次）。\n絕：擊殺1名友軍並傳送至該處，出血敵方再+1層。"},
@@ -10169,6 +10169,38 @@ function sfx(name,arg){
     auNoise(1.6,{when:t,freq:5200,freqTo:180,vol:0.20,attack:0.02});
     auNoise(2.2,{when:t+0.12,freq:300,freqTo:70,filterType:"lowpass",vol:0.24,attack:0.25});
     buzz([50,30,80]);
+  }else if(name==="cometUlt"){
+    /* 蓄普爾大招丟出宇宙磁鐵：磁力嗡鳴拉高＋破空呼嘯＋
+       落地悶響，十字警告區亮起的警報短鳴收尾 */
+    auTone(196,0.7,{when:t,type:"sawtooth",slideTo:784,vol:0.07,
+      attack:0.05,lowpass:2600});
+    auTone(98,0.8,{when:t,type:"sine",slideTo:392,vol:0.16,attack:0.04});
+    auNoise(0.55,{when:t+0.05,freq:500,freqTo:4200,vol:0.15,attack:0.08});
+    auDrum(t+0.52,0.42,true);
+    auNoise(0.4,{when:t+0.52,freq:1600,freqTo:160,filterType:"lowpass",vol:0.24});
+    [0.62,0.82].forEach(function(dt2,i){
+      auTone(i?1175:880,0.16,{when:t+dt2,type:"square",vol:0.045,lowpass:3200});
+    });
+    buzz([45,30,70]);
+  }else if(name==="cometBoom"){
+    /* 殖民彗星引爆：彗星尖嘯墜下→中心大爆炸→十字帶連環
+       爆炸由近到遠滾過去＋碎片雨＋低頻轟鳴拖尾 */
+    auTone(2400,0.42,{when:t,type:"sine",slideTo:320,vol:0.13,attack:0.02});
+    auNoise(0.45,{when:t,freq:6000,freqTo:500,vol:0.16,attack:0.03});
+    auNoise(1.15,{when:t+0.38,freq:1100,freqTo:55,filterType:"lowpass",
+      vol:0.48,attack:0.01});
+    auTone(64,1.25,{when:t+0.38,type:"sine",slideTo:24,vol:0.42});
+    auDrum(t+0.38,0.55,true);
+    [0.55,0.72,0.9,1.1,1.32].forEach(function(dt2,i){
+      auDrum(t+dt2,0.40-i*0.045,true);
+      auNoise(0.34,{when:t+dt2,freq:2400-i*320,freqTo:180,
+        filterType:"lowpass",vol:0.22-i*0.025});
+    });
+    auNoise(1.3,{when:t+0.5,freq:5200,freqTo:900,filterType:"highpass",
+      vol:0.10,attack:0.05}); /* 碎片雨 */
+    auNoise(1.8,{when:t+0.6,freq:260,freqTo:60,filterType:"lowpass",
+      vol:0.20,attack:0.2});
+    buzz([90,40,120,40,90]);
   }else if(name==="tentacleH"){
     /* 黃衣觸手伸出：低沉嗡鳴＋不協和泛音＋氣息噪聲，像恐懼先到 */
     auTone(98,0.85,{when:t,type:"sine",slideTo:58,vol:0.22,attack:0.05});
@@ -12327,6 +12359,25 @@ function spawnDeathBoltFx(x,y,points,opt){
     points:(points||[]).map(function(pt){return {x:pt.x,y:pt.y}})});
   ensurePushLoop();
 }
+/* 蓄普爾大招・殖民彗星大轟炸引爆：彗星拖火焰尾砸進落點、
+   十字帶（寬 2 格橫帶＋直帶）連環爆炸往四邊滾、衝擊波與
+   碎片飛散；粒子數固定上限、裝置吃力／減少動態自動減量，
+   約 1.6 秒收掉不擋單位，連線對方同播。 */
+function spawnCometFx(x,y,points,opt){
+  if(simOn())return;
+  if(typeof G==="undefined"||!G)return;
+  opt=opt||{};
+  if(!G.quakeFx)G.quakeFx=[];
+  var rm=reducedMotionFx();
+  G.quakeFx.push({kind:"comet",x:x,y:y,team:opt.team||0,
+    points:(points||[]).map(function(pt){return {x:pt.x,y:pt.y}}),
+    seed:Math.random()*1000,rm:rm,life:rm?900:1650,born:performance.now()});
+  if(G.quakeFx.length>16)G.quakeFx.shift();
+  if(!opt.quiet)sfx("cometBoom");
+  if(!opt.noSync)fxTriggerSync({kind:"comet",x:x,y:y,team:opt.team||0,
+    points:(points||[]).map(function(pt){return {x:pt.x,y:pt.y}})});
+  ensurePushLoop();
+}
 /* 連線重播：對方裝置同播赫曼／能量演出（不回彈同步） */
 function replayFxSync(d){
   if(!d)return;
@@ -12338,6 +12389,8 @@ function replayFxSync(d){
     spawnRockWaveFx(d.x1,d.y1,d.x2,d.y2,{noSync:true});
   else if(d.kind==="deathBolt")
     spawnDeathBoltFx(d.x,d.y,d.points||[],{noSync:true,team:d.team||0});
+  else if(d.kind==="comet")
+    spawnCometFx(d.x,d.y,d.points||[],{noSync:true,team:d.team||0});
   else if(d.kind==="nlAll"||d.kind==="nlSac"||d.kind==="nlTrail"||
           d.kind==="nlDeath"||d.kind==="nlEvo")
     spawnNengliangFx(d.kind,d.x1,d.y1,d.x2,d.y2,d.points||[],
@@ -14722,6 +14775,246 @@ function drawCharFx(fx,t,alpha,nowFx){
   }
   ctx.restore();
 }
+/* 蓄普爾磁鐵範圍圈（純顯示、畫在單位底下不擋人）：
+   圈心就是判定中心、半徑照實際判定格數換算（橫向 ×SX、
+   縱向 ×SCALE，跟受擊判定圈同一套換算），不另外放大縮小；
+   正極紅、負極藍，圈上四個方位掛 ＋／－ 小牌分極性。
+   兩種圈共用：丟磁鐵瞄準時的落點 2.1 格上極性圈
+   （drawMagnetAimRing），與帶極性單位常駐的 2.3 格
+   吸斥判定圈（drawCharResidentFx 內）。 */
+function drawMagnetRangeRing(cx,cy,rCells,pol,alpha,now){
+  var main=pol>0?"#f87171":"#60a5fa";
+  var deep=pol>0?"#dc2626":"#2563eb";
+  var fill=pol>0?"rgba(248,113,113,":"rgba(96,165,250,";
+  ctx.save();ctx.lineCap="round";
+  ctx.globalAlpha=alpha;
+  ctx.fillStyle=fill+"0.10)";
+  ellipseAt(cx,cy,rCells*SX,rCells*SCALE);ctx.fill();
+  /* 深色底線墊在同一條橢圓上，讓虛線在亮地面也看得清；
+     兩條線同心同半徑，判定邊界就是這條圈 */
+  ctx.strokeStyle="rgba(7,11,20,.85)";ctx.lineWidth=5;
+  ellipseAt(cx,cy,rCells*SX,rCells*SCALE);ctx.stroke();
+  ctx.strokeStyle=main;ctx.lineWidth=2.8;
+  ctx.setLineDash([13,8]);
+  ctx.lineDashOffset=reducedMotionFx()?0:-now/36;
+  ellipseAt(cx,cy,rCells*SX,rCells*SCALE);ctx.stroke();
+  ctx.setLineDash([]);
+  ctx.font="900 11px 'Noto Sans TC',sans-serif";
+  ctx.textAlign="center";ctx.textBaseline="middle";
+  for(var gi=0;gi<4;gi++){
+    var ga=gi*Math.PI/2;
+    var gx=cx+Math.cos(ga)*rCells*SX;
+    var gy=cy+Math.sin(ga)*rCells*SCALE;
+    ctx.globalAlpha=Math.min(1,alpha+0.1);
+    ctx.fillStyle=deep;
+    ctx.beginPath();ctx.arc(gx,gy,8,0,7);ctx.fill();
+    ctx.strokeStyle="rgba(255,255,255,.9)";ctx.lineWidth=1.4;
+    ctx.stroke();
+    ctx.fillStyle="#ffffff";
+    ctx.fillText(pol>0?"+":"−",gx,gy+0.5);
+  }
+  ctx.restore();
+}
+/* 丟磁鐵瞄準圈：按住拖曳蓄力期間，照當下拉距與晃動角度
+   算出磁鐵預計落點（跟放開結算同一套：方向＝拉的反方向
+   疊當下晃動偏移，距離＝拉距換算的預期滑距經摩擦衰減後
+   的實際停點、封頂射程，撞地圖邊／障礙照 constrainTip
+   的方式夾回），在落點畫 2.1 格上極性範圍圈，圈內會被
+   上極性的單位腳下另亮一圈。圈跟著拉距與晃動即時移動，
+   放開／拖回取消區就消失；只給正在瞄準的真人玩家看
+   （電腦瞄準、觀戰、連線對方不顯示），判定數值不變。 */
+/* 射擊技能瞄準中的預計落點（丟磁鐵／大招宇宙磁鐵共用）：
+   方向＝拉的反方向疊當下晃動偏移，距離＝拉距換算的預期
+   滑距經摩擦衰減後的實際停點（初速＝預期×衰減率×1.03，
+   速度衰減到 0.22 停下，總滑距約（預期×1.03−0.055）×
+   0.9917，0.9917 是 stepPush 每步先衰減再移動的離散修正，
+   對照物理步進誤差不到 0.001 格），封頂射程，撞地圖邊／
+   障礙照 constrainTip 的方式夾回。 */
+function shotAimLanding(pv){
+  if(!pv||!pv.forceDir||!pv.start||!(pv.expectedDist>0))return null;
+  var wob=pv.wobbleOffset||0;
+  var cw=Math.cos(wob),sw=Math.sin(wob);
+  var dirX=pv.forceDir.x*cw-pv.forceDir.y*sw;
+  var dirY=pv.forceDir.x*sw+pv.forceDir.y*cw;
+  var dist=Math.min(pv.limit||MAX_SLIDE,
+    Math.max(0,(pv.expectedDist*1.03-0.055)*0.9917));
+  var lx=clamp(pv.start.x+dirX*dist,0.45,W-0.45);
+  var ly=clamp(pv.start.y+dirY*dist,0.45,H-0.45);
+  (G.objects||[]).forEach(function(o){
+    if(o.type==="obstacle"){
+      var ox=lx-o.x,oy=ly-o.y,od=Math.hypot(ox,oy);
+      var orad=o.r||0.55;
+      if(od<orad&&od>0.001){lx=o.x+ox/od*orad;ly=o.y+oy/od*orad}
+    }else if(o.type==="rect"){
+      if(Math.abs(lx-o.x)<o.w/2&&Math.abs(ly-o.y)<o.h/2){
+        var pushX=o.w/2-Math.abs(lx-o.x);
+        var pushY=o.h/2-Math.abs(ly-o.y);
+        if(pushX<pushY)lx=o.x+(lx>=o.x?o.w/2:-o.w/2);
+        else ly=o.y+(ly>=o.y?o.h/2:-o.h/2);
+      }
+    }
+  });
+  return {x:lx,y:ly};
+}
+/* 蓄普爾大招十字轟炸判定：以落點為中心，左右貫穿全場
+   寬 2 格橫帶（|y−落點y|≤1）＋上下貫穿全場寬 2 格直帶
+   （|x−落點x|≤1），聯集判定、交叉處只算一次。警告帶
+   畫面邊界與此判定完全一致。 */
+function cometContains(cx,cy,x,y){
+  return Math.abs(y-cy)<=1+1e-9||Math.abs(x-cx)<=1+1e-9;
+}
+/* 彗星剩餘回合：丟出當下 2，施放者下個自己回合 1，
+   再下個自己回合開始引爆（detonateTurn＝丟出回合+4，
+   自己回合每 +2）。 */
+function cometRemain(o){
+  return Math.max(0,Math.ceil(((o.detonateTurn||G.turn)-G.turn)/2));
+}
+/* 十字警告帶（瞄準預覽與常駐警告共用）：兩條帶的邊界
+   就是實際判定邊界，半透明填色＋虛線邊，畫在單位底下。 */
+function drawCometCrossBands(cx,cy,alpha,now){
+  var hx1=Math.min(X(0),X(W)),hx2=Math.max(X(0),X(W));
+  var hy1=Math.min(Y(cy-1),Y(cy+1)),hy2=Math.max(Y(cy-1),Y(cy+1));
+  var vx1=Math.min(X(cx-1),X(cx+1)),vx2=Math.max(X(cx-1),X(cx+1));
+  var vy1=Math.min(Y(0),Y(H)),vy2=Math.max(Y(0),Y(H));
+  var pulse=reducedMotionFx()?0.5:0.5+0.5*Math.sin(now/170);
+  ctx.save();
+  ctx.globalAlpha=alpha;
+  ctx.fillStyle="rgba(220,38,38,"+(0.13+0.07*pulse)+")";
+  ctx.fillRect(hx1,hy1,hx2-hx1,hy2-hy1);
+  ctx.fillRect(vx1,vy1,vx2-vx1,vy2-vy1);
+  /* 交叉處再疊一層，標明中心 */
+  ctx.fillStyle="rgba(249,115,22,"+(0.10+0.06*pulse)+")";
+  ctx.fillRect(vx1,hy1,vx2-vx1,hy2-hy1);
+  ctx.strokeStyle="rgba(248,113,113,.95)";ctx.lineWidth=2.4;
+  ctx.setLineDash([10,6]);
+  ctx.lineDashOffset=reducedMotionFx()?0:-now/34;
+  ctx.strokeRect(hx1,hy1,hx2-hx1,hy2-hy1);
+  ctx.strokeRect(vx1,vy1,vx2-vx1,vy2-vy1);
+  ctx.setLineDash([]);
+  ctx.restore();
+}
+/* 大招瞄準十字帶：按住拖曳蓄力期間照預計落點即時顯示
+   十字轟炸區，帶內敵方腳下亮圈；只給正在瞄準的真人
+   玩家看（電腦瞄準、觀戰、連線對方不顯示）。 */
+function drawCometAimBand(){
+  if(typeof G==="undefined"||!G||!G.pushVisual)return;
+  var pv=G.pushVisual;
+  if(pv.phase!=="contact"||pv.cancel||!pv.shot)return;
+  if(cpuTurn())return;
+  var u=unitById(pv.unitId);
+  if(!u||!u.alive||u.removed)return;
+  var isComet=(u.charId==="xupuer"&&pv.skillId==="ult")||
+    (pv.skillId==="copy"&&u.flags.copy&&
+     u.flags.copy.charId==="xupuer"&&u.flags.copy.skillId==="ult");
+  if(!isComet)return;
+  if(isOnlineMode()&&!myUnitOnline(u))return;
+  var land=shotAimLanding(pv);
+  if(!land)return;
+  var now=performance.now();
+  drawCometCrossBands(land.x,land.y,0.95,now);
+  var cx=X(land.x),cy=Y(land.y);
+  /* 落點中心標記：宇宙磁鐵預計停在這裡 */
+  ctx.save();
+  ctx.fillStyle="#dc2626";
+  ctx.strokeStyle="rgba(255,255,255,.95)";ctx.lineWidth=1.6;
+  ctx.beginPath();ctx.arc(cx,cy,6,0,7);ctx.fill();ctx.stroke();
+  ctx.fillStyle="#ffffff";
+  ctx.font="900 10px 'Noto Sans TC',sans-serif";
+  ctx.textAlign="center";ctx.textBaseline="middle";
+  ctx.fillText("✚",cx,cy+0.5);
+  ctx.restore();
+  /* 帶內會被炸到的敵方（跟引爆同一判定）：腳下亮紅圈 */
+  G.units.forEach(function(a){
+    if(!a.alive||a.removed||a.team===u.team)return;
+    if(!cometContains(land.x,land.y,a.x,a.y))return;
+    var ax=X(a.x),ay=Y(a.y),ar=unitRadius(a)+0.16;
+    ctx.save();ctx.lineCap="round";
+    ctx.strokeStyle="rgba(7,11,20,.8)";ctx.lineWidth=4.4;
+    ellipseAt(ax,ay,ar*SX,ar*SCALE);ctx.stroke();
+    ctx.strokeStyle="#f87171";ctx.lineWidth=2.6;
+    ctx.setLineDash([8,5]);
+    ctx.lineDashOffset=reducedMotionFx()?0:-now/30;
+    ellipseAt(ax,ay,ar*SX,ar*SCALE);ctx.stroke();
+    ctx.restore();
+  });
+  var label="殖民彗星大轟炸・十字寬2格・2回合後引爆・2傷害";
+  ctx.save();
+  ctx.font="900 12px 'Noto Sans TC',sans-serif";
+  var lw=ctx.measureText(label).width+18;
+  var ly2=cy+SCALE+6;
+  ctx.globalAlpha=0.92;
+  ctx.fillStyle="rgba(69,10,10,.92)";
+  ctx.strokeStyle="#f87171";ctx.lineWidth=1.5;
+  ctx.beginPath();
+  if(ctx.roundRect)ctx.roundRect(cx-lw/2,ly2,lw,21,10);
+  else ctx.rect(cx-lw/2,ly2,lw,21);
+  ctx.fill();ctx.stroke();
+  ctx.globalAlpha=1;
+  ctx.fillStyle="#fecaca";
+  ctx.textAlign="center";ctx.textBaseline="middle";
+  ctx.fillText(label,cx,ly2+11);
+  ctx.restore();
+}
+function drawMagnetAimRing(){
+  if(typeof G==="undefined"||!G||!G.pushVisual)return;
+  var pv=G.pushVisual;
+  if(pv.phase!=="contact"||pv.cancel||!pv.shot)return;
+  if(pv.skillId!=="magnetP"&&pv.skillId!=="magnetN")return;
+  if(cpuTurn())return;
+  var u=unitById(pv.unitId);
+  if(!u||!u.alive||u.removed)return;
+  if(isOnlineMode()&&!myUnitOnline(u))return;
+  var pol=pv.skillId==="magnetP"?1:-1;
+  var land=shotAimLanding(pv);
+  if(!land)return;
+  var lx=land.x,ly=land.y;
+  var now=performance.now();
+  var cx=X(lx),cy=Y(ly);
+  drawMagnetRangeRing(cx,cy,2.1,pol,0.95,now);
+  /* 落點中心標記：磁鐵本體預計停在這裡 */
+  ctx.save();
+  ctx.fillStyle=pol>0?"#dc2626":"#2563eb";
+  ctx.strokeStyle="rgba(255,255,255,.95)";ctx.lineWidth=1.6;
+  ctx.beginPath();ctx.arc(cx,cy,5,0,7);ctx.fill();ctx.stroke();
+  ctx.fillStyle="#ffffff";
+  ctx.font="900 9px 'Noto Sans TC',sans-serif";
+  ctx.textAlign="center";ctx.textBaseline="middle";
+  ctx.fillText(pol>0?"+":"−",cx,cy+0.5);
+  ctx.restore();
+  /* 圈內會被上極性的單位（不分敵我、丟磁鐵者除外，
+     跟 magnetThrow 同一判定）：腳下亮一圈同極性色 */
+  G.units.forEach(function(a){
+    if(!a.alive||a.removed||a.id===u.id)return;
+    if(Math.hypot(a.x-lx,a.y-ly)>2.1+1e-9)return;
+    var ax=X(a.x),ay=Y(a.y),ar=unitRadius(a)+0.16;
+    ctx.save();ctx.lineCap="round";
+    ctx.strokeStyle="rgba(7,11,20,.8)";ctx.lineWidth=4.4;
+    ellipseAt(ax,ay,ar*SX,ar*SCALE);ctx.stroke();
+    ctx.strokeStyle=pol>0?"#f87171":"#60a5fa";ctx.lineWidth=2.6;
+    ctx.setLineDash([8,5]);
+    ctx.lineDashOffset=reducedMotionFx()?0:-now/30;
+    ellipseAt(ax,ay,ar*SX,ar*SCALE);ctx.stroke();
+    ctx.restore();
+  });
+  /* 圈底小牌寫明這是落點上極性範圍、幾格 */
+  var label=(pol>0?"正極":"負極")+"磁鐵範圍 2.1 格";
+  ctx.save();
+  ctx.font="900 12px 'Noto Sans TC',sans-serif";
+  var lw=ctx.measureText(label).width+18;
+  var ly2=cy+2.1*SCALE+4;
+  ctx.globalAlpha=0.92;
+  ctx.fillStyle=pol>0?"rgba(69,10,10,.92)":"rgba(23,37,84,.92)";
+  ctx.strokeStyle=pol>0?"#f87171":"#60a5fa";ctx.lineWidth=1.5;
+  ctx.beginPath();
+  if(ctx.roundRect)ctx.roundRect(cx-lw/2,ly2,lw,21,10);
+  else ctx.rect(cx-lw/2,ly2,lw,21);
+  ctx.fill();ctx.stroke();
+  ctx.globalAlpha=1;
+  ctx.fillStyle=pol>0?"#fecaca":"#bfdbfe";
+  ctx.textAlign="center";ctx.textBaseline="middle";
+  ctx.fillText(label,cx,ly2+11);
+  ctx.restore();
+}
 /* 常駐狀態演出：領域圈／預測標記／承傷連線／共享連線／貝殼連線／
    復活墓碑／掃除回歸點／被猜中牌牢／晶體免疫盾等，狀態在就一直在，
    狀態結束自動消失。連線對方照同步狀態同樣畫出。 */
@@ -14783,6 +15076,20 @@ function drawCharResidentFx(){
         ctx.fillText(exLabel,cx,exY+11.5);
         ctx.restore();
       }
+    }
+    /* 蓄普爾磁鐵極性常駐圈：身上有極性的單位腳下常駐
+       2.3 格吸斥判定圈（正極紅、負極藍，圈上掛 ＋／－），
+       另一名帶極性單位的中心一進圈就觸發同極相斥／異極
+       相吸，判定圈就是畫面圈；極性消失（觸發後）圈跟著
+       消失。滑行中的單位圈跟著滑行位置走。純顯示。 */
+    if(u.flags.polarity){
+      var polX=u.x,polY=u.y;
+      if(G.pushVisual&&!G.pushVisual.shot&&
+         G.pushVisual.unitId===u.id){
+        polX=G.pushVisual.x;polY=G.pushVisual.y}
+      if(inView(polX,polY,2.6))
+        drawMagnetRangeRing(X(polX),Y(polY),2.3,
+          u.flags.polarity,0.8,now);
     }
     if(u.charId==="heman"&&inView(u.x,u.y,3.2)){
       /* 赫曼常駐：腳下焦土龜裂、裂縫岩漿脈動，道具愈多
@@ -17005,7 +17312,7 @@ var SKILL_HAS_FX={
   "dalishi:push":1,"jupao:shell":1,"heman:call":1,
   "heman:ultRock":1,"heman:ultShell":1,"heman:shell":1,"heman:revenge":1,
   "moxie:laser":1,"xiaomodao:slow":1,"xiaomodao:haste":1,"xiaomodao:push":1,"xiaomodao:pull":1,"cangkong:ult":1,
-  "xupuer:magnetP":1,"xupuer:magnetN":1,"fubai:breath":1,
+  "xupuer:magnetP":1,"xupuer:magnetN":1,"xupuer:ult":1,"fubai:breath":1,
   "fubai:corruptBallShot":1,"fubai:ult":1,"xiying:teleport":1,
   "xiying:ult":1,"wangzi:ult":1,"wangzi:corruptBallShot":1,
   /* 小提琴家：主角是兩顆音符終點之間的連線，不畫通用投射光束搶戲 */
@@ -36584,6 +36891,10 @@ var SNIPER_FLAME_INTRO_HTML=
    按鈕在選角畫面右欄（#btnChangelog，紅色），對戰畫面沒有這個按鈕。 */
 var CHANGELOG=[
  {date:"2027-01-02",groups:[
+  {title:"蓄普爾星人新增大招「殖民彗星大轟炸」",items:[
+   ["蓄普爾大招：殖民彗星大轟炸（十字轟炸・2 回合後引爆）","作者裁示蓄普爾星人新增大招「殖民彗星大轟炸」，整場一次：丟出宇宙磁鐵選落點（射程照丟磁鐵、瞄準時即時顯示十字警告帶，帶內敵方腳下亮圈），以落點為中心左右貫穿全場寬 2 格橫帶＋上下貫穿全場寬 2 格直帶，十字轟炸區常駐顯示警告與剩餘回合（落點宇宙磁鐵＋「剩 N 回合」牌、小地圖同步標紅色十字），2 回合後在蓄普爾星人自己回合開始時引爆，帶內敵方受 2 傷害、交叉處只受一次，不上極性、不傷核心，蓄普爾倒下照樣炸。警告帶邊界等於實際判定範圍。引爆特效極度浮誇：彗星拖著火焰尾巴斜砸進落點、撞擊閃光與火柱、十字帶連環爆炸由中心往四邊滾、衝擊波擴散、碎片飛散，配專屬丟出／引爆音效與震動；粒子固定上限、裝置吃力自動減量，約 1.6 秒收掉不擋單位太久。電腦蓄普爾照十字判定選罩最多敵人的落點、罩不到人不空放，電腦也會逃出十字警告區。選角／圖鑑敘述與技能說明同步，玩家、電腦、訓練場、模仿者複製與連線同一套，立繪不動。"]]},
+  {title:"蓄普爾星人磁鐵顯示範圍圈",items:[
+   ["蓄普爾磁鐵範圍圈：瞄準落點 2.1 格＋帶極性單位常駐 2.3 格","作者裁示蓄普爾星人的磁鐵可以顯示磁鐵範圍，現在兩種圈都看得到：一、丟磁鐵按住拖曳瞄準時，場上即時顯示磁鐵預計落點的 2.1 格上極性範圍圈（正極紅圈、負極藍圈，圈上掛 ＋／－ 小牌、圈底寫「正極／負極磁鐵範圍 2.1 格」），圈跟著拉距與瞄準晃動即時移動，圈內會被上極性的單位腳下另亮一圈同極性色；放開或拖回取消區圈就消失，只給正在瞄準的玩家看（電腦瞄準不顯示）。二、場上帶極性的單位腳下常駐 2.3 格吸斥判定圈（正極紅、負極藍），另一名帶極性單位中心一進圈就觸發同極相斥／異極相吸，極性消失圈跟著消失。兩種圈的半徑都等於實際判定範圍、畫在單位底下不擋人；每回合丟一顆、落點 2.1 格內變同極性、同極各退 2.1 格、異極吸引重疊、觸發後封技能與傷害等數值全不變，玩家、電腦、訓練場、模仿者複製與連線同一套顯示，立繪不動。"]]},
   {title:"意外者扭曲至多疊至 3 層",items:[
    ["意外者扭曲上限 2 層改為 3 層","作者裁示意外者的扭曲至多可疊至 3 層：每回合開始離意外者最近的敵方 +1 層扭曲，同一名意外者給予同一目標的上限由 2 層提高為 3 層（最近的目標已滿 3 層時這一回合不再給、不跳去給次近的，照舊）。3 層時移動距離 -0.3 格、移動蓄力偏移角度上限 +15°（±30°→±45°），每層移動 -0.1 格、偏移 +5° 不變；常駐扭曲環與疊層演出照層數顯示到 3 層（第三圈紅環），意外者死亡後解除他給予的層數照舊。選角／圖鑑敘述、技能欄被動說明與戰況紀錄同步，玩家、電腦、訓練場、模仿者複製與連線同一套，立繪不動。"]]},
   {title:"修復：精銳騎士團進化不召普通兵、軍團入場有時沒士兵",items:[
@@ -44316,6 +44627,28 @@ function beginTurn(team,initial,opts){
     }
     return true;
   });
+  /* 蓄普爾大招・殖民彗星大轟炸引爆：丟出後 2 回合，
+     施放者自己回合開始引爆十字帶（寬 2 格橫帶＋直帶
+     貫穿全場，聯集判定交叉處只受一次），帶內敵方
+     2 傷害、不上極性、不傷核心；施放者倒下照樣炸。 */
+  G.objects=G.objects.filter(function(o){
+    if(o.type==="comet"&&o.team===team&&G.turn>=(o.detonateTurn||0)){
+      var cmSrc=unitById(o.ownerId)||findChar(team,"xupuer");
+      var cmHits=aliveUnits(1-team).filter(function(e){
+        return cometContains(o.x,o.y,e.x,e.y)});
+      spawnCometFx(o.x,o.y,cmHits.map(function(e){
+        return {x:e.x,y:e.y}}),{team:o.team});
+      spawnFloat(o.x,o.y+1.7,"殖民彗星大轟炸！","#fdba74",true);
+      log("蓄普爾星人大招・殖民彗星大轟炸引爆！十字轟炸區內"+
+        (cmHits.length?cmHits.map(function(e){return e.name}).join("、")+
+          " 受 2 傷害（交叉處只受一次）":"沒有敵方目標"),team);
+      triggerAnnounce({id:-5,team:team,x:o.x,y:o.y,name:"蓄普爾星人"},
+        "蓄普爾星人大招・殖民彗星大轟炸！",null,true);
+      cmHits.forEach(function(e){damage(e,2,cmSrc,{type:"skill"})});
+      return false;
+    }
+    return true;
+  });
   /* 炸彈爆炸（驅逐：放置者下回合） */
   G.objects=G.objects.filter(function(o){
     if(o.type==="bomb"&&o.team===team&&o.placedTurn<G.turn){
@@ -47293,13 +47626,34 @@ function resolvePolarityInner(src){
     sfx("hit");
   }
 }
+/* 大招・殖民彗星大轟炸（整場一次）：丟出宇宙磁鐵選落點，
+   以落點為中心左右貫穿全場寬 2 格橫帶＋上下貫穿全場
+   寬 2 格直帶十字轟炸區常駐警告，2 回合後在施放者自己
+   回合開始引爆（beginTurn 結算），帶內敵方 2 傷害、
+   交叉處只受一次、不上極性、不傷核心。丟出當下不造成
+   傷害；施放者倒下照樣引爆。與每回合丟一顆正／負磁鐵
+   互不佔用。 */
+function cometThrow(u,end){
+  G.objects.push({type:"comet",team:u.team,ownerId:u.id,
+    x:end.x,y:end.y,placedTurn:G.turn,detonateTurn:G.turn+4});
+  spawnKnockFx(end.x,end.y,1.6,"#f97316");
+  spawnBurst(end.x,end.y,"#f97316","rgba(254,215,170,.9)",true);
+  spawnFloat(end.x,end.y+1.35,"殖民彗星・2回合後引爆！","#fdba74",true);
+  log("蓄普爾星人大招・殖民彗星大轟炸：宇宙磁鐵落下，"+
+    "以落點為中心十字轟炸區（左右＋上下貫穿全場、寬2格）"+
+    "常駐警告，2回合後自己回合開始引爆，帶內敵方2傷害"+
+    "（交叉處只受一次、不上極性、不傷核心）",u.team);
+}
 SKILLS.xupuer=[
  S("magnetP","丟正磁鐵","shot",function(u,end){magnetThrow(u,end,1)},
   {range:MAX_SLIDE,can:function(u){return u.flags.magnetTurn===G.turn?"每回合丟一顆磁鐵":true},
-   sub:"落點2.1格內目標變正極；同極2.3格內各退2.1格，異極吸引重疊"}),
+   sub:"落點2.1格內目標變正極（瞄準時紅圈顯示落點範圍）；同極2.3格內各退2.1格，異極吸引重疊，帶極性單位常駐顯示2.3格判定圈"}),
  S("magnetN","丟負磁鐵","shot",function(u,end){magnetThrow(u,end,-1)},
   {range:MAX_SLIDE,can:function(u){return u.flags.magnetTurn===G.turn?"每回合丟一顆磁鐵":true},
-   sub:"落點2.1格內目標變負極；同極2.3格內各退2.1格，異極吸引重疊"})
+   sub:"落點2.1格內目標變負極（瞄準時藍圈顯示落點範圍）；同極2.3格內各退2.1格，異極吸引重疊，帶極性單位常駐顯示2.3格判定圈"}),
+ S("ult","大招・殖民彗星大轟炸","shot",function(u,end){cometThrow(u,end)},
+  {uses:1,range:MAX_SLIDE,sfx:"cometUlt",
+   sub:"丟宇宙磁鐵選落點（瞄準時顯示十字警告帶）：以落點為中心左右＋上下貫穿全場、寬2格十字轟炸區常駐警告，2回合後自己回合開始引爆，帶內敵方2傷害（交叉處只受一次、不上極性、不傷核心；限一次）"})
 ];
 /* 腐敗海怪：移動前射出吐息（射程 MAX_SLIDE+0.2＝最遠 5.5 格，
    作者裁示加強），命中敵方疊 2 層腐蝕（滿 2 層受
@@ -57282,6 +57636,71 @@ function draw(){
       ctx.strokeText("死亡閃電將至↓",dbCx,dbLabelY);
       ctx.fillStyle="#c4b5fd";ctx.fillText("死亡閃電將至↓",dbCx,dbLabelY);
     }
+    if(o.type==="comet"){
+      /* 蓄普爾大招十字警告區：寬 2 格橫帶＋直帶貫穿全場
+         常駐顯示（邊界＝實際判定），落點宇宙磁鐵＋剩餘
+         回合牌，帶內敵方腳下亮圈；剩 1 回合脈動加快。 */
+      var cmNow=performance.now(),cmCx=X(o.x),cmCy=Y(o.y);
+      var cmRemain=cometRemain(o);
+      drawCometCrossBands(o.x,o.y,cmRemain<=1?1:0.9,cmNow);
+      /* 帶內敵方腳下亮圈（跟引爆同一判定） */
+      aliveUnits(1-o.team).forEach(function(a){
+        if(!cometContains(o.x,o.y,a.x,a.y))return;
+        var ax=X(a.x),ay=Y(a.y),ar=unitRadius(a)+0.16;
+        ctx.save();ctx.lineCap="round";
+        ctx.strokeStyle="rgba(7,11,20,.8)";ctx.lineWidth=4.4;
+        ellipseAt(ax,ay,ar*SX,ar*SCALE);ctx.stroke();
+        ctx.strokeStyle="#f87171";ctx.lineWidth=2.6;
+        ctx.setLineDash([8,5]);
+        ctx.lineDashOffset=reducedMotionFx()?0:-cmNow/30;
+        ellipseAt(ax,ay,ar*SX,ar*SCALE);ctx.stroke();
+        ctx.restore();
+      });
+      /* 落點宇宙磁鐵：紅藍 U 型磁鐵插在交叉中心，微微浮動，
+         磁力火花繞圈（減少動態／低畫質省火花） */
+      var cmBob=reducedMotionFx()?0:Math.sin(cmNow/420)*2.5;
+      ctx.save();ctx.translate(cmCx,cmCy-8+cmBob);ctx.lineCap="round";
+      ctx.shadowColor="rgba(249,115,22,.9)";ctx.shadowBlur=12;
+      ctx.lineWidth=7;
+      ctx.strokeStyle="#dc2626";
+      ctx.beginPath();ctx.moveTo(-9,-12);ctx.lineTo(-9,2);
+      ctx.quadraticCurveTo(-9,11,0,11);ctx.stroke();
+      ctx.strokeStyle="#2563eb";
+      ctx.beginPath();ctx.moveTo(9,-12);ctx.lineTo(9,2);
+      ctx.quadraticCurveTo(9,11,0,11);ctx.stroke();
+      ctx.shadowBlur=0;
+      ctx.fillStyle="#f8fafc";
+      ctx.fillRect(-12.5,-16,7,5);ctx.fillRect(5.5,-16,7,5);
+      ctx.font="900 8px 'Noto Sans TC',sans-serif";ctx.textAlign="center";
+      ctx.fillStyle="#dc2626";ctx.fillText("+",-9,-11.5);
+      ctx.fillStyle="#2563eb";ctx.fillText("−",9,-11.5);
+      if(!reducedMotionFx()&&PERF_LEVEL<2){
+        for(var cmSi=0;cmSi<6;cmSi++){
+          var cmSa=cmNow/380+cmSi*Math.PI/3;
+          ctx.globalAlpha=0.55+0.4*Math.sin(cmNow/160+cmSi*2.1);
+          ctx.fillStyle=cmSi%2?"#93c5fd":"#fca5a5";
+          ctx.beginPath();
+          ctx.arc(Math.cos(cmSa)*17,Math.sin(cmSa)*10,1.9,0,7);ctx.fill();
+        }
+        ctx.globalAlpha=1;
+      }
+      ctx.restore();
+      /* 剩餘回合牌掛在交叉中心下方 */
+      var cmTxt="殖民彗星大轟炸・剩"+cmRemain+"回合";
+      ctx.save();
+      ctx.font="900 12px 'Noto Sans TC',sans-serif";ctx.textAlign="center";
+      var cmW=ctx.measureText(cmTxt).width+18;
+      var cmLy=cmCy+SCALE+4;
+      ctx.fillStyle="rgba(69,10,10,.92)";
+      ctx.strokeStyle=cmRemain<=1?"#ef4444":"#f97316";ctx.lineWidth=1.6;
+      ctx.beginPath();
+      if(ctx.roundRect)ctx.roundRect(cmCx-cmW/2,cmLy,cmW,21,10);
+      else ctx.rect(cmCx-cmW/2,cmLy,cmW,21);
+      ctx.fill();ctx.stroke();
+      ctx.fillStyle="#fed7aa";ctx.textBaseline="middle";
+      ctx.fillText(cmTxt,cmCx,cmLy+11);
+      ctx.restore();
+    }
     if(o.type==="sword"){
       /* 英勇劍盾大劍：未落下＝2×2 警告區＋符文圈＋天上劍影；
          已落下＝威嚴大劍直直插在地面（金護手、珊瑚貝殼飾、
@@ -58223,6 +58642,11 @@ function draw(){
   });
   /* 二十隻常駐狀態演出（領域／連線／標記／墓碑等，純視覺） */
   drawCharResidentFx();
+  /* 蓄普爾丟磁鐵瞄準圈：落點 2.1 格上極性範圍，畫在
+     單位底下不擋人（只給正在瞄準的真人玩家） */
+  drawMagnetAimRing();
+  /* 蓄普爾大招瞄準十字帶：同樣畫在單位底下不擋人 */
+  drawCometAimBand();
   /* 深影常駐影池（純視覺）：每具身體腳下都有一攤影池、影霧
      緩緩上升；進化後影池擴大、池邊三雙紫眼輪流睜開、回音圈
      一圈圈擴開。判定／受擊面積不變，連線對方照同步位置與
@@ -59496,6 +59920,145 @@ function draw(){
         ctx.globalAlpha=alpha*0.5;ctx.fillStyle="#17102a";
         ellipseAt(dbCx2,dbGy2+6,SX*1.25*(0.6+0.4*t),SCALE*0.62*(0.6+0.4*t));
         ctx.fill();
+        ctx.restore();
+      }else if(fx.kind==="comet"){
+        /* 殖民彗星大轟炸引爆：彗星拖火焰尾斜砸進落點，
+           撞擊後十字帶（寬 2 格橫帶＋直帶）連環爆炸由
+           中心往四邊滾、衝擊波沿帶擴散、碎片飛散；全部
+           固定數量、種子決定位置，低畫質／減少動態減量，
+           約 1.6 秒收掉不擋單位太久。 */
+        var cmT=nowFx-fx.born,cmCx2=X(fx.x),cmGy2=Y(fx.y);
+        var cmLow=fx.rm||PERF_LEVEL>=2;
+        ctx.save();ctx.lineCap="round";ctx.lineJoin="round";
+        /* 十字帶焦痕底（撞擊後亮起再淡出） */
+        if(t>0.16){
+          var cmScorch=Math.min(1,(t-0.16)/0.12)*(1-t);
+          ctx.globalAlpha=cmScorch*0.30;ctx.fillStyle="#431407";
+          var cmHx1=Math.min(X(0),X(W)),cmHx2=Math.max(X(0),X(W));
+          var cmHy1=Math.min(Y(fx.y-1),Y(fx.y+1)),
+              cmHy2=Math.max(Y(fx.y-1),Y(fx.y+1));
+          var cmVx1=Math.min(X(fx.x-1),X(fx.x+1)),
+              cmVx2=Math.max(X(fx.x-1),X(fx.x+1));
+          var cmVy1=Math.min(Y(0),Y(H)),cmVy2=Math.max(Y(0),Y(H));
+          ctx.fillRect(cmHx1,cmHy1,cmHx2-cmHx1,cmHy2-cmHy1);
+          ctx.fillRect(cmVx1,cmVy1,cmVx2-cmVx1,cmVy2-cmVy1);
+          ctx.globalAlpha=1;
+        }
+        /* 彗星墜落（前 22%）：火焰尾＋燃燒磁鐵核斜砸落點 */
+        if(t<0.30){
+          var cmFall=Math.min(1,t/0.22);
+          var cmEase=cmFall*cmFall;
+          var cmSx=cmCx2-(cmLow?150:280)*(1-cmEase),
+              cmSy=cmGy2-(cmLow?190:340)*(1-cmEase);
+          var cmTail=cmLow?5:9;
+          for(var cmTi=cmTail;cmTi>=1;cmTi--){
+            var cmTf=cmTi/cmTail;
+            var cmTx=cmSx-(cmLow?90:170)*cmTf*(0.4+0.6*cmEase),
+                cmTy=cmSy-(cmLow?110:205)*cmTf*(0.4+0.6*cmEase);
+            ctx.globalAlpha=(1-cmTf)*0.75;
+            ctx.strokeStyle=cmTi%3===0?"#f97316":
+              (cmTi%3===1?"#ef4444":"#fbbf24");
+            ctx.lineWidth=3+13*(1-cmTf);
+            ctx.beginPath();ctx.moveTo(cmTx,cmTy);
+            ctx.lineTo(cmSx,cmSy);ctx.stroke();
+          }
+          ctx.globalAlpha=1;
+          var cmGlow=ctx.createRadialGradient(cmSx,cmSy,2,cmSx,cmSy,34);
+          cmGlow.addColorStop(0,"rgba(255,255,255,.98)");
+          cmGlow.addColorStop(0.35,"rgba(253,224,71,.92)");
+          cmGlow.addColorStop(0.7,"rgba(249,115,22,.55)");
+          cmGlow.addColorStop(1,"rgba(220,38,38,0)");
+          ctx.fillStyle=cmGlow;
+          ctx.beginPath();ctx.arc(cmSx,cmSy,34,0,7);ctx.fill();
+          ctx.fillStyle="#7c2d12";
+          ctx.beginPath();ctx.arc(cmSx,cmSy,10,0,7);ctx.fill();
+          ctx.strokeStyle="#fca5a5";ctx.lineWidth=3.4;
+          ctx.beginPath();ctx.moveTo(cmSx-5,cmSy-7);ctx.lineTo(cmSx-5,cmSy+2);
+          ctx.quadraticCurveTo(cmSx-5,cmSy+7,cmSx,cmSy+7);ctx.stroke();
+          ctx.strokeStyle="#93c5fd";
+          ctx.beginPath();ctx.moveTo(cmSx+5,cmSy-7);ctx.lineTo(cmSx+5,cmSy+2);
+          ctx.quadraticCurveTo(cmSx+5,cmSy+7,cmSx,cmSy+7);ctx.stroke();
+        }
+        /* 撞擊閃光＋中心衝擊波（22% 起） */
+        if(t>=0.20){
+          var cmImp=Math.min(1,(t-0.20)/0.55);
+          if(t<0.42){
+            var cmFlash=1-(t-0.20)/0.22;
+            ctx.globalAlpha=cmFlash*0.75;ctx.fillStyle="#fff7ed";
+            ellipseAt(cmCx2,cmGy2,SX*(1.2+2.6*(1-cmFlash)),
+              SCALE*(1.2+2.6*(1-cmFlash)));ctx.fill();
+            ctx.globalAlpha=1;
+          }
+          [0,0.16,0.32].forEach(function(cmDelay,cmRi){
+            var cmRp=Math.min(1,Math.max(0,(t-0.20-cmDelay)/0.62));
+            if(cmRp<=0)return;
+            ctx.globalAlpha=(1-cmRp)*0.85;
+            ctx.strokeStyle=cmRi===1?"#fbbf24":"#f97316";
+            ctx.lineWidth=5*(1-cmRp)+1.4;
+            ellipseAt(cmCx2,cmGy2,Math.max(3,cmRp*9*SX),
+              Math.max(3,cmRp*9*SCALE));ctx.stroke();
+          });
+          ctx.globalAlpha=1;
+          /* 十字帶連環爆炸：沿橫帶／直帶每約 2 格一爆，
+             依離中心距離依序引爆，火球＋煙環＋碎片 */
+          var cmStep=cmLow?3.4:2.1;
+          var cmBoom=function(bx,by,seed){
+            var bd=Math.hypot(bx-fx.x,by-fx.y);
+            var bt=(t-0.22-bd*0.016)/0.34;
+            if(bt<=0||bt>=1)return;
+            var bpx=X(bx),bpy=Y(by);
+            var br=(0.55+1.15*Math.sin(Math.min(1,bt)*Math.PI));
+            var ba=Math.sin(Math.min(1,bt)*Math.PI);
+            var bg=ctx.createRadialGradient(bpx,bpy-6,2,bpx,bpy-6,
+              br*SX*0.95);
+            bg.addColorStop(0,"rgba(255,255,255,"+(0.92*ba)+")");
+            bg.addColorStop(0.35,"rgba(253,224,71,"+(0.85*ba)+")");
+            bg.addColorStop(0.68,"rgba(249,115,22,"+(0.62*ba)+")");
+            bg.addColorStop(1,"rgba(153,27,27,0)");
+            ctx.fillStyle=bg;
+            ctx.beginPath();
+            ctx.ellipse(bpx,bpy-6,br*SX*0.95,br*SCALE*0.95,0,0,7);
+            ctx.fill();
+            /* 碎片飛散（種子決定方向，數量固定） */
+            var cmDeb=cmLow?3:6;
+            for(var cmDi=0;cmDi<cmDeb;cmDi++){
+              var cmDa=cfHash(seed+cmDi*17.3)*Math.PI*2;
+              var cmDd=bt*(26+cfHash(seed+cmDi*29.7)*44);
+              var cmDx=bpx+Math.cos(cmDa)*cmDd;
+              var cmDy=bpy-8+Math.sin(cmDa)*cmDd*0.55+bt*bt*30;
+              ctx.globalAlpha=ba*0.95;
+              ctx.fillStyle=cmDi%2?"#78350f":"#fbbf24";
+              ctx.beginPath();
+              ctx.arc(cmDx,cmDy,2.6*(1-bt)+0.8,0,7);ctx.fill();
+            }
+            ctx.globalAlpha=1;
+          };
+          for(var cmBx=1;cmBx<W;cmBx+=cmStep)
+            cmBoom(cmBx+(cfHash(fx.seed+cmBx*3.1)-0.5)*0.7,
+              fx.y+(cfHash(fx.seed+cmBx*7.7)-0.5)*1.1,fx.seed+cmBx*13);
+          for(var cmBy=1;cmBy<H;cmBy+=cmStep)
+            cmBoom(fx.x+(cfHash(fx.seed+cmBy*5.3)-0.5)*1.1,
+              cmBy+(cfHash(fx.seed+cmBy*9.1)-0.5)*0.7,fx.seed+cmBy*19+500);
+          /* 命中目標處再補一爆 */
+          (fx.points||[]).forEach(function(pt,pi){
+            cmBoom(pt.x,pt.y,fx.seed+pi*47+900)});
+          /* 中心火柱 */
+          var cmPillar=Math.sin(Math.min(1,(t-0.20)/0.6)*Math.PI);
+          if(cmPillar>0.02){
+            var cmPg=ctx.createLinearGradient(cmCx2,cmGy2,cmCx2,
+              cmGy2-(cmLow?90:150));
+            cmPg.addColorStop(0,"rgba(255,247,237,"+(0.85*cmPillar)+")");
+            cmPg.addColorStop(0.45,"rgba(249,115,22,"+(0.55*cmPillar)+")");
+            cmPg.addColorStop(1,"rgba(220,38,38,0)");
+            ctx.fillStyle=cmPg;
+            ctx.beginPath();
+            ctx.moveTo(cmCx2-SX*0.85,cmGy2);
+            ctx.lineTo(cmCx2-SX*0.3,cmGy2-(cmLow?90:150));
+            ctx.lineTo(cmCx2+SX*0.3,cmGy2-(cmLow?90:150));
+            ctx.lineTo(cmCx2+SX*0.85,cmGy2);
+            ctx.closePath();ctx.fill();
+          }
+        }
         ctx.restore();
       }else if(fx.kind==="knock"){
         /* 範圍擊退衝擊波：外圈快速擴到判定半徑後停住淡出，
@@ -67615,6 +68178,35 @@ function cpuPlanSkill(u,d){
         {x:clamp(vfoe.x-vpx*2.1,0.5,W-0.5),y:clamp(vfoe.y-vpy*2.1,0.5,H-0.5)}],
         score:40+(vfoe.hp<=1?20:0)};
     }
+    /* 蓄普爾大招・殖民彗星大轟炸（模仿者複製也算）：照十字
+       實際判定選罩最多敵人的落點（候選含敵人位置與兩人
+       座標交叉組合，超出射程就沿方向拉回射程內再計分）；
+       延遲 2 回合敵人會逃，罩不到 2 人、也罩不到可擊殺
+       的高價值目標就不空放限一次大招。 */
+    if(label.indexOf("殖民彗星")>=0){
+      var cmFoes=enemiesOf(u),cmCands=[];
+      cmFoes.forEach(function(e){cmCands.push({x:e.x,y:e.y})});
+      cmFoes.forEach(function(e){cmFoes.forEach(function(e2){
+        cmCands.push({x:e.x,y:e2.y})})});
+      var cmBest=null,cmBestScore=-1e9,cmBestHits=0,cmBestKill=0;
+      cmCands.forEach(function(p){
+        var pdx=p.x-u.x,pdy=p.y-u.y,pL=Math.hypot(pdx,pdy);
+        if(pL>range&&pL>0.01){p={x:u.x+pdx/pL*range,y:u.y+pdy/pL*range}}
+        p={x:clamp(p.x,0.5,W-0.5),y:clamp(p.y,0.5,H-0.5)};
+        var hits=0,kills=0,sc=cpuNoise(6);
+        cmFoes.forEach(function(e){
+          if(!cometContains(p.x,p.y,e.x,e.y))return;
+          hits++;sc+=18+cpuUnitValue(e)*0.55;
+          if(e.hp<=2){kills++;sc+=26}
+        });
+        if(sc>cmBestScore){cmBestScore=sc;cmBest=p;
+          cmBestHits=hits;cmBestKill=kills}
+      });
+      if(!cmBest||cmBestHits<1)return null;
+      if(cmBestHits<2&&!cmBestKill)return null;
+      return {positions:[],shotAim:cmBest,
+        score:34+cmBestHits*14+cmBestKill*16};
+    }
     /* 黃衣觸手拍擊同玩家射擊判定：1.5 格內敵人拍不到，
        電腦只瞄 1.5 格外敵人，也不會拿拍擊去打核心（打不到） */
     var foes=enemiesOf(u).filter(function(e){
@@ -68159,6 +68751,10 @@ function cpuChooseMoveScored(u){
       if(o.type==="waterZone"&&o.active&&
          (inWaterZone(o,u.x,u.y)||inWaterZone(o,p.x,p.y)))zoneHazard=1;
       if(o.type==="corruptZone"&&pointInCorruptZone(o,p.x,p.y))sc-=26;
+      /* 敵方殖民彗星十字警告區：落點別停進帶內，剩 1 回合
+         （下個敵方回合開始引爆）重扣分逃出十字 */
+      if(o.type==="comet"&&cometContains(o.x,o.y,p.x,p.y))
+        sc-=cometRemain(o)<=1?(u.hp<=2?110:70):22;
       if(o.type==="totem"){
         /* 經過敵方圖騰＝終止自己回合＋瘤怪傳送過來，路徑穿過
            重扣分避開；停在圖騰內只破壞圖騰，照舊小扣分 */
@@ -68911,6 +69507,18 @@ function drawMinimap(){
     ctx.fillStyle="#a8a29e";ctx.fill();
     ctx.strokeStyle=o.team===0?"#60a5fa":"#f87171";ctx.lineWidth=1.2;ctx.stroke();
   });
+  /* 蓄普爾殖民彗星十字警告區（小地圖紅色十字帶＋中心點） */
+  G.objects.forEach(function(o){
+    if(o.type!=="comet")return;
+    ctx.fillStyle="rgba(220,38,38,0.38)";
+    ctx.fillRect(mx,Math.min(py(o.y-1),py(o.y+1)),mw,
+      Math.abs(py(o.y+1)-py(o.y-1)));
+    ctx.fillRect(Math.min(px(o.x-1),px(o.x+1)),my,
+      Math.abs(px(o.x+1)-px(o.x-1)),mh);
+    ctx.beginPath();ctx.arc(px(o.x),py(o.y),3.2,0,7);
+    ctx.fillStyle="#f97316";ctx.fill();
+    ctx.strokeStyle="#fecaca";ctx.lineWidth=1.1;ctx.stroke();
+  });
   /* 單位 */
   aliveUnits().forEach(function(u){
     ctx.beginPath();ctx.arc(px(u.x),py(u.y),u.kind==="hero"?4:3.1,0,7);
@@ -69290,6 +69898,7 @@ function syncPushVisual(){
     charged:push.phase==="contact"&&!!push.chargeReady,chargedAt:push.chargeReadyAt,
     atMax:push.phase==="contact"&&!!push.atMax, /* 移動／射擊拉滿：腳下雙圈持續亮著 */
     expectedDist:push.expectedDist,pullFrac:push.displayFrac,
+    wobbleOffset:push.wobbleOffset||0, /* 磁鐵瞄準圈算落點用（跟放開結算同一偏移） */
     contactOffset:push.contactOffset,
     path:push.path,start:push.start,limit:push.limit,
     speed:Math.hypot(push.vel.x,push.vel.y),omega:push.omega,meter:meter,phase:push.phase};
