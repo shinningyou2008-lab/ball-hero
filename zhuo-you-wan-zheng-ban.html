@@ -1400,6 +1400,23 @@ body.waPlaying .codex-detail{clip-path:none}
 .card .diffDots i{width:9px;height:9px;border-width:1.4px}
 .card .diffDots small{font-size:9.5px}
 .tag .diffDots i{width:10px;height:10px}
+/* ===== 英雄特長標籤（作者裁示：每隻 1～2 個，赫曼 3 個，巴列斯「特殊」，維克爾不加） ===== */
+.roleTags{display:flex;flex-wrap:wrap;gap:4px;justify-content:center;margin-top:5px}
+.roleTag{font-size:10.5px;font-weight:700;letter-spacing:.14em;line-height:1.5;
+  padding:0 7px 0 9px;border:1px solid;border-radius:999px;white-space:nowrap}
+.card span.roleTags{border:none;background:none;padding:0;margin:5px 0 0;max-width:100%}
+.card span.roleTag{margin:0;font-size:10px;padding:0 6px 0 8px}
+.roleTags.big{margin:2px 0 8px}
+.roleTags.big .roleTag{font-size:12.5px;padding:1px 11px 1px 13px}
+.rt-rush{color:#fecaca;border-color:rgba(248,113,113,.8);background:rgba(127,29,29,.72)}
+.rt-control{color:#ddd6fe;border-color:rgba(167,139,250,.85);background:rgba(76,29,149,.72)}
+.rt-defense{color:#99f6e4;border-color:rgba(45,212,191,.8);background:rgba(19,78,74,.75)}
+.rt-support{color:#fbcfe8;border-color:rgba(244,114,182,.8);background:rgba(131,24,67,.72)}
+.rt-attrition{color:#fde68a;border-color:rgba(251,191,36,.85);background:rgba(120,53,15,.75)}
+.rt-growth{color:#bbf7d0;border-color:rgba(74,222,128,.8);background:rgba(20,83,45,.75)}
+.rt-special{color:#fff7d6;border-color:var(--gold2);
+  background:linear-gradient(180deg,rgba(109,40,217,.9),rgba(46,16,101,.92));
+  box-shadow:0 0 10px rgba(167,139,250,.55)}
 
 /* ===== 全介面拖曳捲動（自訂，旋轉版面也順）＋冷卻/次數＋技能播報 =====
    直拿時整個 .wrap 旋轉 90°，原生捲動方向跟手指對不上（選角列表、
@@ -2283,7 +2300,7 @@ button.primary:not(:disabled){
       <button id="tabSpecial">特殊兵種（33）</button>
       <button id="tabHero">英雄（29）</button>
     </div>
-    <input class="search" id="search" type="search" placeholder="搜尋角色名稱…">
+    <input class="search" id="search" type="search" placeholder="搜尋角色名稱或特長（如：控場）…">
     <div class="grid" id="charGrid"></div>
    </div>
    <div class="setup-center">
@@ -2341,7 +2358,7 @@ button.primary:not(:disabled){
           <button id="codexTabHero">英雄（29）</button>
           <button id="codexTabWorld">世界觀大故事</button>
         </div>
-        <input class="search" id="codexSearch" type="search" placeholder="搜尋角色名稱…">
+        <input class="search" id="codexSearch" type="search" placeholder="搜尋角色名稱或特長（如：控場）…">
         <div class="grid" id="codexGrid"></div>
       </div>
       <div class="codex-detail" id="codexDetail"></div>
@@ -2475,35 +2492,35 @@ var SPECIALS=[
 {id:"tiewei",name:"鐵衛",evo:7,desc:"特性：2條命；2格內友軍受傷時可確定承擔。受傷後下回合移動不造成傷害。\n進化：每次受傷至多扣1生命。"}
 ];
 var HEROES=[
-{id:"heman",name:"赫曼",diff:"1.5",desc:"能力：2血，移動不造成傷害。登場+1祖靈印，每回合+1，首次接近河流1格內+2，隊友全滅+2。\n祖靈呼喚（開局擁有）：≥4印時傳送至任一核心，消耗全部印。\n殘骸龜殼（7印）：血量恢復至3。\n殘虐復仇（6印）：移動終點1.5格內敵方1傷害。\n絕（擁有對應道具後，三大招共用1次）：祖靈呼喚改犧牲1名友軍傳送；殘骸龜殼擊退7格內所有敵軍；殘虐復仇射出2格寬崩岩波，把命中敵軍聚到波尾中心。"},
-{id:"juji",name:"狙擊手",diff:"2",desc:"特性：移動後回到移動前位置並可再移動（2回合一次）\n絕：發射子彈，命中2傷害。"},
-{id:"xiaotiqin",name:"小提琴家",diff:"3",desc:"特性：依序射2顆音符，終點連線上的敵方+1層標記且下回合前移動-2.7格；2層者受2傷害並清空（2回合一次）\n絕：連線傷害範圍加寬至1.1格。技能擊殺刷新絕技；技能與絕技同回合不可並用。"},
-{id:"nengxing",name:"能量星人",diff:"1.5",desc:"特性：移動前使用，本回合移動-1格，下回合開始把6.3格內最近敵方拉近2格，命中+1能量（至多3能量，每1能量自身移動+0.5格，3回合一次）\n絕：橋上放能量殘渣，破壞者追加移動1次。"},
-{id:"moxie",name:"魔蟹",diff:"2",desc:"特性：出場於左右橋前架2座守望塔（無限血，自身死亡時損壞）。每座塔每回合可射1次雷射，命中+1層標記，3層受1傷害並清空。回合結束無人機連線路徑上敵方1傷害。\n絕：受致命傷害時可選1座守望塔損壞（另一座保留）與1顆核心，免疫該傷害，傳送回核心恢復1血（不用先武裝，致命當下跳出來選塔，也可以不要）。"},
-{id:"feihong",name:"猩紅",diff:"1",desc:"特性：猩紅是本體，可移動。開技能在自身1格內放出小蝠（0.1血，移動距離-0.2格），小蝠每回合移動2次不耗移動機會。纏住敵人附身侵蝕，每回合+50%；滿100%宿主該回合不可行動並朝猩紅移動6格，附身結束小蝠死亡。小蝠免疫陷阱與效果。死亡或附身結束2回合後於猩紅處重生；收回下回合重生。猩紅死亡小蝠一同死亡。"},
-{id:"kelaken",name:"私語克拉肯",diff:"2.5",desc:"特性：每回合召喚至多3隻觸手至我方領地（場上至多3隻），下回合伸出；觸手射水球後損壞，命中者下回合前移動-1格，自身+1標記。3標記在觸手處召喚手下（1血、不可移動，被水球命中追加移動）。\n絕：累計召喚3名手下後，觸手可召至敵方領地，2標記即可召手下。"},
-{id:"jiandun",name:"英勇劍盾",diff:"2",desc:"特性：初始劍形態，移動後可換形態。劍：周圍1.6格內敵方1傷害。盾：抵擋任意傷害2次（整場不刷新；可抵擋處決，消耗2次抵擋，未滿2次照樣被處決），移動-3格。\n絕：全圖選2×2區域，下回合落大劍99傷害（不傷核心）；碰到大劍收回並追加移動，劍形態以大劍為中心周圍3.1格99傷害。"},
-{id:"xiaomodao",name:"小魔導",diff:"2.5",desc:"特性：選2種效果（4回合一次、不可重複）：(1)所有敵方下回合前移動-1.7格 (2)自身與周圍最近的友軍此回合移動+0.6格 (3)法球終點3.3格內敵方推開2格 (4)法球終點1.3格內敵方拉近1格。\n絕：累積3名友軍死亡後，復活1名至我方領地。"},
-{id:"wenyin",name:"古代之印",diff:"3",desc:"特性：記錄1名目標下回合移動（可記錄自身；方位、是否用技能），回合結束化作回憶（至多2份，可刪除）。套用回憶（1回合至多2次、雙方回合、移動前，可套用至自身）：記錄有移動者朝記錄方位移動最遠3.9格，移動途中接觸其敵方造成1傷害（照其本身移動判定），且下回合前不可用技能；未移動者可自由移動但下回合前不可用技能。記錄冷卻3回合。"},
-{id:"liyi",name:"鯉異端",diff:"2.5",desc:"特性：4血，每次移動-1血（致死則不扣）。吃掉友軍或擊殺敵人回滿血並儲存目標，射出儲存目標造成0.5傷害；進食後追加移動1次。\n絕：消耗3個儲存目標回滿血。"},
-{id:"qixia",name:"奇蝦",diff:"3",desc:"特性：移動永久+0.3格（最遠5.6），移動終點周圍1.2格內敵方受1傷害。射出標記（場上至多2個、1回合2個，可收回、受擊損壞）；衝殺至標記處路徑敵人1傷害，該標記損壞（不可選當回合標記）。\n絕：1.6格內敵人2傷害；擊殺則吃掉回血至2。"},
-{id:"huangyi",name:"黃衣之主",diff:"1",desc:"特性：任一位置召喚觸手（3回合一次、場上至多1隻，召喚當回合不可拍擊）。觸手拍擊1.5格外敵人1傷害後損壞；1.5格內敵人恐懼移動-1.6格。觸手0.1血。\n絕：只剩自身時可用，免疫特殊效果；所有敵方移動永久-1.2格，自身移動+0.4格（最遠5.7）。"},
-{id:"cangkong",name:"蒼空獵手",diff:"3",desc:"特性：移動不造成傷害，永遠飛行（不受傷害與技能效果），每回合移動2次，第二次-0.7格。移動痕跡圍成的獵場內目標受其移動傷害；自身在獵場內可受傷害與效果。獵場多大都成立、包住核心也成立，但不可傷核心。\n絕：擊退周圍2格內敵人2格。"},
-{id:"xupuer",name:"宇宙鐵官・蓄普爾星人",diff:"2",desc:"特性：每回合丟正極或負極磁鐵，2.1格內目標變為同極性，自身極性同上一顆磁鐵。同極2.3格內互相排斥各退2.1格；異極2.3格內互相吸引至重疊。觸發者下回合前不可用技能與造成傷害，極性消失。"},
-{id:"fubai",name:"腐敗海怪",diff:"1.5",desc:"特性：移動前射吐息（射程+0.2格），命中+2層腐蝕，痕跡末端產生腐敗團可再射出留痕（腐敗團射程+0.1格；2回合一次）。移動也留痕；痕跡圍成的腐敗區內目標+1層腐蝕。2層腐蝕受2傷害並清空；擁有腐蝕的敵方移動距離減少0.3格，自身免疫。\n絕：選1處腐敗區，中心放2×2紫色強酸猛毒流域（場上不標字；中心2×2內有敵人時該處不能放，不能直接罩住敵人），接觸直接死亡（停留或滑過都算，雙方都死，自身免疫；限一次）。"},
-{id:"liuguai",name:"瘤怪",diff:"1",desc:"特性：自身處放1×1圖騰，或射碎片於末端放2×2圖騰（命中者下回合前不可用技能），兩種可同回合各用一次（各自冷卻2回合）。敵方穿越圖騰時結束敵方回合，自身傳送至圖騰處並破壞圖騰；停在圖騰內則破壞圖騰。自身死亡圖騰消失。\n絕：觸發圖騰1次後，於我方領地再召喚1名瘤怪（不可用絕技）。"},
-{id:"nailuo",name:"奈落狙擊手",diff:"1.5",desc:"特性：射子彈（射程+1.8格）命中+1層出血；出血者每次移動或用技能+1層，3層受99傷害；整回合無動作-1層（3回合一次）。\n絕：擊殺1名友軍並傳送至該處，出血敵方再+1層。"},
-{id:"jisuwanzi",name:"疾速丸子",diff:"3",desc:"特性：放2根竹籤（中心距≥4格，第一根橫、第二根直，長2格），放完第一根可先移動再放第二根。移動終點停在籤身0.8格內自動移至中心並追加移動（1回合1次）；未停在籤上，場上竹籤全損壞。竹籤存在1回合（冷卻3回合，皆未停上改2回合）。\n絕：死亡下回合2格內爆熱汁2傷害。"},
-{id:"xiying",name:"襲影",diff:"3",desc:"特性：移動終點0.5格內有障礙時追加移動（1回合限5次），不能攻擊核心。每回合首次移動痕跡化為黑影，可瞬移至黑影處（2回合一次，黑影全損壞）。死亡單位變為不可穿越的黑暗造物。\n絕：地圖任一側生成5×2黑暗造物（與核心、河流至少2格，該處不可有目標）。"},
-{id:"juntuan",name:"軍團",diff:"1",desc:"特性：頭目入場召喚1隻普通兵，普通兵全變士兵。頭目附於核心上時每回合選1種（移動前）：進攻號角（我方領地無敵方時移動所有士兵）、防守訊號（領地有敵方時士兵傳送至頭目旁）、奇襲（士兵移動+0.5格）。士兵死亡+1黏菌，2黏菌在頭目旁召喚普通兵。\n絕：只剩頭目時吸收所有核心駕駛進攻，每顆核心與每消耗2黏菌+1血；無法傷單位、可傷核心。"},
-{id:"eshou",name:"惡獸",diff:"3",desc:"特性：每回合射2次飛劍（射程+1.7格，不累積）；目標累計3把飛劍受2傷害，身上一把移動-0.1格。\n絕：擊殺時可用，追加移動1次並再射2次飛劍；每次擊殺刷新。"},
-{id:"shuilong",name:"水龍",diff:"2",desc:"特性：2血，移動不造成傷害。選1處下回合產生8×7危險流域（不可轉向，冷卻1回合，場上至多1個）；重疊的橋整座變流域。流域內敵方移動瞬間或用技能受1傷害；自身不在流域內或主動解除時流域消失。\n絕：選1名敵方朝自身移動2格。"},
-{id:"yiwai",name:"意外者",diff:"3",desc:"特性：移動永久+0.2格（最遠5.5），移動不造成傷害但命中+1層標記，2層受3傷害。2.3格內有敵方時追加移動（1回合2次）。受致命傷害時可犧牲所有友軍免疫該傷害（限一次，不用先武裝）。扭曲：每回合開始，離自身最近的敵方+1層扭曲（自身至多給予同一目標2層）；每層移動-0.1格、移動時偏移角度+5°；意外者死亡後解除。\n絕：選1座橋變刺陷阱（橋上不可有目標；雙方停在橋上都受1傷害）。"},
+{id:"heman",name:"赫曼",diff:"1.5",tags:["防守","控場","成長"],desc:"能力：2血，移動不造成傷害。登場+1祖靈印，每回合+1，首次接近河流1格內+2，隊友全滅+2。\n祖靈呼喚（開局擁有）：≥4印時傳送至任一核心，消耗全部印。\n殘骸龜殼（7印）：血量恢復至3。\n殘虐復仇（6印）：移動終點1.5格內敵方1傷害。\n絕（擁有對應道具後，三大招共用1次）：祖靈呼喚改犧牲1名友軍傳送；殘骸龜殼擊退7格內所有敵軍；殘虐復仇射出2格寬崩岩波，把命中敵軍聚到波尾中心。"},
+{id:"juji",name:"狙擊手",diff:"2",tags:["突進"],desc:"特性：移動後回到移動前位置並可再移動（2回合一次）\n絕：發射子彈，命中2傷害。"},
+{id:"xiaotiqin",name:"小提琴家",diff:"3",tags:["控場","消耗"],desc:"特性：依序射2顆音符，終點連線上的敵方+1層標記且下回合前移動-2.7格；2層者受2傷害並清空（2回合一次）\n絕：連線傷害範圍加寬至1.1格。技能擊殺刷新絕技；技能與絕技同回合不可並用。"},
+{id:"nengxing",name:"能量星人",diff:"1.5",tags:["控場"],desc:"特性：移動前使用，本回合移動-1格，下回合開始把6.3格內最近敵方拉近2格，命中+1能量（至多3能量，每1能量自身移動+0.5格，3回合一次）\n絕：橋上放能量殘渣，破壞者追加移動1次。"},
+{id:"moxie",name:"魔蟹",diff:"2",tags:["控場","消耗"],desc:"特性：出場於左右橋前架2座守望塔（無限血，自身死亡時損壞）。每座塔每回合可射1次雷射，命中+1層標記，3層受1傷害並清空。回合結束無人機連線路徑上敵方1傷害。\n絕：受致命傷害時可選1座守望塔損壞（另一座保留）與1顆核心，免疫該傷害，傳送回核心恢復1血（不用先武裝，致命當下跳出來選塔，也可以不要）。"},
+{id:"feihong",name:"猩紅",diff:"1",tags:["控場"],desc:"特性：猩紅是本體，可移動。開技能在自身1格內放出小蝠（0.1血，移動距離-0.2格），小蝠每回合移動2次不耗移動機會。纏住敵人附身侵蝕，每回合+50%；滿100%宿主該回合不可行動並朝猩紅移動6格，附身結束小蝠死亡。小蝠免疫陷阱與效果。死亡或附身結束2回合後於猩紅處重生；收回下回合重生。猩紅死亡小蝠一同死亡。"},
+{id:"kelaken",name:"私語克拉肯",diff:"2.5",tags:["防守"],desc:"特性：每回合召喚至多3隻觸手至我方領地（場上至多3隻），下回合伸出；觸手射水球後損壞，命中者下回合前移動-1格，自身+1標記。3標記在觸手處召喚手下（1血、不可移動，被水球命中追加移動）。\n絕：累計召喚3名手下後，觸手可召至敵方領地，2標記即可召手下。"},
+{id:"jiandun",name:"英勇劍盾",diff:"2",tags:["突進"],desc:"特性：初始劍形態，移動後可換形態。劍：周圍1.6格內敵方1傷害。盾：抵擋任意傷害2次（整場不刷新；可抵擋處決，消耗2次抵擋，未滿2次照樣被處決），移動-3格。\n絕：全圖選2×2區域，下回合落大劍99傷害（不傷核心）；碰到大劍收回並追加移動，劍形態以大劍為中心周圍3.1格99傷害。"},
+{id:"xiaomodao",name:"小魔導",diff:"2.5",tags:["輔助"],desc:"特性：選2種效果（4回合一次、不可重複）：(1)所有敵方下回合前移動-1.7格 (2)自身與周圍最近的友軍此回合移動+0.6格 (3)法球終點3.3格內敵方推開2格 (4)法球終點1.3格內敵方拉近1格。\n絕：累積3名友軍死亡後，復活1名至我方領地。"},
+{id:"wenyin",name:"古代之印",diff:"3",tags:["控場"],desc:"特性：記錄1名目標下回合移動（可記錄自身；方位、是否用技能），回合結束化作回憶（至多2份，可刪除）。套用回憶（1回合至多2次、雙方回合、移動前，可套用至自身）：記錄有移動者朝記錄方位移動最遠3.9格，移動途中接觸其敵方造成1傷害（照其本身移動判定），且下回合前不可用技能；未移動者可自由移動但下回合前不可用技能。記錄冷卻3回合。"},
+{id:"liyi",name:"鯉異端",diff:"2.5",tags:["突進","消耗"],desc:"特性：4血，每次移動-1血（致死則不扣）。吃掉友軍或擊殺敵人回滿血並儲存目標，射出儲存目標造成0.5傷害；進食後追加移動1次。\n絕：消耗3個儲存目標回滿血。"},
+{id:"qixia",name:"奇蝦",diff:"3",tags:["突進"],desc:"特性：移動永久+0.3格（最遠5.6），移動終點周圍1.2格內敵方受1傷害。射出標記（場上至多2個、1回合2個，可收回、受擊損壞）；衝殺至標記處路徑敵人1傷害，該標記損壞（不可選當回合標記）。\n絕：1.6格內敵人2傷害；擊殺則吃掉回血至2。"},
+{id:"huangyi",name:"黃衣之主",diff:"1",tags:["控場"],desc:"特性：任一位置召喚觸手（3回合一次、場上至多1隻，召喚當回合不可拍擊）。觸手拍擊1.5格外敵人1傷害後損壞；1.5格內敵人恐懼移動-1.6格。觸手0.1血。\n絕：只剩自身時可用，免疫特殊效果；所有敵方移動永久-1.2格，自身移動+0.4格（最遠5.7）。"},
+{id:"cangkong",name:"蒼空獵手",diff:"3",tags:["突進","控場"],desc:"特性：移動不造成傷害，永遠飛行（不受傷害與技能效果），每回合移動2次，第二次-0.7格。移動痕跡圍成的獵場內目標受其移動傷害；自身在獵場內可受傷害與效果。獵場多大都成立、包住核心也成立，但不可傷核心。\n絕：擊退周圍2格內敵人2格。"},
+{id:"xupuer",name:"宇宙鐵官・蓄普爾星人",diff:"2",tags:["消耗"],desc:"特性：每回合丟正極或負極磁鐵，2.1格內目標變為同極性，自身極性同上一顆磁鐵。同極2.3格內互相排斥各退2.1格；異極2.3格內互相吸引至重疊。觸發者下回合前不可用技能與造成傷害，極性消失。"},
+{id:"fubai",name:"腐敗海怪",diff:"1.5",tags:["防守","控場"],desc:"特性：移動前射吐息（射程+0.2格），命中+2層腐蝕，痕跡末端產生腐敗團可再射出留痕（腐敗團射程+0.1格；2回合一次）。移動也留痕；痕跡圍成的腐敗區內目標+1層腐蝕。2層腐蝕受2傷害並清空；擁有腐蝕的敵方移動距離減少0.3格，自身免疫。\n絕：選1處腐敗區，中心放2×2紫色強酸猛毒流域（場上不標字；中心2×2內有敵人時該處不能放，不能直接罩住敵人），接觸直接死亡（停留或滑過都算，雙方都死，自身免疫；限一次）。"},
+{id:"liuguai",name:"瘤怪",diff:"1",tags:["防守","控場"],desc:"特性：自身處放1×1圖騰，或射碎片於末端放2×2圖騰（命中者下回合前不可用技能），兩種可同回合各用一次（各自冷卻2回合）。敵方穿越圖騰時結束敵方回合，自身傳送至圖騰處並破壞圖騰；停在圖騰內則破壞圖騰。自身死亡圖騰消失。\n絕：死亡閃電——在地圖任一處選擇一個3×3區域，下回合劈下死亡閃電，該處敵方目標受2傷害（不可攻擊核心，範圍不可涵蓋敵方核心；限一次）。"},
+{id:"nailuo",name:"奈落狙擊手",diff:"1.5",tags:["控場"],desc:"特性：射子彈（射程+1.8格）命中+1層出血；出血者每次移動或用技能+1層，3層受99傷害；整回合無動作-1層（3回合一次）。\n絕：擊殺1名友軍並傳送至該處，出血敵方再+1層。"},
+{id:"jisuwanzi",name:"疾速丸子",diff:"3",tags:["突進"],desc:"特性：放2根竹籤（中心距≥4格，第一根橫、第二根直，長2格），放完第一根可先移動再放第二根。移動終點停在籤身0.8格內自動移至中心並追加移動（1回合1次）；未停在籤上，場上竹籤全損壞。竹籤存在1回合（冷卻3回合，皆未停上改2回合）。\n絕：死亡下回合2格內爆熱汁2傷害。"},
+{id:"xiying",name:"襲影",diff:"3",tags:["控場","突進"],desc:"特性：移動終點0.5格內有障礙時追加移動（1回合限5次），不能攻擊核心。每回合首次移動痕跡化為黑影，可瞬移至黑影處（2回合一次，黑影全損壞）。死亡單位變為不可穿越的黑暗造物。\n絕：地圖任一側生成5×2黑暗造物（與核心、河流至少2格，該處不可有目標）。"},
+{id:"juntuan",name:"軍團",diff:"1",tags:["輔助","控場"],desc:"特性：頭目入場召喚1隻普通兵，普通兵全變士兵。頭目附於核心上時每回合選1種（移動前）：進攻號角（我方領地無敵方時移動所有士兵）、防守訊號（領地有敵方時士兵傳送至頭目旁）、奇襲（士兵移動+0.5格）。士兵死亡+1黏菌，2黏菌在頭目旁召喚普通兵。\n絕：只剩頭目時吸收所有核心駕駛進攻，每顆核心與每消耗2黏菌+1血；無法傷單位、可傷核心。"},
+{id:"eshou",name:"惡獸",diff:"3",tags:["消耗","突進"],desc:"特性：每回合射2次飛劍（射程+1.7格，不累積）；目標累計3把飛劍受2傷害，身上一把移動-0.1格。\n絕：擊殺時可用，追加移動1次並再射2次飛劍；每次擊殺刷新。"},
+{id:"shuilong",name:"水龍",diff:"2",tags:["控場"],desc:"特性：2血，移動不造成傷害。選1處下回合產生8×7危險流域（不可轉向，冷卻1回合，場上至多1個）；重疊的橋整座變流域。流域內敵方移動瞬間或用技能受1傷害；自身不在流域內或主動解除時流域消失。\n絕：選1名敵方朝自身移動2格。"},
+{id:"yiwai",name:"意外者",diff:"3",tags:["突進","控場"],desc:"特性：移動永久+0.2格（最遠5.5），移動不造成傷害但命中+1層標記，2層受3傷害。2.3格內有敵方時追加移動（1回合2次）。受致命傷害時可犧牲所有友軍免疫該傷害（限一次，不用先武裝）。扭曲：每回合開始，離自身最近的敵方+1層扭曲（自身至多給予同一目標2層）；每層移動-0.1格、移動時偏移角度+5°；意外者死亡後解除。\n絕：選1座橋變刺陷阱（橋上不可有目標；雙方停在橋上都受1傷害）。"},
 {id:"mulajibu",name:"姆拉基布怪蟲",diff:"1",desc:"特性：丟大石命中第1名敵人附加汙泥；未命中石塊留在終點，本回合可再丟或不丟，不丟回合結束損壞。汙泥：移動-2格並封技能，接觸友軍傳染，移動解除（3回合一次）。死亡後原地留不可穿越軀殼。\n絕：捲成球免疫所有傷害與效果但不可行動，友軍接觸打開；無友軍直接輸。"},
-{id:"wangzi",name:"王子",diff:"1",desc:"特性：皇家行軍：鐵衛衝鋒至王子1格內，路徑敵人1傷害（4回合一次）\n絕：自身0.5格內召喚進化鐵衛。"},
+{id:"wangzi",name:"王子",diff:"1",tags:["突進"],desc:"特性：皇家行軍：鐵衛衝鋒至王子1格內，路徑敵人1傷害（4回合一次）\n絕：自身0.5格內召喚進化鐵衛。"},
 {id:"weikeer",name:"維克爾",diff:"3",desc:"特性：彩蛋英雄，打敗首領維克爾解鎖，只可打電腦／訓練場。14血，技能照首領版、無冷卻、每回合限一招：炎王橫斬、隕神突進、王者十字斬、炎環審判、斷冠雙斬、裂地重斬、王旗三角牢、天劍墜落、王劍墜世。移動終點周圍1.6格1傷害。血量七成狂暴、六成半覺醒、三成五崩壞。\n絕：王劍墜世（限一次）：選落點蓄力1回合，下回合巨劍與劍線墜落全圖衝擊，躲障礙後安全，否則99傷害。"},
-{id:"youbule",name:"優布勒",diff:"3",desc:"特性：自身移動不造成傷害。每次自身移動後可發射一次石弩（不可儲存），石弩距離為拉動距離 +2.4 格；命中無傷害，附加致殘標記（最多 4 層，優布勒死亡後敵方身上的致殘標記全部消失）。1 層：拉動角色時偏移幅度 +5°、左右晃動速度 +20%。2 層：再加移動距離 -0.4 格。3 層：左右晃動速度再 +15%（共 +35%）、移動距離減少變為 -0.6 格。4 層：再加優布勒靠近該目標 2.3 格內時自動處決，處決時同在優布勒 2.3 格內的其他敵方一同被處決。\n絕：斷尾求生（限一次）——受致命傷害時可使用，原處留下尾巴（1 血、可被破壞）並立刻只能固定向前或向後移動 5 格（不造成傷害，不能往左右或斜向逃）；斷尾後永久移動 -1.3 格，且自身下回合前不可發射石弩；碰到尾巴吃掉可解除移動減少，並長出再生尾（不長回原樣），也不能再用斷尾求生。"},
-{id:"baliesi",name:"巴列斯",diff:"3",desc:"權能：犧牲我方所有單位（至少3位）召喚。登場清除所有技能與召喚物，自身旁召1名階級4惡魔；敵方英雄／特殊／一般變階級3／2／1惡魔。惡魔接觸疊加階級，低階者死亡；階級20直接獲勝，沒有惡魔者落敗。巴列斯每回合移動2次、不受傷害與階級影響、不造成傷害；移動時我方惡魔朝其移動2格。巴列斯移動接觸敵方惡魔、或敵方移動接觸巴列斯時，可選1座橋召喚同階級殘軀；場上有殘軀時巴列斯不可移動，橋上至多1個殘軀，殘軀視為較低階級。"}
+{id:"youbule",name:"優布勒",diff:"3",tags:["突進","消耗"],desc:"特性：自身移動不造成傷害。每次自身移動後可發射一次石弩（不可儲存），石弩距離為拉動距離 +2.4 格；命中無傷害，附加致殘標記（最多 4 層，優布勒死亡後敵方身上的致殘標記全部消失）。1 層：拉動角色時偏移幅度 +5°、左右晃動速度 +20%。2 層：再加移動距離 -0.4 格。3 層：左右晃動速度再 +15%（共 +35%）、移動距離減少變為 -0.6 格。4 層：再加優布勒靠近該目標 2.3 格內時自動處決，處決時同在優布勒 2.3 格內的其他敵方一同被處決。\n絕：斷尾求生（限一次）——受致命傷害時可使用，原處留下尾巴（1 血、可被破壞）並立刻只能固定向前或向後移動 5 格（不造成傷害，不能往左右或斜向逃）；斷尾後永久移動 -1.3 格，且自身下回合前不可發射石弩；碰到尾巴吃掉可解除移動減少，並長出再生尾（不長回原樣），也不能再用斷尾求生。"},
+{id:"baliesi",name:"巴列斯",diff:"3",tags:["特殊"],desc:"選巴列斯的一方必定後手，他打破規則。\n權能：犧牲我方所有單位（至少3位）召喚。登場清除所有技能與召喚物，自身旁召1名階級4惡魔；敵方英雄／特殊／一般變階級3／2／1惡魔。惡魔接觸疊加階級，低階者死亡；階級20直接獲勝，沒有惡魔者落敗。巴列斯每回合移動2次、不受傷害與階級影響、不造成傷害；移動時我方惡魔朝其移動2格。巴列斯移動接觸敵方惡魔、或敵方移動接觸巴列斯時，可選1座橋召喚同階級殘軀；場上有殘軀時巴列斯不可移動，橋上至多1個殘軀，殘軀視為較低階級。"}
 ];
 var CHAR={}; SPECIALS.forEach(function(c){c.kind="special";CHAR[c.id]=c}); HEROES.forEach(function(c){c.kind="hero";CHAR[c.id]=c});
 CHAR.basic={id:"basic",name:"普通兵",kind:"basic",desc:"無特性。移動軌跡接觸敵人造成 1 傷害。"};
@@ -11992,6 +12009,24 @@ function spawnHemanTrailFx(x1,y1,x2,y2,opt){
     x1:x1,y1:y1,x2:x2,y2:y2});
   ensurePushLoop();
 }
+/* 瘤怪大招・死亡閃電劈下：紫黑死雲壓下、數道閃電劈進 3×3 區域
+   （中心＋命中目標），地面焦痕電弧；連線對方同播。 */
+function spawnDeathBoltFx(x,y,points,opt){
+  if(simOn())return;
+  if(typeof G==="undefined"||!G)return;
+  opt=opt||{};
+  if(!G.quakeFx)G.quakeFx=[];
+  var rm=reducedMotionFx();
+  G.quakeFx.push({kind:"deathBolt",x:x,y:y,
+    points:(points||[]).map(function(pt){return {x:pt.x,y:pt.y}}),
+    seed:Math.random()*1000,rm:rm,life:rm?950:1900,born:performance.now()});
+  if(G.quakeFx.length>16)G.quakeFx.shift();
+  hemanShake(11,0,1);
+  if(!opt.quiet){sfx("thunder");setTimeout(function(){sfx("thunder")},180)}
+  if(!opt.noSync)fxTriggerSync({kind:"deathBolt",x:x,y:y,
+    points:(points||[]).map(function(pt){return {x:pt.x,y:pt.y}})});
+  ensurePushLoop();
+}
 /* 連線重播：對方裝置同播赫曼／能量演出（不回彈同步） */
 function replayFxSync(d){
   if(!d)return;
@@ -12001,6 +12036,8 @@ function replayFxSync(d){
     spawnHemanTrailFx(d.x1,d.y1,d.x2,d.y2,{noSync:true});
   else if(d.kind==="wave")
     spawnRockWaveFx(d.x1,d.y1,d.x2,d.y2,{noSync:true});
+  else if(d.kind==="deathBolt")
+    spawnDeathBoltFx(d.x,d.y,d.points||[],{noSync:true});
   else if(d.kind==="nlAll"||d.kind==="nlSac"||d.kind==="nlTrail"||
           d.kind==="nlDeath"||d.kind==="nlEvo")
     spawnNengliangFx(d.kind,d.x1,d.y1,d.x2,d.y2,d.points||[],
@@ -20374,7 +20411,7 @@ var TUT_PAGES=[
   "每邊選 <b>1 個特殊兵種＋1 個英雄</b>，點角色可以先看他的技能。",
   "特殊兵種開局就上場，站在中間核心前面；左右核心前面是普通兵。",
   "英雄要等到<b>第 7 輪</b>才出來（後面會講），先選好放著。",
-  "選完投硬幣決定誰先手；選了<b>嘲弄之眼</b>的那邊不能先手。",
+  "選完投硬幣決定誰先手；選了<b>嘲弄之眼</b>的那邊不能先手，選了<b>巴列斯</b>的那邊必定後手（他打破規則，硬幣判給他也一樣）。",
   "右邊可以選模式：雙人對戰、對電腦（普通／<b>惡夢</b>）、訓練場、首領戰四關（進首領戰用關卡選單選關）、連線對戰；懶得選就按「隨機配一組」（首領戰固定陣容，不能隨機）。",
   "<b>惡夢級電腦</b>取代了簡單：他只玩較強的角色組合，技能幾乎每回合都放、放手時機與落點幾乎不失誤，先打得贏普通再來挑戰。"],
  remember:"記住：特殊先打，英雄第 7 輪才來。"},
@@ -21169,6 +21206,21 @@ function diffDotsHTML(c){
     dots+="<i class='"+cls+"'></i>";
   }
   return "<span class='diffDots' role='img' aria-label='難度圓'>"+dots+"</span>";
+}
+/* 英雄特長標籤（作者裁示）：選角卡／圖鑑卡小標、詳情大標共用；
+   沒給標籤的（姆拉基布怪蟲待定、維克爾不加）不顯示空框。 */
+var ROLE_TAG_CLASS={"突進":"rush","控場":"control","防守":"defense",
+  "輔助":"support","消耗":"attrition","成長":"growth","特殊":"special"};
+function roleTagsHTML(c,big){
+  if(!c||!c.tags||!c.tags.length)return "";
+  return "<span class='roleTags"+(big?" big":"")+"' aria-label='特長："+
+    c.tags.join("、")+"'>"+c.tags.map(function(t){
+      return "<span class='roleTag rt-"+(ROLE_TAG_CLASS[t]||"control")+"'>"+
+        esc(t)+"</span>"}).join("")+"</span>";
+}
+function charMatchesQuery(c,q){
+  return !q||c.name.indexOf(q)>=0||
+    (c.tags&&c.tags.join(" ").indexOf(q)>=0);
 }
 /* 角色介紹框主題：[底紋圖案, 主色, 亮色, 紋章]。
    特殊兵種低調、英雄華麗，黃衣之主／赫曼／巴列斯傳說級最浮誇。
@@ -36098,7 +36150,7 @@ function renderCodex(){
   }
   var q=$("codexSearch").value.trim();
   var list=(codexTab==="special"?SPECIALS:HEROES)
-    .filter(function(c){return !q||c.name.indexOf(q)>=0});
+    .filter(function(c){return charMatchesQuery(c,q)});
   $("codexGrid").innerHTML=list.map(function(c){
     var hidden=weikeerHidden(c.id);
     var meta=hidden?"未解鎖・打敗維克爾一次":
@@ -36110,7 +36162,8 @@ function renderCodex(){
         avatarHTML(c.id,c.kind,"",undefined,undefined,undefined,
           undefined,undefined,
           c.id==="juji"&&sniperFlameEquipped()))+
-      "<b>"+(hidden?"？？？":esc(c.name))+"</b><span>"+meta+"</span></button>";
+      "<b>"+(hidden?"？？？":esc(c.name))+"</b><span>"+meta+"</span>"+
+      (hidden?"":roleTagsHTML(c))+"</button>";
   }).join("")||"<p>找不到這個名字。</p>";
   Array.prototype.forEach.call($("codexGrid").querySelectorAll(".card"),function(el){
     el.onclick=function(){codexSel=el.getAttribute("data-id");renderCodex();
@@ -36150,7 +36203,7 @@ function renderCodex(){
     $("codexDetail").innerHTML=
       portraitHTML(c.id,c.name,flameOn2)+
       "<h3>"+esc(c.name)+(flameOn2?"・維克爾殘火":"")+"</h3>"+
-      "<div class='meta'>"+meta2+"</div>"+lookHtml+
+      "<div class='meta'>"+meta2+"</div>"+roleTagsHTML(c,true)+lookHtml+
       (flameOn2?SNIPER_FLAME_INTRO_HTML:"")+
       "<h4>背景故事</h4>"+storyHTML(c.id)+
       "<h4>技能說明</h4><div class='skilldesc'>"+descHTML(c)+"</div>";
@@ -36201,6 +36254,11 @@ var SNIPER_FLAME_INTRO_HTML=
    按鈕在選角畫面右欄（#btnChangelog，紅色），對戰畫面沒有這個按鈕。 */
 var CHANGELOG=[
  {date:"2027-01-02",groups:[
+  {title:"瘤怪大招換新・死亡閃電",items:[
+   ["瘤怪大招：死亡閃電（取代召另一隻瘤怪）","作者裁示瘤怪大招換新：不再是圖騰觸發後召另一隻瘤怪，改為在地圖任一處選擇一個 3×3 區域，下回合劈下死亡閃電、該處敵方目標受 2 傷害（限一次，不用等圖騰觸發）。施放後 3×3 紫黑警告區常駐場上（死雲壓頂＋閃電預兆＋「死亡閃電將至」牌，判定範圍就是畫面方框），對方先有一回合逃開，瘤怪方下回合開始時閃電劈下（照英勇劍盾大劍的下回合慣例）；只打敵方單位、不可攻擊核心，3×3 範圍涵蓋敵方核心的位置不能選，瘤怪已倒下照樣劈。電腦瘤怪會選罩最多敵人的 3×3 落點、沒罩到人不空放；玩家、電腦、訓練場、模仿者複製與連線同一套，選角／圖鑑敘述與技能說明同步，立繪不動。圖騰兩種技能照舊。"] ]},
+  {title:"英雄特長標籤・巴列斯方必定後手",items:[
+   ["英雄加上特長標籤","作者裁示把英雄的特長做出來：每隻英雄 1～2 個標籤，赫曼三個（防守／控場／成長），巴列斯寫「特殊」（他打破規則，偏娛樂），維克爾不加。標籤照作者給的：狙擊手・英勇劍盾・王子・奇蝦・疾速丸子「突進」；奈落狙擊手・黃衣之主・猩紅・古代之印・水龍・能量星人「控場」；私語克拉肯「防守」；小魔導「輔助」；蓄普爾星人「消耗」；軍團「輔助／控場」；腐敗海怪・瘤怪「防守／控場」；意外者・蒼空獵手「突進／控場」；襲影「控場／突進」；惡獸「消耗／突進」；鯉異端・優布勒「突進／消耗」；小提琴家・魔蟹「控場／消耗」。選角卡、圖鑑卡在難度圓下方顯示小標，點開詳情在名字下方顯示大標，每種特長一個顏色（突進紅、控場紫、防守青、輔助粉、消耗黃、成長綠、特殊紫金）；選角與圖鑑搜尋也能打特長找人（例如搜「控場」）。姆拉基布怪蟲作者還沒給標籤，先不顯示。立繪與數值不動。"],
+   ["選巴列斯方必定後手","作者裁示選巴列斯的那一方必定後手：不管硬幣判給誰，巴列斯方都後手、對方先手，硬幣畫面、開場橫幅與戰況紀錄都會寫明「巴列斯方必定後手」。這條優先於嘲弄之眼「不可先手」——對方選嘲弄之眼也照樣先手；沒人選巴列斯時硬幣與嘲弄之眼規則照舊。巴列斯技能說明最前面與新手教學同步寫明，玩家、電腦、電腦互打、連線（開房者判定同步給加入者）同一套，立繪不動。"] ]},
   {title:"奇蝦大招範圍削弱：變 1.6 格",items:[
    ["奇蝦大招範圍變 1.6 格","作者削弱奇蝦：大招「撕咬」範圍由周圍 2 格縮小為周圍 1.6 格（中心距），1.6 格內敵方受 2 傷害、擊殺吃掉回血至 2 血照舊，要貼得更近才咬得到。選角／圖鑑敘述、技能按鈕說明、選取奇蝦時的大招範圍圈（1.6 格）、施放大招的衝擊圈與戰況紀錄同步縮小，判定圈就是畫面圈；電腦奇蝦也改為 1.6 格內有敵人才放大招、不再空放。移動永久 +0.3 格（最遠 5.6 格）、移動終點周圍 1.2 格內敵方 1 傷害、射出標記與衝殺到標記路徑 1 傷害全不變，玩家、電腦、訓練場、模仿者複製與連線同一套，立繪不動。"]]},
   {title:"訓練場新增「敵方士兵」開關：可放置、可滑動",items:[
@@ -38027,7 +38085,7 @@ function renderSetup(){
   var q=$("search").value.trim();
   /* 首領戰：下方列出四首領立繪卡（點卡選關＋看故事）＋固定陣容只有狙擊手 */
   var list=(isBossSetup()?[CHAR.juji]
-    :(setupTab==="special"?SPECIALS:HEROES)).filter(function(c){return !q||c.name.indexOf(q)>=0});
+    :(setupTab==="special"?SPECIALS:HEROES)).filter(function(c){return charMatchesQuery(c,q)});
   var curStep=activeSteps()[setupStep];
   $("charGrid").innerHTML=list.map(function(c){
     /* 同一方互斥：已選機械天使就不能選巴列斯（反之亦然），對方不受影響 */
@@ -38054,7 +38112,8 @@ function renderSetup(){
         avatarHTML(c.id,c.kind,"",undefined,undefined,undefined,
           undefined,undefined,
           c.id==="juji"&&sniperFlameEquipped()))+
-      "<b>"+(hidden?"？？？":esc(c.name))+"</b><span"+(banned?" class='banNote'":"")+">"+meta+"</span></button>";
+      "<b>"+(hidden?"？？？":esc(c.name))+"</b><span"+(banned?" class='banNote'":"")+">"+meta+"</span>"+
+      (hidden||isBossSetup()?"":roleTagsHTML(c))+"</button>";
   }).join("")||"<p>找不到這個名字。</p>";
   Array.prototype.forEach.call($("charGrid").querySelectorAll(".card"),function(el){
     el.onclick=function(){
@@ -38132,7 +38191,9 @@ function showDetail(id){
   $("charDetail").innerHTML=
     portraitHTML(c.id,c.name,
       c.id==="juji"&&sniperFlameEquipped())+
-    "<div><h3>"+esc(c.name)+"</h3><div class='meta'>"+meta+"</div><div class='skilldesc'>"+descHTML(c)+"</div></div>";
+    "<div><h3>"+esc(c.name)+"</h3><div class='meta'>"+meta+"</div>"+
+    (isBossSetup()?"":roleTagsHTML(c,true))+
+    "<div class='skilldesc'>"+descHTML(c)+"</div></div>";
   /* 換角色敘述從頭看：不重置的話捲動位置停在上一隻的深處，
      維克爾敘述最長，看起來像整段跑掉不見 */
   $("charDetail").scrollTop=0;
@@ -39299,8 +39360,11 @@ function spawnUnit(team,kind,charId,x,y,opts){
   G.units.push(u);return u;
 }
 /* ===== 投擲硬幣決定先手 =====
-   硬幣○面＝藍方、△面＝紅方，不固定藍方先。選嘲弄之眼的一方不可為先手：
-   硬幣判給該方時自動改判對方並顯示原因；雙方都選嘲弄之眼則由硬幣決定。
+   硬幣○面＝藍方、△面＝紅方，不固定藍方先。選巴列斯的一方必定後手
+   （作者裁示，他打破規則）：不管硬幣判給誰，巴列斯方都後手，對方先手；
+   這條優先於嘲弄之眼「不可先手」——對方選嘲弄之眼也照樣先手。
+   沒人選巴列斯時照舊：選嘲弄之眼的一方不可為先手，硬幣判給該方時
+   自動改判對方並顯示原因；雙方都選嘲弄之眼則由硬幣決定。
    先手方寫入 G.first，輪次在回合回到先手方時 +1，所以進化與英雄召喚
    輪次對雙方一致；視角切換與對電腦先行都跟著先手方走。 */
 var coinTossing=false,coinTimers=[],coinDone=null;
@@ -39308,7 +39372,13 @@ function decideFirstByCoin(){
   var coin=Math.random()<0.5?0:1;
   var demonTeam=Math.random()<0.5?0:1; /* 本場惡魔方隨機，另一方是天使方 */
   var mapId=randomMapId(); /* 每場戰鬥隨機選地圖（連線由開房者抽、同步給加入者） */
+  var bal=[picks[0].hero==="baliesi",picks[1].hero==="baliesi"];
   var chao=[picks[0].special==="chaonong",picks[1].special==="chaonong"];
+  if(bal[0]!==bal[1]){
+    var balTeam=bal[0]?0:1;
+    return {coin:coin,first:1-balTeam,bothChao:false,overridden:false,
+      baliesiSecond:true,baliesiTeam:balTeam,demonTeam:demonTeam,mapId:mapId};
+  }
   if(chao[0]&&chao[1])return {coin:coin,first:coin,bothChao:true,overridden:false,demonTeam:demonTeam,mapId:mapId};
   if(chao[coin])return {coin:coin,first:1-coin,bothChao:false,overridden:true,demonTeam:demonTeam,mapId:mapId};
   return {coin:coin,first:coin,bothChao:false,overridden:false,demonTeam:demonTeam,mapId:mapId};
@@ -39345,7 +39415,11 @@ function startGame(tossOverride){
     sfx("coinLand");
     result.textContent=(toss.first===0?"○":"△")+"方先手";
     result.className="coinResult show t"+toss.first;
-    if(toss.overridden)
+    if(toss.baliesiSecond)
+      note.textContent=teamName(toss.baliesiTeam)+" 選了巴列斯，必定後手"+
+        (toss.coin===toss.baliesiTeam?"（硬幣判給他也一樣）":"")+
+        "，由 "+teamName(toss.first)+" 先手";
+    else if(toss.overridden)
       note.textContent="硬幣是 "+teamName(toss.coin)+"，但 "+teamName(toss.coin)+
         " 選了嘲弄之眼，不可為先手，改由 "+teamName(toss.first)+" 先手";
     else if(toss.bothChao)note.textContent="雙方都選嘲弄之眼，由硬幣決定先手";
@@ -39359,7 +39433,7 @@ function startGame(tossOverride){
     note.textContent+="・本場地圖「"+mapNameOf(toss.mapId)+"」（隨機）";
   },flipMs+60));
   coinTimers.push(setTimeout(finish,
-    flipMs+(toss.overridden||toss.bothChao?2100:1400)));
+    flipMs+(toss.baliesiSecond||toss.overridden||toss.bothChao?2100:1400)));
 }
 $("coinToss").addEventListener("click",function(){
   /* 結果出來後點一下直接開戰，不必等 */
@@ -39426,7 +39500,8 @@ function beginBattle(toss){
   log("投擲硬幣："+(toss.coin===0?"○ 面（藍方）":"△ 面（紅方）"));
   log("本場陣營："+teamName(G.demonTeam)+"是惡魔方（地獄惡鬼牽引、核心是惡魔心臟），"+
       teamName(1-G.demonTeam)+"是天使方（天使牽引、核心是天界聖杯）",G.demonTeam);
-  if(toss.overridden)log(teamName(toss.coin)+" 選了嘲弄之眼，不可為先手，改由 "+teamName(first)+" 先手",first);
+  if(toss.baliesiSecond)log(teamName(toss.baliesiTeam)+" 選了巴列斯，必定後手，由 "+teamName(first)+" 先手",first);
+  else if(toss.overridden)log(teamName(toss.coin)+" 選了嘲弄之眼，不可為先手，改由 "+teamName(first)+" 先手",first);
   else if(toss.bothChao)log("雙方都選嘲弄之眼，由硬幣決定，"+teamName(first)+" 先手",first);
   else log(teamName(first)+" 先手",first);
   if(isCpuMode())log("對電腦模式（"+(cpuLevel==="nightmare"?"惡夢":"普通")+"）：你操控 ○ 藍方，電腦操控 △ 紅方"+
@@ -39436,6 +39511,7 @@ function beginBattle(toss){
   if(isOnlineMode())log("連線對戰：○ 藍方開房、△ 紅方加入，各自畫面以自己那方在下方");
   beginTurn(first,true);
   showBanner((first===0?"○":"△")+"方先手",
+    toss.baliesiSecond?"巴列斯方必定後手":
     toss.overridden?"嘲弄之眼不可為先手":
     isOnlineMode()?(first===NET.myTeam?"你先行":"對方先行"):
     isSpectateMode()?(teamName(first)+"電腦先行"):
@@ -43706,6 +43782,27 @@ function beginTurn(team,initial,opts){
     }
     return false;
   });
+  /* 瘤怪大招・死亡閃電（放置者下回合開始劈下，照大劍慣例：
+     對方先有一回合逃出 3×3 警告區；只打敵方單位、不傷核心，
+     施放時 pointCan 已擋涵蓋敵方核心的位置。瘤怪已倒下照樣劈。） */
+  G.objects=G.objects.filter(function(o){
+    if(o.type==="deathBolt"&&o.team===team&&o.placedTurn<G.turn){
+      var dbSrc=unitById(o.ownerId)||findChar(team,"liuguai");
+      var dbHits=aliveUnits(1-team).filter(function(e){
+        return Math.abs(e.x-o.x)<=1.5&&Math.abs(e.y-o.y)<=1.5});
+      spawnDeathBoltFx(o.x,o.y,dbHits.map(function(e){
+        return {x:e.x,y:e.y}}));
+      spawnFloat(o.x,o.y+1.7,"死亡閃電！","#c4b5fd",true);
+      log("瘤怪大招・死亡閃電劈下！3×3 區域內"+
+        (dbHits.length?dbHits.map(function(e){return e.name}).join("、")+
+          " 受 2 傷害":"沒有敵方目標"),team);
+      triggerAnnounce({id:-4,team:team,x:o.x,y:o.y,name:"瘤怪"},
+        "瘤怪大招・死亡閃電！",null,true);
+      dbHits.forEach(function(e){damage(e,2,dbSrc,{type:"skill"})});
+      return false;
+    }
+    return true;
+  });
   /* 炸彈爆炸（驅逐：放置者下回合） */
   G.objects=G.objects.filter(function(o){
     if(o.type==="bomb"&&o.team===team&&o.placedTurn<G.turn){
@@ -47125,13 +47222,24 @@ SKILLS.liuguai=[
    G.objects.push({type:"totem",team:u.team,ownerId:u.id,x:end.x,y:end.y,w:2,h:2});
    log("瘤怪在碎片終點放 2×2 圖騰",u.team);
  },{range:MAX_SLIDE,cd:2,sub:"命中者下回合前不可用技能；敵方經過圖騰終止敵方回合，瘤怪傳送至該圖騰並破壞圖騰；與自身圖騰同回合可各用一次，各自冷卻 2 回合；自身死亡圖騰消失"}),
- S("ult","大招・召另一隻瘤怪","point",function(u,p){
-   var second=spawnUnit(u.team,"hero","liuguai",p.x,p.y,{name:"瘤怪"});
-   second.flags.noUlt=true;
-   log("瘤怪大招：召另一隻瘤怪，兩隻可連動技能",u.team);
- },{range:MAX_SLIDE,uses:1,can:function(u){
-   if(u.flags.noUlt)return "這隻瘤怪不可用大招";
-   return u.flags.totemTriggered?true:"圖騰觸發後才能用"},sub:"圖騰觸發後可用"})
+ S("ult","大招・死亡閃電","point",function(u,p){
+   /* 作者裁示新大招（取代召另一隻瘤怪）：地圖任一處選 3×3 區域，
+      下回合（瘤怪方下回合開始、對方先有一回合逃開，照大劍慣例）
+      劈下死亡閃電，該處敵方目標 2 傷害。警告區常駐顯示，
+      判定範圍＝畫面 3×3（中心 ±1.5 格）。 */
+   G.objects.push({type:"deathBolt",team:u.team,ownerId:u.id,
+     x:p.x,y:p.y,placedTurn:G.turn});
+   spawnBurst(p.x,p.y,"#1e1b4b","rgba(167,139,250,.95)",true);
+   spawnFloat(p.x,p.y+1.7,"死亡閃電將至","#c4b5fd",true);
+   sfx("thunder");
+   log("瘤怪大招・死亡閃電：在地圖一處選定 3×3 區域，下回合劈下死亡閃電，該處敵方目標 2 傷害（不可攻擊核心）",u.team);
+ },{uses:1,sub:"地圖任一處選 3×3 區域，下回合劈下死亡閃電，該處敵方目標 2 傷害；不可攻擊核心（限一次）",
+   pointHint:"點選地圖任一處放死亡閃電（拖曳地圖可查看，不會取消；3×3 範圍不可涵蓋敵方核心）",
+   pointCan:function(u,p){
+     if(p.x<0.3||p.x>W-0.3||p.y<0.3||p.y>H-0.3)return "死亡閃電要落在地圖範圍內";
+     var onCore=coresOf(1-u.team).some(function(c){
+       return c.alive&&Math.abs(c.x-p.x)<=1.5&&Math.abs(c.y-p.y)<=1.5});
+     return onCore?"死亡閃電不可攻擊核心，換個位置（3×3 範圍不可涵蓋敵方核心）":true}})
 ];
 SKILLS.nailuo=[
  S("shot","子彈・流血","shot",function(u,end){
@@ -48872,6 +48980,7 @@ function skillRangesOf(u){
   if(u.charId==="quzhu")add(3.7,"炸彈爆炸","aura",objs("bomb"));
   /* 腐敗區形狀就是痕跡圍起來的那一面，場上已填滿顯示，不再畫圓圈預覽 */
   if(u.charId==="jiandun")add(1,"大劍落點","aura",objs("sword"),true); /* 2×2 方形（半邊 1 格） */
+  if(u.charId==="liuguai")add(1.5,"死亡閃電","aura",objs("deathBolt"),true); /* 3×3 方形（半邊 1.5 格） */
   out.sort(function(a,b){return b.r-a.r}); /* 大圈先畫，小圈壓在上面 */
   return out;
 }
@@ -56516,6 +56625,43 @@ function draw(){
       else drawKingSwordLinesWarn(kingSwordLines(o.x,o.y,o.span,o.half,o.gap),
         performance.now(),"⚠ 王劍墜世・十二條劍線");
     }
+    if(o.type==="deathBolt"){
+      /* 瘤怪死亡閃電警告區：3×3 紫黑死雲區＋閃電預兆＋標籤，
+         判定範圍就是畫面方框（中心 ±1.5 格），下回合劈下 2 傷害 */
+      var dbNow=performance.now(),dbCx=X(o.x),dbGy=Y(o.y);
+      var dbx1=Math.min(X(o.x-1.5),X(o.x+1.5)),dbx2=Math.max(X(o.x-1.5),X(o.x+1.5)),
+        dby1=Math.min(Y(o.y-1.5),Y(o.y+1.5)),dby2=Math.max(Y(o.y-1.5),Y(o.y+1.5));
+      var dbPulse=0.5+0.5*Math.sin(dbNow/150);
+      ctx.fillStyle="rgba(76,29,149,"+(0.20+0.10*dbPulse)+")";
+      ctx.fillRect(dbx1,dby1,dbx2-dbx1,dby2-dby1);
+      ctx.strokeStyle="rgba(192,132,252,.95)";ctx.lineWidth=2.4;
+      ctx.setLineDash([9,6]);ctx.lineDashOffset=-dbNow/36;
+      ctx.strokeRect(dbx1,dby1,dbx2-dbx1,dby2-dby1);
+      ctx.setLineDash([]);
+      /* 死雲壓頂＋雲下小閃電預兆 */
+      ctx.fillStyle="rgba(15,10,32,.88)";
+      for(var dbCi=0;dbCi<5;dbCi++){
+        ctx.beginPath();
+        ctx.ellipse(dbCx+(dbCi-2)*SX*0.55,dbGy-SCALE*1.5-26+
+          Math.sin(dbNow/500+dbCi*1.7)*3,SX*0.62,15,0,0,7);
+        ctx.fill();
+      }
+      if(!reducedMotionFx()&&PERF_LEVEL<2){
+        var dbTick=Math.floor(dbNow/110);
+        for(var dbBi=0;dbBi<3;dbBi++){
+          var dbBx=dbCx+(dbBi-1)*SX*0.85+
+            (cfHash(o.x*7+dbBi*13+dbTick)-0.5)*22;
+          cfDrawBolt(cfBoltPath(dbBx,dbGy-SCALE*1.5-16,dbBx,dbGy-6,
+            o.x*3+dbBi*31,dbTick,9),"rgba(167,139,250,.75)",2.2,0.8,9);
+        }
+      }
+      ctx.fillStyle="#e9d5ff";
+      ctx.beginPath();ctx.arc(dbCx,dbGy,3.4,0,7);ctx.fill();
+      ctx.font="900 12.5px 'Noto Sans TC',sans-serif";ctx.textAlign="center";
+      ctx.lineWidth=3.4;ctx.strokeStyle="rgba(5,8,15,.9)";
+      ctx.strokeText("死亡閃電將至↓",dbCx,dbGy+SCALE*1.5+16);
+      ctx.fillStyle="#c4b5fd";ctx.fillText("死亡閃電將至↓",dbCx,dbGy+SCALE*1.5+16);
+    }
     if(o.type==="sword"){
       /* 英勇劍盾大劍：未落下＝2×2 警告區＋符文圈＋天上劍影；
          已落下＝威嚴大劍直直插在地面（金護手、珊瑚貝殼飾、
@@ -58687,6 +58833,47 @@ function draw(){
                fx.kind==="nlTrail"||fx.kind==="nlDeath"||
                fx.kind==="nlEvo"){
         drawNengliangFx(fx,nowFx);
+      }else if(fx.kind==="deathBolt"){
+        /* 死亡閃電劈下：死雲壓頂、主閃電劈中心、分支劈命中目標，
+           地面紫電弧＋焦痕擴散；判定 3×3 方框一閃而過 */
+        var dbT=nowFx-fx.born,dbTick2=fx.rm?0:Math.floor(dbT/70);
+        var dbCx2=X(fx.x),dbGy2=Y(fx.y);
+        ctx.save();ctx.lineCap="round";
+        var dbx1b=Math.min(X(fx.x-1.5),X(fx.x+1.5)),
+          dbx2b=Math.max(X(fx.x-1.5),X(fx.x+1.5)),
+          dby1b=Math.min(Y(fx.y-1.5),Y(fx.y+1.5)),
+          dby2b=Math.max(Y(fx.y-1.5),Y(fx.y+1.5));
+        ctx.globalAlpha=alpha*0.35;ctx.fillStyle="#4c1d95";
+        ctx.fillRect(dbx1b,dby1b,dbx2b-dbx1b,dby2b-dby1b);
+        ctx.globalAlpha=alpha;ctx.strokeStyle="#c084fc";ctx.lineWidth=2.6;
+        ctx.strokeRect(dbx1b,dby1b,dbx2b-dbx1b,dby2b-dby1b);
+        /* 死雲 */
+        ctx.globalAlpha=alpha*0.92;ctx.fillStyle="#0f0a20";
+        for(var dbCi2=0;dbCi2<6;dbCi2++){
+          ctx.beginPath();
+          ctx.ellipse(dbCx2+(dbCi2-2.5)*SX*0.55,dbGy2-SCALE*1.5-30,
+            SX*0.68,17,0,0,7);
+          ctx.fill();
+        }
+        ctx.globalAlpha=1;
+        var dbStrike=function(tx,ty,seed,main){
+          var pts=cfBoltPath(tx+(cfHash(seed+dbTick2)-0.5)*26,
+            ty-SCALE*1.5-24,tx,ty-8,seed+dbTick2*0.7,dbTick2,
+            fx.rm?7:16);
+          cfDrawBolt(pts,"rgba(124,58,237,.55)",main?13:8,alpha*0.55,16);
+          cfDrawBolt(pts,"#a78bfa",main?6:3.6,alpha,13);
+          cfDrawBolt(pts,"#ffffff",main?2.6:1.6,alpha,0);
+          cfArcCrown(tx,ty-6,SX*(main?1.05:0.8),seed+9,dbTick2,alpha,
+            fx.rm?4:9);
+        };
+        dbStrike(dbCx2,dbGy2,fx.seed,true);
+        (fx.points||[]).forEach(function(pt,pi){
+          dbStrike(X(pt.x),Y(pt.y),fx.seed+pi*47+13,false)});
+        /* 地面焦痕＋餘電 */
+        ctx.globalAlpha=alpha*0.5;ctx.fillStyle="#17102a";
+        ellipseAt(dbCx2,dbGy2+6,SX*1.25*(0.6+0.4*t),SCALE*0.62*(0.6+0.4*t));
+        ctx.fill();
+        ctx.restore();
       }else if(fx.kind==="knock"){
         /* 範圍擊退衝擊波：外圈快速擴到判定半徑後停住淡出，
            內圈慢半拍跟上，放射速度線＋地面塵圈 */
@@ -66824,11 +67011,13 @@ function cpuPlanSkill(u,d){
        不吃距離扣分、不瞄核心（pointCan 擋涵蓋核心的落點），
        只在 2×2 真的罩得到敵人時才放，不空放限一次大招 */
     var greatswordUlt=label.indexOf("落大劍")>=0;
+    var deathBoltUlt=label.indexOf("死亡閃電")>=0; /* 瘤怪大招：全圖 3×3、下回合劈 2 傷害，選點同大劍邏輯 */
     var foesPt=enemiesOf(u);
     foesPt.forEach(function(e){pts.push({x:e.x,y:e.y})});
-    if(greatswordUlt)foesPt.forEach(function(e,i){
+    if(greatswordUlt||deathBoltUlt)foesPt.forEach(function(e,i){
       foesPt.forEach(function(e2,j){
-        if(j>i&&Math.abs(e.x-e2.x)<=2&&Math.abs(e.y-e2.y)<=2)
+        var pairMax=deathBoltUlt?3:2;
+        if(j>i&&Math.abs(e.x-e2.x)<=pairMax&&Math.abs(e.y-e2.y)<=pairMax)
           pts.push({x:(e.x+e2.x)/2,y:(e.y+e2.y)/2});
       });
     });
@@ -66908,7 +67097,7 @@ function cpuPlanSkill(u,d){
     var landLike=/召|復活|傳送門|衝向|標記/.test(label); /* 貝殼不受核污水影響，可落河流 */
     /* 能量殘留放橋上、矩形障礙不傷人：不算傷害型落點，
        不然河裡扣分＋友軍扣分把兩個大招的落點全扣到不及格 */
-    var hurtLike=/炸彈|大劍|流域|尖刺|音符|竹籤|圖騰/.test(label);
+    var hurtLike=/炸彈|大劍|流域|尖刺|音符|竹籤|圖騰|死亡閃電/.test(label);
     var best=null,bestScore=-1e9;
     pts.forEach(function(p){
       p={x:clamp(p.x,0.6,W-0.6),y:clamp(p.y,0.6,H-0.6)};
@@ -66917,13 +67106,14 @@ function cpuPlanSkill(u,d){
       if(landLike&&inRiver(p.x,p.y)&&!onBridge(p.x,p.y))return;
       if(landLike&&onTrap(p.x,p.y))return;
       var sc=cpuNoise(10);
-      if(greatswordUlt){
-        /* 99 傷害罩到就幾乎必殺：照 2×2 實際判定計分，價值高者優先；
-           一個敵人都罩不到的落點直接跳過（全圖也不能拿核心當目標） */
-        var gsHits=0;
+      if(greatswordUlt||deathBoltUlt){
+        /* 大劍 99 傷害／死亡閃電 2 傷害：照實際判定範圍計分
+           （大劍 2×2、死亡閃電 3×3），價值高者優先；一個敵人都
+           罩不到的落點直接跳過，不空放限一次大招（也不能瞄核心） */
+        var gsHalf=deathBoltUlt?1.5:1,gsHits=0;
         foesPt.forEach(function(e){
-          if(Math.abs(e.x-p.x)<=1&&Math.abs(e.y-p.y)<=1){
-            gsHits++;sc+=26+cpuUnitValue(e)*0.55;
+          if(Math.abs(e.x-p.x)<=gsHalf&&Math.abs(e.y-p.y)<=gsHalf){
+            gsHits++;sc+=(deathBoltUlt?20:26)+cpuUnitValue(e)*0.55;
           }
         });
         if(!gsHits)return;
@@ -66963,10 +67153,11 @@ function cpuPlanSkill(u,d){
       if(summonLike&&!inOwnTerritory(u.team,p.y)&&!krakenUltPt&&
          !onBridge(p.x,p.y)&&!(prange&&prange<=1))sc-=26; /* 貼身召喚（王子鐵衛）跟著人走，不吃領地扣分 */
       if(onBridge(p.x,p.y)&&inRiver(p.x,p.y))sc+=7;
-      if(inRiver(p.x,p.y)&&!onBridge(p.x,p.y)&&label.indexOf("貝殼")<0)sc-=55;
+      if(inRiver(p.x,p.y)&&!onBridge(p.x,p.y)&&label.indexOf("貝殼")<0&&
+         !greatswordUlt&&!deathBoltUlt)sc-=55; /* 全圖落點技能罩河面照樣有效 */
       if(/大招/.test(label))sc+=18; /* 限一次大招落點及格就放，不空等整場 */
       if(TRAPS.some(function(t){return Math.hypot(p.x-t.x,p.y-t.y)<0.6}))sc-=32;
-      if(!greatswordUlt)sc-=dist(u,p)*0.7; /* 全圖大招不因落點遠扣分 */
+      if(!greatswordUlt&&!deathBoltUlt)sc-=dist(u,p)*0.7; /* 全圖大招不因落點遠扣分 */
       if(sc>bestScore){bestScore=sc;best=p}
     });
     if(!best||bestScore<2)return null;
